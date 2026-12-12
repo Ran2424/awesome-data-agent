@@ -24,6 +24,8 @@
 
 [![DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing · 图 1](../../assets/papers/P43_fig1.png)](https://arxiv.org/pdf/2410.12189#page=2)
 
+> **读图**　图 1 以按人汇总违规记录为例。优化器可以拆开抽取任务，也可以分块处理文档，随后继续评估新生成的操作。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取与转换](#transformation)
 
 ---
@@ -38,6 +40,8 @@
 
 [![AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework · 图 4](../../assets/papers/P44_fig4.png)](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf#page=6)
 
+> **读图**　图 4 的奖牌统计需要按国家和月份分组。流程先从姓名旁提取国家代码，并统一日期和计数格式，再把表交给分析器。
+
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 主主题 · [清洗、抽取与转换](#transformation)
 
 ---
@@ -50,7 +54,9 @@
 
 DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
 
-[![DocETL · 核心图](../../assets/projects/O13.png)](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
+![O13 核心图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
+
+[![DocETL · 核心图](../../assets/projects/O13.png)](https://github.com/ucbepic/docetl)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取与转换](#transformation)
 
@@ -66,6 +72,8 @@ DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计
 
 [![DataLab: A Unified Platform for LLM-Powered Business Intelligence · 图 1](../../assets/papers/P51_fig1.png)](https://arxiv.org/pdf/2412.02205#page=3)
 
+> **读图**　图 1 上层展示不同智能体操作的笔记本，下层说明领域知识、通信和单元格依赖怎样决定它们能读取哪些上下文。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · 关联 · [清洗、抽取与转换](#transformation)
 
 ---
@@ -79,6 +87,8 @@ DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计
 DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务放入可执行的工作环境。基线智能体 DA-Agent 读取任务与本地文件，通过 Bash、Python 和 SQL 检查数据、运行代码并依据反馈修正，最后提交结果文件或文本。评测脚本按输出类型核对表格和图表，或对机器学习指标做归一化评分。
 
 [![DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models · 图 2](../../assets/papers/P85_fig2.png)](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3)
+
+> **读图**　图 2 中，任务设计者同时准备数据、执行环境和评分脚本。另一位标注者再核对难度与评分规则，检查任务能否复现。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · 关联 · [清洗、抽取与转换](#transformation)
 
@@ -106,7 +116,9 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 
-[![DeepAnalyze · 核心图](../../assets/projects/O22.jpg)](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
+![O22 核心图](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
+
+[![DeepAnalyze · 核心图](../../assets/projects/O22.jpg)](https://github.com/ruc-datalab/DeepAnalyze)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/ruc-datalab/DeepAnalyze) · 关联 · [清洗、抽取与转换](#transformation)
 

@@ -82,6 +82,8 @@ Slack 用户往往只看到一两个数字，难以察觉指标口径已变。An
 
 Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
 
+![O12 核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
+
 <a id="sys-p57"></a>
 
 ## D-Bot
@@ -126,6 +128,8 @@ ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏�
 
 Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智能体。三个标注模型分别多轮查库，至少两个模型的结果集匹配时，系统才从中选取参考回答。评分时先对齐列名和数据行，再把数值比对结果交给不同厂商的模型，结合文字回答投票。项目附两个示例数仓，实际评测所需的问题和快照由使用者提供。
 
+![O32 核心图](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png)
+
 <a id="sys-o34"></a>
 
 ## Data Formulator
@@ -135,6 +139,8 @@ Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智
 [自主执行与数据分析](topics/agentic-analytics.md)
 
 Data Formulator 把分析问题、派生表和可编辑图表串成可分支的 Data Thread。分析者可以回到同一步提出不同问题，并排比较结果。智能体提交 Python 数据转换代码和图表规格，运行时执行后把结果摘要或错误交回智能体，供它决定下一步。生成报告时可按标识引用本轮图表。
+
+![O34 核心图](https://raw.githubusercontent.com/microsoft/data-formulator/5477f0e236426dc8f74a498ec400414fba7fbc0f/public/data-formulator-screenshot.png)
 
 <a id="sys-i02"></a>
 
@@ -156,6 +162,8 @@ Databricks 建议从少量表和常见业务问题入手配置 Genie Agent。用
 
 DataFoundry 是面向多源数据分析的工作台。智能体先查看表结构，再由 Data Gateway 检查并执行只读 SQL。后端保存运行事件、SQL 审计记录和结果表，用户可以从检查点分支，保留原分析路径。选中表格局部追问时，后端核对会话，从结果预览中提取所选行列，连同列名和预览行数交给模型。
 
+![O18 核心图](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
+
 <a id="sys-o04"></a>
 
 ## Dataherald
@@ -165,6 +173,8 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md)
 
 Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按数据库连接检索相似问题及其示例 SQL，并取回管理员指令。选表工具按问题与表描述的向量相似度筛选候选表，再调整示例 SQL 引用表的相关性分数。智能体可查看表结构、核对字段取值，并根据试执行报错修改查询。
+
+![O04 核心图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
 
 <a id="sys-i22"></a>
 
@@ -181,6 +191,8 @@ DataHub · [数据理解与知识对齐](topics/understanding.md) · [查询生�
 [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
+
+![O21 核心图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
 
 <a id="sys-p51"></a>
 
@@ -204,6 +216,8 @@ DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
+![O19 核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+
 <a id="sys-o01"></a>
 
 ## DB-GPT
@@ -213,6 +227,8 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md)
 
 DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的定义和可复用的工作流。生成 SQL 前，智能体可在当前数据源中查找业务术语，按版本读取指标公式与维度。查询工具检查 SQL 是否只读，执行后将结果预览交给模型，并保留 SQL 和结果表供用户复查。工作流可并行安排趋势分析与数据质量检查，再汇总复核数字。
+
+![O01 核心图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
 
 <a id="sys-o22"></a>
 
@@ -224,6 +240,8 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 
+![O22 核心图](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
+
 <a id="sys-o13"></a>
 
 ## DocETL
@@ -233,6 +251,8 @@ DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、�
 [数据准备](topics/preparation.md) · [可信性与评测](topics/reliability.md)
 
 DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
+
+![O13 核心图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
 
 <a id="sys-i15"></a>
 
@@ -291,6 +311,8 @@ LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表�
 [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
 
 Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义的指标、维度和表连接。智能体选定字段和筛选条件后，查询工具先核对模型，后端再根据所选字段和强制筛选条件确定要连接的表，生成 SQL。核心 BI 可开源自托管，云版提供智能体，自托管实例在生产环境使用该智能体工具需企业订阅。
+
+![O24 核心图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
 
 <a id="sys-p22"></a>
 
@@ -354,6 +376,8 @@ Meta · [可信性与评测](topics/reliability.md) · [自主执行与数据分
 
 MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定指标、分组维度和时间范围，编译器依据语义模型寻找能提供指标输入的数据源，排除无法关联所需维度的方案，优先选择连接次数少的方案。它把连接、聚合和指标计算组织成数据流计划，优化后生成目标数据库方言的 SQL。
 
+![O11 核心图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
+
 <a id="sys-i05"></a>
 
 ## Microsoft Fabric
@@ -395,6 +419,8 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
 
 nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
+
+![O20 核心图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
 
 <a id="sys-i21"></a>
 
@@ -445,6 +471,8 @@ Palantir AIP Analyst 可按名称、别名或描述查找本体中的对象类�
 [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
 
 PandasAI 让用户用自然语言查询一个或多个数据框并生成图表。模型根据表信息和问题编写 Python 代码，按提示用 SQL 完成关联、分组和聚合。程序检查代码中是否调用指定的查询函数，对普通数据框用 DuckDB 执行查询。若执行或解析结果时报错，系统会把代码和异常信息交回模型修改，在重试次数内重新执行。
+
+![O07 核心图](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
 
 <a id="sys-p74"></a>
 
@@ -514,6 +542,8 @@ Uber · [查询生成与结构化推理](topics/query-generation.md) · [数据�
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
+![O05 核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+
 <a id="sys-o02"></a>
 
 ## WrenAI
@@ -523,3 +553,5 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
 
 WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队用 MDL 定义模型、指标和表间关系，智能体检索相关定义与已确认的查询示例，针对逻辑模型编写 SQL。WrenAI 的 Rust 引擎展开模型和计算字段，规划器把展开结果写入公用表表达式（CTE），转换成目标数据库的 SQL 方言，再由连接器提交执行。
+
+![O02 核心图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)

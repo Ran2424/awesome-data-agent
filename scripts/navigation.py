@@ -129,9 +129,11 @@ def paper_card(r, up="", extra="", preview_dir=None, title_url=None):
         links += figure_link(r, up)
     if extra:
         links += " · " + extra
-    lines += [links, ""]
     if image := figure_link(r, up, embed=True):
         lines += [image, ""]
+    if preview_dir and (note := r.get("figure_note")):
+        lines += [f"> **读图**　{note}", ""]
+    lines += [links, ""]
     return lines
 
 

@@ -24,6 +24,8 @@ Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分�
 
 [![Seq2SQL: Generating Structured Queries from Natural Language Using Reinforcement Learning · 图 3](../../assets/papers/P01_fig3.png)](https://arxiv.org/pdf/1709.00103#page=3)
 
+> **读图**　图 3 中的车手姓名决定筛选条件。要数出结果，模型还要分别选出 COUNT 和被统计的 Engine 列。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/1709.00103) · 主主题 · [自然语言转 SQL](#text-to-sql) · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -37,6 +39,8 @@ Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分�
 语言模型生成 SQL 时可能引用不存在的列，或把子句写错顺序。PICARD 在每一步生成时检查得分靠前的候选词元，逐步解析 SQL 前缀，排除违反词法、语法或表列引用规则的候选。作者在 Spider 和 CoSQL 上报告，加入这一步检查后，T5 的查询匹配率有所提高。
 
 [![PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models · 图 2](../../assets/papers/P06_fig2.png)](https://aclanthology.org/2021.emnlp-main.779.pdf#page=2)
+
+> **读图**　图 2 中，灰格表示候选未进入检查范围。红叉表示解析失败，绿勾表示保留原有模型分数。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2021.emnlp-main.779/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ServiceNow/picard) · 主主题 · [自然语言转 SQL](#text-to-sql) · [候选搜索与选择](#candidate-search)
 
@@ -52,6 +56,8 @@ Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分�
 
 [![RESDSQL: Decoupling Schema Linking and Skeleton Parsing for Text-to-SQL · 图 2](../../assets/papers/P07_fig2.png)](https://arxiv.org/pdf/2302.05965#page=3)
 
+> **读图**　图 2 从下往上读。底部对表列排序，顶部先生成红色的 SQL 骨架，再补齐蓝色的查询细节。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2302.05965) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/RESDSQL) · 主主题 · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -65,6 +71,8 @@ Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分�
 BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行高效的 SQL。题目要求模型处理带单位或格式不一致的字段值，并利用随题提供的领域知识。作者分别比较查询结果和执行耗时，用两项指标衡量模型在大型数据库上的表现。
 
 [![Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs · 图 2](../../assets/papers/P08_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3)
+
+> **读图**　图 2 将提问与编写 SQL 分给不同的标注者。两组人都要先通过各自的培训考核，才进入正式标注。
 
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 主主题 · [自然语言转 SQL](#text-to-sql)
 
@@ -80,6 +88,8 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 [![Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation · 图 7](../../assets/papers/P10_fig7.png)](https://arxiv.org/pdf/2308.15363#page=12)
 
+> **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 主主题 · [自然语言转 SQL](#text-to-sql) · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -94,6 +104,8 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 [![A Survey on Employing Large Language Models for Text-to-SQL Tasks · 图 1](../../assets/papers/P47_fig1.png)](https://arxiv.org/pdf/2407.15186#page=3)
 
+> **读图**　图 1 左侧关注推理时怎样组合问题、库表和示例，右侧关注怎样准备训练数据并评估微调后的模型。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · 主主题 · [自然语言转 SQL](#text-to-sql) · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -107,6 +119,8 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 这篇综述按研究目标将大模型 Text-to-SQL 方法分为两类。一类改进问题理解、表列匹配、候选搜索和验证，另一类研究如何在数据、算力或部署约束下获得和使用这些能力。作者对照文献中的准确率和资源报告，说明比较系统时应核对模型、数据划分、候选预算以及是否计入重试和验证开销。
 
 [![Text-to-SQL in the Era of Large Language Models: A Survey of Reasoning-Centric and Efficiency-Centric Approaches · 图 4](../../assets/papers/P48_fig4.png)](https://mdpi-res.com/d_attachment/electronics/electronics-15-05003/article_deploy/electronics-15-05003.pdf#page=11)
+
+> **读图**　图 4 左侧按推理任务组织方法，右侧按资源开销组织方法。对照两侧可同时考察候选搜索的收益和计算代价。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · 主主题 · [自然语言转 SQL](#text-to-sql)
 
@@ -134,7 +148,9 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按数据库连接检索相似问题及其示例 SQL，并取回管理员指令。选表工具按问题与表描述的向量相似度筛选候选表，再调整示例 SQL 引用表的相关性分数。智能体可查看表结构、核对字段取值，并根据试执行报错修改查询。
 
-[![Dataherald · 核心图](../../assets/projects/O04.png)](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
+![O04 核心图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
+
+[![Dataherald · 核心图](../../assets/projects/O04.png)](https://github.com/Dataherald/dataherald)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Dataherald/dataherald) · 主主题 · [自然语言转 SQL](#text-to-sql)
 
@@ -148,7 +164,9 @@ Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按�
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
-[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+![O05 核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+
+[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://github.com/vanna-ai/vanna)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 主主题 · [自然语言转 SQL](#text-to-sql)
 
@@ -254,6 +272,8 @@ TERN 收录来自 32 个工业时序数据库的 13,182 组自然语言问题与
 
 [![CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases · 图 1](../../assets/papers/P03_fig1.png)](https://aclanthology.org/D19-1204.pdf#page=1)
 
+> **读图**　图 1 中，用户确认仍只考虑有电视休息室的宿舍后，专家用 EXCEPT 排除其中有自习室的宿舍。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/D19-1204/) · 关联 · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -267,6 +287,8 @@ TERN 收录来自 32 个工业时序数据库的 13,182 组自然语言问题与
 相似的问题在不同数据库中可能需要连接不同的表。作者把表和字段表示为图节点，用边记录字段归属和主外键关系，再根据问题给节点加权。解码器结合图中的关联和已选的表与字段，决定接下来引用哪些表和字段。作者在 Spider 开发集上观察到，准确率的提升主要来自多表查询。
 
 [![Representing Schema Structure with Graph Neural Networks for Text-to-SQL Parsing · 图 3](../../assets/papers/P04_fig3.png)](https://aclanthology.org/P19-1448.pdf#page=3)
+
+> **读图**　图 3 从已选的学期表出发。要统计注册人数，解码器还需沿外键找到记录学生与学期对应关系的中间表。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/P19-1448/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/benbogin/spider-schema-gnn) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -282,6 +304,8 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 [![RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers · 图 4](../../assets/papers/P05_fig4.png)](https://aclanthology.org/2020.acl-main.677.pdf#page=6)
 
+> **读图**　图 4 的树展开到 WHERE 时，解码器用下方的问题与字段表示给各列打分，决定条件落在哪一列。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · 关联 · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -295,6 +319,8 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库。系统先用术语库处理问题中的领域词，再检索相关历史问答与 SQL 示例，结合目标库元数据构造提示。作者评测了这套流程在企业数据库上对复杂查询的执行匹配率。
 
 [![ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases · 图 1](../../assets/papers/P21_fig1.png)](https://aclanthology.org/2025.acl-demo.27.pdf#page=2)
+
+> **读图**　图 1 中，示例检索是否命中决定后续提示的内容。命中时带入历史问答，未命中时采用有针对性的零样本提示。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-demo.27/) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -310,6 +336,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 
 [![Text-to-SQL for Enterprise Data Analytics · 图 2](../../assets/papers/P22_fig2.png)](https://arxiv.org/pdf/2507.14372#page=3)
 
+> **读图**　图 2 中的修复路径取决于错误类型。发现不存在的表或列时，研究智能体会重新查询图谱，补充有效的结构信息。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2507.14372) · 关联 · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -323,6 +351,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 企业里的指标口径、报表规则和业务术语常写在内部文档中。EntSQL 把来自五个业务领域的问题、数据库、参考 SQL 和业务说明配成中英对齐样例，要求模型从长文档中找到适用规则，再写出查询。作者用执行结果比较模型在不同知识输入条件下的表现。
 
 [![EntSQL: A Benchmark for Grounding Text-to-SQL in Long-Context Enterprise Knowledge · 图 1](../../assets/papers/P23_fig1.png)](https://arxiv.org/pdf/2606.03363#page=3)
+
+> **读图**　图 1 从业务问题出发，将专家编写的 SQL 与证据、文档配对。后续翻译和交叉复核让中英文版本指向同一项业务要求。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03363) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -338,6 +368,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 
 [![GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL · 图 2](../../assets/papers/P35_fig2.png)](https://aclanthology.org/2026.acl-long.837.pdf#page=2)
 
+> **读图**　图 2 把反译后的语义比较放在执行检查之前。前一步决定保留哪份草稿，后一步处理格式或执行问题。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.837/) · 关联 · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -351,6 +383,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 CHESS 从问题中提取关键词，在数据库中查找对应取值，并从目录中检索字段解释。面对大型数据库，它先筛列、选表，再确定生成 SQL 所需的字段。候选查询若报错或返回空集，模型会依据执行反馈修订。在算力充足的配置中，模型还会针对候选间的语义差异编写自然语言测试，选出通过测试最多的查询。
 
 [![CHESS: Contextual Harnessing for Efficient SQL Synthesis · 图 2](../../assets/papers/P55_fig2.png)](https://arxiv.org/pdf/2405.16755#page=5)
+
+> **读图**　图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 关联 · [自然语言转 SQL](#text-to-sql) · [候选搜索与选择](#candidate-search)
 
@@ -366,6 +400,8 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 [![MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL · 图 2](../../assets/papers/P56_fig2.png)](https://aclanthology.org/2025.coling-main.36.pdf#page=2)
 
+> **读图**　图 2 中，Selector 控制输入规模，Decomposer 组合子查询，Refiner 再利用数据库反馈改写生成结果。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · 关联 · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -379,6 +415,8 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 把问题拆成子问题再组合 SQL，能否提高查询准确率？作者固定数据库、表结构上下文和最终验证流程，比较直接生成、选择性分解和默认分解。试验中，分解解决了部分直接生成失败的问题，也引入了新错误，整体准确率未显著提高，推理耗时增加。
 
 [![Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL · 图 1](../../assets/papers/P64_fig1.png)](https://arxiv.org/pdf/2611.38183#page=3)
+
+> **读图**　图 1 的两条路径从相同上下文出发，在验证前重新汇合。这样可把中间是否拆分问题作为比较重点。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -440,7 +478,9 @@ Oracle Select AI 指南区分了两类多表查询问题。模型看不到表间
 
 DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的定义和可复用的工作流。生成 SQL 前，智能体可在当前数据源中查找业务术语，按版本读取指标公式与维度。查询工具检查 SQL 是否只读，执行后将结果预览交给模型，并保留 SQL 和结果表供用户复查。工作流可并行安排趋势分析与数据质量检查，再汇总复核数字。
 
-[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
+![O01 核心图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
+
+[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://github.com/eosphoros-ai/DB-GPT)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/eosphoros-ai/DB-GPT) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -454,7 +494,9 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队用 MDL 定义模型、指标和表间关系，智能体检索相关定义与已确认的查询示例，针对逻辑模型编写 SQL。WrenAI 的 Rust 引擎展开模型和计算字段，规划器把展开结果写入公用表表达式（CTE），转换成目标数据库的 SQL 方言，再由连接器提交执行。
 
-[![WrenAI · 核心图](../../assets/projects/O02.png)](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
+![O02 核心图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
+
+[![WrenAI · 核心图](../../assets/projects/O02.png)](https://github.com/Canner/WrenAI)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Canner/WrenAI) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -468,7 +510,9 @@ WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队�
 
 PandasAI 让用户用自然语言查询一个或多个数据框并生成图表。模型根据表信息和问题编写 Python 代码，按提示用 SQL 完成关联、分组和聚合。程序检查代码中是否调用指定的查询函数，对普通数据框用 DuckDB 执行查询。若执行或解析结果时报错，系统会把代码和异常信息交回模型修改，在重试次数内重新执行。
 
-[![PandasAI · 核心图](../../assets/projects/O07.png)](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
+![O07 核心图](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
+
+[![PandasAI · 核心图](../../assets/projects/O07.png)](https://github.com/Sinaptik-AI/pandas-ai)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Sinaptik-AI/pandas-ai) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -494,7 +538,9 @@ LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
-[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+![O19 核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+
+[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://github.com/Datus-ai/Datus-agent)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [自然语言转 SQL](#text-to-sql) · [查询改写、语义算子与编译](#query-compilation)
 
@@ -508,7 +554,9 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
 
-[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
+![O21 核心图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
+
+[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://github.com/datahub-project/analytics-agent)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/datahub-project/analytics-agent) · 关联 · [自然语言转 SQL](#text-to-sql)
 
@@ -642,6 +690,8 @@ StructGPT 为知识图谱、数据表和关系数据库提供不同的读取接�
 
 [![StructGPT: A General Framework for Large Language Model to Reason over Structured Data · 图 1](../../assets/papers/P09_fig1.png)](https://aclanthology.org/2023.emnlp-main.574.pdf#page=4)
 
+> **读图**　图 1 底部的接口决定每次返回哪些数据。上方循环把返回值转成文本，让模型选择继续读取还是作答。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2023.emnlp-main.574/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCAIBox/StructGPT) · 主主题 · [表格推理与问答](#table-reasoning) · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -655,6 +705,8 @@ StructGPT 为知识图谱、数据表和关系数据库提供不同的读取接�
 TAG 研究同时需要数据库计算和语言理解的问题，例如汇总票房最高的经典爱情片的影评。系统先把请求转成查询，再结合数据库操作与语言模型找到相关记录，最后根据记录生成回答。论文用人工编写的查询流程验证了这一思路，并分别评估可精确判分和需要定性判断的问题。
 
 [![Text2SQL is Not Enough: Unifying AI and Databases with TAG · 图 1](../../assets/papers/P12_fig1.png)](https://arxiv.org/pdf/2408.14717#page=2)
+
+> **读图**　图 1 的电影案例把任务拆成选片和读评论。票房字段可以排序，判断影片是否经典、概括评论还需要语言模型。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2408.14717) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TAG-Research/TAG-Bench) · 主主题 · [表格推理与问答](#table-reasoning) · [查询改写、语义算子与编译](#query-compilation)
 
@@ -670,6 +722,8 @@ TAG 研究同时需要数据库计算和语言理解的问题，例如汇总票�
 
 [![ReAcTable: Enhancing ReAct for Table Question Answering · 图 1](../../assets/papers/P46_fig1.png)](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf#page=2)
 
+> **读图**　图 1 先用 SQL 选出前十名车手，接着用 Python 拆出国家缩写，最后交回 SQL 按国家计数。
+
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yunjiazhang/ReAcTable) · 主主题 · [表格推理与问答](#table-reasoning)
 
 ---
@@ -683,6 +737,8 @@ TAG 研究同时需要数据库计算和语言理解的问题，例如汇总票�
 用户问哪个国家二月获得的奖牌最多，表里却只在选手姓名旁标出国家代码，日期和奖牌数也可能格式不一。AutoPrep 先把问题写成类似 SQL 的分析草稿，逐个子句确定要派生、规范化或保留哪些列。不同智能体分工编写和执行 Python 代码，依据报错修正程序，再把处理后的表交给问答模型。
 
 [![AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework · 图 4](../../assets/papers/P44_fig4.png)](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf#page=6)
+
+> **读图**　图 4 的奖牌统计需要按国家和月份分组。流程先从姓名旁提取国家代码，并统一日期和计数格式，再把表交给分析器。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 关联 · [表格推理与问答](#table-reasoning)
 
@@ -702,6 +758,8 @@ Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 
 
 [![Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task · 图 2](../../assets/papers/P02_fig2.png)](https://aclanthology.org/D18-1425.pdf#page=3)
 
+> **读图**　图 2 把 SQL 复核与问句改写分开。前者检查查询逻辑，后者检查自然语言是否准确表达了查询意图。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/D18-1425/) · 主主题 · [复杂查询生成](#complex-sql) · [自然语言转 SQL](#text-to-sql)
 
 ---
@@ -715,6 +773,8 @@ Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 
 Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型需要查阅库表元数据、SQL 方言文档和项目代码，执行一条或多条查询，并根据运行结果修改代码。作者用 632 个任务评测了这一过程。
 
 [![Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows · 图 1](../../assets/papers/P13_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1 把方言文档和项目代码放在查询环境里。模型可在执行过程中继续查阅这些材料，修正下一条语句。
 
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · 主主题 · [复杂查询生成](#complex-sql)
 
@@ -730,6 +790,8 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 
 [![Structure-Guided Large Language Models for Text-to-SQL Generation · 图 1](../../assets/papers/P26_fig1.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhang25k/zhang25k.pdf#page=3)
 
+> **读图**　图 1 左侧的两张图分别描述问题和库表。对齐后的节点关系进入右侧的子任务提示，用来确定每步涉及的字段。
+
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/zhang25k.html) · 主主题 · [复杂查询生成](#complex-sql)
 
 ---
@@ -743,6 +805,8 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 企业系统把工单等对象存成嵌套字段，并通过多种关系连接，生成 SQL 时容易漏表或重复计数。作者构建 DevRev NL2SQL 基准，并设计每次只生成一条候选 SQL 的智能体。它按需读取子字段信息，执行前检查连接和聚合粒度，失败后根据错误类型与尝试记录补查表结构或修正查询。
 
 [![A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark · 图 1](../../assets/papers/P75_fig1.png)](https://arxiv.org/pdf/2609.04641#page=5)
+
+> **读图**　图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 主主题 · [复杂查询生成](#complex-sql)
 
@@ -796,6 +860,8 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 
 [![From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data · 图 1](../../assets/papers/P20_fig1.png)](https://aclanthology.org/2026.emnlp-industry.42.pdf#page=3)
 
+> **读图**　图 1 的两路检索分别查相似查询与参考表，随后汇合到 SQL 生成。执行报错才会沿虚线回到修订环节。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · 关联 · [复杂查询生成](#complex-sql)
 
 ---
@@ -809,6 +875,8 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 作者把 Spider 和 BIRD 改造成两个企业场景评测集，扩大候选库表范围、改写并扩充表结构，再将问题所需的知识分散到文档中。配套的 DRAG 流程先检索表结构和业务知识，再生成 SQL，用于观察两个检索环节怎样影响查询结果。
 
 [![Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge · 图 2](../../assets/papers/P24_fig2.png)](https://aclanthology.org/2026.findings-emnlp.1971.pdf#page=3)
+
+> **读图**　图 2 依次增加相似表、改写名称、把知识移入文档。三个步骤分别增加选表、识别字段和查找规则的难度。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.1971/) · 关联 · [复杂查询生成](#complex-sql)
 
@@ -857,6 +925,8 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 
 [![QBridge: Bridging Natural Language and SQL via Gold Query Rewriting · 图 1](../../assets/papers/P27_fig1.png)](https://aclanthology.org/2026.acl-long.402.pdf#page=4)
 
+> **读图**　图 1 上半部用参考 SQL 训练改写器。下半部展示上线后的路径，系统会先检查改写，再据此生成查询。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.402/) · 主主题 · [查询改写、语义算子与编译](#query-compilation)
 
 ---
@@ -870,6 +940,8 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条件，例如从论文摘要中找出声称超过某个基线的工作并生成综述。系统为每种算子指定参考算法，优化时用低成本模型预判，再将难以判断的记录交给参考模型。统计准确性保证针对单个算子与参考算法的一致程度，未覆盖整条查询。
 
 [![Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS · 图 1](../../assets/papers/P45_fig1.png)](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf#page=2)
+
+> **读图**　图 1 先检索相关论文，再按摘要中的基线比较筛选，最后汇总入选摘要。筛选条件决定哪些论文会进入最终综述。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/lotus-data/lotus) · 主主题 · [查询改写、语义算子与编译](#query-compilation)
 
@@ -885,6 +957,8 @@ LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条�
 
 [![A Semantic-Layer-Mediated Agent for Natural Language to SQL over Heterogeneous Enterprise Databases · 图 1](../../assets/papers/P53_fig1.png)](https://arxiv.org/pdf/2606.31041#page=2)
 
+> **读图**　图 1 将语义层编译、查询路由和结果提交分开。编译器提供 SQL 片段，智能体还需补全最终查询，执行后再提交结果。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.31041) · 主主题 · [查询改写、语义算子与编译](#query-compilation) · [复杂查询生成](#complex-sql)
 
 ---
@@ -899,6 +973,8 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 [![PARROT: A Benchmark for Evaluating LLMs in Cross-System SQL Translation · 图 2](../../assets/papers/P72_fig2.png)](https://arxiv.org/pdf/2509.23338#page=4)
 
+> **读图**　图 2 从公开查询和企业任务出发，经脱敏和标注得到方言对。语法核查与结果核查分别处理能否运行和含义是否一致。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2509.23338) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/OpenDataBox/PARROT) · 主主题 · [查询改写、语义算子与编译](#query-compilation)
 
 ---
@@ -911,7 +987,9 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定指标、分组维度和时间范围，编译器依据语义模型寻找能提供指标输入的数据源，排除无法关联所需维度的方案，优先选择连接次数少的方案。它把连接、聚合和指标计算组织成数据流计划，优化后生成目标数据库方言的 SQL。
 
-[![MetricFlow · 核心图](../../assets/projects/O11.png)](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
+![O11 核心图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
+
+[![MetricFlow · 核心图](../../assets/projects/O11.png)](https://github.com/dbt-labs/metricflow)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/dbt-labs/metricflow) · 主主题 · [查询改写、语义算子与编译](#query-compilation)
 
@@ -941,6 +1019,8 @@ PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和�
 
 [![DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing · 图 1](../../assets/papers/P43_fig1.png)](https://arxiv.org/pdf/2410.12189#page=2)
 
+> **读图**　图 1 以按人汇总违规记录为例。优化器可以拆开抽取任务，也可以分块处理文档，随后继续评估新生成的操作。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · 关联 · [查询改写、语义算子与编译](#query-compilation)
 
 ---
@@ -954,6 +1034,8 @@ PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和�
 字节跳动将大数据作业诊断和分析查询分成三类检查，分别判断证据是否充分、计划是否符合约束、结果是否达到目标。运维智能体按缺失条件补查日志或修订诊断，执行后还要核验作业是否恢复。分析任务中，模型用 Pacta 描述计划，编译器检查指标口径、维度和连接是否改变统计粒度，再生成 SQL 并由系统核对结果。
 
 [![Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · 图 1](../../assets/papers/P59_fig1.png)](https://arxiv.org/pdf/2612.10222#page=5)
+
+> **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 关联 · [查询改写、语义算子与编译](#query-compilation)
 
@@ -993,7 +1075,9 @@ MindsHub 工作台通过 MindsDB 查询引擎访问多个数据源。引擎把�
 
 Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
 
-[![Cube · 核心图](../../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
+![O12 核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
+
+[![Cube · 核心图](../../assets/projects/O12.png)](https://github.com/cube-js/cube)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 关联 · [查询改写、语义算子与编译](#query-compilation)
 
@@ -1007,7 +1091,9 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义的指标、维度和表连接。智能体选定字段和筛选条件后，查询工具先核对模型，后端再根据所选字段和强制筛选条件确定要连接的表，生成 SQL。核心 BI 可开源自托管，云版提供智能体，自托管实例在生产环境使用该智能体工具需企业订阅。
 
-[![Lightdash · 核心图](../../assets/projects/O24.png)](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
+![O24 核心图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
+
+[![Lightdash · 核心图](../../assets/projects/O24.png)](https://github.com/lightdash/lightdash)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/lightdash/lightdash) · 关联 · [查询改写、语义算子与编译](#query-compilation)
 
@@ -1032,6 +1118,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 [![OmniSQL: Synthesizing High-quality Text-to-SQL Data at Scale · 图 1](../../assets/papers/P38_fig1.png)](https://arxiv.org/pdf/2503.02240#page=4)
 
+> **读图**　图 1 从数据表逐步构造 SQL、问题和推理说明。每一步各有筛选条件，前一步留下的样本决定下一步的输入。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3749646.3749723) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/OmniSQL) · 主主题 · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -1045,6 +1133,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 只有问题和标准 SQL 的训练样本，难以教会模型如何筛选字段和比较候选查询。OpenSQL 从这些样本合成表列选择、不同 SQL 写法和候选比较的训练数据。推理时，模型先筛表再细查字段，按公用表表达式、子查询和普通查询等写法生成候选，逐对检查子句和语义，选出最终 SQL。
 
 [![OpenSQL: Data-Efficient Text-to-SQL for Open-Source LLMs via Synthesized Intermediate Supervision · 图 1](../../assets/papers/P39_fig1.png)](https://www.vldb.org/pvldb/vol19/p1628-li.pdf#page=3)
+
+> **读图**　图 1 上方把多种 SQL 写法送入两两比较，下方标明各环节的训练样本来源。两部分对照可看出比较器怎样获得监督信号。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3801059.3801074) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/OpenSQL) · 主主题 · [专用模型、训练与数据合成](#model-training) · [候选搜索与选择](#candidate-search)
 
@@ -1060,6 +1150,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 [![STaR-SQL: Self-Taught Reasoner for Text-to-SQL · 图 2](../../assets/papers/P40_fig2.png)](https://aclanthology.org/2025.acl-long.1187.pdf#page=4)
 
+> **读图**　图 2 中，初次失败的样本有两种用途。参考 SQL 可帮助重新生成推理过程，失败记录也可作为验证器的反例。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.1187/) · 主主题 · [专用模型、训练与数据合成](#model-training) · [候选搜索与选择](#candidate-search)
 
 ---
@@ -1073,6 +1165,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 查询执行结果只能说明整条 SQL 是否答对，很难据此找出出错的子句。CAPER 在语法树上给正确查询注入错误，也尝试修复失败查询中最早出现偏差的子句，用这些改动构造子句级偏好数据。训练出的 CAPER-9B 能定位可疑子句，为生成模型提供过程奖励，也能给候选查询排序。
 
 [![CAPER: Clause-Aligned Process Supervision for Text-to-SQL · 图 2](../../assets/papers/P65_fig2.png)](https://arxiv.org/pdf/2606.03327#page=3)
+
+> **读图**　图 2 从成功与失败轨迹提取子句级信号。训练出的奖励模型评价中间步骤，执行结果则负责评价整条查询。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03327) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/banrichard/RL-NL2SQL) · 主主题 · [专用模型、训练与数据合成](#model-training) · [候选搜索与选择](#candidate-search)
 
@@ -1088,6 +1182,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 [![BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments · 图 1](../../assets/papers/P67_fig1.png)](https://arxiv.org/pdf/2610.29426#page=2)
 
+> **读图**　图 1 左侧逐步引入交互训练，右侧说明数据库副本如何分配和恢复。同一轨迹可以观察自己的改动，后续轨迹从恢复后的状态开始。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.29426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/bird-bench/BIRD-RL) · 主主题 · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -1102,6 +1198,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 [![MSI-SQL: Unleashing Data Potential of Large Language Models for Text-to-SQL via Multi-Task Self-Iterative Generation · 图 1](../../assets/papers/P73_fig1.png)](https://aclanthology.org/2026.findings-emnlp.2390.pdf#page=3)
 
+> **读图**　图 1 右侧区分了两种补全任务。训练时可遮蔽参考查询，推理时只能从模型自己的候选出发，再根据结果相似度投票。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.2390/) · 主主题 · [专用模型、训练与数据合成](#model-training) · [候选搜索与选择](#candidate-search)
 
 ---
@@ -1115,6 +1213,8 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 时序查询的时间窗口、采样间隔和算子组合相互约束，直接套用已有查询容易产生重复或无效样本。TSSDA 把语法和语义依赖组织成生成步骤，根据已有样本分布和执行反馈调整下一步选择，并在相似的时序条件下复用生成经验。作者据此构建 TERN，将问句与时序 SQL 配对，分基础、标准和分析三档评测。
 
 [![TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark · 图 2](../../assets/papers/P81_fig2.png)](https://arxiv.org/pdf/2611.02132#page=4)
+
+> **读图**　图 2 将工业数据结构和语法约束转换成可选步骤。执行反馈与历史经验共同影响下一步选用哪种时序操作。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.02132) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/chris265100/TSSDA) · 主主题 · [专用模型、训练与数据合成](#model-training) · [自然语言转 SQL](#text-to-sql)
 
@@ -1156,6 +1256,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 [![SQL-Trail: Multi-Turn Reinforcement Learning with Interleaved Feedback for Text-to-SQL · 图 2](../../assets/papers/P29_fig2.png)](https://aclanthology.org/2026.acl-long.1677.pdf#page=4)
 
+> **读图**　图 2 的例子先查询部门名称，随后遇到同名列报错。模型据此修正连接时的列引用，下方给出学习这些操作的训练过程。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1677/) · 关联 · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -1169,6 +1271,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 多轮查询中，一条能执行的 SQL 也可能漏掉用户在前几轮指定的条件。MTSQL-R1 先用模型自己生成并答对的轨迹做监督微调，再用过程和结果奖励训练模型。模型执行候选查询，检查返回结果，再对照历史实体与条件核验，发现冲突就修改并重新执行，最后提交本轮 SQL。
 
 [![MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training · 图 2](../../assets/papers/P30_fig2.png)](https://aclanthology.org/2026.acl-long.1563.pdf#page=3)
+
+> **读图**　图 2 中间的对话展示了两种反馈。数据库报错帮助纠正字段名，对话记忆则用于检查修改后是否仍满足前文要求。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1563/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/taichengguo/MTSQL-R1) · 关联 · [专用模型、训练与数据合成](#model-training)
 
@@ -1184,6 +1288,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 [![MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL · 图 2](../../assets/papers/P31_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26dh/yang26dh.pdf#page=3)
 
+> **读图**　图 2 中，生成智能体与数据库的多轮交互形成多条轨迹。验证智能体比较完整轨迹，再从得分最高的一条取出 SQL。
+
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · 关联 · [专用模型、训练与数据合成](#model-training) · [候选搜索与选择](#candidate-search)
 
 ---
@@ -1197,6 +1303,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 简单查询走完整流程会增加延迟，复杂问题又常需结合多种推理方法。SquRL 根据问题和数据库模式，从已有 Text-to-SQL 方法中挑选组件并组合成工作流，执行后得到 SQL。训练时先从简单到复杂试跑模板，用首个答对的流程做示范，再根据执行结果与耗时调整选择策略。
 
 [![Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL · 图 2](../../assets/papers/P32_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26eg/wang26eg.pdf#page=5)
+
+> **读图**　图 2 上方以固定流程为参照。下方的策略可以为不同问题选用不同组件，因此简单问题可以省去部分计算步骤。
 
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/wang26eg.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/LLM-Cube/SquRL) · 关联 · [专用模型、训练与数据合成](#model-training)
 
@@ -1212,6 +1320,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 [![DiagSQL: A Diagnostic Validator for Text-to-SQL with Reward Allocation and Co-occurrence Shaping · 图 3](../../assets/papers/P66_fig3.png)](https://neurips.cc/virtual/2026/poster/155455)
 
+> **读图**　图 3 左侧展示验证器怎样把诊断结果交还生成器。右侧将标签、错误类别和理由分别打分，避免正确的标签掩盖错误的解释。
+
 [![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/155455) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/MrBlankness/DiagSQL) · 关联 · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -1225,6 +1335,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 查询智能体看到执行结果后，有时仍会把答对的 SQL 判成错误。RefGRPO 要求模型先根据反馈判断答案对错，再把末轮自评与实际结果比对，判断准确便增加奖励，答错但识别出错误也能获奖。训练前期侧重校准，后期下调额外奖励，得到的自评可用于筛选待提交的答案。
 
 [![Closing the Reflection Gap: A Free Calibration Bonus for Agentic RL · 图 1](../../assets/papers/P68_fig1.png)](https://arxiv.org/pdf/2606.14211#page=1)
+
+> **读图**　图 1 的四格把答案对错与自评对错分开。即使查询答错，只要模型准确识别了错误，仍能获得自评奖励。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.14211) · 关联 · [专用模型、训练与数据合成](#model-training)
 
@@ -1240,6 +1352,8 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 [![SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications · 图 2](../../assets/papers/P71_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3)
 
+> **读图**　图 2 将用户报告里的故障移入新的数据库环境。问题、错误查询、参考修复和测试随环境一起重写，以便复现并验证同一类错误。
+
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · 关联 · [专用模型、训练与数据合成](#model-training)
 
 ---
@@ -1252,7 +1366,9 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 SquRL 训练小型语言模型按问题和数据库模式编排 Text-to-SQL 工作流。模型可以从不同方案中选取解析、生成和优化组件，组合出适合当前问题的流程。训练时先用问题与工作流配对做监督微调，再结合组件列表的格式分和 Squrve 后端的评测分更新策略。推理时，Squrve 的 ForkGatherAgent 探索多条候选流程，由选择器选出最终 SQL。
 
-[![SquRL · 核心图](../../assets/projects/O27.png)](https://raw.githubusercontent.com/Satissss/SquRL/8659dbfa3dba990512f423771f92b81fe2514333/assets/overview.png)
+![O27 核心图](https://raw.githubusercontent.com/Satissss/SquRL/8659dbfa3dba990512f423771f92b81fe2514333/assets/overview.png)
+
+[![SquRL · 核心图](../../assets/projects/O27.png)](https://github.com/Satissss/SquRL)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Satissss/SquRL) · 关联 · [专用模型、训练与数据合成](#model-training) · [自然语言转 SQL](#text-to-sql)
 
@@ -1294,6 +1410,8 @@ Alpha-SQL 用蒙特卡洛树搜索构造 SQL。语言模型在每个中间状态
 
 [![Alpha-SQL: Zero-Shot Text-to-SQL using Monte Carlo Tree Search · 图 3](../../assets/papers/P25_fig3.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25dt/li25dt.pdf#page=4)
 
+> **读图**　图 3 左侧的模型提出下一步动作，中部搜索树扩展候选路径，右侧才根据执行结果的一致性选出查询。
+
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/li25dt.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/Alpha-SQL) · 主主题 · [候选搜索与选择](#candidate-search)
 
 ---
@@ -1307,6 +1425,8 @@ Alpha-SQL 用蒙特卡洛树搜索构造 SQL。语言模型在每个中间状态
 同一问题生成多条 SQL 后，出现次数最多的结果也可能答错。JudgeSQL 按执行结果分组，每组抽一条代表查询，由经过推理蒸馏和强化学习的评判模型结合问题、模式和返回结果进行双向两两比较。系统将各组胜场数乘以组内候选数，返回得分最高组的代表 SQL。
 
 [![JudgeSQL: Reasoning over SQL Candidates with Weighted Consensus Tournament · 图 2](../../assets/papers/P50_fig2.png)](https://aclanthology.org/2026.emnlp-main.1880.pdf#page=4)
+
+> **读图**　图 2 先把同一结果的候选合并，每组只派一条查询参与比较。组内候选数在最后计算加权胜场时才起作用。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1880/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Jiayuan-Bai/JudgeSQL) · 主主题 · [候选搜索与选择](#candidate-search) · [专用模型、训练与数据合成](#model-training)
 
@@ -1335,6 +1455,8 @@ XiYan-SQL 先检索与问题相关的列和值，用 M-Schema 表示筛选后的
 面对包含大量相似表和嵌套字段的数据库，ReFoRCE 先合并相似表的结构说明，必要时再筛选相关表。模型并行生成多条 SQL，依据执行反馈修正后对结果投票。若最高票并列，智能体才额外查询字段的类型和取值，再生成候选并投票决定答案。
 
 [![ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration · 图 1](../../assets/papers/P54_fig1.png)](https://arxiv.org/pdf/2502.00675#page=2)
+
+> **读图**　图 1 的港口例子中，首轮投票未能选出答案。系统随后检查列值，修正候选并重新投票，额外探查由平票触发。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · 关联 · [候选搜索与选择](#candidate-search)
 

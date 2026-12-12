@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TYPES = {"paper": "学术论文", "report": "报告与文档", "project": "开源项目",
          "benchmark": "数据集与评测", "resource": "学习与检索资源"}
 PREFIX = {"paper": "P", "report": "I", "project": "O", "benchmark": "B", "resource": "W"}
-FIELDS = set("id type title source content_basis checked_at browse aliases authors "
+FIELDS = set("id type title title_en short_title brief_zh summary_en source content_basis checked_at browse aliases authors "
              "organization first_public publication identifiers license methods relations figure_url figure_source source_zh revision".split())
 BASIS = {"abstract", "fulltext", "official_page", "readme", "abstract_and_intro", "paper_sections"}
 RELATIONS = {"has_official_implementation", "introduces_benchmark", "evaluated_on",
@@ -26,12 +26,18 @@ def load_catalog(root=ROOT):
         if not isinstance(records, list):
             raise ValueError(f"{path.name} 应为列表，空表写 []")
         description = "abstract" if kind == "paper" else "summary"
-        allowed = FIELDS | ({"abstract", "code_url"} if kind == "paper" else {"summary"})
+        allowed = FIELDS | ({"abstract", "code_url", "figure_note"} if kind == "paper" else {"summary"})
         for r in records:
-            for key in ("id", "title", "source", description, "content_basis"):
+            for key in ("id", "title", "source", description, "summary_en", "content_basis"):
                 if not isinstance(r.get(key), str) or not r[key].strip():
                     raise ValueError(f"{path.name} 缺少 {key}")
             rid = r["id"]
+            for key in ("title_en", "short_title", "brief_zh", "figure_note"):
+                if key in r and (not isinstance(r[key], str) or not r[key].strip()):
+                    raise ValueError(f"{rid} 的 {key} 应为非空文本")
+            if ("figure_note" in r and not r.get("figure_source") and not r.get("figure_url")
+                    and not any((root / "assets" / "papers").glob(f"{rid}_fig*.png"))):
+                raise ValueError(f"{rid} 图解缺少原图出处")
             if not rid.startswith(PREFIX[kind]):
                 raise ValueError(f"{rid} 与 {kind} 的编号前缀不符")
             if r.get("type") != kind or set(r) - allowed or r["content_basis"] not in BASIS:

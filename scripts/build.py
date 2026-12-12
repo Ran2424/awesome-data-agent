@@ -2,6 +2,7 @@
 from collections import defaultdict
 import re
 from check import ROOT, TYPES, load_catalog
+from home import homepage
 from navigation import TASKS, figure_link, navigation, paper_card, summary_lines, topic_links
 
 RELATIONS = {"has_official_implementation": "配套实现", "introduces_benchmark": "提出评测",
@@ -24,38 +25,7 @@ def build(root=ROOT):
     entries = load_catalog(root)
     docs = root / "docs"
     groups = {kind: [r for r in entries.values() if r["type"] == kind] for kind in TYPES}
-    updated = max((str(r["checked_at"]) for r in entries.values()), default="—")
-    home = ["# Awesome Data Agent", "",
-            "**Data Agents · SQL Agents · Text-to-SQL · Agentic Analytics**", "",
-            "从自然语言提问到可核对的分析结果，数据智能体如何选表、理解指标、执行查询并验证答案？"
-            "这里按研究问题整理中英文原始资料，配有中文摘要、实现说明和来源链接。", "",
-            f"**{len(entries)} 条资料**　最近核对 {updated}　"
-            "[领域入门](#领域入门) · [系统案例](docs/systems.md) · [提交资料](CONTRIBUTING.md)", "",
-            " | ".join(f"[{label}](docs/{k}s.md)" for k, label in TYPES.items()),
-            " | ".join([":---:"] * len(TYPES)),
-            " | ".join(str(len(items)) for items in groups.values()), ""]
-    paths = [
-        ("怎样在相似的表中选对数据？", [("P16", "LinkAlign 论文"), ("O15", "选库与字段匹配代码"),
-                              ("I24", "Uber 如何让用户确认候选表")]),
-        ("怎样让智能体理解业务口径？", [("I11", "OpenAI 如何追溯建表代码"), ("O02", "WrenAI 语义模型"),
-                              ("I15", "DoorDash 如何核验指标")]),
-        ("SQL 能运行，答案就对吗？", [("P66", "DiagSQL 错误诊断"), ("O36", "诊断与改写代码"),
-                             ("B07", "BIRD-INTERACT 交互评测")]),
-    ]
-    home += ["## 从一个问题开始", ""]
-    for question, steps in paths:
-        refs = [link(entries[i], "docs/", label) for i, label in steps if i in entries]
-        if refs:
-            home += [f"**{question}**", "", " → ".join(refs), ""]
-    home += navigation(entries.values(), docs)
-    home += ["## 按数据任务浏览", "", " · ".join(
-        f"[{name} ({sum(k in r.get('browse', {}).get('tasks', []) for r in entries.values())})](docs/tasks/{k}.md)"
-        for k, name in TASKS.items()), "",
-        "同一条资料可以涉及多个任务。论文年份以所列版本为准，项目说明对应链接中的代码版本。", "",
-        "## 参与维护", "",
-        "欢迎[提交新资料或纠错](CONTRIBUTING.md)。每项资料在 [data](data/) 中维护一次，"
-        "首页与各索引从同一份记录生成。收录不代表推荐或独立复现实验。"]
-    write(root / "README.md", home)
+    navigation(entries.values(), docs)
 
     related = defaultdict(list)
     for r in entries.values():
@@ -118,9 +88,13 @@ def build(root=ROOT):
                 lines += [f"- {link(r, '../')} · {r['id']}" for r in matches] + [""]
         write(docs / "tasks" / f"{task}.md", lines)
 
+    write(root / "README.md", homepage(entries, zh=False))
+    write(root / "README.zh-CN.md", homepage(entries, zh=True))
+
 
 def check_links(root=ROOT):
-    pages = [root / "README.md", root / "CONTRIBUTING.md", *(root / "docs").rglob("*.md")]
+    pages = [root / "README.md", root / "README.zh-CN.md", root / "CONTRIBUTING.md",
+             *(root / "docs").rglob("*.md")]
     anchors = {}
     for page in pages:
         text = page.read_text(encoding="utf-8")

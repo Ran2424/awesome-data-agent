@@ -5,7 +5,7 @@
 ## 提交方式
 
 - **推荐资料或纠错**　[新建 Issue](https://github.com/Ran2424/awesome-data-agent/issues/new/choose)，给出题名、原始来源和简短说明。纠错请附编号与原文位置。
-- **直接贡献**　修改相应的 YAML，按文末命令校验并生成页面，将数据与生成结果放在同一个 Pull Request。请勿直接编辑首页或浏览页。
+- **直接贡献**　修改相应的 YAML，按文末命令校验并生成页面，将数据与生成结果放在同一个 Pull Request。英文首页 README.md、中文首页 README.zh-CN.md 和浏览页均由脚本生成，请勿直接编辑。
 
 ## 收录一项资料
 
@@ -29,6 +29,7 @@
   publication: {venue: EMNLP, year: 2025}
   code_url: https://github.com/Satissss/LinkAlign
   abstract: 多个数据库里常有名称相近的表和字段。LinkAlign 根据用户问题反复检索候选库，利用检索结果改写问题并补查，过滤无关库，再从目标库中选出表和字段，供下游模型生成 SQL。各步骤既可按固定流程执行，也可由多个智能体协作完成。
+  summary_en: LinkAlign uses retrieval results to rewrite a question and narrow the search across similar databases. It then selects the tables and columns the SQL generator needs.
   content_basis: abstract_and_intro
   checked_at: '2026-12-12'
   browse:
@@ -39,7 +40,9 @@
     tasks: [querying]
 ```
 
-所有条目必填 `id`、`type`、`title`、`source`、`content_basis`、`checked_at`。论文另填 `abstract`，其他类型另填 `summary`。
+所有条目必填 `id`、`type`、`title`、`source`、`content_basis`、`checked_at` 和 `summary_en`。英文简介用一至三句概括问题、方法或用途，与中文说明保持一致。题名含中文时可用 `title_en` 提供英文名。论文另填 `abstract`，其他类型另填 `summary`。
+
+首页可用 `short_title` 指定中英文通用的名称，用 `brief_zh` 提供一句话中文简介。缺省时沿用条目题名和中文摘要或简介。英文版使用 `summary_en`。
 
 论文摘要用 2–4 句中文交代研究问题、方法和输出。对照正文的实验与结论，避免照译原摘要。会议或期刊与年份填在 `publication`。只有预印本时写 arXiv 与所读版本年份。`code_url` 只填作者指明的实现地址。缺项可省略。
 
@@ -49,13 +52,13 @@
 
 每条资料至多关联一张图。优先用 `figure_source` 链接原图或公开 PDF 所在页，例如 `https://aclanthology.org/2025.emnlp-main.51.pdf#page=4`。页码按 PDF 文件从 1 起算。确认原出处、图意和访问权限后再填写。
 
-论文索引支持直接展示核心图。将已核对、可公开的单张 PNG 保存为 `assets/papers/<编号>_fig<图号>.png`，例如 `assets/papers/P16_fig1.png`。生成后图片显示在中文摘要下方，点击可跳到 `figure_source` 所指的原文页。未填写时跳到论文来源。请保留完整图例和图注，不要上传整篇 PDF 或解析目录。
+论文索引支持直接展示核心图。可在论文记录中用 `figure_note` 补充读图说明，指出图号并说明图中的关键步骤或对比。配图和读图说明只在详情页展示，首页不展示。将已核对、可公开的单张 PNG 保存为 `assets/papers/<编号>_fig<图号>.png`，例如 `assets/papers/P16_fig1.png`。生成后图片显示在中文摘要下方，点击可跳到 `figure_source` 所指的原文页。未填写时跳到论文来源。请保留完整图例和图注，不要上传整篇 PDF 或解析目录。
 
 没有仓库内配图时，如需嵌入外部图片，可改用 `figure_url`，填一张已核对、允许公开展示的 HTTPS 图片直链。生成页面时在简介下方显示。没有合适的图就省略该字段。不要填写网页、PDF、临时签名链接或本地路径。校验脚本离线运行，收录前需实际打开原图核对。
 
 ## 研究主题与子主题
 
-主页按研究问题组织。主主题至多一个，辅助主题可多选，两者不可重复。用 [taxonomy.yaml](config/taxonomy.yaml) 中的键填写。四个核心入口为 understanding（数据理解）、query-generation（查询生成）、agentic-analytics（自主执行与分析）、reliability（可信性与评测）。扩展领域为 preparation（数据准备）、management（数据管理）。
+中英文首页按业务问题和子主题展示。入门条目单列，配套实现与评测通过论文旁的链接访问。其余条目优先使用主主题，未设主主题时使用首个辅助主题，在该主题首个匹配的标签下展示。无主题的通用资料放在扩展阅读。论文和报告索引仍按年份和机构分组。主主题至多一个，辅助主题可多选，两者不可重复。用 [taxonomy.yaml](config/taxonomy.yaml) 中的键填写。四个核心入口为 understanding（数据理解）、query-generation（查询生成）、agentic-analytics（自主执行与分析）、reliability（可信性与评测）。扩展领域为 preparation（数据准备）、management（数据管理）。
 
 - 论文按研究问题，报告按工程内容，项目按实现功能，基准按评测对象。Spider 2.0 可将 complex-sql 与 orchestration 分别关联查询生成和自主执行。评测指标设计本身才归入 evaluation。
 - 每个选中主题须在 `browse.tags` 中有对应标签。标签使用词表内的子主题名称，按相关性排列。同一页只展示一次正文，其余匹配位置提供页内链接。标签是导航标注，作者明示的方法另记在 methods。

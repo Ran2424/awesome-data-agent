@@ -23,5 +23,5 @@ jobs:
         run: |
           python scripts/check.py
           python scripts/build.py
-          git diff --exit-code -- README.md docs/
-          test -z "$(git ls-files --others --exclude-standard -- docs/)"
+          git diff --exit-code -- README.md README.zh-CN.md docs/
+          test -z "$(git ls-files --others --exclude-standard -- README*.md docs/)"

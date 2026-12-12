@@ -75,6 +75,8 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 [![Representing Schema Structure with Graph Neural Networks for Text-to-SQL Parsing · 图 3](../../assets/papers/P04_fig3.png)](https://aclanthology.org/P19-1448.pdf#page=3)
 
+> **读图**　图 3 从已选的学期表出发。要统计注册人数，解码器还需沿外键找到记录学生与学期对应关系的中间表。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/P19-1448/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/benbogin/spider-schema-gnn) · 主主题 · [表与字段匹配](#schema-linking)
 
 ---
@@ -88,6 +90,8 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过的数据库时如何选对表和字段。它把问题中的词与表名、字段名及字段取值相匹配，再通过关系感知自注意力将这些线索与表的主外键关系共同编码。树形解码器利用编码结果选择表和字段，按 SQL 语法生成查询。
 
 [![RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers · 图 4](../../assets/papers/P05_fig4.png)](https://aclanthology.org/2020.acl-main.677.pdf#page=6)
+
+> **读图**　图 4 的树展开到 WHERE 时，解码器用下方的问题与字段表示给各列打分，决定条件落在哪一列。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · 主主题 · [表与字段匹配](#schema-linking) · [实体与取值匹配](#value-linking)
 
@@ -103,6 +107,8 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 [![LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL · 图 1](../../assets/papers/P16_fig1.png)](https://aclanthology.org/2025.emnlp-main.51.pdf#page=4)
 
+> **读图**　图 1 左下方标出了交接点。LinkAlign 交给下游模型的是选中的库、表和字段，后续模型据此编写 SQL。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.emnlp-main.51/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Satissss/LinkAlign) · 主主题 · [表与字段匹配](#schema-linking) · [数据库与表发现](#data-discovery)
 
 ---
@@ -116,6 +122,8 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 小模型生成 SQL 时，先筛表可能漏掉关键表，保留完整库结构又会引入干扰。DSR-SQL 分别基于筛选后的库结构和完整结构生成候选查询，利用执行反馈修正，再选择或合并结果。作者还调整了表选择器的训练目标，让同一组表的不同排列得到相同处理。
 
 [![DSR-SQL: Dual-Schema Reasoning for Text-to-SQL and PI-MCE Optimized Schema Linking · 图 2](../../assets/papers/P18_fig2.png)](https://aclanthology.org/2026.emnlp-main.1688.pdf#page=3)
+
+> **读图**　图 2 的 B 区保留两条生成路径。即使筛表器漏掉关键表，使用完整结构的分支仍可提供另一条候选查询。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1688/) · 主主题 · [表与字段匹配](#schema-linking)
 
@@ -131,6 +139,8 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 [![Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge · 图 2](../../assets/papers/P24_fig2.png)](https://aclanthology.org/2026.findings-emnlp.1971.pdf#page=3)
 
+> **读图**　图 2 依次增加相似表、改写名称、把知识移入文档。三个步骤分别增加选表、识别字段和查找规则的难度。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.1971/) · 主主题 · [表与字段匹配](#schema-linking) · [文档、示例与上下文检索](#context-engineering)
 
 ---
@@ -145,6 +155,8 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 [![CHESS: Contextual Harnessing for Efficient SQL Synthesis · 图 2](../../assets/papers/P55_fig2.png)](https://arxiv.org/pdf/2405.16755#page=5)
 
+> **读图**　图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 主主题 · [表与字段匹配](#schema-linking) · [文档、示例与上下文检索](#context-engineering) · [实体与取值匹配](#value-linking)
 
 ---
@@ -157,7 +169,9 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 LinkAlign 为多库 Text-to-SQL 提供选库和字段匹配工具。程序先用原问题检索建表语句，再让模型根据命中内容推断缺失信息，补写问题后继续检索。补查时可按文件名排除已命中的库，或只跳过看过的文本块。调用方可用多库模板选出一个库，再把该库的建表语句交给模型，提取生成 SQL 所需的表名和列名。
 
-[![LinkAlign · 核心图](../../assets/projects/O15.png)](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png)
+![O15 核心图](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png)
+
+[![LinkAlign · 核心图](../../assets/projects/O15.png)](https://github.com/Satissss/LinkAlign)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Satissss/LinkAlign) · 主主题 · [表与字段匹配](#schema-linking) · [数据库与表发现](#data-discovery)
 
@@ -197,6 +211,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 [![RESDSQL: Decoupling Schema Linking and Skeleton Parsing for Text-to-SQL · 图 2](../../assets/papers/P07_fig2.png)](https://arxiv.org/pdf/2302.05965#page=3)
 
+> **读图**　图 2 从下往上读。底部对表列排序，顶部先生成红色的 SQL 骨架，再补齐蓝色的查询细节。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2302.05965) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/RESDSQL) · 关联 · [表与字段匹配](#schema-linking)
 
 ---
@@ -210,6 +226,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 面对涉及多表连接和子查询的问题，MARS-SQL 用三个智能体分担表列筛选、SQL 生成和候选验证。生成智能体通过多轮强化学习，学会执行中间查询并依据返回值或错误调整下一步。验证智能体读入问题和完整交互轨迹，按判为正确的平均概率排序，返回得分最高的轨迹中的 SQL。
 
 [![MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL · 图 2](../../assets/papers/P31_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26dh/yang26dh.pdf#page=3)
+
+> **读图**　图 2 中，生成智能体与数据库的多轮交互形成多条轨迹。验证智能体比较完整轨迹，再从得分最高的一条取出 SQL。
 
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · 关联 · [表与字段匹配](#schema-linking)
 
@@ -225,6 +243,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 [![Reliable Text-to-SQL with Adaptive Abstention · 图 2](../../assets/papers/P36_fig2.png)](https://arxiv.org/pdf/2501.10858#page=2)
 
+> **读图**　图 2 中的 race 有多种解释。三个分支分别展示暂停作答、请用户核实表名，以及让用户从候选项中给出线索。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · 关联 · [表与字段匹配](#schema-linking)
 
 ---
@@ -238,6 +258,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 只有问题和标准 SQL 的训练样本，难以教会模型如何筛选字段和比较候选查询。OpenSQL 从这些样本合成表列选择、不同 SQL 写法和候选比较的训练数据。推理时，模型先筛表再细查字段，按公用表表达式、子查询和普通查询等写法生成候选，逐对检查子句和语义，选出最终 SQL。
 
 [![OpenSQL: Data-Efficient Text-to-SQL for Open-Source LLMs via Synthesized Intermediate Supervision · 图 1](../../assets/papers/P39_fig1.png)](https://www.vldb.org/pvldb/vol19/p1628-li.pdf#page=3)
+
+> **读图**　图 1 上方把多种 SQL 写法送入两两比较，下方标明各环节的训练样本来源。两部分对照可看出比较器怎样获得监督信号。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3801059.3801074) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/OpenSQL) · 关联 · [表与字段匹配](#schema-linking)
 
@@ -253,6 +275,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 [![AgentSM: Semantic Memory for Agentic Text-to-SQL · 图 3](../../assets/papers/P42_fig3.png)](https://arxiv.org/pdf/2601.15709#page=4)
 
+> **读图**　图 3 左侧把历史轨迹拆段保存，右侧先检索同库经验，再进行本轮表列匹配。复用的操作仍需在当前问题下执行和验证。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2601.15709) · 关联 · [表与字段匹配](#schema-linking)
 
 ---
@@ -266,6 +290,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 这篇综述沿提示工程和微调两条路线梳理大语言模型如何把问题转成 SQL。前者按输入准备、推理生成和结果处理拆解，后者按训练目标、训练方法、数据来源和模型评估组织。作者对照 Spider 1.0、BIRD 和 Spider 2.0 榜单，讨论表与列的匹配、候选纠错和执行反馈在不同任务中的作用。
 
 [![A Survey on Employing Large Language Models for Text-to-SQL Tasks · 图 1](../../assets/papers/P47_fig1.png)](https://arxiv.org/pdf/2407.15186#page=3)
+
+> **读图**　图 1 左侧关注推理时怎样组合问题、库表和示例，右侧关注怎样准备训练数据并评估微调后的模型。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · 关联 · [表与字段匹配](#schema-linking)
 
@@ -281,6 +307,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 [![ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration · 图 1](../../assets/papers/P54_fig1.png)](https://arxiv.org/pdf/2502.00675#page=2)
 
+> **读图**　图 1 的港口例子中，首轮投票未能选出答案。系统随后检查列值，修正候选并重新投票，额外探查由平票触发。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · 关联 · [表与字段匹配](#schema-linking)
 
 ---
@@ -294,6 +322,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 复杂问题涉及多步计算，过长的数据库模式还会把无关列带入 SQL。MAC-SQL 在模式过长时先筛选相关表和字段，再把问题拆成子问题，逐步合成查询。修正智能体调用 SQLite 检查查询并根据反馈改写错误 SQL。作者还用三个角色的指令样本微调 Code Llama，得到 SQL-Llama。
 
 [![MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL · 图 2](../../assets/papers/P56_fig2.png)](https://aclanthology.org/2025.coling-main.36.pdf#page=2)
+
+> **读图**　图 2 中，Selector 控制输入规模，Decomposer 组合子查询，Refiner 再利用数据库反馈改写生成结果。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · 关联 · [表与字段匹配](#schema-linking)
 
@@ -309,6 +339,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 [![A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark · 图 1](../../assets/papers/P75_fig1.png)](https://arxiv.org/pdf/2609.04641#page=5)
 
+> **读图**　图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 关联 · [表与字段匹配](#schema-linking)
 
 ---
@@ -322,6 +354,8 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
 
 [![APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL · 图 2](../../assets/papers/P76_fig2.png)](https://arxiv.org/pdf/2602.16720#page=4)
+
+> **读图**　图 2 上半部用逻辑计划指导表列探查，下半部根据具体操作检索编写提示，再用试查证据核对最终 SQL。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [表与字段匹配](#schema-linking) · [实体与取值匹配](#value-linking)
 
@@ -388,6 +422,8 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 [![Comparison and Analysis of Value Linking in Text-to-SQL Systems [Experiments & Analysis] · 图 1](../../assets/papers/P19_fig1.png)](https://darelab.athenarc.gr/assets/pdf/value_linking.pdf#page=5)
 
+> **读图**　图 1 把识别问题中的取值、查找库内候选和过滤候选分开。虚线框中的索引构建和候选过滤是可选步骤。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802029) · 主主题 · [实体与取值匹配](#value-linking)
 
 ---
@@ -401,6 +437,8 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 在金融数据库中，用户说的财务指标、币种或期间可能存成多个参考表中的整数键。FLINT 查找实体和相似查询，把业务术语及过滤条件映射到实际字段和值，再生成和执行 SQL，并根据反馈修正。作者在财务和交易两类数据上比较了执行成功与结果正确这两种指标。
 
 [![From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data · 图 1](../../assets/papers/P20_fig1.png)](https://aclanthology.org/2026.emnlp-industry.42.pdf#page=3)
+
+> **读图**　图 1 的两路检索分别查相似查询与参考表，随后汇合到 SQL 生成。执行报错才会沿虚线回到修订环节。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · 主主题 · [实体与取值匹配](#value-linking) · [文档、示例与上下文检索](#context-engineering)
 
@@ -428,6 +466,8 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 [![Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs · 图 2](../../assets/papers/P08_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3)
 
+> **读图**　图 2 将提问与编写 SQL 分给不同的标注者。两组人都要先通过各自的培训考核，才进入正式标注。
+
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 关联 · [实体与取值匹配](#value-linking) · [文档、示例与上下文检索](#context-engineering)
 
 ---
@@ -442,6 +482,8 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 [![SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes · 图 1](../../assets/papers/P28_fig1.png)](https://aclanthology.org/2026.acl-long.116.pdf#page=2)
 
+> **读图**　图 1 的两轮辅助查询先核实单项条件，再检查组合条件。执行状态决定接下来要修复报错还是排查空结果。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.116/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Lancelot-Xie/SDE-SQL) · 关联 · [实体与取值匹配](#value-linking)
 
 ---
@@ -455,6 +497,8 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一类是生成 SQL 时遗漏问题中的要求。智能体先试查少量记录，确认名称缩写、字段含义等信息，再结合规则提取的约束生成 SQL。验证器检查语法、执行结果和对应的 SQL 结构，把报错或遗漏的约束交给模型逐轮修订。
 
 [![PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents · 图 2](../../assets/papers/P34_fig2.png)](https://aclanthology.org/2026.findings-acl.1286.pdf#page=5)
+
+> **读图**　图 2 的试查已确认加州缩写和延迟发货的定义，验证器仍发现年份条件缺失。查准字段值与覆盖全部要求是两项独立检查。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/magic-YuanTian/PV-SQL) · 关联 · [实体与取值匹配](#value-linking)
 
@@ -498,6 +542,8 @@ DCG-SQL 用当前问题和数据库的表列关系来挑选提示示例。模型
 
 [![DCG-SQL: Enhancing In-Context Learning for Text-to-SQL with Deep Contextual Schema Link Graph · 图 1](../../assets/papers/P17_fig1.png)](https://aclanthology.org/2025.acl-long.748.pdf#page=3)
 
+> **读图**　图 1 先删去无关表列，再把词语与保留字段之间的联系编码成图。检索器用这张图找示例，生成器据此写查询。
+
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/jjklle/DCG-SQL) · 主主题 · [文档、示例与上下文检索](#context-engineering)
 
 ---
@@ -511,6 +557,8 @@ DCG-SQL 用当前问题和数据库的表列关系来挑选提示示例。模型
 ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库。系统先用术语库处理问题中的领域词，再检索相关历史问答与 SQL 示例，结合目标库元数据构造提示。作者评测了这套流程在企业数据库上对复杂查询的执行匹配率。
 
 [![ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases · 图 1](../../assets/papers/P21_fig1.png)](https://aclanthology.org/2025.acl-demo.27.pdf#page=2)
+
+> **读图**　图 1 中，示例检索是否命中决定后续提示的内容。命中时带入历史问答，未命中时采用有针对性的零样本提示。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-demo.27/) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [表与字段匹配](#schema-linking)
 
@@ -526,6 +574,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 
 [![Text-to-SQL for Enterprise Data Analytics · 图 2](../../assets/papers/P22_fig2.png)](https://arxiv.org/pdf/2507.14372#page=3)
 
+> **读图**　图 2 中的修复路径取决于错误类型。发现不存在的表或列时，研究智能体会重新查询图谱，补充有效的结构信息。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2507.14372) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [知识图谱与本体](#ontology)
 
 ---
@@ -540,6 +590,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 
 [![EntSQL: A Benchmark for Grounding Text-to-SQL in Long-Context Enterprise Knowledge · 图 1](../../assets/papers/P23_fig1.png)](https://arxiv.org/pdf/2606.03363#page=3)
 
+> **读图**　图 1 从业务问题出发，将专家编写的 SQL 与证据、文档配对。后续翻译和交叉复核让中英文版本指向同一项业务要求。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03363) · 主主题 · [文档、示例与上下文检索](#context-engineering)
 
 ---
@@ -553,6 +605,8 @@ LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代�
 交互式查询中的业务阈值、字段含义和用户意图散落在不同来源，过早提交 SQL 会把有限的交互预算花在反复试错上。PASCAL 根据缺失信息的需求程度和获取成本，先提供数据库结构、检索知识库，再向用户确认剩余歧义。重复报错会触发换源或追问，后续问题可复用上一阶段的证据和成功查询。
 
 [![When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL · 图 2](../../assets/papers/P33_fig2.png)](https://aclanthology.org/2026.emnlp-main.465.pdf#page=4)
+
+> **读图**　图 2 中，控制器既决定下一步从哪里取证，也保留成功的查询。用户追问时，已有查询可成为新一轮的起点。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · 主主题 · [文档、示例与上下文检索](#context-engineering)
 
@@ -638,7 +692,9 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
 
-[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
+![O21 核心图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
+
+[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://github.com/datahub-project/analytics-agent)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/datahub-project/analytics-agent) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [数据库与表发现](#data-discovery)
 
@@ -668,6 +724,8 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 [![Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation · 图 7](../../assets/papers/P10_fig7.png)](https://arxiv.org/pdf/2308.15363#page=12)
 
+> **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
 ---
@@ -682,6 +740,8 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 [![Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows · 图 1](../../assets/papers/P13_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf#page=2)
 
+> **读图**　图 1 把方言文档和项目代码放在查询环境里。模型可在执行过程中继续查阅这些材料，修正下一条语句。
+
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
 ---
@@ -695,6 +755,8 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 检索漏表时，模型仍可能写出未展示的表名或使用未提供的标识符，得到与参考查询一致的结果。GEX 在执行匹配的基础上检查表名来源、标识符重映射后的结果和自然键常量的依据。作者固定检索到的表，在改名和重映射后的数据库副本上重新生成查询，比较哪种分数更能预测迁移表现。
 
 [![Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL · 图 1](../../assets/papers/P61_fig1.png)](https://arxiv.org/pdf/2612.11688#page=7)
+
+> **读图**　图 1 固定一次检索结果，再分别在原库和重映射副本上生成查询。两次表现的差异有助于判断模型是否依赖记住的标识符。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
@@ -762,7 +824,9 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按数据库连接检索相似问题及其示例 SQL，并取回管理员指令。选表工具按问题与表描述的向量相似度筛选候选表，再调整示例 SQL 引用表的相关性分数。智能体可查看表结构、核对字段取值，并根据试执行报错修改查询。
 
-[![Dataherald · 核心图](../../assets/projects/O04.png)](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
+![O04 核心图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
+
+[![Dataherald · 核心图](../../assets/projects/O04.png)](https://github.com/Dataherald/dataherald)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Dataherald/dataherald) · 关联 · [文档、示例与上下文检索](#context-engineering) · [表与字段匹配](#schema-linking)
 
@@ -776,7 +840,9 @@ Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按�
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
-[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+![O05 核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+
+[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://github.com/vanna-ai/vanna)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
@@ -790,7 +856,9 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 
 nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
 
-[![nao · 核心图](../../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
+![O20 核心图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
+
+[![nao · 核心图](../../assets/projects/O20.png)](https://github.com/getnao/nao)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
@@ -845,7 +913,9 @@ Looker 对话分析让 Gemini 根据 LookML 字段定义和智能体指令，把
 
 WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队用 MDL 定义模型、指标和表间关系，智能体检索相关定义与已确认的查询示例，针对逻辑模型编写 SQL。WrenAI 的 Rust 引擎展开模型和计算字段，规划器把展开结果写入公用表表达式（CTE），转换成目标数据库的 SQL 方言，再由连接器提交执行。
 
-[![WrenAI · 核心图](../../assets/projects/O02.png)](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
+![O02 核心图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
+
+[![WrenAI · 核心图](../../assets/projects/O02.png)](https://github.com/Canner/WrenAI)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Canner/WrenAI) · 主主题 · [业务指标与语义层](#semantic-layer) · [文档、示例与上下文检索](#context-engineering)
 
@@ -859,7 +929,9 @@ WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队�
 
 Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
 
-[![Cube · 核心图](../../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
+![O12 核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
+
+[![Cube · 核心图](../../assets/projects/O12.png)](https://github.com/cube-js/cube)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 主主题 · [业务指标与语义层](#semantic-layer)
 
@@ -887,6 +959,8 @@ Semantic Model Generator 从 Snowflake 表和视图生成供 Cortex Analyst 使�
 
 [![A Semantic-Layer-Mediated Agent for Natural Language to SQL over Heterogeneous Enterprise Databases · 图 1](../../assets/papers/P53_fig1.png)](https://arxiv.org/pdf/2606.31041#page=2)
 
+> **读图**　图 1 将语义层编译、查询路由和结果提交分开。编译器提供 SQL 片段，智能体还需补全最终查询，执行后再提交结果。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.31041) · 关联 · [业务指标与语义层](#semantic-layer)
 
 ---
@@ -901,6 +975,8 @@ Semantic Model Generator 从 Snowflake 表和视图生成供 Cortex Analyst 使�
 
 [![What Does Tool Ablation Measure? A Text-to-SQL Agent Study · 图 2](../../assets/papers/P63_fig2.png)](https://arxiv.org/pdf/2611.41327#page=7)
 
+> **读图**　图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
+
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 关联 · [业务指标与语义层](#semantic-layer)
 
 ---
@@ -914,6 +990,8 @@ Semantic Model Generator 从 Snowflake 表和视图生成供 Cortex Analyst 使�
 企业分析师提出指标监测或异常归因请求后，QwenPaw-Data 的 DataBridge 从元数据、业务知识和历史任务中查找指标口径、可用表和分析证据。Skill-Hub 提供取数、异常检测和维度下钻等方法，Host 将它们编排成可恢复的执行流程。系统交付报告、图表和中间结果，并保留各项结论对应的数据来源与操作记录。
 
 [![QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report) · 图 1](../../assets/papers/P74_fig1.png)](https://arxiv.org/pdf/2607.11019#page=7)
+
+> **读图**　图 1 中，DataBridge 提供证据，Skill-Hub 提供分析方法。Host 负责调度两者，并在流程中断后恢复执行。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.11019) · 关联 · [业务指标与语义层](#semantic-layer) · [知识图谱与本体](#ontology)
 
@@ -951,7 +1029,9 @@ ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它�
 
 DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的定义和可复用的工作流。生成 SQL 前，智能体可在当前数据源中查找业务术语，按版本读取指标公式与维度。查询工具检查 SQL 是否只读，执行后将结果预览交给模型，并保留 SQL 和结果表供用户复查。工作流可并行安排趋势分析与数据质量检查，再汇总复核数字。
 
-[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
+![O01 核心图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
+
+[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://github.com/eosphoros-ai/DB-GPT)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/eosphoros-ai/DB-GPT) · 关联 · [业务指标与语义层](#semantic-layer)
 
@@ -965,7 +1045,9 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定指标、分组维度和时间范围，编译器依据语义模型寻找能提供指标输入的数据源，排除无法关联所需维度的方案，优先选择连接次数少的方案。它把连接、聚合和指标计算组织成数据流计划，优化后生成目标数据库方言的 SQL。
 
-[![MetricFlow · 核心图](../../assets/projects/O11.png)](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
+![O11 核心图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
+
+[![MetricFlow · 核心图](../../assets/projects/O11.png)](https://github.com/dbt-labs/metricflow)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/dbt-labs/metricflow) · 关联 · [业务指标与语义层](#semantic-layer)
 
@@ -979,7 +1061,9 @@ MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定�
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
-[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+![O19 核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+
+[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://github.com/Datus-ai/Datus-agent)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [业务指标与语义层](#semantic-layer) · [文档、示例与上下文检索](#context-engineering)
 
@@ -993,7 +1077,9 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义的指标、维度和表连接。智能体选定字段和筛选条件后，查询工具先核对模型，后端再根据所选字段和强制筛选条件确定要连接的表，生成 SQL。核心 BI 可开源自托管，云版提供智能体，自托管实例在生产环境使用该智能体工具需企业订阅。
 
-[![Lightdash · 核心图](../../assets/projects/O24.png)](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
+![O24 核心图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
+
+[![Lightdash · 核心图](../../assets/projects/O24.png)](https://github.com/lightdash/lightdash)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/lightdash/lightdash) · 关联 · [业务指标与语义层](#semantic-layer)
 
@@ -1048,6 +1134,8 @@ Palantir AIP Analyst 可按名称、别名或描述查找本体中的对象类�
 DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计算笔记本中。平台从历史脚本和数据血缘中提取业务知识，结合企业术语构建知识图谱，供各任务智能体查阅。智能体通过共享缓冲区交换中间结果，按单元格依赖选择上下文，用户可以修改生成的 SQL、Python 代码或图表后继续分析。
 
 [![DataLab: A Unified Platform for LLM-Powered Business Intelligence · 图 1](../../assets/papers/P51_fig1.png)](https://arxiv.org/pdf/2412.02205#page=3)
+
+> **读图**　图 1 上层展示不同智能体操作的笔记本，下层说明领域知识、通信和单元格依赖怎样决定它们能读取哪些上下文。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · 关联 · [知识图谱与本体](#ontology)
 

@@ -24,6 +24,8 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 [![D-Bot: Database Diagnosis System using Large Language Models · 图 3](../../assets/papers/P57_fig3.png)](https://arxiv.org/pdf/2312.01454#page=4)
 
+> **读图**　图 3 左侧准备文档和工具，中间按告警选择诊断路径。右侧的多位专家在汇总报告前交叉核对各自找到的原因。
+
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · 主主题 · [数据库诊断与运维](#database-operations)
 
 ---
@@ -37,6 +39,8 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 字节跳动将大数据作业诊断和分析查询分成三类检查，分别判断证据是否充分、计划是否符合约束、结果是否达到目标。运维智能体按缺失条件补查日志或修订诊断，执行后还要核验作业是否恢复。分析任务中，模型用 Pacta 描述计划，编译器检查指标口径、维度和连接是否改变统计粒度，再生成 SQL 并由系统核对结果。
 
 [![Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · 图 1](../../assets/papers/P59_fig1.png)](https://arxiv.org/pdf/2612.10222#page=5)
+
+> **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 关联 · [数据库诊断与运维](#database-operations)
 

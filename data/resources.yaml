@@ -11,6 +11,8 @@
       primary: null
       secondary: []
     tags: []
+  summary_en: The China Computer Federation groups computing journals and conferences by field. The database section lists abbreviations, full names, publishers and CCF categories.
+  title_en: CCF Recommended International Conferences and Journals
 - id: W02
   type: resource
   title: ACL Anthology
@@ -24,6 +26,7 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: The ACL Anthology organizes computational linguistics, speech and NLP publications by venue and year. Browse conference proceedings, workshops or journal volumes to find papers.
 - id: W03
   type: resource
   title: Proceedings of the VLDB Endowment (PVLDB)
@@ -37,6 +40,7 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: PVLDB provides a volume index back to 2008, submission guidelines, reproducibility information and links to VLDB conferences.
 - id: W04
   type: resource
   title: Proceedings of Machine Learning Research (PMLR)
@@ -50,6 +54,7 @@
       primary: null
       secondary: []
     tags: []
+  summary_en: PMLR publishes machine learning conference and workshop proceedings by volume. The index connects events and years to volume numbers, including volume 306 for ICML 2026.
 - id: W05
   type: resource
   title: 'dblp: computer science bibliography'
@@ -63,6 +68,7 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: The dblp computer science bibliography indexes publications by author and venue. Browse conference and journal records or search by title to confirm publication details.
 - id: W06
   aliases:
   - O17
@@ -70,6 +76,7 @@
   title: Awesome Data Agent Papers
   source: https://github.com/SJTU-DMTai/Awesome-Data-Agent-Papers
   summary: 按研究领域收集数据智能体论文，并列出论文与代码链接。
+  summary_en: A research reading list organized by area, with links to papers and implementations.
   content_basis: official_page
   checked_at: '2026-12-12'
   browse:
@@ -92,6 +99,7 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: arXiv provides open access to research manuscripts. Browse new submissions or search categories such as databases, artificial intelligence and multiagent systems. arXiv does not conduct peer review.
 - id: W08
   type: resource
   title: ACM Digital Library
@@ -105,11 +113,14 @@
       secondary: []
     tasks: []
     tags: []
+  summary_en: The ACM Digital Library provides access to computing journals, magazines and conference proceedings. Search by keyword or publication to find abstracts, citations and full text where available.
 - id: W09
   type: resource
   title: Analytics Agent Articles
   source: https://github.com/GetCassis/analytics-agent-articles
   summary: 收集企业数据团队建设分析智能体的文章，提供按团队和问题浏览的入口。
+  brief_zh: 按团队和工程问题查找企业分析智能体的实践文章。
+  summary_en: A collection of engineering articles about building analytics agents, organized by team and problem.
   content_basis: official_page
   checked_at: '2026-12-12'
   browse:
@@ -133,6 +144,7 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: The NeurIPS 2026 downloads page lists event titles, including papers and workshops. Search for terms such as Text-to-SQL and confirm paper details in the proceedings.
 - id: W11
   type: resource
   title: OpenReview
@@ -146,6 +158,7 @@
       primary: null
       secondary: []
     tags: []
+  summary_en: OpenReview lists conferences, journals and workshops. Browse active venues or open calls for submissions to find a particular year or track.
 - id: W12
   type: resource
   title: Awesome Finance Agents
@@ -160,6 +173,7 @@
     tags: []
     tasks:
     - analysis
+  summary_en: This directory groups finance agents by business function. Its research path links data tools, projects and benchmarks, with notes on checking citations and avoiding look-ahead bias.
 - id: W13
   type: resource
   title: Awesome AI Agents
@@ -173,6 +187,7 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: Browse open-source and commercial AI assistants by category or use case. Entries include feature descriptions and links to websites, documentation or repositories.
 - id: W14
   type: resource
   title: Awesome List of AI Agents
@@ -186,6 +201,8 @@
       secondary: []
     tags: []
     tasks: []
+  summary_en: Slava Kurilyak curates this directory of AI agent projects. Browse public repositories by category, including development frameworks, long-term memory, tool calling, and evaluation, or use the GitHub star growth
+    rankings to find project descriptions and repository links.
 - id: W15
   type: resource
   title: The Data Engineering Handbook
@@ -200,6 +217,9 @@
     tags: []
     tasks: []
     guide: true
+  brief_zh: 从入门路线图和实战项目了解数据工程工具与工作流程。
+  summary_en: This data engineering guide links to a roadmap for newcomers and lists course introductions and software requirements for beginner and intermediate boot camps. Readers can browse hands-on projects, book recommendations,
+    interview tips, company engineering blogs and white papers, or find tools by category, including workflow orchestration, data warehousing and data quality.
 - id: W16
   type: resource
   title: Awesome Text2SQL
@@ -219,6 +239,9 @@
     - model-training
     - evaluation
     guide: true
+  brief_zh: 按模型路线查找自然语言转 SQL 的教程和论文。
+  summary_en: This Text-to-SQL guide groups research by surveys, classic models, foundation models, and fine-tuning. Readers can find papers, code, and dataset links for benchmarks such as Spider, compare the definitions of
+    execution accuracy and exact match, and explore fine-tuning tools in the projects section.
 - id: W17
   type: resource
   title: Awesome-LLM-based-Text2SQL
@@ -236,6 +259,9 @@
     - text-to-sql
     - model-training
     guide: true
+  brief_zh: 按上下文学习与微调方法检索论文、数据集和项目。
+  summary_en: This collection groups papers on LLM-based text-to-SQL by in-context learning and fine-tuning. It lists surveys, original datasets, and datasets with additional annotations. Readers can compare results on benchmarks
+    such as BIRD and Spider and follow links to papers, code, and open-source projects.
 - id: W18
   type: resource
   title: Awesome Data Agents
@@ -254,3 +280,6 @@
     - preparation
     - querying
     - analysis
+  brief_zh: 按自主等级与任务查找论文、系统案例和 SIGMOD 教程。
+  summary_en: This companion to A Survey of Data Agents organizes papers by autonomy level and task, including database tuning, data cleaning, text-to-SQL, and report generation. It also links to comparisons of research prototypes
+    and commercial products, benchmarks, and slides from the SIGMOD 2026 tutorial.

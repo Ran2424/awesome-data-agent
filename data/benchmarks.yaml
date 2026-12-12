@@ -13,6 +13,7 @@
       secondary: []
     tags:
     - text-to-sql
+  summary_en: WikiSQL pairs questions with single tables. Models see the schema and question at inference time. The benchmark distinguishes matching the reference query from producing the same result.
 - id: B02
   type: benchmark
   title: Spider
@@ -30,6 +31,7 @@
     tasks:
     - querying
   figure_source: https://aclanthology.org/D18-1425.pdf#page=3
+  summary_en: Spider tests SQL generation on unseen databases, including joins and nested queries. Its original structural comparison ignores literal values. The official evaluation later adopted test suite accuracy.
 - id: B03
   type: benchmark
   title: CoSQL
@@ -48,6 +50,7 @@
     tasks:
     - querying
   figure_source: https://aclanthology.org/D19-1204.pdf#page=1
+  summary_en: CoSQL tracks SQL across turns in a conversation. Its leaderboards report matches for individual questions and entire interactions, with separate tasks for explaining results and classifying dialogue acts.
 - id: B04
   type: benchmark
   title: BIRD
@@ -68,6 +71,7 @@
     - value-linking
     - efficiency
   figure_source: https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3
+  summary_en: BIRD tests SQL generation over messy database values with and without external knowledge. Execution accuracy measures answer agreement. The leaderboard replaced VES with R-VES for efficiency.
 - id: B05
   type: benchmark
   title: InfiAgent-DABench
@@ -85,11 +89,13 @@
     tasks:
     - analysis
   figure_source: https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2
+  summary_en: Agents run Python against CSV files and submit answers to analysis questions. InfiAgent-DABench normalizes the output format and requires an exact match on every subquestion.
 - id: B06
   type: benchmark
   title: Spider 2.0
   source: https://spider2-sql.github.io/
   summary: Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文档的工作环境。智能体需要找到相关字段、辨认 SQL 方言，并通过一次或多次查询交付结果。不同赛道使用的数据库和工具环境不同。
+  summary_en: Enterprise tasks combine real databases, project code and documentation. Agents must identify relevant fields, account for dialect differences and deliver results across distinct execution environments.
   content_basis: official_page
   checked_at: '2026-12-12'
   browse:
@@ -107,6 +113,7 @@
   title: BIRD-INTERACT
   source: https://bird-interact.github.io/
   summary: BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
+  summary_en: Agents consult documentation, query a database and ask a simulated user for clarification. Tests check query results and database operations in both scripted and autonomous settings.
   content_basis: official_page
   checked_at: '2026-12-12'
   browse:
@@ -139,11 +146,13 @@
     - querying
     - analysis
   figure_source: https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2
+  summary_en: Agents query multiple databases and use Python to reconcile keys and extract facts. Task-specific validators check answers. Pass@1 averages question pass rates within each dataset and then weights datasets equally.
 - id: B09
   type: benchmark
   title: BIRD-Ent
   source: https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent
   summary: BIRD-Ent 从 BIRD 扩展出包含大量候选表的数据库环境，把解题所需的外部知识拆入文档。系统需要同时找到相关表和业务规则，再生成 SQL。
+  summary_en: BIRD-Ent expands the pool of candidate tables and distributes required knowledge across documents. Models must find both relevant tables and business rules before writing SQL.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -162,6 +171,7 @@
   title: Spider-Ent
   source: https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent
   summary: Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩写和冗余表列，考查模型在相似结构中定位字段并生成 SQL 的能力。
+  summary_en: Spider-Ent adds hierarchical names, abbreviations and redundant schema elements to Spider. It tests whether models can find the right fields among similar tables.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -191,6 +201,7 @@
     tags:
     - value-linking
     - text-to-sql
+  summary_en: VLD-Bench introduces 18 kinds of mismatches between questions and stored values. It measures the precision of retrieved values, recovery of all required links and agreement between SQL execution results.
 - id: B12
   type: benchmark
   title: EntSQL
@@ -209,6 +220,7 @@
     - context-engineering
     - text-to-sql
   figure_source: https://arxiv.org/pdf/2606.03363#page=3
+  summary_en: EntSQL pairs Chinese and English questions with business documents and SQLite databases. Participants submit query results as CSV files. The public release supports format checks but withholds reference answers.
 - id: B13
   type: benchmark
   title: FDABench2
@@ -226,6 +238,7 @@
     tasks:
     - analysis
   figure_source: https://arxiv.org/pdf/2612.16865#page=4
+  summary_en: FDABench2 tests whether agents reuse procedures and adapt to changing business rules across requests. Deterministic checks grade JSON answers. Maintainers grade 142 hidden Lite queries.
 - id: B14
   type: benchmark
   title: FINCH 2.0
@@ -247,6 +260,7 @@
     - interaction
     - text-to-sql
   figure_source: https://arxiv.org/pdf/2612.14463#page=2
+  summary_en: FINCH 2.0 replays financial dialogues. Models choose whether to query, clarify or decline. Each turn must pass all adversarial variants, with a cell-level F₂ of at least 0.80 for answerable questions.
 - id: B15
   type: benchmark
   title: CAREFUL
@@ -266,6 +280,7 @@
     - text-to-sql
     tasks:
     - querying
+  summary_en: CAREFUL evaluates database actions under concurrent updates, permissions and integrity constraints. It checks actions, final state, efficiency and follow-up answers, reporting both full success and partial credit.
 - id: B16
   type: benchmark
   title: ABISS
@@ -286,6 +301,7 @@
     - uncertainty
     - text-to-sql
   figure_source: https://arxiv.org/pdf/2607.23340#page=5
+  summary_en: ABISS lets a system ask up to three clarifying questions. It checks executable answers against the intended result and uses a panel of models to judge explanations for unanswerable questions.
 - id: B17
   type: benchmark
   title: TERN
@@ -302,6 +318,7 @@
     - complex-sql
     tasks:
     - querying
+  summary_en: TERN covers 13,182 question and query pairs from 32 industrial time-series databases. It reports how often a generated query runs and how often it returns the reference result.
 - id: B18
   type: benchmark
   title: Argo-Bench
@@ -320,6 +337,8 @@
     tasks:
     - analysis
   figure_source: https://arxiv.org/pdf/2610.02122#page=2
+  summary_en: Argo-Bench v1.5 grades submissions for 209 operations questions about a simulated delivery platform. The remote grader checks submitted artifacts against hidden answers. Local runs without a key track submission
+    rates.
 - id: B19
   type: benchmark
   title: DataSpace
@@ -338,6 +357,7 @@
     tasks:
     - analysis
   figure_source: https://arxiv.org/pdf/2608.03451#page=4
+  summary_en: DataSpace requires agents to combine heterogeneous files and databases into one CSV table. Evaluation checks typed cell values and row multiplicities. Public references cover 60 of 410 tasks.
 - id: B20
   type: benchmark
   title: DevRev NL2SQL
@@ -354,6 +374,7 @@
     tags:
     - complex-sql
     - text-to-sql
+  summary_en: DevRev NL2SQL tests nested queries on 900 questions. The paper checks execution and uses a model to judge answers from the query and a result preview. It describes a planned release without a download link.
 - id: B21
   type: benchmark
   title: UniDataBench
@@ -371,6 +392,7 @@
     tasks:
     - analysis
   figure_source: https://aclanthology.org/2026.acl-long.1556.pdf#page=6
+  summary_en: UniDataBench scores insights recovered from synthetic business data. Each reference insight is paired with its best generated match. A separate comparison assesses summary coherence and correctness.
 - id: B22
   type: benchmark
   title: BIRD-CRITIC
@@ -388,6 +410,7 @@
     - querying
     - management
   figure_source: https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3
+  summary_en: BIRD-CRITIC asks models to repair faulty SQL from issue descriptions and schemas. A task passes only when all its checks succeed, including state changes or query plans where required.
 - id: B23
   type: benchmark
   title: PARROT
@@ -404,6 +427,7 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2509.23338#page=4
+  summary_en: PARROT tests translation between SQL dialects. The paper distinguishes successful execution from strict agreement with source results, including precision, formatting and displayed order.
 - id: B24
   type: benchmark
   title: DA-Code
@@ -425,6 +449,7 @@
     - exploration
     - transformation
   figure_source: https://aclanthology.org/2024.emnlp-main.748.pdf#page=3
+  summary_en: DA-Code runs agents in a sandbox on data preparation, exploration and machine learning tasks. Grading checks tables, chart properties or normalized prediction scores. The repository includes 100 of 500 examples.
 - id: B25
   type: benchmark
   title: DABstep
@@ -441,6 +466,8 @@
     tags:
     - analytics
     - multi-source
+  brief_zh: 结合支付记录、费率规则和手册，计算手续费与欺诈率。
+  summary_en: DABstep combines synthetic payment records, fee rules and manuals. Its grader uses adaptive numeric tolerances, fuzzy text matching and element-wise list comparison.
 - id: B26
   type: benchmark
   title: DSAgentBench
@@ -462,3 +489,4 @@
     - querying
     - analysis
   figure_source: https://aclanthology.org/2026.emnlp-main.107.pdf#page=6
+  summary_en: DSAgentBench evaluates data science work on an Ubuntu desktop. Task-specific checks score files, numbers and model performance. The paper counts scores of 0.95 or above as successes.

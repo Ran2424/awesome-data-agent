@@ -10,7 +10,9 @@
 
 DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的定义和可复用的工作流。生成 SQL 前，智能体可在当前数据源中查找业务术语，按版本读取指标公式与维度。查询工具检查 SQL 是否只读，执行后将结果预览交给模型，并保留 SQL 和结果表供用户复查。工作流可并行安排趋势分析与数据质量检查，再汇总复核数字。
 
-[仓库](https://github.com/eosphoros-ai/DB-GPT) · [核读版本 6b2577e](https://github.com/eosphoros-ai/DB-GPT/tree/6b2577eb06beeb22dfbb1b236acb8fa55885b83d) · [原图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png) · O01
+![O01 核心图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
+
+[仓库](https://github.com/eosphoros-ai/DB-GPT) · [核读版本 6b2577e](https://github.com/eosphoros-ai/DB-GPT/tree/6b2577eb06beeb22dfbb1b236acb8fa55885b83d) · [核心图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png) · O01
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · 核读 2026-12-13 · README
 
@@ -22,7 +24,9 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队用 MDL 定义模型、指标和表间关系，智能体检索相关定义与已确认的查询示例，针对逻辑模型编写 SQL。WrenAI 的 Rust 引擎展开模型和计算字段，规划器把展开结果写入公用表表达式（CTE），转换成目标数据库的 SQL 方言，再由连接器提交执行。
 
-[仓库](https://github.com/Canner/WrenAI) · [核读版本 2d0a3b0](https://github.com/Canner/WrenAI/tree/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112) · [原图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png) · O02
+![O02 核心图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
+
+[仓库](https://github.com/Canner/WrenAI) · [核读版本 2d0a3b0](https://github.com/Canner/WrenAI/tree/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112) · [核心图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png) · O02
 
 [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · README
 
@@ -46,7 +50,9 @@ XiYan-SQL 先检索与问题相关的列和值，用 M-Schema 表示筛选后的
 
 Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按数据库连接检索相似问题及其示例 SQL，并取回管理员指令。选表工具按问题与表描述的向量相似度筛选候选表，再调整示例 SQL 引用表的相关性分数。智能体可查看表结构、核对字段取值，并根据试执行报错修改查询。
 
-[仓库](https://github.com/Dataherald/dataherald) · [核读版本 f894618](https://github.com/Dataherald/dataherald/tree/f8946182e6db55522b88cd5a831c788339b8fc42) · [原图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png) · O04
+![O04 核心图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
+
+[仓库](https://github.com/Dataherald/dataherald) · [核读版本 f894618](https://github.com/Dataherald/dataherald/tree/f8946182e6db55522b88cd5a831c788339b8fc42) · [核心图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png) · O04
 
 [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-13 · README
 
@@ -58,7 +64,9 @@ Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按�
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
-[仓库](https://github.com/vanna-ai/vanna) · [核读版本 365d061](https://github.com/vanna-ai/vanna/tree/365d0617c1a4567ffee1b19b40c27feb4206bfcf) · [原图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png) · O05
+![O05 核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+
+[仓库](https://github.com/vanna-ai/vanna) · [核读版本 365d061](https://github.com/vanna-ai/vanna/tree/365d0617c1a4567ffee1b19b40c27feb4206bfcf) · [核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png) · O05
 
 [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · [数据理解与知识对齐](topics/understanding.md) · 核读 2026-12-13 · README
 
@@ -82,7 +90,9 @@ SQLCoder 是 Defog 为自然语言转 SQL 训练的模型系列。示例脚本�
 
 PandasAI 让用户用自然语言查询一个或多个数据框并生成图表。模型根据表信息和问题编写 Python 代码，按提示用 SQL 完成关联、分组和聚合。程序检查代码中是否调用指定的查询函数，对普通数据框用 DuckDB 执行查询。若执行或解析结果时报错，系统会把代码和异常信息交回模型修改，在重试次数内重新执行。
 
-[仓库](https://github.com/Sinaptik-AI/pandas-ai) · [核读版本 bbbb771](https://github.com/Sinaptik-AI/pandas-ai/tree/bbbb771d31062d81f6fa19bafb40620d5cbe48f4) · [原图](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png) · O07
+![O07 核心图](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
+
+[仓库](https://github.com/Sinaptik-AI/pandas-ai) · [核读版本 bbbb771](https://github.com/Sinaptik-AI/pandas-ai/tree/bbbb771d31062d81f6fa19bafb40620d5cbe48f4) · [核心图](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png) · O07
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
 
@@ -130,7 +140,9 @@ LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表�
 
 MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定指标、分组维度和时间范围，编译器依据语义模型寻找能提供指标输入的数据源，排除无法关联所需维度的方案，优先选择连接次数少的方案。它把连接、聚合和指标计算组织成数据流计划，优化后生成目标数据库方言的 SQL。
 
-[仓库](https://github.com/dbt-labs/metricflow) · [核读版本 4dd212b](https://github.com/dbt-labs/metricflow/tree/4dd212bdeac462b70c968410666d0f3ffc815ce8) · [原图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg) · O11
+![O11 核心图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
+
+[仓库](https://github.com/dbt-labs/metricflow) · [核读版本 4dd212b](https://github.com/dbt-labs/metricflow/tree/4dd212bdeac462b70c968410666d0f3ffc815ce8) · [核心图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg) · O11
 
 [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · 核读 2026-12-13 · README
 
@@ -142,7 +154,9 @@ MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定�
 
 Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
 
-[仓库](https://github.com/cube-js/cube) · [核读版本 f792d84](https://github.com/cube-js/cube/tree/f792d845370a8d629d4065db44fc01d59e5433ef) · [原图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png) · O12
+![O12 核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
+
+[仓库](https://github.com/cube-js/cube) · [核读版本 f792d84](https://github.com/cube-js/cube/tree/f792d845370a8d629d4065db44fc01d59e5433ef) · [核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png) · O12
 
 [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
 
@@ -154,7 +168,9 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
 
-[仓库](https://github.com/ucbepic/docetl) · [核读版本 e2aa4ca](https://github.com/ucbepic/docetl/tree/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1) · [原图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg) · O13
+![O13 核心图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
+
+[仓库](https://github.com/ucbepic/docetl) · [核读版本 e2aa4ca](https://github.com/ucbepic/docetl/tree/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1) · [核心图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg) · O13
 
 学术论文 [DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](papers.md#p43)
 
@@ -168,7 +184,9 @@ DocETL 让用户用提示词和输出字段定义文档处理流程。例如，m
 
 BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定顺序澄清需求、提交 SQL 和处理追问，智能体模式允许模型在预算内自行选择查文档、试跑 SQL 或询问模拟用户。ADK 版在首轮通过测试后重新执行提交的 SQL 并保存数据库快照，让后续任务能接着使用首轮创建的表或修改的数据。
 
-[仓库](https://github.com/bird-bench/BIRD-Interact) · [核读版本 a0c1eed](https://github.com/bird-bench/BIRD-Interact/tree/a0c1eedf9ed47e735687308311ea3d6cd2f32514) · [原图](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png) · O14
+![O14 核心图](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png)
+
+[仓库](https://github.com/bird-bench/BIRD-Interact) · [核读版本 a0c1eed](https://github.com/bird-bench/BIRD-Interact/tree/a0c1eedf9ed47e735687308311ea3d6cd2f32514) · [核心图](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png) · O14
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
 
@@ -180,7 +198,9 @@ BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定�
 
 LinkAlign 为多库 Text-to-SQL 提供选库和字段匹配工具。程序先用原问题检索建表语句，再让模型根据命中内容推断缺失信息，补写问题后继续检索。补查时可按文件名排除已命中的库，或只跳过看过的文本块。调用方可用多库模板选出一个库，再把该库的建表语句交给模型，提取生成 SQL 所需的表名和列名。
 
-[仓库](https://github.com/Satissss/LinkAlign) · [核读版本 c036f38](https://github.com/Satissss/LinkAlign/tree/c036f38e0930843de9f000bf69b0bf79df79733a) · [原图](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png) · O15
+![O15 核心图](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png)
+
+[仓库](https://github.com/Satissss/LinkAlign) · [核读版本 c036f38](https://github.com/Satissss/LinkAlign/tree/c036f38e0930843de9f000bf69b0bf79df79733a) · [核心图](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png) · O15
 
 学术论文 [LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL](papers.md#p16)
 
@@ -208,7 +228,9 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 DataFoundry 是面向多源数据分析的工作台。智能体先查看表结构，再由 Data Gateway 检查并执行只读 SQL。后端保存运行事件、SQL 审计记录和结果表，用户可以从检查点分支，保留原分析路径。选中表格局部追问时，后端核对会话，从结果预览中提取所选行列，连同列名和预览行数交给模型。
 
-[仓库](https://github.com/datagallery-ai/DataAgent) · [核读版本 5cf7d36](https://github.com/datagallery-ai/DataAgent/tree/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4) · [原图](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png) · O18
+![O18 核心图](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
+
+[仓库](https://github.com/datagallery-ai/DataAgent) · [核读版本 5cf7d36](https://github.com/datagallery-ai/DataAgent/tree/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4) · [核心图](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png) · O18
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
 
@@ -220,7 +242,9 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
-[仓库](https://github.com/Datus-ai/Datus-agent) · [核读版本 b3cfce5](https://github.com/Datus-ai/Datus-agent/tree/b3cfce5dff4d9f97872262e6c2b6b142c80680ad) · [原图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg) · O19
+![O19 核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+
+[仓库](https://github.com/Datus-ai/Datus-agent) · [核读版本 b3cfce5](https://github.com/Datus-ai/Datus-agent/tree/b3cfce5dff4d9f97872262e6c2b6b142c80680ad) · [核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg) · O19
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-13 · README
 
@@ -232,7 +256,9 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
 
-[仓库](https://github.com/getnao/nao) · [核读版本 212d8d4](https://github.com/getnao/nao/tree/212d8d477bb36e0785f961c9aea0debe3dadbb83) · [原图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png) · O20
+![O20 核心图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
+
+[仓库](https://github.com/getnao/nao) · [核读版本 212d8d4](https://github.com/getnao/nao/tree/212d8d477bb36e0785f961c9aea0debe3dadbb83) · [核心图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png) · O20
 
 报告与文档 [How to Build Your In-House Analytics Agent Fully with Open Source](reports.md#i23)
 
@@ -246,7 +272,9 @@ nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
 
-[仓库](https://github.com/datahub-project/analytics-agent) · [核读版本 90e34d4](https://github.com/datahub-project/analytics-agent/tree/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90) · [原图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png) · O21
+![O21 核心图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
+
+[仓库](https://github.com/datahub-project/analytics-agent) · [核读版本 90e34d4](https://github.com/datahub-project/analytics-agent/tree/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90) · [核心图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png) · O21
 
 报告与文档 [Introducing DataHub Analytics Agent](reports.md#i22)
 
@@ -260,7 +288,9 @@ DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执�
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 
-[仓库](https://github.com/ruc-datalab/DeepAnalyze) · [核读版本 afc697a](https://github.com/ruc-datalab/DeepAnalyze/tree/afc697a11675c59683b9f6596c3ab3b3d661182a) · [原图](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg) · O22
+![O22 核心图](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
+
+[仓库](https://github.com/ruc-datalab/DeepAnalyze) · [核读版本 afc697a](https://github.com/ruc-datalab/DeepAnalyze/tree/afc697a11675c59683b9f6596c3ab3b3d661182a) · [核心图](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg) · O22
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md) · 核读 2026-12-13 · README
 
@@ -284,7 +314,9 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义的指标、维度和表连接。智能体选定字段和筛选条件后，查询工具先核对模型，后端再根据所选字段和强制筛选条件确定要连接的表，生成 SQL。核心 BI 可开源自托管，云版提供智能体，自托管实例在生产环境使用该智能体工具需企业订阅。
 
-[仓库](https://github.com/lightdash/lightdash) · [核读版本 9aa6abc](https://github.com/lightdash/lightdash/tree/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1) · [原图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png) · O24
+![O24 核心图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
+
+[仓库](https://github.com/lightdash/lightdash) · [核读版本 9aa6abc](https://github.com/lightdash/lightdash/tree/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1) · [核心图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png) · O24
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-13 · README
 
@@ -322,7 +354,9 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 SquRL 训练小型语言模型按问题和数据库模式编排 Text-to-SQL 工作流。模型可以从不同方案中选取解析、生成和优化组件，组合出适合当前问题的流程。训练时先用问题与工作流配对做监督微调，再结合组件列表的格式分和 Squrve 后端的评测分更新策略。推理时，Squrve 的 ForkGatherAgent 探索多条候选流程，由选择器选出最终 SQL。
 
-[仓库](https://github.com/Satissss/SquRL) · [核读版本 8659dbf](https://github.com/Satissss/SquRL/tree/8659dbfa3dba990512f423771f92b81fe2514333) · [原图](https://raw.githubusercontent.com/Satissss/SquRL/8659dbfa3dba990512f423771f92b81fe2514333/assets/overview.png) · O27
+![O27 核心图](https://raw.githubusercontent.com/Satissss/SquRL/8659dbfa3dba990512f423771f92b81fe2514333/assets/overview.png)
+
+[仓库](https://github.com/Satissss/SquRL) · [核读版本 8659dbf](https://github.com/Satissss/SquRL/tree/8659dbfa3dba990512f423771f92b81fe2514333) · [核心图](https://raw.githubusercontent.com/Satissss/SquRL/8659dbfa3dba990512f423771f92b81fe2514333/assets/overview.png) · O27
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-13 · README
 
@@ -376,7 +410,9 @@ DataSpace 评测智能体能否从同一任务的表格、数据库、文档和�
 
 Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智能体。三个标注模型分别多轮查库，至少两个模型的结果集匹配时，系统才从中选取参考回答。评分时先对齐列名和数据行，再把数值比对结果交给不同厂商的模型，结合文字回答投票。项目附两个示例数仓，实际评测所需的问题和快照由使用者提供。
 
-[仓库](https://github.com/ClickHouse/data-agent-mnist) · [核读版本 a3c85e8](https://github.com/ClickHouse/data-agent-mnist/tree/a3c85e82ba47543a557c331e735336cdf6e9a5a9) · [原图](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png) · O32
+![O32 核心图](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png)
+
+[仓库](https://github.com/ClickHouse/data-agent-mnist) · [核读版本 a3c85e8](https://github.com/ClickHouse/data-agent-mnist/tree/a3c85e82ba47543a557c331e735336cdf6e9a5a9) · [核心图](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png) · O32
 
 报告与文档 [The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents](reports.md#i16)
 
@@ -404,7 +440,9 @@ Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，�
 
 Data Formulator 把分析问题、派生表和可编辑图表串成可分支的 Data Thread。分析者可以回到同一步提出不同问题，并排比较结果。智能体提交 Python 数据转换代码和图表规格，运行时执行后把结果摘要或错误交回智能体，供它决定下一步。生成报告时可按标识引用本轮图表。
 
-[仓库](https://github.com/microsoft/data-formulator) · [核读版本 5477f0e](https://github.com/microsoft/data-formulator/tree/5477f0e236426dc8f74a498ec400414fba7fbc0f) · [原图](https://raw.githubusercontent.com/microsoft/data-formulator/5477f0e236426dc8f74a498ec400414fba7fbc0f/public/data-formulator-screenshot.png) · O34
+![O34 核心图](https://raw.githubusercontent.com/microsoft/data-formulator/5477f0e236426dc8f74a498ec400414fba7fbc0f/public/data-formulator-screenshot.png)
+
+[仓库](https://github.com/microsoft/data-formulator) · [核读版本 5477f0e](https://github.com/microsoft/data-formulator/tree/5477f0e236426dc8f74a498ec400414fba7fbc0f) · [核心图](https://raw.githubusercontent.com/microsoft/data-formulator/5477f0e236426dc8f74a498ec400414fba7fbc0f/public/data-formulator-screenshot.png) · O34
 
 [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-13 · README
 
