@@ -1,0 +1,31 @@
+- id: W06
+  aliases:
+  - O17
+  type: resource
+  title: Awesome Data Agent Papers
+  source: https://github.com/SJTU-DMTai/Awesome-Data-Agent-Papers
+  summary: 按研究领域收集数据智能体论文，并列出论文与代码链接。
+  content_basis: official_page
+  checked_at: '2026-12-12'
+  browse:
+    topics:
+      primary: null
+      secondary: []
+    tags: []
+    guide: true
+    tasks: []
+- id: W09
+  type: resource
+  title: Analytics Agent Articles
+  source: https://github.com/GetCassis/analytics-agent-articles
+  summary: 收集企业数据团队建设分析智能体的文章，提供按团队和问题浏览的入口。
+  content_basis: official_page
+  checked_at: '2026-12-12'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - analytics
+    guide: true
+    tasks: []

@@ -1,0 +1,85 @@
+# 收录与维护
+
+本目录收集研究或实现数据管理、准备、查询和分析任务的论文、系统、评测及技术资料。相关基础工作、综述与检索资源也可收录。通用工具需说明与数据任务的具体联系。收录不代表推荐。
+
+## 提交方式
+
+- **推荐资料或纠错**　[新建 Issue](https://github.com/Ran2424/awesome-data-agent/issues/new/choose)，给出题名、原始来源和简短说明。纠错请附编号与原文位置。
+- **直接贡献**　修改相应的 YAML，按文末命令校验并生成页面，将数据与生成结果放在同一个 Pull Request。请勿直接编辑首页或浏览页。
+
+## 收录一项资料
+
+在相应的 `data/*.yaml` 列表中增加记录。编号须在同类现有最大编号之后顺延，先核对历史别名。一个对象一条记录，预印本与正式版尽量沿用同一 ID，论文和对应代码分开建档。先按 DOI、arXiv、出版标识或仓库身份查重。题名相似、链接相同的条目需确认身份后再合并。
+
+| 文件 | 编号 | 收录对象 |
+| --- | --- | --- |
+| papers.yaml | P | 论文、综述和预印本 |
+| reports.yaml | I | 工业报告、技术文章、白皮书和官方文档 |
+| projects.yaml | O | 可运行的项目、研究实现、模型及评测工具 |
+| benchmarks.yaml | B | 数据集、任务、评测协议与环境 |
+| resources.yaml | W | 教程、课程、论文清单和检索资源 |
+
+示例记录仅说明格式。提交时使用实际核验日期。
+
+```yaml
+- id: P16
+  type: paper
+  title: "LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL"
+  source: https://aclanthology.org/2025.emnlp-main.51/
+  publication: {venue: EMNLP, year: 2025}
+  code_url: https://github.com/Satissss/LinkAlign
+  abstract: 多个数据库里常有名称相近的表和字段。LinkAlign 根据用户问题反复检索候选库，利用检索结果改写问题并补查，过滤无关库，再从目标库中选出表和字段，供下游模型生成 SQL。各步骤既可按固定流程执行，也可由多个智能体协作完成。
+  content_basis: abstract_and_intro
+  checked_at: '2026-12-12'
+  browse:
+    topics:
+      primary: understanding
+      secondary: []
+    tags: [schema-linking, data-discovery]
+    tasks: [querying]
+```
+
+所有条目必填 `id`、`type`、`title`、`source`、`content_basis`、`checked_at`。论文另填 `abstract`，其他类型另填 `summary`。
+
+论文摘要用 2–4 句中文交代研究问题、方法和输出。对照正文的实验与结论，避免照译原摘要。会议或期刊与年份填在 `publication`。只有预印本时写 arXiv 与所读版本年份。`code_url` 只填作者指明的实现地址。缺项可省略。
+
+`content_basis` 记录阅读范围，可写 abstract、abstract_and_intro、fulltext、official_page、readme。仅核对原摘要时用 abstract。报告说明适用场景与做法，项目说明功能与架构，基准说明评测协议。项目核对具体提交中的文档或源码，用 `revision` 记录 GitHub 提交的完整版本号。报告可在 `organization` 填发布机构，在 `source_zh` 填中文官网。
+
+可补 aliases、authors、organization、first_public、publication、identifiers、license、methods。首次公开、正式发表和本次核对的时间分开记录，未说明的信息可留空。项目代码、数据和权重的许可需分别确认。
+
+每条资料至多关联一张图。优先用 `figure_source` 链接原图或公开 PDF 所在页，例如 `https://aclanthology.org/2025.emnlp-main.51.pdf#page=4`。页码按 PDF 文件从 1 起算。确认原出处、图意和访问权限后再填写。
+
+如需直接嵌入，可改用 `figure_url`，填一张已核对、允许公开展示的 HTTPS 图片直链。生成页面时在简介下方显示。没有合适的图就省略该字段。不要填写网页、PDF、临时签名链接或本地路径。校验脚本离线运行，收录前需实际打开原图核对。
+
+## 研究主题与子主题
+
+主页按研究问题组织。主主题至多一个，辅助主题可多选，两者不可重复。用 [taxonomy.yaml](config/taxonomy.yaml) 中的键填写。四个核心入口为 understanding（数据理解）、query-generation（查询生成）、agentic-analytics（自主执行与分析）、reliability（可信性与评测）。扩展领域为 preparation（数据准备）、management（数据管理）。
+
+- 论文按研究问题，报告按工程内容，项目按实现功能，基准按评测对象。Spider 2.0 可将 complex-sql 与 orchestration 分别关联查询生成和自主执行。评测指标设计本身才归入 evaluation。
+- 每个选中主题须在 `browse.tags` 中有对应标签。标签使用词表内的子主题名称，按相关性排列。同一页只展示一次正文，其余匹配位置提供页内链接。标签是导航标注，作者明示的方法另记在 methods。
+- 综合系统可填 `primary: null` 和多个辅助主题。没有明确研究主题时可省略 topics 和 tags。原始简介和核读依据单独维护。
+- `browse.system` 可填写系统或工程案例名称，同名记录合并展示。综述、教程和领域资料入口可加 `browse.guide: true`。这两个字段独立于主题和任务。
+
+## 数据任务
+
+- `management` 诊断、运维、配置调优和数据库执行性能。
+- `preparation` 获取、清洗、集成与转换数据，交付可复用的数据。
+- `querying` 回答明确的问题，生成、执行或修正查询，也包括查询所需的字段匹配与澄清。
+- `analysis` 探索、统计、解释、可视化、建模和报告。
+
+`browse.tasks` 仅用于导航。多个独立用途可以多选，通用资源可省略。不能仅凭 SQL 或 Python 推断任务，也不能凭检索、记忆等机制推断自主等级。
+
+## 关联与检查
+
+确认原始资料支持关联且目标已入库后，写入 `relations` 列表。每项如 `{type: has_official_implementation, target: O15}`。另支持 introduces_benchmark、evaluated_on、describes_system、extended_by 和 documented_by。
+
+在仓库根目录使用 Python 3.10 执行以下命令。
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/check.py
+python scripts/build.py
+git status --short
+```
+
+合并前核对原始链接、题名、简介和关联对象。GitHub Actions 在 Pull Request 和主分支更新时检查数据、内部链接与生成结果是否同步。外部链接由维护者核对，遇到站点访问限制时保留可追溯的正式出处。请勿提交原始 PDF、私人阅读笔记或尚未公开的实验材料。

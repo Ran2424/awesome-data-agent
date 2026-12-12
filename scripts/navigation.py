@@ -1,0 +1,224 @@
+"""Navigation shared by the local inbox and the standalone public catalog."""
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+import yaml
+
+CONFIG = Path(__file__).resolve().parents[1] / "config" / "taxonomy.yaml"
+taxonomy = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+TOPICS = taxonomy["topics"]
+TASKS = taxonomy["tasks"]
+TAGS = {tag: key for key, topic in TOPICS.items() for tag in topic["tags"]}
+if len(TAGS) != sum(len(t["tags"]) for t in TOPICS.values()):
+    raise ValueError("每个导航标签只能属于一个主题")
+
+
+def validate_browse(record):
+    rid = record["id"]
+    b = record.get("browse", {})
+    if not isinstance(b, dict) or b.keys() - {"tasks", "topics", "tags", "system", "guide"}:
+        raise ValueError(f"{rid} 浏览字段错误")
+    topics = b.get("topics", {})
+    if not isinstance(topics, dict) or topics.keys() - {"primary", "secondary"}:
+        raise ValueError(f"{rid} 主题结构错误")
+    primary = topics.get("primary")
+    secondary = topics.get("secondary", [])
+    tags = b.get("tags", [])
+    for values, allowed in [(b.get("tasks", []), TASKS), (secondary, TOPICS), (tags, TAGS)]:
+        if (not isinstance(values, list) or any(not isinstance(v, str) or v not in allowed for v in values)
+                or len(values) != len(set(values))):
+            raise ValueError(f"{rid} 无效或重复的导航值 {values}")
+    if primary is not None and (not isinstance(primary, str) or primary not in TOPICS or primary in secondary):
+        raise ValueError(f"{rid} 主主题无效或与辅助主题重复")
+    selected = set(secondary)
+    if primary:
+        selected.add(primary)
+    if selected != {TAGS[tag] for tag in tags}:
+        raise ValueError(f"{rid} 主题与子主题标签不对应")
+    if not isinstance(b.get("guide", False), bool) or ("system" in b and
+            (not isinstance(b["system"], str) or not b["system"].strip())):
+        raise ValueError(f"{rid} 入门或系统字段错误")
+
+
+def validate_figure(record, inbox=None, library=None):
+    if "figure_url" not in record:
+        return
+    value = record["figure_url"]
+    error = ValueError(f"{record['id']} 的 figure_url 无效或图片缺失")
+    if not isinstance(value, str) or not value.strip() or value != value.strip() or "\\" in value:
+        raise error
+    url = urlsplit(value)
+    if url.scheme == "https" and url.hostname and url.username is None and url.path.strip("/"):
+        if any(c.isspace() for c in value):
+            raise error
+        return
+    if inbox is None or url.scheme or url.netloc or Path(value).is_absolute() or url.query or url.fragment:
+        raise error
+    path = (inbox / value).resolve()
+    if not (path.is_relative_to(inbox) or (library and path.is_relative_to(library))):
+        raise error
+    if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}:
+        raise error
+
+
+def figure_link(record, up="", *, embed=False):
+    if not embed and (source := record.get("figure_source")):
+        page = urlsplit(source).fragment.removeprefix("page=")
+        label = f"图示 · PDF 第 {page} 页" if page.isdigit() else "原图"
+        return f" · [{label}]({source})"
+    value = record.get("figure_url")
+    if not value:
+        return ""
+    dest = quote(value, safe=":/?&=%+#@,;~") if urlsplit(value).scheme else quote(up + value)
+    label = "配图" if record["type"] == "paper" else "核心图"
+    return f"![{record['id']} 核心图]({dest})" if embed else f" · [{label}]({dest})"
+
+
+def validate_paper(record):
+    pub = record.get("publication", {})
+    if not isinstance(pub, dict):
+        raise ValueError(f"{record['id']} 出版信息格式错误")
+    if "year" in pub and not (isinstance(pub["year"], int) and 1000 <= pub["year"] <= 9999):
+        raise ValueError(f"{record['id']} 年份应为四位整数")
+    if "venue" in pub and not isinstance(pub["venue"], str):
+        raise ValueError(f"{record['id']} 会议或期刊名应为文本")
+    if "code_url" in record:
+        value = record["code_url"]
+        url = urlsplit(value) if isinstance(value, str) else None
+        if not url or url.scheme != "https" or not url.hostname or any(c.isspace() for c in value):
+            raise ValueError(f"{record['id']} 官方代码需要 HTTPS 链接")
+
+
+def paper_card(r, up="", extra=""):
+    pub = r.get("publication", {})
+    venue = pub.get("venue", "")
+    year = pub.get("year") or r.get("first_public", "")
+    info = " ".join(str(v) for v in (venue, year) if v)
+    meta = (info + " · " if info else "") + "Paper"
+    if r.get("abstract") and r.get("content_basis") in {"workbook", "prior_notes"}:
+        meta += " · 摘要待核"
+    elif r.get("content_basis") == "abstract":
+        meta += " · 仅核对原摘要"
+    links = f"[论文原文]({r['source']})"
+    if r.get("code_url"):
+        links += f" · [官方代码]({r['code_url']})"
+    links += figure_link(r, up)
+    if extra:
+        links += " · " + extra
+    lines = [f"**[{r['title']}]({r['source']})**", "", meta, "",
+             r.get("abstract") or "摘要待补", "", links, ""]
+    if image := figure_link(r, up, embed=True):
+        lines += [image, ""]
+    return lines
+
+
+def summary_lines(record, up=""):
+    lines = [record.get("summary", "待补简介"), ""]
+    if image := figure_link(record, up, embed=True):
+        lines += [image, ""]
+    return lines
+
+
+def topic_links(r, prefix):
+    t = r.get("browse", {}).get("topics", {})
+    primary = t.get("primary")
+    keys = ([primary] if primary else []) + t.get("secondary", [])
+    return " · ".join(f"[{TOPICS[k]['name']}]({prefix}{k}.md)" for k in keys)
+
+
+def navigation(records, docs, local=None):
+    """Write topic and system views and return the Markdown for the home page."""
+    public = local is None
+    prefix = "docs/" if public else ""
+    back = "../../README.md" if public else "../README.md"
+    (docs / "topics").mkdir(parents=True, exist_ok=True)
+    home = ["## 研究主题", "", "按资料讨论的问题浏览。同一条资料在一个主题内只计一次，跨主题会分别计数。", ""]
+    guide = [r for r in records if r.get("browse", {}).get("guide")]
+    if guide and not public:
+        home[0:0] = ["[综述与学习资源](#领域入门)", ""]
+    systems = {}
+    for r in records:
+        name = r.get("browse", {}).get("system")
+        if name:
+            systems.setdefault(name, []).append(r)
+
+    def card(r, role="", system=False):
+        rid = r["id"]
+        up = "" if system else "../"
+        dest = f"{up}{r['type']}s.md#{rid.lower()}" if public else r["source"]
+        if r["type"] == "paper":
+            ref = f"[{rid}]({dest})" if public else rid + " · " + local[rid].replace("](", f"]({up}")
+            return paper_card(r, up, " · ".join(v for v in (ref, role) if v))
+        if public:
+            info = " · ".join(x for x in (r.get("organization"), role) if x)
+            return [f"**[{r['title']}]({dest})** · [{rid} 原文]({r['source']})", "",
+                    info, ""] + summary_lines(r, up)
+        labels = [role, r["type"], r.get("content_basis", "待核")]
+        if not public:
+            labels.append(local[rid].replace("](", f"]({up}"))
+        return [f"**[{rid} · {r['title']}]({dest})**", "",
+                " · ".join(v for v in labels if v), ""] + summary_lines(r, up)
+
+    for area, heading in [("core", ""), ("related", "## 扩展领域")]:
+        if heading:
+            home.extend([heading, ""])
+        home += ["| 主题 | 研究问题 | 主主题 | 关联 |", "|---|---|---:|---:|"]
+        for key, topic in TOPICS.items():
+            if topic.get("area", "core") != area:
+                continue
+            groups = {tag: [] for tag in topic["tags"]}
+            refs = {tag: [] for tag in groups}
+            main = extra = 0
+            for r in records:
+                b = r.get("browse", {})
+                tags = [v for v in b.get("tags", []) if v in groups]
+                if tags:
+                    primary = b["topics"].get("primary") == key
+                    main += primary
+                    extra += not primary
+                    groups[tags[0]].append((not primary, r))
+                    for tag in tags[1:]:
+                        refs[tag].append(r["id"])
+            home.append(f"| [{topic['name']}]({prefix}topics/{key}.md) · {topic['en']} | {topic['question']} | {main} | {extra} |")
+            page = [f"# {topic['name']} · {topic['en']}", "",
+                    f"[返回目录]({back}) · 主主题 {main} 条 · 关联 {extra} 条", "",
+                    topic["question"], "", topic["boundary"], ""]
+            if not public:
+                page += ["候选初分，未正式收录。workbook 表示原表简介，prior_notes 表示前期笔记。", ""]
+            page += [" · ".join(f"[{topic['tags'][tag]} ({len(group) + len(refs[tag])})](#{tag})"
+                              for tag, group in groups.items() if group or refs[tag]) or "暂无条目。", ""]
+            for tag, group in groups.items():
+                if not group and not refs[tag]:
+                    continue
+                page += [f'<a id="{tag}"></a>', "", f"## {topic['tags'][tag]}", ""]
+                if refs[tag]:
+                    page += ["同页参见　" + " · ".join(f"[{i}](#item-{i.lower()})" for i in refs[tag]), ""]
+                for secondary, r in sorted(group, key=lambda pair: pair[0]):
+                    names = [topic["tags"][t] for t in r["browse"]["tags"] if t in groups]
+                    role = "关联" if secondary else "主主题"
+                    page += [f'<a id="item-{r["id"].lower()}"></a>', ""]
+                    page += card(r, role + " · " + "、".join(names))
+            (docs / "topics" / f"{key}.md").write_text("\n".join(page).rstrip() + "\n")
+        home.append("")
+
+    page = ["# 系统与工业实践", "", f"[返回目录]({'../' if public else ''}README.md)", "",
+            "按系统、工具或工程案例归集资料。各条说明以对应来源为限，未列出的能力仍需核实。", ""]
+    if public:
+        page += [" · ".join(f"[{name}](#sys-{systems[name][0]['id'].lower()})"
+                          for name in sorted(systems, key=str.casefold)), ""]
+    for name, group in sorted(systems.items(), key=lambda pair: pair[0].casefold()):
+        if public:
+            page += [f'<a id="sys-{group[0]["id"].lower()}"></a>', ""]
+        page += [f"## {name}", ""]
+        for r in group:
+            page += card(r, topic_links(r, "topics/"), system=True)
+    if not systems:
+        page.append("暂无条目。")
+    (docs / "systems.md").write_text("\n".join(page).rstrip() + "\n")
+    home += [f"[系统与工业实践]({prefix}systems.md) · {sum(map(len, systems.values()))} 条资料", ""]
+    if guide:
+        home += ["## 领域入门", ""]
+        for r in guide:
+            dest = f"docs/{r['type']}s.md#{r['id'].lower()}" if public else r["source"]
+            home.append(f"- [{r['title']}]({dest})")
+        home.append("")
+    return home

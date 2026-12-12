@@ -1,0 +1,73 @@
+# 主题表示资料讨论的问题。任务描述应用场景，两者独立标注。
+tasks:
+  management: 数据管理
+  preparation: 数据准备
+  querying: 数据查询
+  analysis: 数据分析
+
+topics:
+  understanding:
+    name: 数据理解与知识对齐
+    en: Data Understanding & Grounding
+    question: 如何找到相关数据，理解字段取值和业务指标？
+    boundary: 收录数据定位、字段匹配和业务定义。若重点是把已知定义编译成查询，优先归入查询生成。
+    tags:
+      data-discovery: 数据库与表发现
+      schema-linking: 表与字段匹配
+      value-linking: 实体与取值匹配
+      context-engineering: 文档、示例与上下文检索
+      semantic-layer: 业务指标与语义层
+      ontology: 知识图谱与本体
+  query-generation:
+    name: 查询生成与结构化推理
+    en: Query Generation & Reasoning
+    question: 如何将用户需求转化为查询或计算逻辑？
+    boundary: 收录查询表达、模型训练与候选选择。使用搜索或强化学习本身不足以判定为自主执行。
+    tags:
+      text-to-sql: 自然语言转 SQL
+      table-reasoning: 表格推理与问答
+      complex-sql: 复杂查询生成
+      query-compilation: 查询改写、语义算子与编译
+      model-training: 专用模型、训练与数据合成
+      candidate-search: 候选搜索与选择
+  agentic-analytics:
+    name: 自主执行与数据分析
+    en: Agentic Execution & Analytics
+    question: 如何根据反馈安排下一步，完成查询与分析？
+    boundary: 收录工具执行、规划、交互、记忆与分析工作流。只提供 Agent 模式，未讨论执行过程时不据此归类。
+    tags:
+      exploration: 工具调用与数据库探查
+      orchestration: 规划、工作流与多智能体
+      interaction: 交互与需求澄清
+      memory: 经验记忆、技能与持续学习
+      analytics: 数据分析、可视化与 BI
+      multi-source: 多源分析
+      data-science: 数据科学与建模
+  reliability:
+    name: 可信性与评测
+    en: Reliability & Evaluation
+    question: 如何验证结果、识别错误、遵守约束并衡量表现？
+    boundary: 收录验证、诊断、治理和测量方法。基准优先按所测能力归类，仅在涉及评测设计等问题时关联本主题。
+    tags:
+      verification: 查询与证据验证
+      uncertainty: 不确定性与拒答
+      debugging: 错误诊断与修复
+      governance: 权限与业务规则
+      efficiency: 成本与效率
+      evaluation: 评测协议、指标与运行监测
+  preparation:
+    name: 数据准备
+    en: Data Preparation
+    area: related
+    question: 如何把原始资料转换为可用数据？
+    boundary: 处理、清洗或集成数据。为一次查询选择字段归入数据理解。
+    tags:
+      transformation: 清洗、抽取与转换
+  management:
+    name: 数据管理
+    en: Data Management
+    area: related
+    question: 如何管理、诊断和优化数据库运行？
+    boundary: 关注数据库运行和维护。查找生成 SQL 的语义错误归入可信性与评测。
+    tags:
+      database-operations: 数据库诊断与运维

@@ -1,0 +1,69 @@
+- id: B06
+  type: benchmark
+  title: Spider 2.0
+  source: https://spider2-sql.github.io/
+  summary: Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文档的工作环境。智能体需要找到相关字段、辨认 SQL 方言，并通过一次或多次查询交付结果。不同赛道使用的数据库和工具环境不同。
+  content_basis: official_page
+  checked_at: '2026-12-12'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - agentic-analytics
+    tags:
+    - complex-sql
+    - orchestration
+    tasks:
+    - querying
+- id: B07
+  type: benchmark
+  title: BIRD-INTERACT
+  source: https://bird-interact.github.io/
+  summary: BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
+  content_basis: official_page
+  checked_at: '2026-12-12'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+    tags:
+    - interaction
+    - evaluation
+    tasks:
+    - querying
+- id: B09
+  type: benchmark
+  title: BIRD-Ent
+  source: https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent
+  summary: BIRD-Ent 从 BIRD 扩展出包含大量候选表的数据库环境，把解题所需的外部知识拆入文档。系统需要同时找到相关表和业务规则，再生成 SQL。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: understanding
+      secondary:
+      - query-generation
+    tags:
+    - schema-linking
+    - context-engineering
+    - complex-sql
+    tasks:
+    - querying
+- id: B10
+  type: benchmark
+  title: Spider-Ent
+  source: https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent
+  summary: Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩写和冗余表列，考查模型在相似结构中定位字段并生成 SQL 的能力。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: understanding
+      secondary:
+      - query-generation
+    tags:
+    - schema-linking
+    - complex-sql
+    tasks:
+    - querying

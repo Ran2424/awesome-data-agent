@@ -1,0 +1,729 @@
+# 可信性与评测 · Reliability & Evaluation
+
+[返回目录](../../README.md) · 主主题 21 条 · 关联 53 条
+
+如何验证结果、识别错误、遵守约束并衡量表现？
+
+收录验证、诊断、治理和测量方法。基准优先按所测能力归类，仅在涉及评测设计等问题时关联本主题。
+
+[查询与证据验证 (23)](#verification) · [不确定性与拒答 (6)](#uncertainty) · [错误诊断与修复 (17)](#debugging) · [权限与业务规则 (10)](#governance) · [成本与效率 (13)](#efficiency) · [评测协议、指标与运行监测 (40)](#evaluation)
+
+<a id="verification"></a>
+
+## 查询与证据验证
+
+同页参见　[P37](#item-p37) · [P61](#item-p61) · [P62](#item-p62) · [P65](#item-p65) · [P66](#item-p66) · [P70](#item-p70) · [I09](#item-i09) · [I19](#item-i19) · [O32](#item-o32) · [O36](#item-o36)
+
+<a id="item-p34"></a>
+
+**[PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents](https://aclanthology.org/2026.findings-acl.1286/)**
+
+Findings of ACL 2026 · Paper
+
+PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一类是生成 SQL 时遗漏问题中的要求。智能体先试查少量记录，确认名称缩写、字段含义等信息，再结合规则提取的约束生成 SQL。验证器检查语法、执行结果和对应的 SQL 结构，把报错或遗漏的约束交给模型逐轮修订。
+
+[论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [官方代码](https://github.com/magic-YuanTian/PV-SQL) · [图示 · PDF 第 5 页](https://aclanthology.org/2026.findings-acl.1286.pdf#page=5) · [P34](../papers.md#p34) · 主主题 · 查询与证据验证、错误诊断与修复
+
+<a id="item-p35"></a>
+
+**[GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](https://aclanthology.org/2026.acl-long.837/)**
+
+ACL 2026 · Paper
+
+一条能运行的 SQL 也可能把筛选已有平均分误写成重新计算平均分。GBV-SQL 将问题拆解后生成查询，再把 SQL 反译成自然语言，逐项对照用户原意。验证器结合执行结果在初稿和修订稿中择一，检查器再修复格式与执行错误。作者还审查了 Spider 和 BIRD 中的问题、标准 SQL 和数据库错误对评分的影响。
+
+[论文原文](https://aclanthology.org/2026.acl-long.837/) · [图示 · PDF 第 2 页](https://aclanthology.org/2026.acl-long.837.pdf#page=2) · [P35](../papers.md#p35) · 主主题 · 查询与证据验证、错误诊断与修复、评测协议、指标与运行监测
+
+<a id="item-p59"></a>
+
+**[Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](https://arxiv.org/abs/2612.10222)**
+
+arXiv 2026 · Paper
+
+字节跳动将大数据作业诊断和分析查询分成三类检查，分别判断证据是否充分、计划是否符合约束、结果是否达到目标。运维智能体按缺失条件补查日志或修订诊断，执行后还要核验作业是否恢复。分析任务中，模型用 Pacta 描述计划，编译器检查指标口径、维度和连接是否改变统计粒度，再生成 SQL 并由系统核对结果。
+
+[论文原文](https://arxiv.org/abs/2612.10222) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2612.10222#page=5) · [P59](../papers.md#p59) · 主主题 · 查询与证据验证、权限与业务规则
+
+<a id="item-p30"></a>
+
+**[MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](https://aclanthology.org/2026.acl-long.1563/)**
+
+ACL 2026 · Paper
+
+多轮查询中，一条能执行的 SQL 也可能漏掉用户在前几轮指定的条件。MTSQL-R1 先用模型自己生成并答对的轨迹做监督微调，再用过程和结果奖励训练模型。模型执行候选查询，检查返回结果，再对照历史实体与条件核验，发现冲突就修改并重新执行，最后提交本轮 SQL。
+
+[论文原文](https://aclanthology.org/2026.acl-long.1563/) · [官方代码](https://github.com/taichengguo/MTSQL-R1) · [图示 · PDF 第 3 页](https://aclanthology.org/2026.acl-long.1563.pdf#page=3) · [P30](../papers.md#p30) · 关联 · 查询与证据验证
+
+<a id="item-p49"></a>
+
+**[Holmes-SQL: Benchmarking LLM Agents on Evidence-Aware Investigative Reasoning over Structured Databases](https://aclanthology.org/2026.emnlp-main.1267/)**
+
+EMNLP 2026 · Paper
+
+Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步查什么，并权衡不同记录的证明力。智能体只拿到案情片段和表结构，需要多轮执行 SQL，还原现场、确认受害者和嫌疑人，最后提交作案者编号。评测分别记录查询错误、证据召回、案件解答和误指无辜者的情况。
+
+[论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [官方代码](https://github.com/anpc849/Holmes-SQL) · [图示 · PDF 第 5 页](https://aclanthology.org/2026.emnlp-main.1267.pdf#page=5) · [P49](../papers.md#p49) · 关联 · 查询与证据验证、评测协议、指标与运行监测
+
+<a id="item-p50"></a>
+
+**[JudgeSQL: Reasoning over SQL Candidates with Weighted Consensus Tournament](https://aclanthology.org/2026.emnlp-main.1880/)**
+
+EMNLP 2026 · Paper
+
+同一问题生成多条 SQL 后，出现次数最多的结果也可能答错。JudgeSQL 按执行结果分组，每组抽一条代表查询，由经过推理蒸馏和强化学习的评判模型结合问题、模式和返回结果进行双向两两比较。系统将各组胜场数乘以组内候选数，返回得分最高组的代表 SQL。
+
+[论文原文](https://aclanthology.org/2026.emnlp-main.1880/) · [官方代码](https://github.com/Jiayuan-Bai/JudgeSQL) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.emnlp-main.1880.pdf#page=4) · [P50](../papers.md#p50) · 关联 · 查询与证据验证
+
+<a id="item-p55"></a>
+
+**[CHESS: Contextual Harnessing for Efficient SQL Synthesis](https://arxiv.org/abs/2405.16755)**
+
+arXiv 2024 · Paper
+
+CHESS 从问题中提取关键词，在数据库中查找对应取值，并从目录中检索字段解释。面对大型数据库，它先筛列、选表，再确定生成 SQL 所需的字段。候选查询若报错或返回空集，模型会依据执行反馈修订。在算力充足的配置中，模型还会针对候选间的语义差异编写自然语言测试，选出通过测试最多的查询。
+
+[论文原文](https://arxiv.org/abs/2405.16755) · [官方代码](https://github.com/ShayanTalaei/CHESS) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2405.16755#page=5) · [P55](../papers.md#p55) · 关联 · 查询与证据验证
+
+<a id="item-p72"></a>
+
+**[PARROT: A Benchmark for Evaluating LLMs in Cross-System SQL Translation](https://arxiv.org/abs/2509.23338)**
+
+arXiv 2025 · Paper
+
+PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能否执行并保持结果一致。作者从公开基准和企业迁移任务中筛选查询，结合规则工具、模型和人工修订生成参考译文，再用方言解析器与测试数据核对。基准分别报告目标系统可执行率和结果一致率。
+
+[论文原文](https://arxiv.org/abs/2509.23338) · [官方代码](https://github.com/OpenDataBox/PARROT) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2509.23338#page=4) · [P72](../papers.md#p72) · 关联 · 查询与证据验证、评测协议、指标与运行监测
+
+<a id="item-p76"></a>
+
+**[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](https://doi.org/10.1145/3770855.3818075)**
+
+KDD 2026 · Paper
+
+表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
+
+[论文原文](https://doi.org/10.1145/3770855.3818075) · [官方代码](https://github.com/Tencent/APEX-SQL-Project) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2602.16720#page=4) · [P76](../papers.md#p76) · 关联 · 查询与证据验证
+
+<a id="item-p77"></a>
+
+**[PExA: Parallel Exploration Agent for Complex Text-to-SQL](https://aclanthology.org/2026.acl-short.48/)**
+
+ACL 2026 · Paper
+
+为减少复杂查询逐步探查数据库的等待时间，PExA 把用户问题拆成可独立验证的测试项，并行生成和执行短 SQL。规划器根据返回内容决定是否还需补测，生成器再依据已验证的测试结果合成完整查询。系统执行最终 SQL，并将其反译成自然语言核对原问题。
+
+[论文原文](https://aclanthology.org/2026.acl-short.48/) · [图示 · PDF 第 3 页](https://aclanthology.org/2026.acl-short.48.pdf#page=3) · [P77](../papers.md#p77) · 关联 · 查询与证据验证、成本与效率
+
+<a id="item-o10"></a>
+
+**[LangChain · SQLDatabaseToolkit](../projects.md#o10)** · [O10 原文](https://github.com/langchain-ai/langchain)
+
+关联 · 查询与证据验证
+
+LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表结构与样例行、检查 SQL 和执行查询四种工具。检查工具把 SQL 和数据库方言交给模型，要求它排查空值处理、连接列等常见错误。执行工具独立接收 SQL，返回结果或数据库报错。遇到未知列时，智能体可重查表结构，修改语句后重试。
+
+<a id="item-o19"></a>
+
+**[Datus Agent](../projects.md#o19)** · [O19 原文](https://github.com/Datus-ai/Datus-agent)
+
+关联 · 查询与证据验证
+
+Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
+
+<a id="item-o26"></a>
+
+**[APEX-SQL](../projects.md#o26)** · [O26 原文](https://github.com/Tencent/APEX-SQL-Project)
+
+关联 · 查询与证据验证
+
+APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验对字段用途和取值格式的假设。模型先把问题拆成不依赖具体表名的计算步骤，再按表并行探查，汇总证据选出所需字段。生成阶段，程序按计划中的关键词匹配 SQL 编写提示，智能体根据查询结果和报错决定继续探查、修改候选或确认答案。
+
+<a id="uncertainty"></a>
+
+## 不确定性与拒答
+
+同页参见　[I19](#item-i19)
+
+<a id="item-p36"></a>
+
+**[Reliable Text-to-SQL with Adaptive Abstention](https://doi.org/10.1145/3709719)**
+
+PACMMOD (SIGMOD) 2025 · Paper
+
+当同一个词可能指向不同表或列时，RTS 在选择表和列的过程中识别容易出错的位置。它用共形预测校准语言模型各隐藏层的分类器，汇总预测后定位有疑问的表或列。系统可以暂停作答，也可以请用户确认候选项，再将选中的表和列交给 SQL 生成模型。
+
+[论文原文](https://doi.org/10.1145/3709719) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2501.10858#page=2) · [P36](../papers.md#p36) · 主主题 · 不确定性与拒答
+
+<a id="item-p60"></a>
+
+**[FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](https://arxiv.org/abs/2612.14463)**
+
+arXiv 2026 · Paper
+
+FINCH 2.0 用合成金融数据库和多轮对话评测模型何时应生成 SQL、追问或拒答。规划器先固定各轮的正确动作、现象标签和上下文依赖，再由语言模型编写对话，经自动校验和专家抽检。基准分别衡量动作选择、查询结果和扰动前后的一致表现，揭示模型在哪些歧义或跨轮指代下容易直接作答。
+
+[论文原文](https://arxiv.org/abs/2612.14463) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2612.14463#page=2) · [P60](../papers.md#p60) · 主主题 · 不确定性与拒答、评测协议、指标与运行监测
+
+<a id="item-p62"></a>
+
+**[SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement](https://arxiv.org/abs/2612.05176)**
+
+arXiv 2026 · Paper
+
+SQL 即使返回看似合理的结果，也可能误解了问题。SQLConsensus 为原始预测再采样多条查询，统计有多少条复现其执行结果，并只在这些查询之间比较子句结构。系统结合模型逐项核对原始 SQL 与问题的结果给出置信分数，供使用者优先复查低分预测。
+
+[论文原文](https://arxiv.org/abs/2612.05176) · [官方代码](https://github.com/ldi-kyunghee/SQLConsensus) · [图示 · PDF 第 9 页](https://arxiv.org/pdf/2612.05176#page=9) · [P62](../papers.md#p62) · 主主题 · 不确定性与拒答、查询与证据验证
+
+<a id="item-p68"></a>
+
+**[Closing the Reflection Gap: A Free Calibration Bonus for Agentic RL](https://arxiv.org/abs/2606.14211)**
+
+arXiv 2026 · Paper
+
+查询智能体看到执行结果后，有时仍会把答对的 SQL 判成错误。RefGRPO 要求模型先根据反馈判断答案对错，再把末轮自评与实际结果比对，判断准确便增加奖励，答错但识别出错误也能获奖。训练前期侧重校准，后期下调额外奖励，得到的自评可用于筛选待提交的答案。
+
+[论文原文](https://arxiv.org/abs/2606.14211) · [图示 · PDF 第 1 页](https://arxiv.org/pdf/2606.14211#page=1) · [P68](../papers.md#p68) · 主主题 · 不确定性与拒答
+
+<a id="item-p82"></a>
+
+**[ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](https://arxiv.org/abs/2607.23340)**
+
+arXiv 2026 · Paper
+
+当用户的问题有多种解释，或数据库缺少答案所需的信息时，ABISS 让系统和掌握隐藏意图的模拟用户进行多轮对话。系统可以追问、提交 SQL 或说明无法作答的原因。评测分别检查系统能否识别问题类型、问到关键信息，并按用户意图给出查询或解释。
+
+[论文原文](https://arxiv.org/abs/2607.23340) · [官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2607.23340#page=5) · [P82](../papers.md#p82) · 关联 · 不确定性与拒答、评测协议、指标与运行监测
+
+<a id="debugging"></a>
+
+## 错误诊断与修复
+
+同页参见　[P11](#item-p11) · [P34](#item-p34) · [P35](#item-p35) · [P75](#item-p75)
+
+<a id="item-p66"></a>
+
+**[DiagSQL: A Diagnostic Validator for Text-to-SQL with Reward Allocation and Co-occurrence Shaping](https://neurips.cc/virtual/2026/poster/155455)**
+
+NeurIPS 2026 · Paper
+
+训练 SQL 诊断模型时，给整段回答同一个奖励可能让正确判断和错误理由一起得到强化。DiagSQL 把回答拆成格式、正误标签、错误类型与理由等片段，分别给对应词元分配奖励，并根据错误共现关系调整评分。验证器输出结构化诊断，供上游模型修订 SQL。
+
+[论文原文](https://neurips.cc/virtual/2026/poster/155455) · [官方代码](https://github.com/MrBlankness/DiagSQL) · [P66](../papers.md#p66) · 主主题 · 错误诊断与修复、查询与证据验证
+
+<a id="item-p70"></a>
+
+**[SQLens: An End-to-End Framework for Error Detection and Correction in Text-to-SQL](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html)**
+
+NeurIPS 2025 · Paper
+
+SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据库元数据和模型对问题的理解中收集可疑子句，用弱监督汇总这些信号并估计查询是否正确。模型每轮优先修复一个关键问题，重新检测后再继续，最后比较原查询与修订版，选出更符合提问的版本。
+
+[论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html) · [图示 · PDF 第 2 页](https://proceedings.neurips.cc/paper_files/paper/2025/file/c57812dee8acade8c5e385260b2cde28-Paper-Conference.pdf#page=2) · [P70](../papers.md#p70) · 主主题 · 错误诊断与修复、查询与证据验证
+
+<a id="item-p71"></a>
+
+**[SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html)**
+
+NeurIPS 2025 · Paper
+
+用户报告 SQL 问题时，模型需要根据故障描述和原查询判断哪里出错，并保留用户原意。BIRD-CRITIC 在新数据库环境中重现真实问题，要求修订后的 SQL 通过该任务的全部测试。作者还构建 SIX-GYM，从正确查询反推故障，借助修复计划生成交互轨迹并微调出 BIRD-FIXER。
+
+[论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · [图示 · PDF 第 3 页](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3) · [P71](../papers.md#p71) · 主主题 · 错误诊断与修复、评测协议、指标与运行监测
+
+<a id="item-o36"></a>
+
+**[DiagSQL](../projects.md#o36)** · [O36 原文](https://github.com/MrBlankness/DiagSQL)
+
+主主题 · 错误诊断与修复、查询与证据验证
+
+DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型结合问题、辅助证据、库表结构和 SQL 执行反馈判断正误，列出错误类型与理由，供 GPT-4o 改写查询。训练时将标签和各项错误的奖励分配给诊断文本中的对应片段，再按错误子类的共现关系调整奖惩。项目分别评测诊断标签准确率和改写前后的查询执行准确率。
+
+<a id="item-p27"></a>
+
+**[QBridge: Bridging Natural Language and SQL via Gold Query Rewriting](https://aclanthology.org/2026.acl-long.402/)**
+
+ACL 2026 · Paper
+
+QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化改写。训练时，教师模型根据参考 SQL 构造并验证改写，再训练小模型从用户问题生成这种表示。推理时，系统先核查改写，再生成 SQL，并结合执行反馈和语义一致性检查修订查询。
+
+[论文原文](https://aclanthology.org/2026.acl-long.402/) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.acl-long.402.pdf#page=4) · [P27](../papers.md#p27) · 关联 · 错误诊断与修复
+
+<a id="item-p28"></a>
+
+**[SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes](https://aclanthology.org/2026.acl-long.116/)**
+
+ACL 2026 · Paper
+
+仅看表结构，模型很难判断问题中的名称对应哪一列、库里如何拼写。SDE-SQL 先执行辅助 SQL，分别试查目标列和单个条件，再检查多条件组合，依据返回数据生成查询。若查询能执行却返回空集，模型会拆开子查询定位问题，再试查替代条件并修订 SQL。
+
+[论文原文](https://aclanthology.org/2026.acl-long.116/) · [官方代码](https://github.com/Lancelot-Xie/SDE-SQL) · [图示 · PDF 第 2 页](https://aclanthology.org/2026.acl-long.116.pdf#page=2) · [P28](../papers.md#p28) · 关联 · 错误诊断与修复
+
+<a id="item-p54"></a>
+
+**[ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration](https://arxiv.org/abs/2502.00675)**
+
+arXiv 2025 · Paper
+
+面对包含大量相似表和嵌套字段的数据库，ReFoRCE 先合并相似表的结构说明，必要时再筛选相关表。模型并行生成多条 SQL，依据执行反馈修正后对结果投票。若最高票并列，智能体才额外查询字段的类型和取值，再生成候选并投票决定答案。
+
+[论文原文](https://arxiv.org/abs/2502.00675) · [官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2502.00675#page=2) · [P54](../papers.md#p54) · 关联 · 错误诊断与修复
+
+<a id="item-p56"></a>
+
+**[MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL](https://aclanthology.org/2025.coling-main.36/)**
+
+COLING 2025 · Paper
+
+复杂问题涉及多步计算，过长的数据库模式还会把无关列带入 SQL。MAC-SQL 在模式过长时先筛选相关表和字段，再把问题拆成子问题，逐步合成查询。修正智能体调用 SQLite 检查查询并根据反馈改写错误 SQL。作者还用三个角色的指令样本微调 Code Llama，得到 SQL-Llama。
+
+[论文原文](https://aclanthology.org/2025.coling-main.36/) · [官方代码](https://github.com/wbbeyourself/MAC-SQL) · [图示 · PDF 第 2 页](https://aclanthology.org/2025.coling-main.36.pdf#page=2) · [P56](../papers.md#p56) · 关联 · 错误诊断与修复
+
+<a id="item-p65"></a>
+
+**[CAPER: Clause-Aligned Process Supervision for Text-to-SQL](https://arxiv.org/abs/2606.03327)**
+
+arXiv 2026 · Paper
+
+查询执行结果只能说明整条 SQL 是否答对，很难据此找出出错的子句。CAPER 在语法树上给正确查询注入错误，也尝试修复失败查询中最早出现偏差的子句，用这些改动构造子句级偏好数据。训练出的 CAPER-9B 能定位可疑子句，为生成模型提供过程奖励，也能给候选查询排序。
+
+[论文原文](https://arxiv.org/abs/2606.03327) · [官方代码](https://github.com/banrichard/RL-NL2SQL) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/2606.03327#page=3) · [P65](../papers.md#p65) · 关联 · 错误诊断与修复、查询与证据验证
+
+<a id="item-p67"></a>
+
+**[BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments](https://arxiv.org/abs/2610.29426)**
+
+arXiv 2026 · Paper
+
+调试会改写数据的 SQL 时，智能体需要看到自己前几步造成的变化，同时避免其他训练轨迹的改动干扰判断。BIRD-RL 将一条轨迹绑定到独立数据库副本，复用前按需恢复状态。模型先模仿诊断和工具调用，再按最终修复方案通过测试的比例学习单轮求解与多轮调试。
+
+[论文原文](https://arxiv.org/abs/2610.29426) · [官方代码](https://github.com/bird-bench/BIRD-RL) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2610.29426#page=2) · [P67](../papers.md#p67) · 关联 · 错误诊断与修复
+
+<a id="item-i06"></a>
+
+**[Use Ontology as context in Fabric data agent](../reports.md#i06)** · [I06 原文](https://learn.microsoft.com/fabric/data-science/data-agent-ontology-sources)
+
+Microsoft · 关联 · 错误诊断与修复
+
+用户按业务术语提问时，Fabric 数据智能体通过只读本体中的实体、同义词和绑定关系定位底层数据源，生成 SQL、KQL 或 DAX，由数据源按提问者权限执行。若查询选错表，可将运行步骤中的查询与下载的本体上下文对照，检查实体映射。共享定义需在本体中修改，刷新后再测试。
+
+<a id="item-i11"></a>
+
+**[Inside OpenAI’s in-house data agent](../reports.md#i11)** · [I11 原文](https://openai.com/index/inside-our-in-house-data-agent/)
+
+OpenAI · 关联 · 错误诊断与修复、评测协议、指标与运行监测
+
+相似数据表可能只在流量范围上有差别，单看字段和历史查询很难选对。OpenAI 的内部数据智能体用 Codex 追溯建表代码，每天将提取的口径、表使用记录和专家注释合并建索引。分析时按需检索，遇到意外空结果就检查连接和筛选条件，修正后重试。团队用人工编写的参考 SQL 及其执行结果持续检查回归。
+
+<a id="item-o07"></a>
+
+**[PandasAI](../projects.md#o07)** · [O07 原文](https://github.com/Sinaptik-AI/pandas-ai)
+
+关联 · 错误诊断与修复
+
+PandasAI 让用户用自然语言查询一个或多个数据框并生成图表。模型根据表信息和问题编写 Python 代码，按提示用 SQL 完成关联、分组和聚合。程序检查代码中是否调用指定的查询函数，对普通数据框用 DuckDB 执行查询。若执行或解析结果时报错，系统会把代码和异常信息交回模型修改，在重试次数内重新执行。
+
+<a id="governance"></a>
+
+## 权限与业务规则
+
+同页参见　[P59](#item-p59) · [P69](#item-p69) · [I18](#item-i18)
+
+<a id="item-i25"></a>
+
+**[Creating AI agent solutions for warehouse data access and security](../reports.md#i25)** · [I25 原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/)
+
+Meta · 主主题 · 权限与业务规则、评测协议、指标与运行监测
+
+跨团队探索数据时，用户往往只需查看少量记录，按团队角色审批却难以判断这次访问的用途。Meta 让使用方智能体结合近期活动、个人资料和查询形式推断任务，所有方智能体据此查阅表列说明与操作规程，给出预览决定及理由。系统按每日访问额度和风险规则约束预览，并用历史请求做每日回归评测。
+
+<a id="item-p52"></a>
+
+**[Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](https://arxiv.org/abs/2605.21027)**
+
+arXiv 2026 · Paper
+
+企业限制直接访问数据库时，Analytic Agent 通过已有分析 API 回答指标查询和趋势分析问题。它从用户有权访问的组织目录中匹配团队或部门，选择接口，用日期函数处理时间范围，再构造和校验请求。系统将返回值整理成表格，按需生成图表，并按企业策略隐藏敏感信息。
+
+[论文原文](https://arxiv.org/abs/2605.21027) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2605.21027#page=2) · [P52](../papers.md#p52) · 关联 · 权限与业务规则
+
+<a id="item-i12"></a>
+
+**[Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions](../reports.md#i12)** · [I12 原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions)
+
+Anthropic · 关联 · 权限与业务规则、评测协议、指标与运行监测
+
+Slack 用户往往只看到一两个数字，难以察觉指标口径已变。Anthropic 让 Claude Tag 每次会话重读数据仓库项目中的技能文件，按团队约定做漏斗分析或预测，并检索同期故障记录解释指标波动。团队限制共享服务账号可读的表和列，按业务域跟踪经语义层查询的比例，借此发现过时的技能或尚未覆盖的问题。
+
+<a id="item-i21"></a>
+
+**[Now everyone can put data to work](../reports.md#i21)** · [I21 原文](https://openai.com/index/put-data-to-work/)
+
+OpenAI · 关联 · 权限与业务规则
+
+ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它结合获准连接的数据源和企业文档，借助 dbt、已有 BI 看板等提供的指标定义和数据关系解释结果，查询沿用连接账户的表、行、列权限。用户可追问并查看证据，把分析转成团队能编辑、刷新和共享的交互式看板。
+
+<a id="item-o05"></a>
+
+**[Vanna（原仓库已归档）](../projects.md#o05)** · [O05 原文](https://github.com/vanna-ai/vanna)
+
+关联 · 权限与业务规则
+
+Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
+
+<a id="item-o12"></a>
+
+**[Cube](../projects.md#o12)** · [O12 原文](https://github.com/cube-js/cube)
+
+关联 · 权限与业务规则、成本与效率
+
+Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
+
+<a id="item-o18"></a>
+
+**[DataFoundry / DataGallery DataAgent](../projects.md#o18)** · [O18 原文](https://github.com/datagallery-ai/DataAgent)
+
+关联 · 权限与业务规则
+
+DataFoundry 是面向多源数据分析的工作台。智能体先查看表结构，再由 Data Gateway 检查并执行只读 SQL。后端保存运行事件、SQL 审计记录和结果表，用户可以从检查点分支，保留原分析路径。选中表格局部追问时，后端核对会话，从结果预览中提取所选行列，连同列名和预览行数交给模型。
+
+<a id="efficiency"></a>
+
+## 成本与效率
+
+同页参见　[P64](#item-p64) · [P69](#item-p69) · [P77](#item-p77) · [I16](#item-i16) · [I18](#item-i18) · [O12](#item-o12)
+
+<a id="item-p08"></a>
+
+**[Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html)**
+
+NeurIPS 2023 · Paper
+
+BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行高效的 SQL。题目要求模型处理带单位或格式不一致的字段值，并利用随题提供的领域知识。作者分别比较查询结果和执行耗时，用两项指标衡量模型在大型数据库上的表现。
+
+[论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · [图示 · PDF 第 3 页](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3) · [P08](../papers.md#p08) · 关联 · 成本与效率、评测协议、指标与运行监测
+
+<a id="item-p10"></a>
+
+**[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](https://doi.org/10.14778/3641204.3641221)**
+
+PVLDB 2024 · Paper
+
+作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
+
+[论文原文](https://doi.org/10.14778/3641204.3641221) · [图示 · PDF 第 12 页](https://arxiv.org/pdf/2308.15363#page=12) · [P10](../papers.md#p10) · 关联 · 成本与效率
+
+<a id="item-p33"></a>
+
+**[When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](https://aclanthology.org/2026.emnlp-main.465/)**
+
+EMNLP 2026 · Paper
+
+交互式查询中的业务阈值、字段含义和用户意图散落在不同来源，过早提交 SQL 会把有限的交互预算花在反复试错上。PASCAL 根据缺失信息的需求程度和获取成本，先提供数据库结构、检索知识库，再向用户确认剩余歧义。重复报错会触发换源或追问，后续问题可复用上一阶段的证据和成功查询。
+
+[论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [官方代码](https://github.com/authurlord/PASCAL_Release) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.emnlp-main.465.pdf#page=4) · [P33](../papers.md#p33) · 关联 · 成本与效率
+
+<a id="item-p45"></a>
+
+**[Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf)**
+
+PVLDB 2025 · Paper
+
+LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条件，例如从论文摘要中找出声称超过某个基线的工作并生成综述。系统为每种算子指定参考算法，优化时用低成本模型预判，再将难以判断的记录交给参考模型。统计准确性保证针对单个算子与参考算法的一致程度，未覆盖整条查询。
+
+[论文原文](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf) · [官方代码](https://github.com/lotus-data/lotus) · [图示 · PDF 第 2 页](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf#page=2) · [P45](../papers.md#p45) · 关联 · 成本与效率
+
+<a id="item-p48"></a>
+
+**[Text-to-SQL in the Era of Large Language Models: A Survey of Reasoning-Centric and Efficiency-Centric Approaches](https://www.mdpi.com/2079-9292/15/21/5003)**
+
+Electronics 2026 · Paper
+
+这篇综述按研究目标将大模型 Text-to-SQL 方法分为两类。一类改进问题理解、表列匹配、候选搜索和验证，另一类研究如何在数据、算力或部署约束下获得和使用这些能力。作者对照文献中的准确率和资源报告，说明比较系统时应核对模型、数据划分、候选预算以及是否计入重试和验证开销。
+
+[论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · [图示 · PDF 第 11 页](https://mdpi-res.com/d_attachment/electronics/electronics-15-05003/article_deploy/electronics-15-05003.pdf#page=11) · [P48](../papers.md#p48) · 关联 · 成本与效率、评测协议、指标与运行监测
+
+<a id="item-p75"></a>
+
+**[A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark](https://arxiv.org/abs/2609.04641)**
+
+arXiv 2026 · Paper
+
+企业系统把工单等对象存成嵌套字段，并通过多种关系连接，生成 SQL 时容易漏表或重复计数。作者构建 DevRev NL2SQL 基准，并设计每次只生成一条候选 SQL 的智能体。它按需读取子字段信息，执行前检查连接和聚合粒度，失败后根据错误类型与尝试记录补查表结构或修正查询。
+
+[论文原文](https://arxiv.org/abs/2609.04641) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2609.04641#page=5) · [P75](../papers.md#p75) · 关联 · 成本与效率、错误诊断与修复
+
+<a id="item-o13"></a>
+
+**[DocETL](../projects.md#o13)** · [O13 原文](https://github.com/ucbepic/docetl)
+
+关联 · 成本与效率
+
+DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
+
+<a id="evaluation"></a>
+
+## 评测协议、指标与运行监测
+
+同页参见　[P08](#item-p08) · [P35](#item-p35) · [P48](#item-p48) · [P49](#item-p49) · [P60](#item-p60) · [P71](#item-p71) · [P72](#item-p72) · [P82](#item-p82) · [I11](#item-i11) · [I12](#item-i12) · [I25](#item-i25)
+
+<a id="item-p37"></a>
+
+**[ROSE: An Intent-Centered Evaluation Metric for NL2SQL](https://aclanthology.org/2026.acl-long.257/)**
+
+ACL 2026 · Paper
+
+预测 SQL 与参考 SQL 的执行结果可能碰巧一致，也可能因问题有多种合理解释而不同。ROSE 在结果不同时先让模型独立判断预测查询能否回答问题，再用参考查询质疑获认可的答案。结果相同时直接进入质疑环节。它给出二元评分，还能标记疑似参考查询错误和问题歧义。
+
+[论文原文](https://aclanthology.org/2026.acl-long.257/) · [官方代码](https://github.com/CedricPei/ROSE) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.acl-long.257.pdf#page=4) · [P37](../papers.md#p37) · 主主题 · 评测协议、指标与运行监测、查询与证据验证
+
+<a id="item-p61"></a>
+
+**[Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL](https://arxiv.org/abs/2612.11688)**
+
+arXiv 2026 · Paper
+
+检索漏表时，模型仍可能写出未展示的表名或使用未提供的标识符，得到与参考查询一致的结果。GEX 在执行匹配的基础上检查表名来源、标识符重映射后的结果和自然键常量的依据。作者固定检索到的表，在改名和重映射后的数据库副本上重新生成查询，比较哪种分数更能预测迁移表现。
+
+[论文原文](https://arxiv.org/abs/2612.11688) · [图示 · PDF 第 7 页](https://arxiv.org/pdf/2612.11688#page=7) · [P61](../papers.md#p61) · 主主题 · 评测协议、指标与运行监测、查询与证据验证
+
+<a id="item-p63"></a>
+
+**[What Does Tool Ablation Measure? A Text-to-SQL Agent Study](https://arxiv.org/abs/2611.41327)**
+
+arXiv 2026 · Paper
+
+语义层查询翻译器在生成 SQL 的同时，也让智能体看见实际表名和列名。作者增加一个只返回字段映射的替代工具，比较完整翻译、只读查表和直接移除工具三种条件下的任务成功率。实验显示，翻译操作和获取字段信息对成功率的影响可能方向相反，直接消融会掩盖这种差异。
+
+[论文原文](https://arxiv.org/abs/2611.41327) · [图示 · PDF 第 7 页](https://arxiv.org/pdf/2611.41327#page=7) · [P63](../papers.md#p63) · 主主题 · 评测协议、指标与运行监测
+
+<a id="item-p69"></a>
+
+**[Be CARE-ful with Text-to-SQL Benchmarks](https://neurips.cc/virtual/2026/poster/139633)**
+
+NeurIPS 2026 · Paper
+
+数据库智能体即使返回了正确结果，也可能忽略并发修改、超越权限、破坏业务规则或占用过多资源。CAREFUL 在可复现的数据库环境中设置这四类任务，记录用户、智能体与数据库之间的完整交互。评测器检查操作结果、数据库状态、运行时间和后续核验回答，分别报告全部要求都满足的任务比例和可获部分分数的综合得分。
+
+[论文原文](https://neurips.cc/virtual/2026/poster/139633) · [官方代码](https://github.com/haonanw98/careful-bench) · [P69](../papers.md#p69) · 主主题 · 评测协议、指标与运行监测、权限与业务规则、成本与效率
+
+<a id="item-i09"></a>
+
+**[Cortex Analyst evaluations](../reports.md#i09)** · [I09 原文](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations)
+
+Snowflake · 主主题 · 评测协议、指标与运行监测、查询与证据验证
+
+Snowflake 用语义视图中的已验证查询评测 Cortex Analyst。为避免直接命中参考答案，系统从临时视图中移除入选的问句与 SQL，保留其余示例引导生成。评判模型对照生成查询与参考查询的执行结果打分。修改语义视图后，团队可在同一题集上复测，逐条检查哪些原先答对的问题改后答错了。
+
+<a id="item-i16"></a>
+
+**[The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents](../reports.md#i16)** · [I16 原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist)
+
+ClickHouse · 主主题 · 评测协议、指标与运行监测、成本与效率
+
+ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏后的实体植入保留原表关系的合成数仓，让 29 个模型自行找表、多轮查询。三种模型独立求解，以多数一致的结果为参考。评审团结合结果集比对和文字答案判分，团队再按轮次、耗时和估算费用比较模型，并检查模型是否查到目标表、分析计划是否出错。
+
+<a id="item-i18"></a>
+
+**[New AI agent observability and governance across BigQuery and Looker](../reports.md#i18)** · [I18 原文](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker)
+
+Google Cloud · 主主题 · 评测协议、指标与运行监测、成本与效率、权限与业务规则
+
+Google Cloud 将智能体运行监测与对话审计分开。内置智能体的脱敏追踪不含提示词和生成的 SQL，按智能体启用的会话日志遇到受行列策略保护的数据源时会跳过该轮。团队可在 BigQuery 和 Looker 查看延迟与用量，按预估扫描量拦截超限查询，并将 Prism 上线前评测结果与生产日志对照。
+
+<a id="item-i19"></a>
+
+**[Frontier and Center: Why your data agents need a “wind tunnel”](../reports.md#i19)** · [I19 原文](https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents)
+
+Google Cloud · 主主题 · 评测协议、指标与运行监测、查询与证据验证、不确定性与拒答
+
+Google Cloud 用内部模拟器测试数据智能体能否识别相互矛盾的指标口径。语言模型先把业务规则和员工误解写入蓝图，模拟器再按固定种子重放业务事件，生成数据表并记录注入的重复行等异常。出题程序据此计算参考答案，另跑易错 SQL，确认误用口径或漏掉去重会改变结果。智能体只能通过只读工具查表和检索文档。
+
+<a id="item-o32"></a>
+
+**[Data Agent MNIST](../projects.md#o32)** · [O32 原文](https://github.com/ClickHouse/data-agent-mnist)
+
+主主题 · 评测协议、指标与运行监测、查询与证据验证
+
+Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智能体。三个标注模型分别多轮查库，至少两个模型的结果集匹配时，系统才从中选取参考回答。评分时先对齐列名和数据行，再把数值比对结果交给不同厂商的模型，结合文字回答投票。项目附两个示例数仓，实际评测所需的问题和快照由使用者提供。
+
+<a id="item-p02"></a>
+
+**[Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task](https://aclanthology.org/D18-1425/)**
+
+EMNLP 2018 · Paper
+
+Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 SQL。作者围绕 200 个多表数据库人工编写并复核问题与查询，覆盖多表连接、分组和嵌套查询。将同一数据库的所有问题分到同一集合后，论文测试的六种模型的整条 SQL 精确匹配率都低于按样例随机划分时的结果。
+
+[论文原文](https://aclanthology.org/D18-1425/) · [图示 · PDF 第 3 页](https://aclanthology.org/D18-1425.pdf#page=3) · [P02](../papers.md#p02) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p11"></a>
+
+**[InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](https://proceedings.mlr.press/v235/hu24s.html)**
+
+ICML 2024 · Paper
+
+InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给出正确结果。作者构建了带参考答案和输出格式要求的分析题，让智能体规划步骤、编写并执行 Python，再核对最终答案。论文还比较了不同模型，并用同一框架评测专门训练的数据分析智能体。
+
+[论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [官方代码](https://github.com/InfiAgent/InfiAgent) · [图示 · PDF 第 2 页](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2) · [P11](../papers.md#p11) · 关联 · 评测协议、指标与运行监测、错误诊断与修复
+
+<a id="item-p14"></a>
+
+**[BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html)**
+
+ICLR 2026 · Paper
+
+BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并在执行失败后修正操作。环境由数据库、知识库和用户模拟器组成，涵盖查询以及会改变数据库状态的增删改任务。作者分别测试按指定协议交互和在预算内自主选择动作两种设置。
+
+[论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · [图示 · PDF 第 6 页](https://proceedings.iclr.cc/paper_files/paper/2026/file/496b549556509bbb9770bf9d335c5800-Paper-Conference.pdf#page=6) · [P14](../papers.md#p14) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p47"></a>
+
+**[A Survey on Employing Large Language Models for Text-to-SQL Tasks](https://doi.org/10.1145/3737873)**
+
+ACM Computing Surveys 2025 · Paper
+
+这篇综述沿提示工程和微调两条路线梳理大语言模型如何把问题转成 SQL。前者按输入准备、推理生成和结果处理拆解，后者按训练目标、训练方法、数据来源和模型评估组织。作者对照 Spider 1.0、BIRD 和 Spider 2.0 榜单，讨论表与列的匹配、候选纠错和执行反馈在不同任务中的作用。
+
+[论文原文](https://doi.org/10.1145/3737873) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/2407.15186#page=3) · [P47](../papers.md#p47) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p58"></a>
+
+**[From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](https://arxiv.org/abs/2612.16865)**
+
+arXiv 2026 · Paper
+
+FDABench2 将共享数据和业务知识的分析问题排成任务序列，考察智能体能否复用操作步骤、把学到的知识用于新问题，以及在数据或规则改变后区分新旧口径。作者根据匿名企业反馈组织公开数据，用参考程序和专家复核任务。评测让智能体带着不同的历史经验回答同一问题，比较正确率、工具调用量和成本。
+
+[论文原文](https://arxiv.org/abs/2612.16865) · [官方代码](https://github.com/fdabench/FDABench2) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2612.16865#page=4) · [P58](../papers.md#p58) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p64"></a>
+
+**[Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL](https://arxiv.org/abs/2611.38183)**
+
+arXiv 2026 · Paper
+
+把问题拆成子问题再组合 SQL，能否提高查询准确率？作者固定数据库、表结构上下文和最终验证流程，比较直接生成、选择性分解和默认分解。试验中，分解解决了部分直接生成失败的问题，也引入了新错误，整体准确率未显著提高，推理耗时增加。
+
+[论文原文](https://arxiv.org/abs/2611.38183) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/2611.38183#page=3) · [P64](../papers.md#p64) · 关联 · 评测协议、指标与运行监测、成本与效率
+
+<a id="item-p78"></a>
+
+**[UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](https://aclanthology.org/2026.acl-long.1556/)**
+
+ACL 2026 · Paper
+
+UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨来源数据，评测智能体能否重新发现这些趋势并写出分析摘要。配套的 ReActInsight 根据字段名称、类型和样例值寻找数据间的连接关系，把业务目标拆成子问题。它在沙箱中执行和修正 SQL 或 Python 代码，再依据图表和计算结果汇总发现。
+
+[论文原文](https://aclanthology.org/2026.acl-long.1556/) · [图示 · PDF 第 6 页](https://aclanthology.org/2026.acl-long.1556.pdf#page=6) · [P78](../papers.md#p78) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p79"></a>
+
+**[DataSpace: Benchmarking Data Agents for Verifiable Analytics over Heterogeneous Workspaces](https://arxiv.org/abs/2608.03451)**
+
+arXiv 2026 · Paper
+
+DataSpace 要求智能体在同一工作区的数据库、文件、文档和视频中定位分析所需的信息，提交包含全部结果的 CSV 表。作者从可执行的 Text-to-SQL 任务出发，转换语言、抽样关联记录并将证据分布到不同载体，经专家复核后固定答案。评测器按任务指定的类型、精度和行序规则核对整张表。
+
+[论文原文](https://arxiv.org/abs/2608.03451) · [官方代码](https://github.com/HKUSTDial/DataSpace) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2608.03451#page=4) · [P79](../papers.md#p79) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p80"></a>
+
+**[Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows](https://arxiv.org/abs/2610.02122)**
+
+arXiv 2026 · Paper
+
+Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企业数据仓库，将模拟器中的欺诈标签和后续经营结果留给评分器使用。智能体只能通过给定时点前的仓库数据还原业务事实，借助 SQL 和 Python 提交预测、预算分配等决策。评分器根据隐藏状态和模拟后果打分，每项任务另有可执行的参考解。
+
+[论文原文](https://arxiv.org/abs/2610.02122) · [官方代码](https://github.com/TextQLLabs/Argo-Bench) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2610.02122#page=2) · [P80](../papers.md#p80) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p85"></a>
+
+**[DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models](https://aclanthology.org/2024.emnlp-main.748/)**
+
+EMNLP 2024 · Paper
+
+DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务放入可执行的工作环境。基线智能体 DA-Agent 读取任务与本地文件，通过 Bash、Python 和 SQL 检查数据、运行代码并依据反馈修正，最后提交结果文件或文本。评测脚本按输出类型核对表格和图表，或对机器学习指标做归一化评分。
+
+[论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [官方代码](https://github.com/yiyihum/da-code) · [图示 · PDF 第 3 页](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3) · [P85](../papers.md#p85) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-p86"></a>
+
+**[DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](https://aclanthology.org/2026.emnlp-main.107/)**
+
+EMNLP 2026 · Paper
+
+DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏览器和终端，完成取数、特征工程、建模或可视化等任务。智能体根据屏幕截图和可选的无障碍树读取中间状态，决定下一步操作。逐题编写的脚本检查最终产物、分析结果和模型表现，允许智能体自行选择完成路径。
+
+[论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [官方代码](https://github.com/vis-nlp/DSAgentBench) · [图示 · PDF 第 6 页](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6) · [P86](../papers.md#p86) · 关联 · 评测协议、指标与运行监测
+
+<a id="item-i15"></a>
+
+**[Inside Vera, DoorDash’s Data Agent](../reports.md#i15)** · [I15 原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)
+
+DoorDash · 关联 · 评测协议、指标与运行监测
+
+DoorDash 的数据源分散，同一指标在不同业务线可能有不同口径。Vera 并行检索业务人员编写的指标说明和已建模的表、字段与关联关系，将查询限制在已验证的数据源内。团队从日常讨论和工单中提炼评测题，由业务负责人审核，用这些题决定新知识何时可以启用，并检查系统是否选对表、答对问题。
+
+<a id="item-i20"></a>
+
+**[What’s new with Google Data Cloud](../reports.md#i20)** · [I20 原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud)
+
+Google Cloud · 关联 · 评测协议、指标与运行监测
+
+Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge Catalog 把不同平台的指标公式、关联路径和底表组织成上下文图，供智能体查询时复用。团队可将已发布的 BigQuery 智能体配置导出到 Git，用 Cloud Build 跨环境部署。汇总还介绍了用合成数据和参考答案测试智能体、按语义评估 SQL 的方法。
+
+<a id="item-i23"></a>
+
+**[How to Build Your In-House Analytics Agent Fully with Open Source](../reports.md#i23)** · [I23 原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/)
+
+nao · 关联 · 评测协议、指标与运行监测
+
+nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 张表起步，整理表结构、样本行、dbt 模型、关联规则和指标口径。团队把真实问题和参考 SQL 配成测试用例，每次改动上下文后重跑，比较各类问题的准确率、耗时和成本。若移除规则文件后表现更好，就清理或重写规则。上线后再把失败对话补入测试集。
+
+<a id="item-i24"></a>
+
+**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)** · [I24 原文](https://www.uber.com/us/en/blog/query-gpt/)
+
+Uber · 关联 · 评测协议、指标与运行监测
+
+随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
+
+<a id="item-o14"></a>
+
+**[BIRD-INTERACT](../projects.md#o14)** · [O14 原文](https://github.com/bird-bench/BIRD-Interact)
+
+关联 · 评测协议、指标与运行监测
+
+BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定顺序澄清需求、提交 SQL 和处理追问，智能体模式允许模型在预算内自行选择查文档、试跑 SQL 或询问模拟用户。ADK 版在首轮通过测试后重新执行提交的 SQL 并保存数据库快照，让后续任务能接着使用首轮创建的表或修改的数据。
+
+<a id="item-o20"></a>
+
+**[nao](../projects.md#o20)** · [O20 原文](https://github.com/getnao/nao)
+
+关联 · 评测协议、指标与运行监测
+
+nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
+
+<a id="item-o30"></a>
+
+**[DataAgentBench](../projects.md#o30)** · [O30 原文](https://github.com/ucbepic/DataAgentBench)
+
+关联 · 评测协议、指标与运行监测
+
+DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能体处理格式不一致的关联键、非结构化文本和领域规则。内置智能体可用只读查询取数，再用容器中的 Python 处理跨库结果。每题有独立校验器，可按题意接受并列答案。榜单先计算每题多次运行的通过率，在各数据集内取平均，再对数据集等权平均。
+
+<a id="item-o31"></a>
+
+**[DataSpace](../projects.md#o31)** · [O31 原文](https://github.com/HKUSTDial/DataSpace)
+
+关联 · 评测协议、指标与运行监测
+
+DataSpace 评测智能体能否从同一任务的表格、数据库、文档和视频中找出证据，合并为完整的 CSV 结果表。评测器忽略列名和列序，按每题规定的类型、单位和精度尝试一一匹配各列，再核对整行及重复次数。只有整表匹配才算答对。410 道题均公开输入，其中 60 道提供参考表和判分配置，可在本地计分。
+
+<a id="item-b07"></a>
+
+**[BIRD-INTERACT](../benchmarks.md#b07)** · [B07 原文](https://bird-interact.github.io/)
+
+关联 · 评测协议、指标与运行监测
+
+BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
