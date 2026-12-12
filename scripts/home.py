@@ -100,16 +100,19 @@ def overview(zh):
 
 def homepage(entries, zh):
     lang = 0 if zh else 1
-    description = ("从 Text-to-SQL 到 Data Agent，持续整理数据智能体的研究与实践。" if zh else
-                   "From Text-to-SQL to data agents in research and practice")
-    example = ("“上月销售额下降了多少？”即使查询顺利执行，按下单日还是付款日统计、是否扣除退款，都可能改变答案。" if zh else
-               "“How much did sales fall last month?” The answer can change depending on whether you use order dates "
-               "or payment dates and how you handle refunds.")
-    scope = ("本项目收录论文、技术报告、开源项目、数据集与评测基准。我们结合原始资料，介绍 Text-to-SQL 如何将问题转化为查询、"
-             "SQL Agent 如何根据执行反馈纠错，以及 Data Agent 如何调用工具完成多步分析。" if zh else
-             "We collect papers, technical reports, open-source projects, datasets and benchmarks. Our notes explain "
-             "how Text-to-SQL systems turn questions into queries, how SQL agents use execution feedback to fix errors "
-             "and how data agents use tools for multi-step analysis.")
+    description = ("从 Text-to-SQL 到 Data Agent，持续关注数据智能体领域的研究与实践。" if zh else
+                   "From Text-to-SQL to data agents, we track advances in research and practice.")
+    focus = ("如何让 AI 理解数据、获取所需信息，并完成准确、可靠的数据查询与分析，是本项目关注的核心问题。"
+             "从自然语言转 SQL，到结合业务知识、工具调用与执行反馈完成复杂分析，相关研究正在不断拓展数据智能体的能力与应用范围。" if zh else
+             "This project explores how AI can understand data, retrieve the information it needs, and perform accurate, "
+             "reliable queries and analyses. Research continues to expand the capabilities and applications of data agents. "
+             "Tasks range from translating natural language into SQL to performing complex analyses that combine business "
+             "knowledge, tool use, and feedback from execution.")
+    scope = ("本项目持续收集和整理相关学术论文、技术报告、开源项目、数据集与评测基准，"
+             "结合原始资料梳理各项工作的核心思想、技术方法与系统实现，呈现学术研究与工业实践的进展。" if zh else
+             "We maintain a collection of research papers, technical reports, open-source projects, datasets, and benchmarks. "
+             "Our summaries draw on the original sources to explain the key ideas, methods, and implementation details "
+             "behind each contribution and show how research and industry practice are evolving.")
     switch = "[English](README.md)" if zh else "[简体中文](README.zh-CN.md)"
     languages = ('<a href="README.md">English</a> · <strong>简体中文</strong>' if zh else
                  '<strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>')
@@ -118,7 +121,7 @@ def homepage(entries, zh):
     lines = ['<h1 align="center">Awesome Data Agent</h1>', "",
              f'<p align="center">{languages}</p>', "",
              f'<p align="center"><strong>{description}</strong></p>', "",
-             example, "", scope, "",
+             focus, "", scope, "",
              '<a id="top"></a>', "", "### 领域入门" if zh else "### Getting Started", "",
              start, "", "### 数据智能体全景图" if zh else "### Data Agents at a Glance", ""]
     lines += overview(zh)

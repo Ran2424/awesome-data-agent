@@ -2,11 +2,11 @@
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<p align="center"><strong>From Text-to-SQL to data agents in research and practice</strong></p>
+<p align="center"><strong>From Text-to-SQL to data agents, we track advances in research and practice.</strong></p>
 
-“How much did sales fall last month?” The answer can change depending on whether you use order dates or payment dates and how you handle refunds.
+This project explores how AI can understand data, retrieve the information it needs, and perform accurate, reliable queries and analyses. Research continues to expand the capabilities and applications of data agents. Tasks range from translating natural language into SQL to performing complex analyses that combine business knowledge, tool use, and feedback from execution.
 
-We collect papers, technical reports, open-source projects, datasets and benchmarks. Our notes explain how Text-to-SQL systems turn questions into queries, how SQL agents use execution feedback to fix errors and how data agents use tools for multi-step analysis.
+We maintain a collection of research papers, technical reports, open-source projects, datasets, and benchmarks. Our summaries draw on the original sources to explain the key ideas, methods, and implementation details behind each contribution and show how research and industry practice are evolving.
 
 <a id="top"></a>
 
