@@ -8,7 +8,7 @@ RELATIONS = {"has_official_implementation": "配套实现", "introduces_benchmar
              "evaluated_on": "使用评测", "describes_system": "相关项目",
              "extended_by": "后续工作", "documented_by": "技术文档"}
 BASIS = {"abstract": "摘要", "abstract_and_intro": "摘要与引言", "fulltext": "全文",
-         "official_page": "官方原文", "readme": "README"}
+         "official_page": "官方原文", "readme": "README", "paper_sections": "论文选读"}
 
 
 def write(path, lines):
@@ -82,7 +82,7 @@ def build(root=ROOT):
         if kind in ("report", "paper"):
             lines += [" · ".join(f"[{k} ({len(v)})](#group-{v[0]['id'].lower()})"
                                for k, v in sections.items()), ""]
-        elif kind == "project":
+        elif kind in ("project", "benchmark", "resource"):
             lines += [" · ".join(f"[{r['title']}](#{r['id'].lower()})" for r in records), ""]
         for heading, group in sections.items():
             if heading:

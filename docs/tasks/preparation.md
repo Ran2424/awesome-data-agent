@@ -22,3 +22,12 @@
 - [DocETL](../projects.md#o13) · O13
 - [DeepAnalyze](../projects.md#o22) · O22
 - [Data Agent Kit](../projects.md#o33) · O33
+
+## 数据集与评测 · 2
+
+- [DA-Code](../benchmarks.md#b24) · B24
+- [DSAgentBench](../benchmarks.md#b26) · B26
+
+## 学习与检索资源 · 1
+
+- [Awesome Data Agents](../resources.md#w18) · W18

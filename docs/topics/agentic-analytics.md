@@ -1,18 +1,18 @@
 # 自主执行与数据分析 · Agentic Execution & Analytics
 
-[返回目录](../../README.md) · 主主题 49 条 · 关联 34 条
+[返回目录](../../README.md) · 主主题 59 条 · 关联 36 条
 
 如何根据反馈安排下一步，完成查询与分析？
 
 收录工具执行、规划、交互、记忆与分析工作流。只提供 Agent 模式，未讨论执行过程时不据此归类。
 
-[工具调用与数据库探查 (28)](#exploration) · [规划、工作流与多智能体 (23)](#orchestration) · [交互与需求澄清 (13)](#interaction) · [经验记忆、技能与持续学习 (9)](#memory) · [数据分析、可视化与 BI (28)](#analytics) · [多源分析 (12)](#multi-source) · [数据科学与建模 (7)](#data-science)
+[工具调用与数据库探查 (31)](#exploration) · [规划、工作流与多智能体 (23)](#orchestration) · [交互与需求澄清 (16)](#interaction) · [经验记忆、技能与持续学习 (10)](#memory) · [数据分析、可视化与 BI (35)](#analytics) · [多源分析 (16)](#multi-source) · [数据科学与建模 (11)](#data-science)
 
 <a id="exploration"></a>
 
 ## 工具调用与数据库探查
 
-同页参见　[P31](#item-p31) · [P41](#item-p41) · [P42](#item-p42) · [O01](#item-o01) · [O14](#item-o14) · [O34](#item-o34)
+同页参见　[P31](#item-p31) · [P41](#item-p41) · [P42](#item-p42) · [O01](#item-o01) · [O14](#item-o14) · [O34](#item-o34) · [B08](#item-b08) · [B18](#item-b18) · [B24](#item-b24)
 
 <a id="item-p28"></a>
 
@@ -418,6 +418,14 @@ BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定�
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
+<a id="item-b16"></a>
+
+**[ABISS](../benchmarks.md#b16)** · [B16 原文](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction)
+
+主主题 · 交互与需求澄清
+
+ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQL 系统能否区分可回答、有歧义和无法回答的问题。系统最多可向模拟用户追问三次。可回答题和歧义题按最终 SQL 的执行结果与用户意图对应的参考结果是否等价计分，允许多返回列。无法回答时须解释原因，由掌握隐藏信息的评审模型多数表决。
+
 <a id="item-p36"></a>
 
 **[Reliable Text-to-SQL with Adaptive Abstention](https://doi.org/10.1145/3709719)**
@@ -445,6 +453,22 @@ FINCH 2.0 用合成金融数据库和多轮对话评测模型何时应生成 SQL
 Uber · 关联 · 交互与需求澄清
 
 随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
+
+<a id="item-b03"></a>
+
+**[CoSQL](../benchmarks.md#b03)** · [B03 原文](https://yale-lily.github.io/cosql)
+
+关联 · 交互与需求澄清
+
+CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结构和对话历史，逐轮为可查询的问题生成 SQL。遇到歧义时，输入可包含用户已确认的澄清内容。榜单按单问和整段对话分别统计忽略常量值的 SQL 结构匹配率和带值执行匹配率。另两项任务按 BLEU、逻辑正确率和语法评分评价查询结果解说，按准确率评价用户对话行为分类。
+
+<a id="item-b14"></a>
+
+**[FINCH 2.0](../benchmarks.md#b14)** · [B14 原文](https://arxiv.org/abs/2612.14463)
+
+关联 · 交互与需求澄清
+
+评测在合成金融数据库上逐轮回放英文对话。模型根据完整库表结构、当前问题和同一话题下的用户前文，提交 SQLite 查询、提出澄清问题或解释拒答原因。追问不会改变后续对话。原题及其所有对抗变体均须选对动作，可回答时查询结果与参考结果按单元格计算的 F₂ 还须达到 0.80，才算该轮通过。整段对话须每轮都通过。
 
 <a id="memory"></a>
 
@@ -490,6 +514,14 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务开始时，智能体按用户问题检索完整交互轨迹，参考过去的解题策略。每轮行动前，它结合当前问题、上一轮动作和观察，查找相似情境下的工具调用及结果。两层都先按向量相似度召回候选，再用 PPO 训练的选择器筛选，训练信号分别来自任务最终奖励和过程奖励模型。
 
+<a id="item-b13"></a>
+
+**[FDABench2](../benchmarks.md#b13)** · [B13 原文](https://github.com/fdabench/FDABench2)
+
+主主题 · 经验记忆、技能与持续学习、数据分析、可视化与 BI
+
+智能体在同一数据空间内依次处理分析请求，可查阅只读数据库、文件和文档，并按实验设置沿用前题日志、笔记或程序。评测考查能否复用分析步骤、迁移业务知识，以及规则变更后能否区分新旧规则的适用范围。每题按指定字段提交 JSON，数值按容差核对，列表等按指定规则比对，全部确定性检查通过才算答对，过程评分项不计入准确率。Lite 中有 142 题由维护者判分。
+
 <a id="item-p81"></a>
 
 **[TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark](https://arxiv.org/abs/2611.02132)**
@@ -504,7 +536,7 @@ arXiv 2026 · Paper
 
 ## 数据分析、可视化与 BI
 
-同页参见　[P78](#item-p78) · [P85](#item-p85) · [P86](#item-p86) · [I07](#item-i07) · [O05](#item-o05) · [O18](#item-o18) · [O22](#item-o22) · [O33](#item-o33)
+同页参见　[P78](#item-p78) · [P85](#item-p85) · [P86](#item-p86) · [I07](#item-i07) · [O05](#item-o05) · [O18](#item-o18) · [O22](#item-o22) · [O33](#item-o33) · [B13](#item-b13) · [B21](#item-b21) · [B24](#item-b24) · [B26](#item-b26)
 
 <a id="item-p11"></a>
 
@@ -602,6 +634,30 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 Data Formulator 把分析问题、派生表和可编辑图表串成可分支的 Data Thread。分析者可以回到同一步提出不同问题，并排比较结果。智能体提交 Python 数据转换代码和图表规格，运行时执行后把结果摘要或错误交回智能体，供它决定下一步。生成报告时可按标识引用本轮图表。
 
+<a id="item-b05"></a>
+
+**[InfiAgent-DABench](../benchmarks.md#b05)** · [B05 原文](https://github.com/InfiAgent/InfiAgent)
+
+主主题 · 数据分析、可视化与 BI、数据科学与建模
+
+智能体根据 CSV 文件、问题和计算约束，在 Python 沙箱中运行代码，可根据报错修改代码，最后提交统计量或模型预测准确率等答案。论文中的评测流程用 GPT-3.5 统一答案格式，再用正则表达式提取各项结果，与标准答案逐项精确匹配。全部子题答对才算整题正确，准确率按整题计算。该基准只评有确定答案的问题，不评图表质量。
+
+<a id="item-b18"></a>
+
+**[Argo-Bench](../benchmarks.md#b18)** · [B18 原文](https://github.com/TextQLLabs/Argo-Bench)
+
+主主题 · 数据分析、可视化与 BI、工具调用与数据库探查、数据科学与建模
+
+Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智能体按题目限定的时间范围用只读 SQL 探查数据仓库，在 Python 中分析并提交封禁名单、预测值或看板数据源。远程服务按对应版本的隐藏答案给提交记录打分，文字回答不计分。无密钥时，本地只能统计正式任务的提交率。重建仓库后，分数与 v1.1 不可直接比较。
+
+<a id="item-b25"></a>
+
+**[DABstep](../benchmarks.md#b25)** · [B25 原文](https://huggingface.co/blog/dabstep)
+
+主主题 · 数据分析、可视化与 BI、多源分析
+
+DABstep 以 Adyen 的支付分析工作为原型，首版用合成数据考查欺诈率和手续费等问题。智能体可反复执行代码，结合交易表、费率规则和业务手册，按题目要求提交短文本、数值或列表。排行榜按题判对错，数值采用自适应容差，字符串归一化后按相似度阈值匹配，列表归一化后逐项比较。
+
 <a id="item-w09"></a>
 
 **[Analytics Agent Articles](../resources.md#w09)** · [W09 原文](https://github.com/GetCassis/analytics-agent-articles)
@@ -680,7 +736,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 ## 多源分析
 
-同页参见　[P58](#item-p58) · [I05](#item-i05) · [I21](#item-i21) · [O22](#item-o22)
+同页参见　[P58](#item-p58) · [I05](#item-i05) · [I21](#item-i21) · [O22](#item-o22) · [B25](#item-b25)
 
 <a id="item-p15"></a>
 
@@ -744,6 +800,30 @@ DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能
 
 DataSpace 评测智能体能否从同一任务的表格、数据库、文档和视频中找出证据，合并为完整的 CSV 结果表。评测器忽略列名和列序，按每题规定的类型、单位和精度尝试一一匹配各列，再核对整行及重复次数。只有整表匹配才算答对。410 道题均公开输入，其中 60 道提供参考表和判分配置，可在本地计分。
 
+<a id="item-b08"></a>
+
+**[Data Agent Benchmark (DAB)](../benchmarks.md#b08)** · [B08 原文](https://github.com/ucbepic/DataAgentBench)
+
+主主题 · 多源分析、工具调用与数据库探查
+
+智能体根据自然语言问题和库表说明，可反复只读查询多个数据库并运行 Python，对齐格式不一致的关联键，从文本中提取信息，按业务规则计算并提交答案。逐题脚本检查数值是否在容差内、集合元素是否齐全。Pass@1 先在各数据集内平均每题通过率，再对各数据集等权平均。仅覆盖答案确定的只读分析。
+
+<a id="item-b19"></a>
+
+**[DataSpace](../benchmarks.md#b19)** · [B19 原文](https://huggingface.co/datasets/HKUSTDial/DataSpace)
+
+主主题 · 多源分析
+
+智能体收到自然语言问题和独立工作目录，可用 SQL、代码及文档和视频解析工具整合多源证据，提交完整的 CSV 结果表。评测器忽略列名和列序，按类型和精度规范化数值，逐行核对内容及重复次数，仅在题目要求排序时检查行序。整表匹配才算答对，未提交的题目计为错误。官方统计全部 410 题的正确率，公开答案仅供本地核验其中 60 题。
+
+<a id="item-b21"></a>
+
+**[UniDataBench](../benchmarks.md#b21)** · [B21 原文](https://aclanthology.org/2026.acl-long.1556/)
+
+主主题 · 多源分析、数据分析、可视化与 BI
+
+智能体用代码读取基于行业报告合成的 CSV、SQLite、NoSQL 或文本资料，围绕业务问题提取分析结论。各方法提交相同数量的结论。评测器为每条参考结论选出 G-Eval 相似度最高的生成结论，取这些分数的均值，另将生成结论的摘要与参考摘要对照，评估连贯性和正确性。基准考查能否找回预设规律，不衡量开放式探索能力。
+
 <a id="item-o09"></a>
 
 **[LlamaIndex · SQL 检索与联合查询](../projects.md#o09)** · [O09 原文](https://github.com/run-llama/llama_index)
@@ -756,7 +836,7 @@ LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题
 
 ## 数据科学与建模
 
-同页参见　[P11](#item-p11) · [P80](#item-p80)
+同页参见　[P11](#item-p11) · [P80](#item-p80) · [B05](#item-b05) · [B18](#item-b18)
 
 <a id="item-p85"></a>
 
@@ -793,6 +873,22 @@ Google Cloud · 主主题 · 数据科学与建模、规划、工作流与多智
 主主题 · 数据科学与建模、数据分析、可视化与 BI、多源分析
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
+
+<a id="item-b24"></a>
+
+**[DA-Code](../benchmarks.md#b24)** · [B24 原文](https://github.com/yiyihum/da-code)
+
+主主题 · 数据科学与建模、数据分析、可视化与 BI、工具调用与数据库探查
+
+共 500 道数据整理、探索性分析和机器学习题。智能体按题意在 Docker 沙箱中用 Bash、Python 和 SQL 探查文件与数据库，根据执行反馈修改代码。表格须在指定列上与参考结果一致，图表须匹配数据和指定绘图属性。机器学习结果按各题指标相对基线和最佳成绩归一化到 0～1。仓库仅附 100 个样例，全量数据需另取。
+
+<a id="item-b26"></a>
+
+**[DSAgentBench](../benchmarks.md#b26)** · [B26 原文](https://github.com/vis-nlp/DSAgentBench)
+
+主主题 · 数据科学与建模、数据分析、可视化与 BI
+
+智能体接收自然语言任务，依据截图或无障碍树操作 Ubuntu 桌面，在 VS Code 或 Jupyter 中清洗数据、查询数据库或建模，按要求保存脚本、图表或模型。评测器按题检查文件、数值误差或模型性能，分项给分。部分图表和报告通过规则检查后，再由模型评审。每题满分 1 分，论文将得分达到 0.95 的任务计为成功。
 
 <a id="item-o33"></a>
 

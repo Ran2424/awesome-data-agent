@@ -43,7 +43,7 @@
 
 论文摘要用 2–4 句中文交代研究问题、方法和输出。对照正文的实验与结论，避免照译原摘要。会议或期刊与年份填在 `publication`。只有预印本时写 arXiv 与所读版本年份。`code_url` 只填作者指明的实现地址。缺项可省略。
 
-`content_basis` 记录阅读范围，可写 abstract、abstract_and_intro、fulltext、official_page、readme。仅核对原摘要时用 abstract。报告说明适用场景与做法，项目说明功能与架构，基准说明评测协议。项目核对具体提交中的文档或源码，用 `revision` 记录 GitHub 提交的完整版本号。报告可在 `organization` 填发布机构，在 `source_zh` 填中文官网。
+`content_basis` 记录阅读范围，可写 abstract、abstract_and_intro、paper_sections、fulltext、official_page、readme。依据论文中的任务定义和评分章节核对评测时用 paper_sections，并关联提出该评测的论文。仅核对原摘要时用 abstract。报告说明适用场景与做法，项目说明功能与架构，基准说明任务输入、可用工具、交付物和判分条件。版本之间的指标和公开范围有差异时分开说明。学习资源说明覆盖范围、如何检索和可取得的材料。项目核对具体提交中的文档或源码，用 `revision` 记录 GitHub 提交的完整版本号。报告可在 `organization` 填发布机构，在 `source_zh` 填中文官网。
 
 可补 aliases、authors、organization、first_public、publication、identifiers、license、methods。首次公开、正式发表和本次核对的时间分开记录，未说明的信息可留空。项目代码、数据和权重的许可需分别确认。
 

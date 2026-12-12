@@ -1,3 +1,90 @@
+- id: B01
+  type: benchmark
+  title: WikiSQL
+  source: https://github.com/salesforce/WikiSQL
+  summary: WikiSQL 测试模型能否把自然语言问题转成单表 SQL。按榜单规则，模型推理时只接收问题和表结构，不能直接读取表中数据。模型逐题提交目标列、聚合操作和筛选条件。执行准确率统计查询结果与参考答案一致的比例，逻辑形式准确率统计查询与参考查询完全匹配的比例。不同查询可能在同一张表上碰巧得到相同结果。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: query-generation
+      secondary: []
+    tags:
+    - text-to-sql
+- id: B02
+  type: benchmark
+  title: Spider
+  source: https://github.com/taoyds/spider
+  summary: Spider 要求模型根据单轮自然语言问题和指定数据库的表结构生成 SQL，可从 SQLite 库中查找条件值。按数据库划分时，测试库在训练中未出现，考查跨库生成多表连接、嵌套查询等复杂 SQL 的能力。原论文逐子句比较组成项集合，全部匹配才算整条正确，忽略值字符串。官方于 2020 年宣布改用测试套件准确率。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: query-generation
+      secondary: []
+    tags:
+    - complex-sql
+    - text-to-sql
+    tasks:
+    - querying
+  figure_source: https://aclanthology.org/D18-1425.pdf#page=3
+- id: B03
+  type: benchmark
+  title: CoSQL
+  source: https://yale-lily.github.io/cosql
+  summary: CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结构和对话历史，逐轮为可查询的问题生成 SQL。遇到歧义时，输入可包含用户已确认的澄清内容。榜单按单问和整段对话分别统计忽略常量值的 SQL 结构匹配率和带值执行匹配率。另两项任务按 BLEU、逻辑正确率和语法评分评价查询结果解说，按准确率评价用户对话行为分类。
+  content_basis: official_page
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - agentic-analytics
+    tags:
+    - text-to-sql
+    - interaction
+    tasks:
+    - querying
+  figure_source: https://aclanthology.org/D19-1204.pdf#page=1
+- id: B04
+  type: benchmark
+  title: BIRD
+  source: https://bird-bench.github.io/
+  summary: BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行的 SQL。模型需处理格式不统一的字段值，原论文分别测试提供和不提供外部知识提示的情形。执行准确率（EX）统计预测查询与参考查询在给定数据库上结果集相同的题目比例。原版 VES 仅对结果正确的查询按相对耗时计分，官网后续测试改用 R-VES。
+  content_basis: official_page
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: query-generation
+      secondary:
+      - understanding
+      - reliability
+    tags:
+    - text-to-sql
+    - value-linking
+    - efficiency
+  figure_source: https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3
+- id: B05
+  type: benchmark
+  title: InfiAgent-DABench
+  source: https://github.com/InfiAgent/InfiAgent
+  summary: 智能体根据 CSV 文件、问题和计算约束，在 Python 沙箱中运行代码，可根据报错修改代码，最后提交统计量或模型预测准确率等答案。论文中的评测流程用 GPT-3.5 统一答案格式，再用正则表达式提取各项结果，与标准答案逐项精确匹配。全部子题答对才算整题正确，准确率按整题计算。该基准只评有确定答案的问题，不评图表质量。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - analytics
+    - data-science
+    tasks:
+    - analysis
+  figure_source: https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2
 - id: B06
   type: benchmark
   title: Spider 2.0
@@ -32,6 +119,26 @@
     - evaluation
     tasks:
     - querying
+- id: B08
+  type: benchmark
+  title: Data Agent Benchmark (DAB)
+  source: https://github.com/ucbepic/DataAgentBench
+  summary: 智能体根据自然语言问题和库表说明，可反复只读查询多个数据库并运行 Python，对齐格式不一致的关联键，从文本中提取信息，按业务规则计算并提交答案。逐题脚本检查数值是否在容差内、集合元素是否齐全。Pass@1 先在各数据集内平均每题通过率，再对各数据集等权平均。仅覆盖答案确定的只读分析。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+    tags:
+    - multi-source
+    - exploration
+    - evaluation
+    tasks:
+    - querying
+    - analysis
+  figure_source: https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2
 - id: B09
   type: benchmark
   title: BIRD-Ent
@@ -67,3 +174,291 @@
     - complex-sql
     tasks:
     - querying
+- id: B11
+  type: benchmark
+  title: VLD-Bench
+  source: https://github.com/athenarc/experimental-analysis-of-value-linking
+  summary: VLD-Bench 在 BIRD 和 Spider 的问句中引入拼写错误、改述等 18 类取值差异，共生成 2,020 题。系统可检索数据库索引，返回候选值。评测统计候选值的精确率，每题找齐参考 SQL 所需的全部值才算完全召回。端到端测试按生成 SQL 与参考 SQL 执行结果一致的比例计分，适合比较同一系统在改写前后的表现。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: understanding
+      secondary:
+      - query-generation
+    tags:
+    - value-linking
+    - text-to-sql
+- id: B12
+  type: benchmark
+  title: EntSQL
+  source: https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL
+  summary: EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数据库结构和企业长文档，找出适用的业务规则，生成 SQL，在提供的 SQLite 库上执行并提交 CSV 结果。论文按每题一条最终查询计算执行准确率，结果经规范化后与参考查询结果一致即判对，未指定排序时忽略行序。公开数据集未附标准答案，本地脚本可检查提交格式。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: understanding
+      secondary:
+      - query-generation
+    tags:
+    - context-engineering
+    - text-to-sql
+  figure_source: https://arxiv.org/pdf/2606.03363#page=3
+- id: B13
+  type: benchmark
+  title: FDABench2
+  source: https://github.com/fdabench/FDABench2
+  summary: 智能体在同一数据空间内依次处理分析请求，可查阅只读数据库、文件和文档，并按实验设置沿用前题日志、笔记或程序。评测考查能否复用分析步骤、迁移业务知识，以及规则变更后能否区分新旧规则的适用范围。每题按指定字段提交 JSON，数值按容差核对，列表等按指定规则比对，全部确定性检查通过才算答对，过程评分项不计入准确率。Lite 中有 142 题由维护者判分。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - memory
+    - analytics
+    tasks:
+    - analysis
+  figure_source: https://arxiv.org/pdf/2612.16865#page=4
+- id: B14
+  type: benchmark
+  title: FINCH 2.0
+  source: https://arxiv.org/abs/2612.14463
+  summary: 评测在合成金融数据库上逐轮回放英文对话。模型根据完整库表结构、当前问题和同一话题下的用户前文，提交 SQLite 查询、提出澄清问题或解释拒答原因。追问不会改变后续对话。原题及其所有对抗变体均须选对动作，可回答时查询结果与参考结果按单元格计算的 F₂ 还须达到 0.80，才算该轮通过。整段对话须每轮都通过。
+  content_basis: paper_sections
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: reliability
+      secondary:
+      - agentic-analytics
+      - query-generation
+    tags:
+    - uncertainty
+    - evaluation
+    - interaction
+    - text-to-sql
+  figure_source: https://arxiv.org/pdf/2612.14463#page=2
+- id: B15
+  type: benchmark
+  title: CAREFUL
+  source: https://github.com/haonanw98/careful-bench
+  summary: 智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
+  content_basis: paper_sections
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: reliability
+      secondary:
+      - query-generation
+    tags:
+    - governance
+    - efficiency
+    - evaluation
+    - text-to-sql
+    tasks:
+    - querying
+- id: B16
+  type: benchmark
+  title: ABISS
+  source: https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction
+  summary: ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQL 系统能否区分可回答、有歧义和无法回答的问题。系统最多可向模拟用户追问三次。可回答题和歧义题按最终 SQL 的执行结果与用户意图对应的参考结果是否等价计分，允许多返回列。无法回答时须解释原因，由掌握隐藏信息的评审模型多数表决。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+      - query-generation
+    tags:
+    - interaction
+    - uncertainty
+    - text-to-sql
+  figure_source: https://arxiv.org/pdf/2607.23340#page=5
+- id: B17
+  type: benchmark
+  title: TERN
+  source: https://github.com/chris265100/TSSDA
+  summary: TERN 收录来自 32 个工业时序数据库的 13,182 组自然语言问题与参考查询。模型根据问题和数据库模式，按目标方言的语法及可用时序算子生成查询。基础、标准和分析三个子集分别考查简单查询、中等难度查询和多步时序运算。执行成功率（SER）统计能运行的预测占比，执行准确率（EX）要求结果与参考查询一致。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: query-generation
+      secondary: []
+    tags:
+    - text-to-sql
+    - complex-sql
+    tasks:
+    - querying
+- id: B18
+  type: benchmark
+  title: Argo-Bench
+  source: https://github.com/TextQLLabs/Argo-Bench
+  summary: Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智能体按题目限定的时间范围用只读 SQL 探查数据仓库，在 Python 中分析并提交封禁名单、预测值或看板数据源。远程服务按对应版本的隐藏答案给提交记录打分，文字回答不计分。无密钥时，本地只能统计正式任务的提交率。重建仓库后，分数与 v1.1 不可直接比较。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - analytics
+    - exploration
+    - data-science
+    tasks:
+    - analysis
+  figure_source: https://arxiv.org/pdf/2610.02122#page=2
+- id: B19
+  type: benchmark
+  title: DataSpace
+  source: https://huggingface.co/datasets/HKUSTDial/DataSpace
+  summary: 智能体收到自然语言问题和独立工作目录，可用 SQL、代码及文档和视频解析工具整合多源证据，提交完整的 CSV 结果表。评测器忽略列名和列序，按类型和精度规范化数值，逐行核对内容及重复次数，仅在题目要求排序时检查行序。整表匹配才算答对，未提交的题目计为错误。官方统计全部 410 题的正确率，公开答案仅供本地核验其中 60 题。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+    tags:
+    - multi-source
+    - evaluation
+    tasks:
+    - analysis
+  figure_source: https://arxiv.org/pdf/2608.03451#page=4
+- id: B20
+  type: benchmark
+  title: DevRev NL2SQL
+  source: https://arxiv.org/abs/2609.04641
+  summary: DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Snowflake 中 15 类实体的数组展开和多跳关联。论文中的系统可查表结构、根据执行反馈修订 SQL。只有通过静态检查与改写、在实际数据库执行成功，且 GPT-5.2 根据问题、SQL、表结构和前五行结果判定答案正确，才算正确。论文附录列出发布计划，未提供数据下载地址。
+  content_basis: paper_sections
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - querying
+    topics:
+      primary: query-generation
+      secondary: []
+    tags:
+    - complex-sql
+    - text-to-sql
+- id: B21
+  type: benchmark
+  title: UniDataBench
+  source: https://aclanthology.org/2026.acl-long.1556/
+  summary: 智能体用代码读取基于行业报告合成的 CSV、SQLite、NoSQL 或文本资料，围绕业务问题提取分析结论。各方法提交相同数量的结论。评测器为每条参考结论选出 G-Eval 相似度最高的生成结论，取这些分数的均值，另将生成结论的摘要与参考摘要对照，评估连贯性和正确性。基准考查能否找回预设规律，不衡量开放式探索能力。
+  content_basis: paper_sections
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - multi-source
+    - analytics
+    tasks:
+    - analysis
+  figure_source: https://aclanthology.org/2026.acl-long.1556.pdf#page=6
+- id: B22
+  type: benchmark
+  title: BIRD-CRITIC
+  source: https://github.com/bird-bench/BIRD-CRITIC-1
+  summary: 模型根据用户的问题描述、数据库结构和有缺陷的 SQL，提交修复后的 SQL。论文比较了直接作答和调用工具或执行 SQL、根据反馈调试的方式。评测脚本按题检查查询结果、数据库状态变化或用户指定的写法，优化题还会检查执行计划。成功率按通过该题全部测试的任务占比计算。公开数据不含参考解和测试用例，复评需另行申请。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: reliability
+      secondary: []
+    tags:
+    - debugging
+    tasks:
+    - querying
+    - management
+  figure_source: https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3
+- id: B23
+  type: benchmark
+  title: PARROT
+  source: https://github.com/OpenDataBox/PARROT
+  summary: PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和源 SQL，用规则或模型生成并提交目标 SQL，禁止针对测试集手工调优。论文分别统计译文在目标库中无兼容性错误的执行比例，以及查询结果与源库严格一致的比例。后者仅在有数据时核验，格式、精度和显示顺序都须一致。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: query-generation
+      secondary: []
+    tags:
+    - query-compilation
+    tasks:
+    - querying
+  figure_source: https://arxiv.org/pdf/2509.23338#page=4
+- id: B24
+  type: benchmark
+  title: DA-Code
+  source: https://github.com/yiyihum/da-code
+  summary: 共 500 道数据整理、探索性分析和机器学习题。智能体按题意在 Docker 沙箱中用 Bash、Python 和 SQL 探查文件与数据库，根据执行反馈修改代码。表格须在指定列上与参考结果一致，图表须匹配数据和指定绘图属性。机器学习结果按各题指标相对基线和最佳成绩归一化到 0～1。仓库仅附 100 个样例，全量数据需另取。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - preparation
+    - analysis
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - preparation
+    tags:
+    - data-science
+    - analytics
+    - exploration
+    - transformation
+  figure_source: https://aclanthology.org/2024.emnlp-main.748.pdf#page=3
+- id: B25
+  type: benchmark
+  title: DABstep
+  source: https://huggingface.co/blog/dabstep
+  summary: DABstep 以 Adyen 的支付分析工作为原型，首版用合成数据考查欺诈率和手续费等问题。智能体可反复执行代码，结合交易表、费率规则和业务手册，按题目要求提交短文本、数值或列表。排行榜按题判对错，数值采用自适应容差，字符串归一化后按相似度阈值匹配，列表归一化后逐项比较。
+  content_basis: official_page
+  checked_at: '2026-12-13'
+  browse:
+    tasks:
+    - analysis
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - analytics
+    - multi-source
+- id: B26
+  type: benchmark
+  title: DSAgentBench
+  source: https://github.com/vis-nlp/DSAgentBench
+  summary: 智能体接收自然语言任务，依据截图或无障碍树操作 Ubuntu 桌面，在 VS Code 或 Jupyter 中清洗数据、查询数据库或建模，按要求保存脚本、图表或模型。评测器按题检查文件、数值误差或模型性能，分项给分。部分图表和报告通过规则检查后，再由模型评审。每题满分 1 分，论文将得分达到 0.95 的任务计为成功。
+  content_basis: readme
+  checked_at: '2026-12-13'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - preparation
+    tags:
+    - data-science
+    - analytics
+    - transformation
+    tasks:
+    - preparation
+    - querying
+    - analysis
+  figure_source: https://aclanthology.org/2026.emnlp-main.107.pdf#page=6

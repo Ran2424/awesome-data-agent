@@ -21,3 +21,11 @@
 ## 开源项目 · 1
 
 - [MCP Toolbox for Databases](../projects.md#o25) · O25
+
+## 数据集与评测 · 1
+
+- [BIRD-CRITIC](../benchmarks.md#b22) · B22
+
+## 学习与检索资源 · 1
+
+- [Awesome Data Agents](../resources.md#w18) · W18

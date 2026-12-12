@@ -134,9 +134,30 @@
 - [Semantic Model Generator](../projects.md#o35) · O35
 - [DiagSQL](../projects.md#o36) · O36
 
-## 数据集与评测 · 4
+## 数据集与评测 · 19
 
+- [WikiSQL](../benchmarks.md#b01) · B01
+- [Spider](../benchmarks.md#b02) · B02
+- [CoSQL](../benchmarks.md#b03) · B03
+- [BIRD](../benchmarks.md#b04) · B04
 - [Spider 2.0](../benchmarks.md#b06) · B06
 - [BIRD-INTERACT](../benchmarks.md#b07) · B07
+- [Data Agent Benchmark (DAB)](../benchmarks.md#b08) · B08
 - [BIRD-Ent](../benchmarks.md#b09) · B09
 - [Spider-Ent](../benchmarks.md#b10) · B10
+- [VLD-Bench](../benchmarks.md#b11) · B11
+- [EntSQL](../benchmarks.md#b12) · B12
+- [FINCH 2.0](../benchmarks.md#b14) · B14
+- [CAREFUL](../benchmarks.md#b15) · B15
+- [ABISS](../benchmarks.md#b16) · B16
+- [TERN](../benchmarks.md#b17) · B17
+- [DevRev NL2SQL](../benchmarks.md#b20) · B20
+- [BIRD-CRITIC](../benchmarks.md#b22) · B22
+- [PARROT](../benchmarks.md#b23) · B23
+- [DSAgentBench](../benchmarks.md#b26) · B26
+
+## 学习与检索资源 · 3
+
+- [Awesome Text2SQL](../resources.md#w16) · W16
+- [Awesome-LLM-based-Text2SQL](../resources.md#w17) · W17
+- [Awesome Data Agents](../resources.md#w18) · W18

@@ -34,7 +34,7 @@ DAB 评测数据智能体能否在不同数据库系统间完成一次查数请�
 
 [论文原文](https://aclanthology.org/2026.emnlp-main.1872/) · [官方代码](https://github.com/ucbepic/DataAgentBench) · [图示 · PDF 第 2 页](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2) · P15
 
-配套实现 [DataAgentBench](projects.md#o30)
+配套实现 [DataAgentBench](projects.md#o30) · 提出评测 [Data Agent Benchmark (DAB)](benchmarks.md#b08)
 
 [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
@@ -64,6 +64,8 @@ PACMMOD (SIGMOD) 2026 · Paper
 
 [论文原文](https://doi.org/10.1145/3802029) · [图示 · PDF 第 5 页](https://darelab.athenarc.gr/assets/pdf/value_linking.pdf#page=5) · P19
 
+提出评测 [VLD-Bench](benchmarks.md#b11)
+
 [数据理解与知识对齐](topics/understanding.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -91,6 +93,8 @@ arXiv 2026 · Paper
 企业里的指标口径、报表规则和业务术语常写在内部文档中。EntSQL 把来自五个业务领域的问题、数据库、参考 SQL 和业务说明配成中英对齐样例，要求模型从长文档中找到适用规则，再写出查询。作者用执行结果比较模型在不同知识输入条件下的表现。
 
 [论文原文](https://arxiv.org/abs/2606.03363) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/2606.03363#page=3) · P23
+
+提出评测 [EntSQL](benchmarks.md#b12)
 
 [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-12 · 全文
 
@@ -378,6 +382,8 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 [论文原文](https://arxiv.org/abs/2612.16865) · [官方代码](https://github.com/fdabench/FDABench2) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2612.16865#page=4) · P58
 
+提出评测 [FDABench2](benchmarks.md#b13)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -405,6 +411,8 @@ arXiv 2026 · Paper
 FINCH 2.0 用合成金融数据库和多轮对话评测模型何时应生成 SQL、追问或拒答。规划器先固定各轮的正确动作、现象标签和上下文依赖，再由语言模型编写对话，经自动校验和专家抽检。基准分别衡量动作选择、查询结果和扰动前后的一致表现，揭示模型在哪些歧义或跨轮指代下容易直接作答。
 
 [论文原文](https://arxiv.org/abs/2612.14463) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2612.14463#page=2) · P60
+
+提出评测 [FINCH 2.0](benchmarks.md#b14)
 
 [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
@@ -534,6 +542,8 @@ NeurIPS 2026 · Paper
 
 [论文原文](https://neurips.cc/virtual/2026/poster/139633) · [官方代码](https://github.com/haonanw98/careful-bench) · P69
 
+提出评测 [CAREFUL](benchmarks.md#b15)
+
 [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -575,6 +585,8 @@ arXiv 2026 · Paper
 企业系统把工单等对象存成嵌套字段，并通过多种关系连接，生成 SQL 时容易漏表或重复计数。作者构建 DevRev NL2SQL 基准，并设计每次只生成一条候选 SQL 的智能体。它按需读取子字段信息，执行前检查连接和聚合粒度，失败后根据错误类型与尝试记录补查表结构或修正查询。
 
 [论文原文](https://arxiv.org/abs/2609.04641) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2609.04641#page=5) · P75
+
+提出评测 [DevRev NL2SQL](benchmarks.md#b20)
 
 [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
@@ -620,6 +632,8 @@ UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨�
 
 [论文原文](https://aclanthology.org/2026.acl-long.1556/) · [图示 · PDF 第 6 页](https://aclanthology.org/2026.acl-long.1556.pdf#page=6) · P78
 
+提出评测 [UniDataBench](benchmarks.md#b21)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -634,7 +648,7 @@ DataSpace 要求智能体在同一工作区的数据库、文件、文档和视�
 
 [论文原文](https://arxiv.org/abs/2608.03451) · [官方代码](https://github.com/HKUSTDial/DataSpace) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2608.03451#page=4) · P79
 
-配套实现 [DataSpace](projects.md#o31)
+配套实现 [DataSpace](projects.md#o31) · 提出评测 [DataSpace](benchmarks.md#b19)
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
@@ -650,6 +664,8 @@ Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企
 
 [论文原文](https://arxiv.org/abs/2610.02122) · [官方代码](https://github.com/TextQLLabs/Argo-Bench) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2610.02122#page=2) · P80
 
+提出评测 [Argo-Bench](benchmarks.md#b18)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -663,6 +679,8 @@ arXiv 2026 · Paper
 时序查询的时间窗口、采样间隔和算子组合相互约束，直接套用已有查询容易产生重复或无效样本。TSSDA 把语法和语义依赖组织成生成步骤，根据已有样本分布和执行反馈调整下一步选择，并在相似的时序条件下复用生成经验。作者据此构建 TERN，将问句与时序 SQL 配对，分基础、标准和分析三档评测。
 
 [论文原文](https://arxiv.org/abs/2611.02132) · [官方代码](https://github.com/chris265100/TSSDA) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2611.02132#page=4) · P81
+
+提出评测 [TERN](benchmarks.md#b17)
 
 [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
@@ -678,6 +696,8 @@ arXiv 2026 · Paper
 
 [论文原文](https://arxiv.org/abs/2607.23340) · [官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2607.23340#page=5) · P82
 
+提出评测 [ABISS](benchmarks.md#b16)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -691,6 +711,8 @@ arXiv 2026 · Paper
 这篇综述按人和智能体分别承担哪些决策与执行责任，把数据任务从人工操作到完全自主分成六级。作者对照数据管理、准备、查询和分析中的代表系统，重点讨论从按既定步骤执行到在人工监督下自行设计跨任务流程还缺哪些能力。文中把依赖预定义操作、只能局部修正计划的系统归为接近第三级的原型。
 
 [论文原文](https://arxiv.org/abs/2510.23587) · [图示 · PDF 第 1 页](https://arxiv.org/pdf/2510.23587#page=1) · P83
+
+技术文档 [Awesome Data Agents](resources.md#w18)
 
 [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
@@ -706,6 +728,8 @@ SIGMOD 2026 · Paper
 
 [论文原文](https://arxiv.org/abs/2602.04261) · [图示 · PDF 第 1 页](https://arxiv.org/pdf/2602.04261#page=1) · P84
 
+技术文档 [Awesome Data Agents](resources.md#w18)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -719,6 +743,8 @@ EMNLP 2026 · Paper
 DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏览器和终端，完成取数、特征工程、建模或可视化等任务。智能体根据屏幕截图和可选的无障碍树读取中间状态，决定下一步操作。逐题编写的脚本检查最终产物、分析结果和模型表现，允许智能体自行选择完成路径。
 
 [论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [官方代码](https://github.com/vis-nlp/DSAgentBench) · [图示 · PDF 第 6 页](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6) · P86
+
+提出评测 [DSAgentBench](benchmarks.md#b26)
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
@@ -996,6 +1022,8 @@ NeurIPS 2025 · Paper
 
 [论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · [图示 · PDF 第 3 页](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3) · P71
 
+提出评测 [BIRD-CRITIC](benchmarks.md#b22)
+
 [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -1009,6 +1037,8 @@ arXiv 2025 · Paper
 PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能否执行并保持结果一致。作者从公开基准和企业迁移任务中筛选查询，结合规则工具、模型和人工修订生成参考译文，再用方言解析器与测试数据核对。基准分别报告目标系统可执行率和结果一致率。
 
 [论文原文](https://arxiv.org/abs/2509.23338) · [官方代码](https://github.com/OpenDataBox/PARROT) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2509.23338#page=4) · P72
+
+提出评测 [PARROT](benchmarks.md#b23)
 
 [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
@@ -1041,6 +1071,8 @@ ICML 2024 · Paper
 InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给出正确结果。作者构建了带参考答案和输出格式要求的分析题，让智能体规划步骤、编写并执行 Python，再核对最终答案。论文还比较了不同模型，并用同一框架评测专门训练的数据分析智能体。
 
 [论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [官方代码](https://github.com/InfiAgent/InfiAgent) · [图示 · PDF 第 2 页](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2) · P11
+
+提出评测 [InfiAgent-DABench](benchmarks.md#b05)
 
 [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
@@ -1112,6 +1144,8 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 [论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [官方代码](https://github.com/yiyihum/da-code) · [图示 · PDF 第 3 页](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3) · P85
 
+提出评测 [DA-Code](benchmarks.md#b24)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -1143,6 +1177,8 @@ NeurIPS 2023 · Paper
 BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行高效的 SQL。题目要求模型处理带单位或格式不一致的字段值，并利用随题提供的领域知识。作者分别比较查询结果和执行耗时，用两项指标衡量模型在大型数据库上的表现。
 
 [论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · [图示 · PDF 第 3 页](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3) · P08
+
+提出评测 [BIRD](benchmarks.md#b04)
 
 [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
@@ -1212,6 +1248,8 @@ EMNLP-IJCNLP 2019 · Paper
 
 [论文原文](https://aclanthology.org/D19-1204/) · [图示 · PDF 第 1 页](https://aclanthology.org/D19-1204.pdf#page=1) · P03
 
+提出评测 [CoSQL](benchmarks.md#b03)
+
 [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -1244,6 +1282,8 @@ Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 
 
 [论文原文](https://aclanthology.org/D18-1425/) · [图示 · PDF 第 3 页](https://aclanthology.org/D18-1425.pdf#page=3) · P02
 
+提出评测 [Spider](benchmarks.md#b02)
+
 [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-12 · 全文
 
 ---
@@ -1261,6 +1301,8 @@ arXiv 2017 · Paper
 Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分别选择聚合操作和目标列，再生成 WHERE 筛选条件。由于交换多个 AND 条件的顺序不影响结果，作者在训练时执行生成的 SQL，用结果是否正确来指导条件生成，并在 WikiSQL 上测试模型能否查询未见过的表。
 
 [论文原文](https://arxiv.org/abs/1709.00103) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/1709.00103#page=3) · P01
+
+提出评测 [WikiSQL](benchmarks.md#b01)
 
 [查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-12 · 全文
 

@@ -1,12 +1,12 @@
 # 数据理解与知识对齐 · Data Understanding & Grounding
 
-[返回目录](../../README.md) · 主主题 30 条 · 关联 39 条
+[返回目录](../../README.md) · 主主题 32 条 · 关联 40 条
 
 如何找到相关数据，理解字段取值和业务指标？
 
 收录数据定位、字段匹配和业务定义。若重点是把已知定义编译成查询，优先归入查询生成。
 
-[数据库与表发现 (7)](#data-discovery) · [表与字段匹配 (26)](#schema-linking) · [实体与取值匹配 (12)](#value-linking) · [文档、示例与上下文检索 (31)](#context-engineering) · [业务指标与语义层 (18)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
+[数据库与表发现 (7)](#data-discovery) · [表与字段匹配 (26)](#schema-linking) · [实体与取值匹配 (14)](#value-linking) · [文档、示例与上下文检索 (32)](#context-engineering) · [业务指标与语义层 (18)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
 
 <a id="data-discovery"></a>
 
@@ -278,6 +278,14 @@ EMNLP Industry 2026 · Paper
 
 [论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · [图示 · PDF 第 3 页](https://aclanthology.org/2026.emnlp-industry.42.pdf#page=3) · [P20](../papers.md#p20) · 主主题 · 实体与取值匹配、文档、示例与上下文检索
 
+<a id="item-b11"></a>
+
+**[VLD-Bench](../benchmarks.md#b11)** · [B11 原文](https://github.com/athenarc/experimental-analysis-of-value-linking)
+
+主主题 · 实体与取值匹配
+
+VLD-Bench 在 BIRD 和 Spider 的问句中引入拼写错误、改述等 18 类取值差异，共生成 2,020 题。系统可检索数据库索引，返回候选值。评测统计候选值的精确率，每题找齐参考 SQL 所需的全部值才算完全召回。端到端测试按生成 SQL 与参考 SQL 执行结果一致的比例计分，适合比较同一系统在改写前后的表现。
+
 <a id="item-p08"></a>
 
 **[Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html)**
@@ -307,6 +315,14 @@ Findings of ACL 2026 · Paper
 PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一类是生成 SQL 时遗漏问题中的要求。智能体先试查少量记录，确认名称缩写、字段含义等信息，再结合规则提取的约束生成 SQL。验证器检查语法、执行结果和对应的 SQL 结构，把报错或遗漏的约束交给模型逐轮修订。
 
 [论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [官方代码](https://github.com/magic-YuanTian/PV-SQL) · [图示 · PDF 第 5 页](https://aclanthology.org/2026.findings-acl.1286.pdf#page=5) · [P34](../papers.md#p34) · 关联 · 实体与取值匹配
+
+<a id="item-b04"></a>
+
+**[BIRD](../benchmarks.md#b04)** · [B04 原文](https://bird-bench.github.io/)
+
+关联 · 实体与取值匹配
+
+BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行的 SQL。模型需处理格式不统一的字段值，原论文分别测试提供和不提供外部知识提示的情形。执行准确率（EX）统计预测查询与参考查询在给定数据库上结果集相同的题目比例。原版 VES 仅对结果正确的查询按相对耗时计分，官网后续测试改用 R-VES。
 
 <a id="context-engineering"></a>
 
@@ -419,6 +435,14 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 主主题 · 文档、示例与上下文检索、数据库与表发现
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
+
+<a id="item-b12"></a>
+
+**[EntSQL](../benchmarks.md#b12)** · [B12 原文](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL)
+
+主主题 · 文档、示例与上下文检索
+
+EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数据库结构和企业长文档，找出适用的业务规则，生成 SQL，在提供的 SQLite 库上执行并提交 CSV 结果。论文按每题一条最终查询计算执行准确率，结果经规范化后与参考查询结果一致即判对，未指定排序时忽略行序。公开数据集未附标准答案，本地脚本可检查提交格式。
 
 <a id="item-p10"></a>
 

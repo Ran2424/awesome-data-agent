@@ -1,18 +1,18 @@
 # 查询生成与结构化推理 · Query Generation & Reasoning
 
-[返回目录](../../README.md) · 主主题 36 条 · 关联 44 条
+[返回目录](../../README.md) · 主主题 45 条 · 关联 49 条
 
 如何将用户需求转化为查询或计算逻辑？
 
 收录查询表达、模型训练与候选选择。使用搜索或强化学习本身不足以判定为自主执行。
 
-[自然语言转 SQL (41)](#text-to-sql) · [表格推理与问答 (4)](#table-reasoning) · [复杂查询生成 (10)](#complex-sql) · [查询改写、语义算子与编译 (13)](#query-compilation) · [专用模型、训练与数据合成 (23)](#model-training) · [候选搜索与选择 (13)](#candidate-search)
+[自然语言转 SQL (54)](#text-to-sql) · [表格推理与问答 (4)](#table-reasoning) · [复杂查询生成 (13)](#complex-sql) · [查询改写、语义算子与编译 (14)](#query-compilation) · [专用模型、训练与数据合成 (25)](#model-training) · [候选搜索与选择 (13)](#candidate-search)
 
 <a id="text-to-sql"></a>
 
 ## 自然语言转 SQL
 
-同页参见　[P02](#item-p02) · [P09](#item-p09) · [P81](#item-p81) · [O03](#item-o03) · [O06](#item-o06) · [O16](#item-o16) · [O27](#item-o27)
+同页参见　[P02](#item-p02) · [P09](#item-p09) · [P81](#item-p81) · [O03](#item-o03) · [O06](#item-o06) · [O16](#item-o16) · [O27](#item-o27) · [B02](#item-b02) · [B20](#item-b20)
 
 <a id="item-p01"></a>
 
@@ -115,6 +115,54 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 主主题 · 自然语言转 SQL
 
 SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词及同义词匹配数据表，再用完整意图检索相似问法及对应的 SQL 示例。模型结合表结构、术语和示例生成 SQL。后端从语句中解析实际引用的表，在启用清单检查时核对访问范围，再按请求返回 SQL、查询结果或图表。
+
+<a id="item-b01"></a>
+
+**[WikiSQL](../benchmarks.md#b01)** · [B01 原文](https://github.com/salesforce/WikiSQL)
+
+主主题 · 自然语言转 SQL
+
+WikiSQL 测试模型能否把自然语言问题转成单表 SQL。按榜单规则，模型推理时只接收问题和表结构，不能直接读取表中数据。模型逐题提交目标列、聚合操作和筛选条件。执行准确率统计查询结果与参考答案一致的比例，逻辑形式准确率统计查询与参考查询完全匹配的比例。不同查询可能在同一张表上碰巧得到相同结果。
+
+<a id="item-b03"></a>
+
+**[CoSQL](../benchmarks.md#b03)** · [B03 原文](https://yale-lily.github.io/cosql)
+
+主主题 · 自然语言转 SQL
+
+CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结构和对话历史，逐轮为可查询的问题生成 SQL。遇到歧义时，输入可包含用户已确认的澄清内容。榜单按单问和整段对话分别统计忽略常量值的 SQL 结构匹配率和带值执行匹配率。另两项任务按 BLEU、逻辑正确率和语法评分评价查询结果解说，按准确率评价用户对话行为分类。
+
+<a id="item-b04"></a>
+
+**[BIRD](../benchmarks.md#b04)** · [B04 原文](https://bird-bench.github.io/)
+
+主主题 · 自然语言转 SQL
+
+BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行的 SQL。模型需处理格式不统一的字段值，原论文分别测试提供和不提供外部知识提示的情形。执行准确率（EX）统计预测查询与参考查询在给定数据库上结果集相同的题目比例。原版 VES 仅对结果正确的查询按相对耗时计分，官网后续测试改用 R-VES。
+
+<a id="item-b17"></a>
+
+**[TERN](../benchmarks.md#b17)** · [B17 原文](https://github.com/chris265100/TSSDA)
+
+主主题 · 自然语言转 SQL、复杂查询生成
+
+TERN 收录来自 32 个工业时序数据库的 13,182 组自然语言问题与参考查询。模型根据问题和数据库模式，按目标方言的语法及可用时序算子生成查询。基础、标准和分析三个子集分别考查简单查询、中等难度查询和多步时序运算。执行成功率（SER）统计能运行的预测占比，执行准确率（EX）要求结果与参考查询一致。
+
+<a id="item-w16"></a>
+
+**[Awesome Text2SQL](../resources.md#w16)** · [W16 原文](https://github.com/eosphoros-ai/Awesome-Text2SQL)
+
+主主题 · 自然语言转 SQL、专用模型、训练与数据合成
+
+按综述、经典模型、基础模型和微调等栏目整理自然语言转 SQL 的研究资料。读者可查找 Spider 等数据集的论文、代码和下载入口，对照执行准确率与精确匹配率的定义，并从实践项目中找到微调工具。
+
+<a id="item-w17"></a>
+
+**[Awesome-LLM-based-Text2SQL](../resources.md#w17)** · [W17 原文](https://github.com/DEEP-PolyU/Awesome-LLM-based-Text2SQL)
+
+主主题 · 自然语言转 SQL、专用模型、训练与数据合成
+
+这份大模型 Text-to-SQL 资料清单按上下文学习和微调两类方法整理论文，另列综述、原始数据集和追加标注的数据集。读者可按 BIRD、Spider 等基准查阅各方法的成绩，并获取论文、代码和开源项目链接。
 
 <a id="item-p03"></a>
 
@@ -320,6 +368,46 @@ MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务
 
 Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，可按自然语言要求生成 dbt 转换、BigQuery SQL 和建模笔记本。对需要反复查看查询结果的分析，技能要求智能体在能执行单元时逐步核对输出，再决定下一步。独立文件模式下，插件先写完整笔记本，等用户运行并保存后再读取结果、定位错误。
 
+<a id="item-b11"></a>
+
+**[VLD-Bench](../benchmarks.md#b11)** · [B11 原文](https://github.com/athenarc/experimental-analysis-of-value-linking)
+
+关联 · 自然语言转 SQL
+
+VLD-Bench 在 BIRD 和 Spider 的问句中引入拼写错误、改述等 18 类取值差异，共生成 2,020 题。系统可检索数据库索引，返回候选值。评测统计候选值的精确率，每题找齐参考 SQL 所需的全部值才算完全召回。端到端测试按生成 SQL 与参考 SQL 执行结果一致的比例计分，适合比较同一系统在改写前后的表现。
+
+<a id="item-b12"></a>
+
+**[EntSQL](../benchmarks.md#b12)** · [B12 原文](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL)
+
+关联 · 自然语言转 SQL
+
+EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数据库结构和企业长文档，找出适用的业务规则，生成 SQL，在提供的 SQLite 库上执行并提交 CSV 结果。论文按每题一条最终查询计算执行准确率，结果经规范化后与参考查询结果一致即判对，未指定排序时忽略行序。公开数据集未附标准答案，本地脚本可检查提交格式。
+
+<a id="item-b14"></a>
+
+**[FINCH 2.0](../benchmarks.md#b14)** · [B14 原文](https://arxiv.org/abs/2612.14463)
+
+关联 · 自然语言转 SQL
+
+评测在合成金融数据库上逐轮回放英文对话。模型根据完整库表结构、当前问题和同一话题下的用户前文，提交 SQLite 查询、提出澄清问题或解释拒答原因。追问不会改变后续对话。原题及其所有对抗变体均须选对动作，可回答时查询结果与参考结果按单元格计算的 F₂ 还须达到 0.80，才算该轮通过。整段对话须每轮都通过。
+
+<a id="item-b15"></a>
+
+**[CAREFUL](../benchmarks.md#b15)** · [B15 原文](https://github.com/haonanw98/careful-bench)
+
+关联 · 自然语言转 SQL
+
+智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
+
+<a id="item-b16"></a>
+
+**[ABISS](../benchmarks.md#b16)** · [B16 原文](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction)
+
+关联 · 自然语言转 SQL
+
+ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQL 系统能否区分可回答、有歧义和无法回答的问题。系统最多可向模拟用户追问三次。可回答题和歧义题按最终 SQL 的执行结果与用户意图对应的参考结果是否等价计分，允许多返回列。无法回答时须解释原因，由掌握隐藏信息的评审模型多数表决。
+
 <a id="table-reasoning"></a>
 
 ## 表格推理与问答
@@ -368,7 +456,7 @@ PVLDB 2025 · Paper
 
 ## 复杂查询生成
 
-同页参见　[P53](#item-p53)
+同页参见　[P53](#item-p53) · [B17](#item-b17)
 
 <a id="item-p02"></a>
 
@@ -410,6 +498,14 @@ arXiv 2026 · Paper
 
 [论文原文](https://arxiv.org/abs/2609.04641) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2609.04641#page=5) · [P75](../papers.md#p75) · 主主题 · 复杂查询生成
 
+<a id="item-b02"></a>
+
+**[Spider](../benchmarks.md#b02)** · [B02 原文](https://github.com/taoyds/spider)
+
+主主题 · 复杂查询生成、自然语言转 SQL
+
+Spider 要求模型根据单轮自然语言问题和指定数据库的表结构生成 SQL，可从 SQLite 库中查找条件值。按数据库划分时，测试库在训练中未出现，考查跨库生成多表连接、嵌套查询等复杂 SQL 的能力。原论文逐子句比较组成项集合，全部匹配才算整条正确，忽略值字符串。官方于 2020 年宣布改用测试套件准确率。
+
 <a id="item-b06"></a>
 
 **[Spider 2.0](../benchmarks.md#b06)** · [B06 原文](https://spider2-sql.github.io/)
@@ -417,6 +513,14 @@ arXiv 2026 · Paper
 主主题 · 复杂查询生成
 
 Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文档的工作环境。智能体需要找到相关字段、辨认 SQL 方言，并通过一次或多次查询交付结果。不同赛道使用的数据库和工具环境不同。
+
+<a id="item-b20"></a>
+
+**[DevRev NL2SQL](../benchmarks.md#b20)** · [B20 原文](https://arxiv.org/abs/2609.04641)
+
+主主题 · 复杂查询生成、自然语言转 SQL
+
+DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Snowflake 中 15 类实体的数组展开和多跳关联。论文中的系统可查表结构、根据执行反馈修订 SQL。只有通过静态检查与改写、在实际数据库执行成功，且 GPT-5.2 根据问题、SQL、表结构和前五行结果判定答案正确，才算正确。论文附录列出发布计划，未提供数据下载地址。
 
 <a id="item-p20"></a>
 
@@ -508,6 +612,14 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定指标、分组维度和时间范围，编译器依据语义模型寻找能提供指标输入的数据源，排除无法关联所需维度的方案，优先选择连接次数少的方案。它把连接、聚合和指标计算组织成数据流计划，优化后生成目标数据库方言的 SQL。
 
+<a id="item-b23"></a>
+
+**[PARROT](../benchmarks.md#b23)** · [B23 原文](https://github.com/OpenDataBox/PARROT)
+
+主主题 · 查询改写、语义算子与编译
+
+PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和源 SQL，用规则或模型生成并提交目标 SQL，禁止针对测试集手工调优。论文分别统计译文在目标库中无兼容性错误的执行比例，以及查询结果与源库严格一致的比例。后者仅在有数据时核验，格式、精度和显示顺序都须一致。
+
 <a id="item-p43"></a>
 
 **[DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](https://doi.org/10.14778/3746405.3746426)**
@@ -564,7 +676,7 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 ## 专用模型、训练与数据合成
 
-同页参见　[P01](#item-p01) · [P10](#item-p10) · [P47](#item-p47) · [P50](#item-p50) · [O03](#item-o03)
+同页参见　[P01](#item-p01) · [P10](#item-p10) · [P47](#item-p47) · [P50](#item-p50) · [O03](#item-o03) · [W16](#item-w16) · [W17](#item-w17)
 
 <a id="item-p38"></a>
 

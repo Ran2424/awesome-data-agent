@@ -1,12 +1,12 @@
 # 可信性与评测 · Reliability & Evaluation
 
-[返回目录](../../README.md) · 主主题 21 条 · 关联 53 条
+[返回目录](../../README.md) · 主主题 24 条 · 关联 58 条
 
 如何验证结果、识别错误、遵守约束并衡量表现？
 
 收录验证、诊断、治理和测量方法。基准优先按所测能力归类，仅在涉及评测设计等问题时关联本主题。
 
-[查询与证据验证 (23)](#verification) · [不确定性与拒答 (6)](#uncertainty) · [错误诊断与修复 (17)](#debugging) · [权限与业务规则 (10)](#governance) · [成本与效率 (13)](#efficiency) · [评测协议、指标与运行监测 (40)](#evaluation)
+[查询与证据验证 (23)](#verification) · [不确定性与拒答 (8)](#uncertainty) · [错误诊断与修复 (18)](#debugging) · [权限与业务规则 (11)](#governance) · [成本与效率 (15)](#efficiency) · [评测协议、指标与运行监测 (45)](#evaluation)
 
 <a id="verification"></a>
 
@@ -184,6 +184,14 @@ arXiv 2026 · Paper
 
 [论文原文](https://arxiv.org/abs/2606.14211) · [图示 · PDF 第 1 页](https://arxiv.org/pdf/2606.14211#page=1) · [P68](../papers.md#p68) · 主主题 · 不确定性与拒答
 
+<a id="item-b14"></a>
+
+**[FINCH 2.0](../benchmarks.md#b14)** · [B14 原文](https://arxiv.org/abs/2612.14463)
+
+主主题 · 不确定性与拒答、评测协议、指标与运行监测
+
+评测在合成金融数据库上逐轮回放英文对话。模型根据完整库表结构、当前问题和同一话题下的用户前文，提交 SQLite 查询、提出澄清问题或解释拒答原因。追问不会改变后续对话。原题及其所有对抗变体均须选对动作，可回答时查询结果与参考结果按单元格计算的 F₂ 还须达到 0.80，才算该轮通过。整段对话须每轮都通过。
+
 <a id="item-p82"></a>
 
 **[ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](https://arxiv.org/abs/2607.23340)**
@@ -193,6 +201,14 @@ arXiv 2026 · Paper
 当用户的问题有多种解释，或数据库缺少答案所需的信息时，ABISS 让系统和掌握隐藏意图的模拟用户进行多轮对话。系统可以追问、提交 SQL 或说明无法作答的原因。评测分别检查系统能否识别问题类型、问到关键信息，并按用户意图给出查询或解释。
 
 [论文原文](https://arxiv.org/abs/2607.23340) · [官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2607.23340#page=5) · [P82](../papers.md#p82) · 关联 · 不确定性与拒答、评测协议、指标与运行监测
+
+<a id="item-b16"></a>
+
+**[ABISS](../benchmarks.md#b16)** · [B16 原文](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction)
+
+关联 · 不确定性与拒答
+
+ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQL 系统能否区分可回答、有歧义和无法回答的问题。系统最多可向模拟用户追问三次。可回答题和歧义题按最终 SQL 的执行结果与用户意图对应的参考结果是否等价计分，允许多返回列。无法回答时须解释原因，由掌握隐藏信息的评审模型多数表决。
 
 <a id="debugging"></a>
 
@@ -237,6 +253,14 @@ NeurIPS 2025 · Paper
 主主题 · 错误诊断与修复、查询与证据验证
 
 DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型结合问题、辅助证据、库表结构和 SQL 执行反馈判断正误，列出错误类型与理由，供 GPT-4o 改写查询。训练时将标签和各项错误的奖励分配给诊断文本中的对应片段，再按错误子类的共现关系调整奖惩。项目分别评测诊断标签准确率和改写前后的查询执行准确率。
+
+<a id="item-b22"></a>
+
+**[BIRD-CRITIC](../benchmarks.md#b22)** · [B22 原文](https://github.com/bird-bench/BIRD-CRITIC-1)
+
+主主题 · 错误诊断与修复
+
+模型根据用户的问题描述、数据库结构和有缺陷的 SQL，提交修复后的 SQL。论文比较了直接作答和调用工具或执行 SQL、根据反馈调试的方式。评测脚本按题检查查询结果、数据库状态变化或用户指定的写法，优化题还会检查执行计划。成功率按通过该题全部测试的任务占比计算。公开数据不含参考解和测试用例，复评需另行申请。
 
 <a id="item-p27"></a>
 
@@ -336,6 +360,14 @@ Meta · 主主题 · 权限与业务规则、评测协议、指标与运行监�
 
 跨团队探索数据时，用户往往只需查看少量记录，按团队角色审批却难以判断这次访问的用途。Meta 让使用方智能体结合近期活动、个人资料和查询形式推断任务，所有方智能体据此查阅表列说明与操作规程，给出预览决定及理由。系统按每日访问额度和风险规则约束预览，并用历史请求做每日回归评测。
 
+<a id="item-b15"></a>
+
+**[CAREFUL](../benchmarks.md#b15)** · [B15 原文](https://github.com/haonanw98/careful-bench)
+
+主主题 · 权限与业务规则、成本与效率、评测协议、指标与运行监测
+
+智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
+
 <a id="item-p52"></a>
 
 **[Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](https://arxiv.org/abs/2605.21027)**
@@ -390,7 +422,7 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 
 ## 成本与效率
 
-同页参见　[P64](#item-p64) · [P69](#item-p69) · [P77](#item-p77) · [I16](#item-i16) · [I18](#item-i18) · [O12](#item-o12)
+同页参见　[P64](#item-p64) · [P69](#item-p69) · [P77](#item-p77) · [I16](#item-i16) · [I18](#item-i18) · [O12](#item-o12) · [B15](#item-b15)
 
 <a id="item-p08"></a>
 
@@ -460,11 +492,19 @@ arXiv 2026 · Paper
 
 DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
 
+<a id="item-b04"></a>
+
+**[BIRD](../benchmarks.md#b04)** · [B04 原文](https://bird-bench.github.io/)
+
+关联 · 成本与效率
+
+BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行的 SQL。模型需处理格式不统一的字段值，原论文分别测试提供和不提供外部知识提示的情形。执行准确率（EX）统计预测查询与参考查询在给定数据库上结果集相同的题目比例。原版 VES 仅对结果正确的查询按相对耗时计分，官网后续测试改用 R-VES。
+
 <a id="evaluation"></a>
 
 ## 评测协议、指标与运行监测
 
-同页参见　[P08](#item-p08) · [P35](#item-p35) · [P48](#item-p48) · [P49](#item-p49) · [P60](#item-p60) · [P71](#item-p71) · [P72](#item-p72) · [P82](#item-p82) · [I11](#item-i11) · [I12](#item-i12) · [I25](#item-i25)
+同页参见　[P08](#item-p08) · [P35](#item-p35) · [P48](#item-p48) · [P49](#item-p49) · [P60](#item-p60) · [P71](#item-p71) · [P72](#item-p72) · [P82](#item-p82) · [I11](#item-i11) · [I12](#item-i12) · [I25](#item-i25) · [B14](#item-b14) · [B15](#item-b15)
 
 <a id="item-p37"></a>
 
@@ -727,3 +767,27 @@ DataSpace 评测智能体能否从同一任务的表格、数据库、文档和�
 关联 · 评测协议、指标与运行监测
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
+
+<a id="item-b08"></a>
+
+**[Data Agent Benchmark (DAB)](../benchmarks.md#b08)** · [B08 原文](https://github.com/ucbepic/DataAgentBench)
+
+关联 · 评测协议、指标与运行监测
+
+智能体根据自然语言问题和库表说明，可反复只读查询多个数据库并运行 Python，对齐格式不一致的关联键，从文本中提取信息，按业务规则计算并提交答案。逐题脚本检查数值是否在容差内、集合元素是否齐全。Pass@1 先在各数据集内平均每题通过率，再对各数据集等权平均。仅覆盖答案确定的只读分析。
+
+<a id="item-b19"></a>
+
+**[DataSpace](../benchmarks.md#b19)** · [B19 原文](https://huggingface.co/datasets/HKUSTDial/DataSpace)
+
+关联 · 评测协议、指标与运行监测
+
+智能体收到自然语言问题和独立工作目录，可用 SQL、代码及文档和视频解析工具整合多源证据，提交完整的 CSV 结果表。评测器忽略列名和列序，按类型和精度规范化数值，逐行核对内容及重复次数，仅在题目要求排序时检查行序。整表匹配才算答对，未提交的题目计为错误。官方统计全部 410 题的正确率，公开答案仅供本地核验其中 60 题。
+
+<a id="item-w16"></a>
+
+**[Awesome Text2SQL](../resources.md#w16)** · [W16 原文](https://github.com/eosphoros-ai/Awesome-Text2SQL)
+
+关联 · 评测协议、指标与运行监测
+
+按综述、经典模型、基础模型和微调等栏目整理自然语言转 SQL 的研究资料。读者可查找 Spider 等数据集的论文、代码和下载入口，对照执行准确率与精确匹配率的定义，并从实践项目中找到微调工具。

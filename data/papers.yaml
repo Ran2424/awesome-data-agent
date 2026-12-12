@@ -18,6 +18,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/1709.00103#page=3
+  relations:
+  - type: introduces_benchmark
+    target: B01
 - id: P02
   type: paper
   title: 'Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task'
@@ -40,6 +43,9 @@
     tasks:
     - querying
   figure_source: https://aclanthology.org/D18-1425.pdf#page=3
+  relations:
+  - type: introduces_benchmark
+    target: B02
 - id: P03
   type: paper
   title: 'CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases'
@@ -61,6 +67,9 @@
     tasks:
     - querying
   figure_source: https://aclanthology.org/D19-1204.pdf#page=1
+  relations:
+  - type: introduces_benchmark
+    target: B03
 - id: P04
   type: paper
   title: Representing Schema Structure with Graph Neural Networks for Text-to-SQL Parsing
@@ -175,6 +184,9 @@
     tasks:
     - querying
   figure_source: https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3
+  relations:
+  - type: introduces_benchmark
+    target: B04
 - id: P09
   type: paper
   title: 'StructGPT: A General Framework for Large Language Model to Reason over Structured Data'
@@ -246,6 +258,9 @@
     tasks:
     - analysis
   figure_source: https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2
+  relations:
+  - type: introduces_benchmark
+    target: B05
 - id: P12
   type: paper
   title: 'Text2SQL is Not Enough: Unifying AI and Databases with TAG'
@@ -342,6 +357,8 @@
   relations:
   - type: has_official_implementation
     target: O30
+  - type: introduces_benchmark
+    target: B08
 - id: P16
   type: paper
   title: 'LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL'
@@ -424,6 +441,9 @@
     tasks:
     - querying
   figure_source: https://darelab.athenarc.gr/assets/pdf/value_linking.pdf#page=5
+  relations:
+  - type: introduces_benchmark
+    target: B11
 - id: P20
   type: paper
   title: 'From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data'
@@ -514,6 +534,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2606.03363#page=3
+  relations:
+  - type: introduces_benchmark
+    target: B12
 - id: P24
   type: paper
   title: 'Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge'
@@ -1340,6 +1363,9 @@
     tasks:
     - analysis
   figure_source: https://arxiv.org/pdf/2612.16865#page=4
+  relations:
+  - type: introduces_benchmark
+    target: B13
 - id: P59
   aliases:
   - I14
@@ -1390,6 +1416,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2612.14463#page=2
+  relations:
+  - type: introduces_benchmark
+    target: B14
 - id: P61
   type: paper
   title: 'Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL'
@@ -1614,6 +1643,9 @@
     tasks:
     - querying
     - management
+  relations:
+  - type: introduces_benchmark
+    target: B15
 - id: P70
   type: paper
   title: 'SQLens: An End-to-End Framework for Error Detection and Correction in Text-to-SQL'
@@ -1659,6 +1691,9 @@
     - querying
     - management
   figure_source: https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3
+  relations:
+  - type: introduces_benchmark
+    target: B22
 - id: P72
   type: paper
   title: 'PARROT: A Benchmark for Evaluating LLMs in Cross-System SQL Translation'
@@ -1682,6 +1717,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2509.23338#page=4
+  relations:
+  - type: introduces_benchmark
+    target: B23
 - id: P73
   type: paper
   title: 'MSI-SQL: Unleashing Data Potential of Large Language Models for Text-to-SQL via Multi-Task Self-Iterative Generation'
@@ -1757,6 +1795,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2609.04641#page=5
+  relations:
+  - type: introduces_benchmark
+    target: B20
 - id: P76
   type: paper
   title: 'APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL'
@@ -1830,6 +1871,9 @@
     tasks:
     - analysis
   figure_source: https://aclanthology.org/2026.acl-long.1556.pdf#page=6
+  relations:
+  - type: introduces_benchmark
+    target: B21
 - id: P79
   type: paper
   title: 'DataSpace: Benchmarking Data Agents for Verifiable Analytics over Heterogeneous Workspaces'
@@ -1855,6 +1899,8 @@
   relations:
   - type: has_official_implementation
     target: O31
+  - type: introduces_benchmark
+    target: B19
 - id: P80
   type: paper
   title: 'Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows'
@@ -1878,6 +1924,9 @@
     tasks:
     - analysis
   figure_source: https://arxiv.org/pdf/2610.02122#page=2
+  relations:
+  - type: introduces_benchmark
+    target: B18
 - id: P81
   type: paper
   title: 'TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark'
@@ -1901,6 +1950,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2611.02132#page=4
+  relations:
+  - type: introduces_benchmark
+    target: B17
 - id: P82
   type: paper
   title: 'ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction'
@@ -1924,6 +1976,9 @@
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2607.23340#page=5
+  relations:
+  - type: introduces_benchmark
+    target: B16
 - id: P83
   type: paper
   title: 'A Survey of Data Agents: Emerging Paradigm or Overstated Hype?'
@@ -1948,6 +2003,9 @@
     - querying
     - analysis
   figure_source: https://arxiv.org/pdf/2510.23587#page=1
+  relations:
+  - type: documented_by
+    target: W18
 - id: P84
   type: paper
   title: 'Data Agents: Levels, State of the Art, and Open Problems'
@@ -1972,6 +2030,9 @@
     - querying
     - analysis
   figure_source: https://arxiv.org/pdf/2602.04261#page=1
+  relations:
+  - type: documented_by
+    target: W18
 - id: P85
   type: paper
   title: 'DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models'
@@ -1998,6 +2059,9 @@
     - preparation
     - analysis
   figure_source: https://aclanthology.org/2024.emnlp-main.748.pdf#page=3
+  relations:
+  - type: introduces_benchmark
+    target: B24
 - id: P86
   type: paper
   title: 'DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?'
@@ -2022,3 +2086,6 @@
     - analysis
     - preparation
   figure_source: https://aclanthology.org/2026.emnlp-main.107.pdf#page=6
+  relations:
+  - type: introduces_benchmark
+    target: B26

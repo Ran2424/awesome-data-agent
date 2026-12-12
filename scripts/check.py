@@ -12,7 +12,7 @@ TYPES = {"paper": "学术论文", "report": "报告与文档", "project": "开�
 PREFIX = {"paper": "P", "report": "I", "project": "O", "benchmark": "B", "resource": "W"}
 FIELDS = set("id type title source content_basis checked_at browse aliases authors "
              "organization first_public publication identifiers license methods relations figure_url figure_source source_zh revision".split())
-BASIS = {"abstract", "fulltext", "official_page", "readme", "abstract_and_intro"}
+BASIS = {"abstract", "fulltext", "official_page", "readme", "abstract_and_intro", "paper_sections"}
 RELATIONS = {"has_official_implementation", "introduces_benchmark", "evaluated_on",
              "describes_system", "extended_by", "documented_by"}
 

@@ -52,3 +52,20 @@
 - [DataSpace](../projects.md#o31) · O31
 - [Data Agent Kit](../projects.md#o33) · O33
 - [Data Formulator](../projects.md#o34) · O34
+
+## 数据集与评测 · 9
+
+- [InfiAgent-DABench](../benchmarks.md#b05) · B05
+- [Data Agent Benchmark (DAB)](../benchmarks.md#b08) · B08
+- [FDABench2](../benchmarks.md#b13) · B13
+- [Argo-Bench](../benchmarks.md#b18) · B18
+- [DataSpace](../benchmarks.md#b19) · B19
+- [UniDataBench](../benchmarks.md#b21) · B21
+- [DA-Code](../benchmarks.md#b24) · B24
+- [DABstep](../benchmarks.md#b25) · B25
+- [DSAgentBench](../benchmarks.md#b26) · B26
+
+## 学习与检索资源 · 2
+
+- [Awesome Finance Agents](../resources.md#w12) · W12
+- [Awesome Data Agents](../resources.md#w18) · W18
