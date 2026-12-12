@@ -8,15 +8,15 @@ LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports
            "resource": ("学习与检索", "Learning & Search")}
 TYPE_ICONS = {"paper": ("book", "论文", "Paper"), "project": ("code", "项目", "Project"),
               "report": ("graph-bar-horizontal", "报告", "Report"), "benchmark": ("check-circle", "评测", "Benchmark")}
-EXAMPLES = {
-    "understanding": ("数据发现 · 模式链接 · 上下文工程 · 语义层",
-                      "Data discovery · Schema linking · Context engineering · Semantic layers"),
-    "query-generation": ("Text-to-SQL · 表格推理与问答 · 查询改写与编译",
-                         "Text-to-SQL · Table reasoning and QA · Query rewriting and compilation"),
-    "agentic-analytics": ("任务规划 · 工具调用 · 多源分析 · 数据可视化",
-                          "Task planning · Tool use · Multi-source analysis · Visualization"),
-    "reliability": ("结果验证 · 错误诊断 · 访问控制 · 评测基准",
-                    "Result verification · Error diagnosis · Access control · Benchmarks"),
+QUESTIONS = {
+    "understanding": ("面对多张相似的表，如何选对字段，并从业务文档中确认指标口径？",
+                      "Which tables and columns match the question, and how does the business define each metric?"),
+    "query-generation": ("如何把自然语言需求转化为 SQL、语义查询或 API 请求？",
+                         "How can a system turn a question into SQL, a semantic query or an API request?"),
+    "agentic-analytics": ("智能体如何拆解任务、调用工具，并根据中间结果调整分析计划？",
+                          "How can an agent break down a task, use tools and adapt its plan as results come in?"),
+    "reliability": ("如何发现重复计数、数据遗漏或越权访问，并评测系统的可靠性？",
+                    "How can we test for double counting, missing data and unauthorized access?"),
 }
 TAG_LABELS = {
     "data-discovery": "Finding data", "schema-linking": "Matching tables and columns",
@@ -79,7 +79,7 @@ def overview(zh):
         f'  subgraph agent["{workflow}"]',
         "    direction LR",
         '    A("01 数据理解<br/>选表、确认指标口径")' if zh else '    A("01 Grounding<br/>Identify tables and metrics")',
-        '    B("02 查询生成<br/>将问题转化为 SQL")' if zh else '    B("02 Query generation<br/>Translate requests into SQL")',
+        '    B("02 查询生成<br/>构造可执行查询")' if zh else '    B("02 Query generation<br/>Build executable queries")',
         '    C("03 自主执行<br/>调用工具、分析结果")' if zh else '    C("03 Agentic execution<br/>Run tools and analyze data")',
         "    A --> B --> C",
         "  end",
@@ -100,22 +100,25 @@ def overview(zh):
 
 def homepage(entries, zh):
     lang = 0 if zh else 1
-    description = ("精选数据智能体领域的研究论文、开源项目、评测基准与工业实践。" if zh else
-                   "Curated papers, open-source projects, benchmarks and industry case studies on data agents.")
-    definition = ("在数据管理、准备、查询与分析中，数据智能体能自主规划任务步骤，调用工具执行 SQL 或 Python 代码，"
-                  "并根据执行结果调整计划。" if zh else
-                  "Data agents break complex tasks into steps, run SQL or Python with tools, and adjust their plans "
-                  "based on the results. These tasks range from data management and preparation to querying and analysis.")
+    description = ("从 Text-to-SQL 到 Data Agent，持续整理数据智能体的研究与实践。" if zh else
+                   "From Text-to-SQL to data agents in research and practice")
+    example = ("“上月销售额下降了多少？”即使查询顺利执行，按下单日还是付款日统计、是否扣除退款，都可能改变答案。" if zh else
+               "“How much did sales fall last month?” The answer can change depending on whether you use order dates "
+               "or payment dates and how you handle refunds.")
+    scope = ("本项目收录论文、技术报告、开源项目、数据集与评测基准。我们结合原始资料，介绍 Text-to-SQL 如何将问题转化为查询、"
+             "SQL Agent 如何根据执行反馈纠错，以及 Data Agent 如何调用工具完成多步分析。" if zh else
+             "We collect papers, technical reports, open-source projects, datasets and benchmarks. Our notes explain "
+             "how Text-to-SQL systems turn questions into queries, how SQL agents use execution feedback to fix errors "
+             "and how data agents use tools for multi-step analysis.")
     switch = "[English](README.md)" if zh else "[简体中文](README.zh-CN.md)"
     languages = ('<a href="README.md">English</a> · <strong>简体中文</strong>' if zh else
                  '<strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>')
-    start = ("从[综述与教程](#guides)了解主要方法，或在[系统与工业实践](docs/systems.md)中查看 "
-             "Uber 如何选表、DoorDash 如何核验指标。" if zh else
-             "Start with [surveys and tutorials](#guides) or explore [case studies from Uber and DoorDash](docs/systems.md).")
+    start = ("[综述与教程](#guides) · [系统与工业实践](docs/systems.md)" if zh else
+             "[Surveys & Tutorials](#guides) · [Systems & Industry Case Studies](docs/systems.md)")
     lines = ['<h1 align="center">Awesome Data Agent</h1>', "",
              f'<p align="center">{languages}</p>', "",
-             f'<p align="center">{description}</p>', "",
-             definition, "",
+             f'<p align="center"><strong>{description}</strong></p>', "",
+             example, "", scope, "",
              '<a id="top"></a>', "", "### 领域入门" if zh else "### Getting Started", "",
              start, "", "### 数据智能体全景图" if zh else "### Data Agents at a Glance", ""]
     lines += overview(zh)
@@ -127,7 +130,7 @@ def homepage(entries, zh):
             areas.append(f"[{labels[key]}](#{key})")
         else:
             lines += [f"{i:02}　**[{labels[key]}](#{key})**<br>",
-                      "　　" + EXAMPLES[key][lang], ""]
+                      "　　" + QUESTIONS[key][lang], ""]
     lines += ["### 扩展领域" if zh else "### Related Areas", "", " · ".join(areas), "",
               '<a id="library"></a>', "", "### 资料索引" if zh else "### Resource Library", "",
               " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), ""]

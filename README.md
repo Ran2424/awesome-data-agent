@@ -2,15 +2,17 @@
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<p align="center">Curated papers, open-source projects, benchmarks and industry case studies on data agents.</p>
+<p align="center"><strong>From Text-to-SQL to data agents in research and practice</strong></p>
 
-Data agents break complex tasks into steps, run SQL or Python with tools, and adjust their plans based on the results. These tasks range from data management and preparation to querying and analysis.
+“How much did sales fall last month?” The answer can change depending on whether you use order dates or payment dates and how you handle refunds.
+
+We collect papers, technical reports, open-source projects, datasets and benchmarks. Our notes explain how Text-to-SQL systems turn questions into queries, how SQL agents use execution feedback to fix errors and how data agents use tools for multi-step analysis.
 
 <a id="top"></a>
 
 ### Getting Started
 
-Start with [surveys and tutorials](#guides) or explore [case studies from Uber and DoorDash](docs/systems.md).
+[Surveys & Tutorials](#guides) · [Systems & Industry Case Studies](docs/systems.md)
 
 ### Data Agents at a Glance
 
@@ -23,7 +25,7 @@ flowchart TB
   subgraph agent["Querying and analysis"]
     direction LR
     A("01 Grounding<br/>Identify tables and metrics")
-    B("02 Query generation<br/>Translate requests into SQL")
+    B("02 Query generation<br/>Build executable queries")
     C("03 Agentic execution<br/>Run tools and analyze data")
     A --> B --> C
   end
@@ -43,16 +45,16 @@ flowchart TB
 ### Research Topics
 
 01　**[Data Understanding & Grounding](#understanding)**<br>
-　　Data discovery · Schema linking · Context engineering · Semantic layers
+　　Which tables and columns match the question, and how does the business define each metric?
 
 02　**[Query Generation & Reasoning](#query-generation)**<br>
-　　Text-to-SQL · Table reasoning and QA · Query rewriting and compilation
+　　How can a system turn a question into SQL, a semantic query or an API request?
 
 03　**[Agentic Execution & Analytics](#agentic-analytics)**<br>
-　　Task planning · Tool use · Multi-source analysis · Visualization
+　　How can an agent break down a task, use tools and adapt its plan as results come in?
 
 04　**[Reliability & Evaluation](#reliability)**<br>
-　　Result verification · Error diagnosis · Access control · Benchmarks
+　　How can we test for double counting, missing data and unauthorized access?
 
 ### Related Areas
 
