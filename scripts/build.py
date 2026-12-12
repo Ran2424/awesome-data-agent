@@ -91,7 +91,7 @@ def build(root=ROOT):
                 rid = r["id"]
                 lines += [f'<a id="{rid.lower()}"></a>', ""]
                 if kind == "paper":
-                    lines += paper_card(r, extra=rid)
+                    lines += paper_card(r, extra=rid, preview_dir=root / "assets" / "papers")
                 else:
                     lines += [f"**[{r['title']}]({r['source']})**", ""] + summary_lines(r)
                     refs = f"[{'仓库' if kind == 'project' else '原文'}]({r['source']})"

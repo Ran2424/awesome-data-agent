@@ -88,7 +88,7 @@ def validate_paper(record):
             raise ValueError(f"{record['id']} 官方代码需要 HTTPS 链接")
 
 
-def paper_card(r, up="", extra=""):
+def paper_card(r, up="", extra="", preview_dir=None):
     pub = r.get("publication", {})
     venue = pub.get("venue", "")
     year = pub.get("year") or r.get("first_public", "")
@@ -101,11 +101,25 @@ def paper_card(r, up="", extra=""):
     links = f"[论文原文]({r['source']})"
     if r.get("code_url"):
         links += f" · [官方代码]({r['code_url']})"
-    links += figure_link(r, up)
+    lines = [f"**[{r['title']}]({r['source']})**", "", meta, "",
+             r.get("abstract") or "摘要待补", ""]
+    previews = list(preview_dir.glob(f"{r['id']}_fig*.png")) if preview_dir else []
+    if previews:
+        if len(previews) != 1 or r.get("figure_url"):
+            raise ValueError(f"{r['id']} 只能展示一张论文配图")
+        preview = previews[0]
+        number = preview.stem.split("_fig")[-1]
+        if not number.isdigit() or preview.is_symlink() or preview.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+            raise ValueError(f"{preview.name} 需要按论文编号和图号命名的 PNG")
+        alt = f"{r['id']} · {r['title']} · 图 {number}"
+        image = f"![{alt}](../assets/papers/{preview.name})"
+        source = r.get("figure_source", r["source"])
+        lines += [f"[{image}]({source})", ""]
+    else:
+        links += figure_link(r, up)
     if extra:
         links += " · " + extra
-    lines = [f"**[{r['title']}]({r['source']})**", "", meta, "",
-             r.get("abstract") or "摘要待补", "", links, ""]
+    lines += [links, ""]
     if image := figure_link(r, up, embed=True):
         lines += [image, ""]
     return lines
