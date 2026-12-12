@@ -3,7 +3,7 @@ from collections import defaultdict
 import re
 from check import ROOT, TYPES, load_catalog
 from home import homepage
-from navigation import TASKS, figure_link, navigation, paper_card, resource_card, summary_lines, topic_links
+from navigation import figure_link, navigation, paper_card, resource_card, summary_lines, topic_links
 
 RELATIONS = {"has_official_implementation": "配套实现", "introduces_benchmark": "提出评测",
              "evaluated_on": "使用评测", "describes_system": "相关项目",
@@ -89,15 +89,6 @@ def build(root=ROOT):
             if kind in guides:
                 lines += ["[↑ 返回页首](#top)", ""]
         write(docs / f"{kind}s.md", lines)
-
-    for task, label in TASKS.items():
-        lines = [f"# {label}", "", "[首页](../../README.md)", ""]
-        for kind, records in groups.items():
-            matches = [r for r in records if task in r.get("browse", {}).get("tasks", [])]
-            if matches:
-                lines += [f"## {TYPES[kind]} · {len(matches)}", ""]
-                lines += [f"- {link(r, '../')} · {r['id']}" for r in matches] + [""]
-        write(docs / "tasks" / f"{task}.md", lines)
 
     write(root / "README.md", homepage(entries, zh=False))
     write(root / "README.zh-CN.md", homepage(entries, zh=True))

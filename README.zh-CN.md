@@ -62,11 +62,7 @@ flowchart TB
 
 ### 资料索引
 
-按任务浏览可跨主题查找资料。例如，数据查询涵盖选表、SQL 生成和结果验证。
-
-**按类型**　[论文](docs/papers.md) · [报告与文档](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测基准](docs/benchmarks.md) · [学习与检索](docs/resources.md)
-
-**按任务**　[数据管理](docs/tasks/management.md) · [数据准备](docs/tasks/preparation.md) · [数据查询](docs/tasks/querying.md) · [数据分析](docs/tasks/analysis.md)
+[论文](docs/papers.md) · [报告与文档](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测基准](docs/benchmarks.md) · [学习与检索](docs/resources.md)
 
 <a id="understanding"></a>
 

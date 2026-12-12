@@ -1,7 +1,7 @@
 """Build both README lists from the public topic taxonomy and catalog links."""
 from collections import defaultdict
 
-from navigation import TASKS, TOPICS
+from navigation import TOPICS
 
 LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports & Docs"),
            "project": ("开源项目", "Open Source"), "benchmark": ("数据集与评测基准", "Datasets & Benchmarks"),
@@ -130,12 +130,7 @@ def homepage(entries, zh):
                       "　　" + EXAMPLES[key][lang], ""]
     lines += ["### 扩展领域" if zh else "### Related Areas", "", " · ".join(areas), "",
               '<a id="library"></a>', "", "### 资料索引" if zh else "### Resource Library", "",
-              ("按任务浏览可跨主题查找资料。例如，数据查询涵盖选表、SQL 生成和结果验证。" if zh else
-               "One task can span several topics. Querying covers table selection, SQL generation and verification."), "",
-              ("**按类型**　" if zh else "**By type**　") + " · ".join(
-                  f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), "",
-              ("**按任务**　" if zh else "**By task**　") + " · ".join(
-                  f"[{label if zh else key.title()}](docs/tasks/{key}.md)" for key, label in TASKS.items()), ""]
+              " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), ""]
 
     related = defaultdict(list)
     attached = set()

@@ -62,11 +62,7 @@ flowchart TB
 
 ### Resource Library
 
-One task can span several topics. Querying covers table selection, SQL generation and verification.
-
-**By type**　[Papers](docs/papers.md) · [Reports & Docs](docs/reports.md) · [Open Source](docs/projects.md) · [Datasets & Benchmarks](docs/benchmarks.md) · [Learning & Search](docs/resources.md)
-
-**By task**　[Management](docs/tasks/management.md) · [Preparation](docs/tasks/preparation.md) · [Querying](docs/tasks/querying.md) · [Analysis](docs/tasks/analysis.md)
+[Papers](docs/papers.md) · [Reports & Docs](docs/reports.md) · [Open Source](docs/projects.md) · [Datasets & Benchmarks](docs/benchmarks.md) · [Learning & Search](docs/resources.md)
 
 <a id="understanding"></a>
 
