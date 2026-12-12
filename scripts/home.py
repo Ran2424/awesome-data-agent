@@ -6,8 +6,8 @@ from navigation import TASKS, TOPICS
 LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports & Docs"),
            "project": ("开源项目", "Open Source"), "benchmark": ("数据集与评测基准", "Datasets & Benchmarks"),
            "resource": ("学习与检索", "Learning & Search")}
-TYPE_ICONS = {"paper": ("file", "论文", "Paper"), "project": ("github", "项目", "Project"),
-              "report": ("graph", "报告", "Report"), "benchmark": ("meter", "评测", "Benchmark")}
+TYPE_ICONS = {"paper": ("book", "论文", "Paper"), "project": ("code", "项目", "Project"),
+              "report": ("graph-bar-horizontal", "报告", "Report"), "benchmark": ("check-circle", "评测", "Benchmark")}
 EXAMPLES = {
     "understanding": ("数据发现 · 模式链接 · 上下文工程 · 语义层",
                       "Data discovery · Schema linking · Context engineering · Semantic layers"),
@@ -53,15 +53,17 @@ def item(r, related, zh):
                 f'align="absmiddle" alt="{kind}" title="{kind}">')
     summary = r["brief_zh"] if zh else r["summary_en"]
     pub = r.get("publication", {})
-    citation = " ".join(str(v) for v in (pub.get("venue") or r.get("organization"),
-                                         pub.get("year") or r.get("first_public")) if v)
-    links = [detail(r, citation or ("详情" if zh else "Details"))]
+    citation = "&nbsp;".join(str(v) for v in (pub.get("venue") or r.get("organization"),
+                                              pub.get("year") or r.get("first_public")) if v)
+    if not citation:
+        citation = "GitHub" if r["source"].startswith("https://github.com/") else ("原文" if zh else "Source")
+    links = [f"[{citation}]({r['source']})"]
     for target in related:
         label = ("代码" if zh else "Code") if target["type"] == "project" else target["title"]
         if label == title:
             label = "评测" if zh else "Benchmark"
         links.append(detail(target, label))
-    return f"- [{title}]({r['source']}){icon} — {summary} <sub>{' · '.join(links)}</sub>"
+    return f"- {detail(r, title)}{icon} — {summary} <sub>{' · '.join(links)}</sub>"
 
 
 def overview(zh):
@@ -177,8 +179,7 @@ def homepage(entries, zh):
     lines += [item(r, related[r["id"]], zh) for r in guides]
     if learning:
         lines += ["", "### 其他学习资料" if zh else "### Other Learning Resources", ""]
-        brief = "brief_zh" if zh else "summary_en"
-        lines += [f"- [{name(r, zh)}]({r['source']}) — {r[brief]}" for r in learning]
+        lines += [item(r, [], zh) for r in learning]
     lines += ["", f"{back} · {switch} · " + ("[参与维护](CONTRIBUTING.md)" if zh else
               "[Contribute](https://github.com/Ran2424/awesome-data-agent/issues/new/choose)")]
     return lines
