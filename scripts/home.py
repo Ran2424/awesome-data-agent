@@ -3,14 +3,18 @@ from collections import defaultdict
 
 from navigation import TASKS, TOPICS
 
-LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告", "Reports"),
-           "project": ("开源项目", "Projects"), "benchmark": ("数据集与评测", "Benchmarks"),
-           "resource": ("学习资源", "Guides")}
+LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports & Docs"),
+           "project": ("开源项目", "Open Source"), "benchmark": ("数据集与评测基准", "Datasets & Benchmarks"),
+           "resource": ("学习与检索", "Learning & Search")}
 EXAMPLES = {
-    "understanding": ("选库选表 · 字段匹配 · 指标口径", "Find tables · Match fields · Define metrics"),
-    "query-generation": ("生成 SQL · 表格问答 · 候选选择", "Write SQL · Analyze tables · Rank queries"),
-    "agentic-analytics": ("澄清需求 · 跨库分析 · 可视化", "Plan tasks · Join data · Build charts"),
-    "reliability": ("结果核验 · 错误诊断 · 权限管理", "Verify results · Fix SQL · Audit access"),
+    "understanding": ("数据发现 · 模式链接 · 上下文工程 · 语义层",
+                      "Data discovery · Schema linking · Context engineering · Semantic layers"),
+    "query-generation": ("Text-to-SQL · 表格推理与问答 · 查询改写与编译",
+                         "Text-to-SQL · Table reasoning and QA · Query rewriting and compilation"),
+    "agentic-analytics": ("任务规划 · 工具调用 · 多源分析 · 数据可视化",
+                          "Task planning · Tool use · Multi-source analysis · Visualization"),
+    "reliability": ("结果验证 · 错误诊断 · 访问控制 · 评测基准",
+                    "Result verification · Error diagnosis · Access control · Benchmarks"),
 }
 TAG_LABELS = {
     "data-discovery": "Finding data", "schema-linking": "Matching tables and columns",
@@ -54,15 +58,24 @@ def item(r, related, zh):
 
 def homepage(entries, zh):
     lang = 0 if zh else 1
-    description = ("用数据智能体查数据、算指标、验证结果。" if zh else
-                   "How data agents interpret business metrics, query data and verify results.")
+    description = ("精选数据智能体领域的研究论文、开源项目、评测基准与工业实践。" if zh else
+                   "Curated papers, open-source projects, benchmarks and industry case studies on data agents.")
+    definition = ("在数据管理、准备、查询与分析中，数据智能体能自主规划任务步骤，调用工具执行 SQL 或 Python 代码，"
+                  "并根据执行结果调整计划。" if zh else
+                  "Data agents break complex tasks into steps, run SQL or Python with tools, and adjust their plans "
+                  "based on the results. These tasks range from data management and preparation to querying and analysis.")
     switch = "[English](README.md)" if zh else "[简体中文](README.zh-CN.md)"
-    start = ("[综述与教程](#guides) · [系统案例](docs/systems.md) · [资料索引](#library)" if zh else
-             "[Surveys](#guides) · [Systems](docs/systems.md) · [Library](#library)")
+    languages = ('<a href="README.md">English</a> · <strong>简体中文</strong>' if zh else
+                 '<strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>')
+    start = ("从[综述与教程](#guides)了解主要方法，或在[系统与工业实践](docs/systems.md)中查看 "
+             "Uber 如何选表、DoorDash 如何核验指标。" if zh else
+             "Start with [surveys and tutorials](#guides) or explore [case studies from Uber and DoorDash](docs/systems.md).")
     lines = ['<h1 align="center">Awesome Data Agent</h1>', "",
+             f'<p align="center">{languages}</p>', "",
              f'<p align="center">{description}</p>', "",
+             definition, "",
              '<a id="top"></a>', "", "### 领域入门" if zh else "### Getting Started", "",
-             f"{start} · {switch}", "", "---", "",
+             start, "", "---", "",
              "### 核心研究主题" if zh else "### Research Topics", ""]
     labels = {key: t["name" if zh else "en"] for key, t in TOPICS.items()}
     areas = []
@@ -74,9 +87,12 @@ def homepage(entries, zh):
                       "　　" + EXAMPLES[key][lang], ""]
     lines += ["### 扩展领域" if zh else "### Related Areas", "", " · ".join(areas), "",
               '<a id="library"></a>', "", "### 资料索引" if zh else "### Resource Library", "",
-              " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), "",
-              ("按任务浏览　" if zh else "") + " · ".join(
-                  f"[{label.removeprefix('数据') if zh else key.title()}](docs/tasks/{key}.md)" for key, label in TASKS.items()), ""]
+              ("按任务浏览可跨主题查找资料。例如，数据查询涵盖选表、SQL 生成和结果验证。" if zh else
+               "One task can span several topics. Querying covers table selection, SQL generation and verification."), "",
+              ("**按类型**　" if zh else "**By type**　") + " · ".join(
+                  f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), "",
+              ("**按任务**　" if zh else "**By task**　") + " · ".join(
+                  f"[{label if zh else key.title()}](docs/tasks/{key}.md)" for key, label in TASKS.items()), ""]
 
     related = defaultdict(list)
     attached = set()

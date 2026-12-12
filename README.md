@@ -1,28 +1,32 @@
 <h1 align="center">Awesome Data Agent</h1>
 
-<p align="center">How data agents interpret business metrics, query data and verify results.</p>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p align="center">Curated papers, open-source projects, benchmarks and industry case studies on data agents.</p>
+
+Data agents break complex tasks into steps, run SQL or Python with tools, and adjust their plans based on the results. These tasks range from data management and preparation to querying and analysis.
 
 <a id="top"></a>
 
 ### Getting Started
 
-[Surveys](#guides) · [Systems](docs/systems.md) · [Library](#library) · [简体中文](README.zh-CN.md)
+Start with [surveys and tutorials](#guides) or explore [case studies from Uber and DoorDash](docs/systems.md).
 
 ---
 
 ### Research Topics
 
 01　**[Data Understanding & Grounding](#understanding)**<br>
-　　Find tables · Match fields · Define metrics
+　　Data discovery · Schema linking · Context engineering · Semantic layers
 
 02　**[Query Generation & Reasoning](#query-generation)**<br>
-　　Write SQL · Analyze tables · Rank queries
+　　Text-to-SQL · Table reasoning and QA · Query rewriting and compilation
 
 03　**[Agentic Execution & Analytics](#agentic-analytics)**<br>
-　　Plan tasks · Join data · Build charts
+　　Task planning · Tool use · Multi-source analysis · Visualization
 
 04　**[Reliability & Evaluation](#reliability)**<br>
-　　Verify results · Fix SQL · Audit access
+　　Result verification · Error diagnosis · Access control · Benchmarks
 
 ### Related Areas
 
@@ -32,9 +36,11 @@
 
 ### Resource Library
 
-[Papers](docs/papers.md) · [Reports](docs/reports.md) · [Projects](docs/projects.md) · [Benchmarks](docs/benchmarks.md) · [Guides](docs/resources.md)
+One task can span several topics. Querying covers table selection, SQL generation and verification.
 
-[Management](docs/tasks/management.md) · [Preparation](docs/tasks/preparation.md) · [Querying](docs/tasks/querying.md) · [Analysis](docs/tasks/analysis.md)
+**By type**　[Papers](docs/papers.md) · [Reports & Docs](docs/reports.md) · [Open Source](docs/projects.md) · [Datasets & Benchmarks](docs/benchmarks.md) · [Learning & Search](docs/resources.md)
+
+**By task**　[Management](docs/tasks/management.md) · [Preparation](docs/tasks/preparation.md) · [Querying](docs/tasks/querying.md) · [Analysis](docs/tasks/analysis.md)
 
 <a id="understanding"></a>
 

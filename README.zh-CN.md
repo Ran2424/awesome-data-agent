@@ -1,28 +1,32 @@
 <h1 align="center">Awesome Data Agent</h1>
 
-<p align="center">用数据智能体查数据、算指标、验证结果。</p>
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
+
+<p align="center">精选数据智能体领域的研究论文、开源项目、评测基准与工业实践。</p>
+
+在数据管理、准备、查询与分析中，数据智能体能自主规划任务步骤，调用工具执行 SQL 或 Python 代码，并根据执行结果调整计划。
 
 <a id="top"></a>
 
 ### 领域入门
 
-[综述与教程](#guides) · [系统案例](docs/systems.md) · [资料索引](#library) · [English](README.md)
+从[综述与教程](#guides)了解主要方法，或在[系统与工业实践](docs/systems.md)中查看 Uber 如何选表、DoorDash 如何核验指标。
 
 ---
 
 ### 核心研究主题
 
 01　**[数据理解与知识对齐](#understanding)**<br>
-　　选库选表 · 字段匹配 · 指标口径
+　　数据发现 · 模式链接 · 上下文工程 · 语义层
 
 02　**[查询生成与结构化推理](#query-generation)**<br>
-　　生成 SQL · 表格问答 · 候选选择
+　　Text-to-SQL · 表格推理与问答 · 查询改写与编译
 
 03　**[自主执行与数据分析](#agentic-analytics)**<br>
-　　澄清需求 · 跨库分析 · 可视化
+　　任务规划 · 工具调用 · 多源分析 · 数据可视化
 
 04　**[可信性与评测](#reliability)**<br>
-　　结果核验 · 错误诊断 · 权限管理
+　　结果验证 · 错误诊断 · 访问控制 · 评测基准
 
 ### 扩展领域
 
@@ -32,9 +36,11 @@
 
 ### 资料索引
 
-[论文](docs/papers.md) · [报告](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测](docs/benchmarks.md) · [学习资源](docs/resources.md)
+按任务浏览可跨主题查找资料。例如，数据查询涵盖选表、SQL 生成和结果验证。
 
-按任务浏览　[管理](docs/tasks/management.md) · [准备](docs/tasks/preparation.md) · [查询](docs/tasks/querying.md) · [分析](docs/tasks/analysis.md)
+**按类型**　[论文](docs/papers.md) · [报告与文档](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测基准](docs/benchmarks.md) · [学习与检索](docs/resources.md)
+
+**按任务**　[数据管理](docs/tasks/management.md) · [数据准备](docs/tasks/preparation.md) · [数据查询](docs/tasks/querying.md) · [数据分析](docs/tasks/analysis.md)
 
 <a id="understanding"></a>
 
