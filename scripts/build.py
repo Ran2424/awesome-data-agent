@@ -3,7 +3,7 @@ from collections import defaultdict
 import re
 from check import ROOT, TYPES, load_catalog
 from home import homepage
-from navigation import TASKS, figure_link, navigation, paper_card, summary_lines, topic_links
+from navigation import TASKS, figure_link, navigation, paper_card, resource_card, summary_lines, topic_links
 
 RELATIONS = {"has_official_implementation": "配套实现", "introduces_benchmark": "提出评测",
              "evaluated_on": "使用评测", "describes_system": "相关项目",
@@ -28,14 +28,23 @@ def build(root=ROOT):
     navigation(entries.values(), docs)
 
     related = defaultdict(list)
+    papers = {}
     for r in entries.values():
         for rel in r.get("relations", []):
             target = entries[rel["target"]]
             related[r["id"]].append(RELATIONS[rel["type"]] + " " + link(target))
-            related[target["id"]].append(TYPES[r["type"]] + " " + link(r))
+            if rel["type"] in ("introduces_benchmark", "has_official_implementation") and target["id"] not in papers:
+                papers[target["id"]] = r
+            else:
+                related[target["id"]].append(TYPES[r["type"]] + " " + link(r))
 
+    guides = {"report": "Reports", "project": "Projects", "benchmark": "Benchmarks"}
     for kind, records in groups.items():
-        lines = [f"# {TYPES[kind]} · {len(records)}", "", "[首页](../README.md) · [系统案例](systems.md)", ""]
+        if kind in guides:
+            lines = ['<a id="top"></a>', "", f"# {TYPES[kind]} · {guides[kind]}", "",
+                     f"[首页](../README.md) · [系统案例](systems.md) · 共 {len(records)} 条", ""]
+        else:
+            lines = [f"# {TYPES[kind]} · {len(records)}", "", "[首页](../README.md) · [系统案例](systems.md)", ""]
         if kind == "paper":
             records.sort(key=lambda r: r.get("publication", {}).get("year", 0), reverse=True)
         sections = defaultdict(list)
@@ -63,20 +72,22 @@ def build(root=ROOT):
                 topics = topic_links(r, "topics/")
                 if kind == "paper":
                     lines += paper_card(r, extra=topics, preview_dir=root / "assets" / "papers")
+                elif kind in guides:
+                    lines += resource_card(r, root / "assets", topics, papers.get(rid))
                 else:
                     lines += [f"**[{r['title']}]({r['source']})**", ""] + summary_lines(r)
-                    refs = f"[{'仓库' if kind == 'project' else '原文'}]({r['source']})"
+                    refs = f"[原文]({r['source']})"
                     if "source_zh" in r:
                         refs += f" · [中文原文]({r['source_zh']})"
-                    if "revision" in r:
-                        refs += f" · [核读版本 {r['revision'][:7]}]({r['source']}/tree/{r['revision']})"
                     lines += [f"{refs}{figure_link(r)} · {rid}", ""]
                 if related[rid]:
                     lines += [" · ".join(related[rid]), ""]
-                if kind != "paper":
+                if kind == "resource":
                     meta = f"核读 {r['checked_at']} · {BASIS[r['content_basis']]}"
                     lines += [" · ".join(filter(None, [topics, meta])), ""]
                 lines += ["---", ""]
+            if kind in guides:
+                lines += ["[↑ 返回页首](#top)", ""]
         write(docs / f"{kind}s.md", lines)
 
     for task, label in TASKS.items():

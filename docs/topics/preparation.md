@@ -54,9 +54,7 @@
 
 DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
 
-![O13 核心图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
-
-[![DocETL · 核心图](../../assets/projects/O13.png)](https://github.com/ucbepic/docetl)
+[![DocETL · 核心图](../../assets/projects/O13.png)](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取与转换](#transformation)
 
@@ -116,9 +114,7 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 
-![O22 核心图](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
-
-[![DeepAnalyze · 核心图](../../assets/projects/O22.jpg)](https://github.com/ruc-datalab/DeepAnalyze)
+[![DeepAnalyze · 核心图](../../assets/projects/O22.jpg)](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/ruc-datalab/DeepAnalyze) · 关联 · [清洗、抽取与转换](#transformation)
 

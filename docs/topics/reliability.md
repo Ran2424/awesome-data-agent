@@ -194,9 +194,7 @@ LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表�
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
-![O19 核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
-
-[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://github.com/Datus-ai/Datus-agent)
+[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [查询与证据验证](#verification)
 
@@ -553,9 +551,7 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 
 PandasAI 让用户用自然语言查询一个或多个数据框并生成图表。模型根据表信息和问题编写 Python 代码，按提示用 SQL 完成关联、分组和聚合。程序检查代码中是否调用指定的查询函数，对普通数据框用 DuckDB 执行查询。若执行或解析结果时报错，系统会把代码和异常信息交回模型修改，在重试次数内重新执行。
 
-![O07 核心图](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
-
-[![PandasAI · 核心图](../../assets/projects/O07.png)](https://github.com/Sinaptik-AI/pandas-ai)
+[![PandasAI · 核心图](../../assets/projects/O07.png)](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Sinaptik-AI/pandas-ai) · 关联 · [错误诊断与修复](#debugging)
 
@@ -648,9 +644,7 @@ ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它�
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
-![O05 核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
-
-[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://github.com/vanna-ai/vanna)
+[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [权限与业务规则](#governance)
 
@@ -664,9 +658,7 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 
 Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
 
-![O12 核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
-
-[![Cube · 核心图](../../assets/projects/O12.png)](https://github.com/cube-js/cube)
+[![Cube · 核心图](../../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 关联 · [权限与业务规则](#governance) · [成本与效率](#efficiency)
 
@@ -680,9 +672,7 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 DataFoundry 是面向多源数据分析的工作台。智能体先查看表结构，再由 Data Gateway 检查并执行只读 SQL。后端保存运行事件、SQL 审计记录和结果表，用户可以从检查点分支，保留原分析路径。选中表格局部追问时，后端核对会话，从结果预览中提取所选行列，连同列名和预览行数交给模型。
 
-![O18 核心图](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
-
-[![DataFoundry / DataGallery DataAgent · 核心图](../../assets/projects/O18.png)](https://github.com/datagallery-ai/DataAgent)
+[![DataFoundry / DataGallery DataAgent · 核心图](../../assets/projects/O18.png)](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/datagallery-ai/DataAgent) · 关联 · [权限与业务规则](#governance)
 
@@ -802,9 +792,7 @@ LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条�
 
 DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
 
-![O13 核心图](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
-
-[![DocETL · 核心图](../../assets/projects/O13.png)](https://github.com/ucbepic/docetl)
+[![DocETL · 核心图](../../assets/projects/O13.png)](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 关联 · [成本与效率](#efficiency)
 
@@ -964,9 +952,7 @@ Google Cloud 用内部模拟器测试数据智能体能否识别相互矛盾的�
 
 Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智能体。三个标注模型分别多轮查库，至少两个模型的结果集匹配时，系统才从中选取参考回答。评分时先对齐列名和数据行，再把数值比对结果交给不同厂商的模型，结合文字回答投票。项目附两个示例数仓，实际评测所需的问题和快照由使用者提供。
 
-![O32 核心图](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png)
-
-[![Data Agent MNIST · 核心图](../../assets/projects/O32.png)](https://github.com/ClickHouse/data-agent-mnist)
+[![Data Agent MNIST · 核心图](../../assets/projects/O32.png)](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/ClickHouse/data-agent-mnist) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [查询与证据验证](#verification)
 
@@ -1208,9 +1194,7 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 
 BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定顺序澄清需求、提交 SQL 和处理追问，智能体模式允许模型在预算内自行选择查文档、试跑 SQL 或询问模拟用户。ADK 版在首轮通过测试后重新执行提交的 SQL 并保存数据库快照，让后续任务能接着使用首轮创建的表或修改的数据。
 
-![O14 核心图](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png)
-
-[![BIRD-INTERACT · 核心图](../../assets/projects/O14.png)](https://github.com/bird-bench/BIRD-Interact)
+[![BIRD-INTERACT · 核心图](../../assets/projects/O14.png)](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/bird-bench/BIRD-Interact) · 关联 · [评测协议、指标与运行监测](#evaluation)
 
@@ -1224,9 +1208,7 @@ BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定�
 
 nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
 
-![O20 核心图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
-
-[![nao · 核心图](../../assets/projects/O20.png)](https://github.com/getnao/nao)
+[![nao · 核心图](../../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [评测协议、指标与运行监测](#evaluation)
 

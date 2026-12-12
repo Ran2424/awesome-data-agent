@@ -169,9 +169,7 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 LinkAlign 为多库 Text-to-SQL 提供选库和字段匹配工具。程序先用原问题检索建表语句，再让模型根据命中内容推断缺失信息，补写问题后继续检索。补查时可按文件名排除已命中的库，或只跳过看过的文本块。调用方可用多库模板选出一个库，再把该库的建表语句交给模型，提取生成 SQL 所需的表名和列名。
 
-![O15 核心图](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png)
-
-[![LinkAlign · 核心图](../../assets/projects/O15.png)](https://github.com/Satissss/LinkAlign)
+[![LinkAlign · 核心图](../../assets/projects/O15.png)](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Satissss/LinkAlign) · 主主题 · [表与字段匹配](#schema-linking) · [数据库与表发现](#data-discovery)
 
@@ -692,9 +690,7 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
 
-![O21 核心图](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
-
-[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://github.com/datahub-project/analytics-agent)
+[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/datahub-project/analytics-agent) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [数据库与表发现](#data-discovery)
 
@@ -824,9 +820,7 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按数据库连接检索相似问题及其示例 SQL，并取回管理员指令。选表工具按问题与表描述的向量相似度筛选候选表，再调整示例 SQL 引用表的相关性分数。智能体可查看表结构、核对字段取值，并根据试执行报错修改查询。
 
-![O04 核心图](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
-
-[![Dataherald · 核心图](../../assets/projects/O04.png)](https://github.com/Dataherald/dataherald)
+[![Dataherald · 核心图](../../assets/projects/O04.png)](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Dataherald/dataherald) · 关联 · [文档、示例与上下文检索](#context-engineering) · [表与字段匹配](#schema-linking)
 
@@ -840,9 +834,7 @@ Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按�
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
-![O05 核心图](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
-
-[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://github.com/vanna-ai/vanna)
+[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
@@ -856,9 +848,7 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 
 nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
 
-![O20 核心图](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
-
-[![nao · 核心图](../../assets/projects/O20.png)](https://github.com/getnao/nao)
+[![nao · 核心图](../../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [文档、示例与上下文检索](#context-engineering)
 
@@ -913,9 +903,7 @@ Looker 对话分析让 Gemini 根据 LookML 字段定义和智能体指令，把
 
 WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队用 MDL 定义模型、指标和表间关系，智能体检索相关定义与已确认的查询示例，针对逻辑模型编写 SQL。WrenAI 的 Rust 引擎展开模型和计算字段，规划器把展开结果写入公用表表达式（CTE），转换成目标数据库的 SQL 方言，再由连接器提交执行。
 
-![O02 核心图](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
-
-[![WrenAI · 核心图](../../assets/projects/O02.png)](https://github.com/Canner/WrenAI)
+[![WrenAI · 核心图](../../assets/projects/O02.png)](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Canner/WrenAI) · 主主题 · [业务指标与语义层](#semantic-layer) · [文档、示例与上下文检索](#context-engineering)
 
@@ -929,9 +917,7 @@ WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队�
 
 Cube Core 将指标、维度、表间关联和访问规则写入共享语义模型，BI 工具、应用和智能体可通过 SQL、REST 或 GraphQL 复用同一套业务定义。处理 REST 查询时，编译器根据度量能否累加、维度是否齐全和时间粒度是否兼容，判断能否从预聚合表计算结果，再生成 SQL 和参数交给执行层。
 
-![O12 核心图](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
-
-[![Cube · 核心图](../../assets/projects/O12.png)](https://github.com/cube-js/cube)
+[![Cube · 核心图](../../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 主主题 · [业务指标与语义层](#semantic-layer)
 
@@ -1029,9 +1015,7 @@ ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它�
 
 DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的定义和可复用的工作流。生成 SQL 前，智能体可在当前数据源中查找业务术语，按版本读取指标公式与维度。查询工具检查 SQL 是否只读，执行后将结果预览交给模型，并保留 SQL 和结果表供用户复查。工作流可并行安排趋势分析与数据质量检查，再汇总复核数字。
 
-![O01 核心图](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
-
-[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://github.com/eosphoros-ai/DB-GPT)
+[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/eosphoros-ai/DB-GPT) · 关联 · [业务指标与语义层](#semantic-layer)
 
@@ -1045,9 +1029,7 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定指标、分组维度和时间范围，编译器依据语义模型寻找能提供指标输入的数据源，排除无法关联所需维度的方案，优先选择连接次数少的方案。它把连接、聚合和指标计算组织成数据流计划，优化后生成目标数据库方言的 SQL。
 
-![O11 核心图](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
-
-[![MetricFlow · 核心图](../../assets/projects/O11.png)](https://github.com/dbt-labs/metricflow)
+[![MetricFlow · 核心图](../../assets/projects/O11.png)](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/dbt-labs/metricflow) · 关联 · [业务指标与语义层](#semantic-layer)
 
@@ -1061,9 +1043,7 @@ MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定�
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
-![O19 核心图](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
-
-[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://github.com/Datus-ai/Datus-agent)
+[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [业务指标与语义层](#semantic-layer) · [文档、示例与上下文检索](#context-engineering)
 
@@ -1077,9 +1057,7 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义的指标、维度和表连接。智能体选定字段和筛选条件后，查询工具先核对模型，后端再根据所选字段和强制筛选条件确定要连接的表，生成 SQL。核心 BI 可开源自托管，云版提供智能体，自托管实例在生产环境使用该智能体工具需企业订阅。
 
-![O24 核心图](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
-
-[![Lightdash · 核心图](../../assets/projects/O24.png)](https://github.com/lightdash/lightdash)
+[![Lightdash · 核心图](../../assets/projects/O24.png)](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
 
 [![](../../assets/icons/github.svg) 项目仓库](https://github.com/lightdash/lightdash) · 关联 · [业务指标与语义层](#semantic-layer)
 

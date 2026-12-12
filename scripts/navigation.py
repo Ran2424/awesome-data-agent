@@ -144,6 +144,40 @@ def summary_lines(record, up=""):
     return lines
 
 
+def resource_card(r, assets, extra, paper=None, up="", title_url=None):
+    kind = r["type"]
+    label, link = {"project": ("项目", "项目仓库"), "report": ("报告", "报告原文"),
+                   "benchmark": ("评测", "评测来源"), "resource": ("学习资源", "资源入口")}[kind]
+    meta = " · ".join(filter(None, (label, r.get("organization"), r.get("first_public"))))
+    preview = None
+    if kind in ("report", "project"):
+        preview = next((p for p in (assets / f"{kind}s").glob(f"{r['id']}.*")
+                        if p.suffix in {".png", ".jpg"}), None)
+    if paper:
+        relation = "提出论文" if kind == "benchmark" else "配套论文"
+        meta += f" · [{relation} · {publication_label(paper)}]({up}papers.md#{paper['id'].lower()})"
+        if kind == "benchmark" and r.get("figure_source") and r["figure_source"] == paper.get("figure_source"):
+            preview = next((assets / "papers").glob(f"{paper['id']}_fig*.png"), None)
+    lines = [f"**[{r['title']}]({title_url or r['source']})**", "", meta, "", r.get("summary", "待补简介"), ""]
+    if preview:
+        image = f"![{r['title']} · 核心图]({up}../assets/{preview.relative_to(assets)})"
+        source = r.get("figure_source") or r.get("figure_url") or r["source"]
+        lines += [f"[{image}]({source})", ""]
+    elif image := figure_link(r, up, embed=True):
+        lines += [image, ""]
+    icon = "github" if urlsplit(r["source"]).hostname == "github.com" else "file"
+    links = f"[![]({up}../assets/icons/{icon}.svg) {link}]({r['source']})"
+    if r.get("source_zh"):
+        links += f" · [中文原文]({r['source_zh']})"
+    if not up and r.get("revision"):
+        links += f" · [对应版本]({r['source']}/tree/{r['revision']})"
+    if not preview and not r.get("figure_url"):
+        links += figure_link(r, up)
+    if extra:
+        links += " · " + extra
+    return lines + [links, ""]
+
+
 def topic_links(r, prefix):
     t = r.get("browse", {}).get("topics", {})
     primary = t.get("primary")
@@ -168,11 +202,8 @@ def navigation(records, docs, local=None):
             systems.setdefault(name, []).append(r)
 
     assets = docs.parent / "assets"
-    previews = {}
     benchmark_papers = {}
     if public:
-        previews = {p.stem: p for folder in ("projects", "reports")
-                    for p in (assets / folder).glob("*") if p.suffix in {".png", ".jpg"}}
         for paper in records:
             if paper["type"] == "paper":
                 for rel in paper.get("relations", []):
@@ -187,23 +218,7 @@ def navigation(records, docs, local=None):
             kind = r["type"]
             if kind == "paper":
                 return paper_card(r, up, role, assets / "papers", dest)
-            label, link = {"project": ("项目", "项目仓库"), "report": ("报告", "报告原文"),
-                           "benchmark": ("评测", "评测来源"), "resource": ("学习资源", "资源入口")}[kind]
-            meta = " · ".join(filter(None, (label, r.get("organization"), r.get("first_public"))))
-            preview = previews.get(rid)
-            if paper := benchmark_papers.get(rid):
-                meta += f" · [提出论文 · {publication_label(paper)}](../papers.md#{paper['id'].lower()})"
-                if r.get("figure_source") and r["figure_source"] == paper.get("figure_source"):
-                    preview = next((assets / "papers").glob(f"{paper['id']}_fig*.png"), None)
-            lines = [f"**[{r['title']}]({dest})**", "", meta, ""] + summary_lines(r, up)
-            if preview:
-                image = f"![{r['title']} · 核心图](../../assets/{preview.relative_to(assets)})"
-                lines += [f"[{image}]({r.get('figure_source', r['source'])})", ""]
-            icon = "github" if urlsplit(r["source"]).hostname == "github.com" else "file"
-            links = f"[![](../../assets/icons/{icon}.svg) {link}]({r['source']})"
-            if r.get("source_zh"):
-                links += f" · [中文原文]({r['source_zh']})"
-            return lines + [f"{links} · {role}", ""]
+            return resource_card(r, assets, role, benchmark_papers.get(rid), up, dest)
         if r["type"] == "paper":
             ref = f"[{rid}]({dest})" if public else rid + " · " + local[rid].replace("](", f"]({up}")
             return paper_card(r, up, " · ".join(v for v in (ref, role) if v))
