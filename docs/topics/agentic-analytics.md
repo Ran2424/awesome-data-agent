@@ -230,7 +230,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 **arXiv 2026** · Paper
 
-语义层查询翻译器在生成 SQL 的同时，也让智能体看见实际表名和列名。作者增加一个只返回字段映射的替代工具，比较完整翻译、只读查表和直接移除工具三种条件下的任务成功率。实验显示，翻译操作和获取字段信息对成功率的影响可能方向相反，直接消融会掩盖这种差异。
+工具消融可能同时移除工具的执行能力和它提供的信息渠道，因而无法区分二者的贡献。作者以语义层 SQL 翻译器为例，引入只返回物理字段映射、不执行翻译的只读替代工具，并与保留或移除翻译器的条件对比。实验表明，执行功能与信息获取的贡献可能方向相反，直接消融可能掩盖这一差异。
 
 [![What Does Tool Ablation Measure? A Text-to-SQL Agent Study · 图 2](../../assets/papers/P63_fig2.png)](https://arxiv.org/pdf/2611.41327#page=7)
 
@@ -246,7 +246,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 **arXiv 2026** · Paper
 
-调试会改写数据的 SQL 时，智能体需要看到自己前几步造成的变化，同时避免其他训练轨迹的改动干扰判断。BIRD-RL 将一条轨迹绑定到独立数据库副本，复用前按需恢复状态。模型先模仿诊断和工具调用，再按最终修复方案通过测试的比例学习单轮求解与多轮调试。
+BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能体。系统采用轨迹级持久执行基础设施，在隔离不同训练轨迹数据库状态的同时安全复用数据库副本，并通过四阶段强化学习课程交替训练基础推理和基于交互反馈的探索能力。作者在 BIRD-CRITIC 等任务上评测 SQL 调试和生成能力。
 
 [![BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments · 图 1](../../assets/papers/P67_fig1.png)](https://arxiv.org/pdf/2610.29426#page=2)
 
@@ -382,7 +382,7 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 **ICML 2026** · Paper
 
-简单查询走完整流程会增加延迟，复杂问题又常需结合多种推理方法。SquRL 根据问题和数据库模式，从已有 Text-to-SQL 方法中挑选组件并组合成工作流，执行后得到 SQL。训练时先从简单到复杂试跑模板，用首个答对的流程做示范，再根据执行结果与耗时调整选择策略。
+SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分布外问题的限制，训练模型在推理时从候选方法组件中动态构建工作流。作者设计规则奖励，并在每轮训练中随机屏蔽部分候选组件，鼓励模型探索不同组合，同时利用伪奖励提高训练效率。实验比较动态构建与固定工作流在常规、复杂和分布外问题上的表现。
 
 [![Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL · 图 2](../../assets/papers/P32_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26eg/wang26eg.pdf#page=5)
 
@@ -522,7 +522,7 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 **arXiv 2026** · Paper
 
-这篇综述按人和智能体分别承担哪些决策与执行责任，把数据任务从人工操作到完全自主分成六级。作者对照数据管理、准备、查询和分析中的代表系统，重点讨论从按既定步骤执行到在人工监督下自行设计跨任务流程还缺哪些能力。文中把依赖预定义操作、只能局部修正计划的系统归为接近第三级的原型。
+这篇综述借鉴自动驾驶的分级思路，按人和智能体承担的决策、执行与监督责任，将数据智能体从 L0 人工操作到 L5 完全自主分成六级。作者梳理数据管理、准备和分析中的专用及综合系统，重点讨论 L2 的既定流程执行如何迈向 L3 的自主流程编排，并展望更主动、能提出新方法的数据智能体。
 
 [![A Survey of Data Agents: Emerging Paradigm or Overstated Hype? · 图 1](../../assets/papers/P83_fig1.png)](https://arxiv.org/pdf/2510.23587#page=1)
 
@@ -644,7 +644,7 @@ BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并
 
 **arXiv 2026** · Paper
 
-当用户的问题有多种解释，或数据库缺少答案所需的信息时，ABISS 让系统和掌握隐藏意图的模拟用户进行多轮对话。系统可以追问、提交 SQL 或说明无法作答的原因。评测分别检查系统能否识别问题类型、问到关键信息，并按用户意图给出查询或解释。
+ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八类问题分类，并通过多智能体生成和分阶段校验构建评测样例。智能体与掌握隐藏意图的模拟用户多轮交互，可选择追问、提交 SQL 或说明无法作答的原因。作者发现，模型的重要失误是未能识别歧义便直接作答；获得缺失信息后，SQL 准确率更接近预先提供信息的设置。
 
 [![ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction · 图 2](../../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
 
@@ -801,7 +801,7 @@ CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结�
 
 **arXiv 2026** · Paper
 
-在同一个数据库上回答不同问题时，智能体往往重复查看表结构、读取文档和试查数据。AgentSM 将已有或离线合成的操作轨迹按探索、执行、验证分段保存。规划智能体检索同库相似问题的轨迹，借助模式匹配智能体定位表列，再迭代执行和修正 SQL，返回查询与结果。
+AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证的问题，将既有或离线合成的执行轨迹整理为可解释、可复用的结构化程序，而非仅保存原始对话或操作日志。智能体利用这些语义记忆指导后续的库表探索、查询执行及验证，减少重复交互，并在 Spider 2.0 上评估准确率、Token 用量和轨迹长度。
 
 [![AgentSM: Semantic Memory for Agentic Text-to-SQL · 图 3](../../assets/papers/P42_fig3.png)](https://arxiv.org/pdf/2601.15709#page=4)
 
@@ -1098,7 +1098,7 @@ DABstep 以 Adyen 的支付分析工作为原型，首版用合成数据考查�
 
 **arXiv 2026** · Paper
 
-企业分析师提出指标监测或异常归因请求后，QwenPaw-Data 的 DataBridge 从元数据、业务知识和历史任务中查找指标口径、可用表和分析证据。Skill-Hub 提供取数、异常检测和维度下钻等方法，Host 将它们编排成可恢复的执行流程。系统交付报告、图表和中间结果，并保留各项结论对应的数据来源与操作记录。
+QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge 以元数据图、知识图和执行轨迹图提供业务语义与证据；Skill-Hub 将专家分析方法封装成可复用、可验证的技能；Host 在可控运行环境中组织执行并保存分析产物。系统将语义、方法、轨迹和反馈持续沉淀回知识资产，支撑后续分析任务，作者在阿里巴巴内部场景及公开评测中验证该架构。
 
 [![QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report) · 图 1](../../assets/papers/P74_fig1.png)](https://arxiv.org/pdf/2607.11019#page=7)
 
@@ -1229,7 +1229,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 **EMNLP 2026** · Paper
 
-DAB 评测数据智能体能否在不同数据库系统间完成一次查数请求。作者把开源数据拆分到多个数据库，构造连接键格式不一致、信息藏在自由文本中等情况，再用验证脚本检查智能体跨库查询、转换和合并后的答案。
+DAB 面向真实企业中数据分散、重复或不一致，以及关键信息藏在文本中的分析场景。作者依据六个行业的生产 Data Agent 调研构建评测，包含 104 个问题、17 个数据集和 4 种数据库管理系统，要求智能体跨源检索、转换和合并证据，并以最终答案衡量端到端能力。
 
 [![Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents · 图 1](../../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
 

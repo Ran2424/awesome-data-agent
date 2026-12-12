@@ -312,7 +312,7 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 **ACL System Demonstrations 2025** · Paper
 
-ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库。系统先用术语库处理问题中的领域词，再检索相关历史问答与 SQL 示例，结合目标库元数据构造提示。作者评测了这套流程在企业数据库上对复杂查询的执行匹配率。
+ADEPT-SQL 面向企业数据库中的专业术语、复杂表结构和模型计算成本问题。系统依次进行领域术语扩展、相关表列匹配和历史查询检索，再将表结构提示、术语消歧和相似 SQL 示例组合起来，引导较小的开源模型生成查询。作者在石油工程领域的真实数据库上评测执行准确率。
 
 [![ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases · 图 1](../../assets/papers/P21_fig1.png)](https://aclanthology.org/2025.acl-demo.27.pdf#page=2)
 
@@ -328,7 +328,7 @@ ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库�
 
 **AAE Workshop @ KDD 2025** · Paper
 
-LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代码组织成知识图谱。用户提问后，查询智能体检索相关表、列、连接关系和业务术语，生成 SQL 并尝试修复编译错误。作者用内部问题集分别评估表列召回率、编译成功率和答案质量。
+LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知识图谱，并通过聚类为不同团队和业务域确定相关数据表。查询智能体从图谱检索并排序上下文，生成 SQL，自动修正不存在的引用和语法错误；对话界面同时支持数据发现、查询编写和调试。作者通过内部评测及消融实验分析各组件的贡献。
 
 [![Text-to-SQL for Enterprise Data Analytics · 图 2](../../assets/papers/P22_fig2.png)](https://arxiv.org/pdf/2507.14372#page=3)
 
@@ -842,7 +842,7 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 
 **EMNLP Industry 2026** · Paper
 
-在金融数据库中，用户说的财务指标、币种或期间可能存成多个参考表中的整数键。FLINT 查找实体和相似查询，把业务术语及过滤条件映射到实际字段和值，再生成和执行 SQL，并根据反馈修正。作者在财务和交易两类数据上比较了执行成功与结果正确这两种指标。
+FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、简单查询也需要多表关联的问题。系统用查找智能体将财务概念映射为参考表中的实际键值，检索专家编写的相似 SQL 模板，并沿外键链筛选相关表列，而非仅依赖名称相似度。作者用同一金融数据库上的两个数据集评测该系统，共涉及 359 个问题。
 
 [![From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data · 图 1](../../assets/papers/P20_fig1.png)](https://aclanthology.org/2026.emnlp-industry.42.pdf#page=3)
 
@@ -858,7 +858,7 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 
 **Findings of EMNLP 2026** · Paper
 
-作者把 Spider 和 BIRD 改造成两个企业场景评测集，扩大候选库表范围、改写并扩充表结构，再将问题所需的知识分散到文档中。配套的 DRAG 流程先检索表结构和业务知识，再生成 SQL，用于观察两个检索环节怎样影响查询结果。
+作者构建 BIRD-Ent 和 Spider-Ent，将原有评测扩展到企业级的海量候选库表、复杂表结构和分散业务知识场景，每个问题面对超过 4,000 列的检索范围。配套 DRAG 框架分别检索表结构和业务知识，再生成 SQL，以评估模型在大规模检索与复杂查询中的表现。
 
 [![Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge · 图 2](../../assets/papers/P24_fig2.png)](https://aclanthology.org/2026.findings-emnlp.1971.pdf#page=3)
 
@@ -923,7 +923,7 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 
 **PVLDB 2025** · Paper
 
-LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条件，例如从论文摘要中找出声称超过某个基线的工作并生成综述。系统为每种算子指定参考算法，优化时用低成本模型预判，再将难以判断的记录交给参考模型。统计准确性保证针对单个算子与参考算法的一致程度，未覆盖整条查询。
+LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受自然语言条件的语义算子。每个算子以高质量参考算法定义预期行为，优化器在满足统计准确性要求的前提下选择成本更低的实现。作者展示了多种算子的加速方法；其准确性保证针对单个算子与参考算法的一致程度，而非整条查询的最终正确性。
 
 [![Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS · 图 1](../../assets/papers/P45_fig1.png)](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf#page=2)
 
@@ -939,7 +939,7 @@ LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条�
 
 **arXiv 2026** · Paper
 
-在企业数据库中，业务指标可能依赖难以辨认的列名、跨表连接和特定 SQL 方言。QUVI 让智能体在人工维护的语义层上提出结构化查询，由编译器把维度、指标与连接关系翻译为目标方言的 SQL 片段。智能体从片段中提取物理字段，补写窗口函数等复杂逻辑，再提交最终 SQL 执行。
+QUVI 面向物理表众多、字段含义不透明且 SQL 方言不同的企业数据库，将业务意图与物理执行分离。智能体先在人工维护的语义层上构造语义模型查询（SMQ），由确定性引擎编译为目标方言的 SQL；再检查、组合这些 SQL 并补写复杂分析逻辑，交给目标数据库执行。系统支持 SQLite、BigQuery 和 Snowflake 等后端。
 
 [![A Semantic-Layer-Mediated Agent for Natural Language to SQL over Heterogeneous Enterprise Databases · 图 1](../../assets/papers/P53_fig1.png)](https://arxiv.org/pdf/2606.31041#page=2)
 
@@ -1015,7 +1015,7 @@ PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和�
 
 **arXiv 2026** · Paper
 
-字节跳动将大数据作业诊断和分析查询分成三类检查，分别判断证据是否充分、计划是否符合约束、结果是否达到目标。运维智能体按缺失条件补查日志或修订诊断，执行后还要核验作业是否恢复。分析任务中，模型用 Pacta 描述计划，编译器检查指标口径、维度和连接是否改变统计粒度，再生成 SQL 并由系统核对结果。
+字节跳动以版本化领域知识定义证据、计划和结果三类契约，分别检查诊断依据是否充分、分析计划是否合法以及任务是否真正完成。系统按检查结果补取证据或修订计划，必要时由人授权操作；分析任务中，模型使用 Pacta 领域语言表达计划，编译器依据受信任的指标、维度和统计粒度定义确定性生成 SQL，最终以结果条件判断任务是否完成。
 
 [![Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · 图 1](../../assets/papers/P59_fig1.png)](https://arxiv.org/pdf/2612.10222#page=5)
 
@@ -1158,7 +1158,7 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 **arXiv 2026** · Paper
 
-调试会改写数据的 SQL 时，智能体需要看到自己前几步造成的变化，同时避免其他训练轨迹的改动干扰判断。BIRD-RL 将一条轨迹绑定到独立数据库副本，复用前按需恢复状态。模型先模仿诊断和工具调用，再按最终修复方案通过测试的比例学习单轮求解与多轮调试。
+BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能体。系统采用轨迹级持久执行基础设施，在隔离不同训练轨迹数据库状态的同时安全复用数据库副本，并通过四阶段强化学习课程交替训练基础推理和基于交互反馈的探索能力。作者在 BIRD-CRITIC 等任务上评测 SQL 调试和生成能力。
 
 [![BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments · 图 1](../../assets/papers/P67_fig1.png)](https://arxiv.org/pdf/2610.29426#page=2)
 
@@ -1280,7 +1280,7 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 **ICML 2026** · Paper
 
-简单查询走完整流程会增加延迟，复杂问题又常需结合多种推理方法。SquRL 根据问题和数据库模式，从已有 Text-to-SQL 方法中挑选组件并组合成工作流，执行后得到 SQL。训练时先从简单到复杂试跑模板，用首个答对的流程做示范，再根据执行结果与耗时调整选择策略。
+SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分布外问题的限制，训练模型在推理时从候选方法组件中动态构建工作流。作者设计规则奖励，并在每轮训练中随机屏蔽部分候选组件，鼓励模型探索不同组合，同时利用伪奖励提高训练效率。实验比较动态构建与固定工作流在常规、复杂和分布外问题上的表现。
 
 [![Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL · 图 2](../../assets/papers/P32_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26eg/wang26eg.pdf#page=5)
 
@@ -1312,7 +1312,7 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 **arXiv 2026** · Paper
 
-查询智能体看到执行结果后，有时仍会把答对的 SQL 判成错误。RefGRPO 要求模型先根据反馈判断答案对错，再把末轮自评与实际结果比对，判断准确便增加奖励，答错但识别出错误也能获奖。训练前期侧重校准，后期下调额外奖励，得到的自评可用于筛选待提交的答案。
+RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的反思偏差。训练时将智能体的自我判断与真实任务结果比较，判断一致便获得额外校准奖励，并动态调整奖励权重。该机制不需要额外的奖励模型、模型裁判或人工标注，旨在同时改善任务表现与自我判断的准确性。
 
 [![Closing the Reflection Gap: A Free Calibration Bonus for Agentic RL · 图 1](../../assets/papers/P68_fig1.png)](https://arxiv.org/pdf/2606.14211#page=1)
 

@@ -7,9 +7,9 @@
     year: 2017
   abstract: Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分别选择聚合操作和目标列，再生成 WHERE 筛选条件。由于交换多个 AND 条件的顺序不影响结果，作者在训练时执行生成的 SQL，用结果是否正确来指导条件生成，并在 WikiSQL 上测试模型能否查询未见过的表。
   short_title: Seq2SQL
-  brief_zh: 分别预测聚合、目标列和筛选条件，用执行结果训练条件生成。
+  brief_zh: 分别预测聚合操作、目标列和筛选条件，用 SQL 执行反馈训练条件生成。
   figure_note: 图 3 中的车手姓名决定筛选条件。要数出结果，模型还要分别选出 COUNT 和被统计的 Engine 列。
-  summary_en: Learns SQL filters from execution results so equivalent conditions can appear in any order.
+  summary_en: Predicts the aggregation, target column and filters separately, using SQL execution feedback to learn filter generation.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -63,9 +63,9 @@
     year: 2019
   abstract: 多轮查数时，用户可能省略上文提过的条件，也可能中途改变查询范围。CoSQL 收集了用户与 SQL 专家的对话，记录专家如何追问含糊的需求、执行查询并解释结果。作者在训练时未见过的数据库上分别评测模型能否识别用户意图、结合对话历史生成 SQL，以及用自然语言说明查询和结果。
   short_title: CoSQL
-  brief_zh: 通过多轮对话确认本轮查询该沿用哪些历史条件。
+  brief_zh: 收录用户与 SQL 专家澄清需求的多轮对话，评测意图识别、SQL 生成和结果解释。
   figure_note: 图 1 中，用户确认仍只考虑有电视休息室的宿舍后，专家用 EXCEPT 排除其中有自习室的宿舍。
-  summary_en: Tracks which filters a user wants to keep as a conversation evolves.
+  summary_en: Evaluates intent recognition, SQL generation and result explanation in multi-turn dialogues where SQL experts clarify user requests.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -92,9 +92,9 @@
   code_url: https://github.com/benbogin/spider-schema-gnn
   abstract: 相似的问题在不同数据库中可能需要连接不同的表。作者把表和字段表示为图节点，用边记录字段归属和主外键关系，再根据问题给节点加权。解码器结合图中的关联和已选的表与字段，决定接下来引用哪些表和字段。作者在 Spider 开发集上观察到，准确率的提升主要来自多表查询。
   short_title: Schema GNN
-  brief_zh: 沿主外键关系寻找问题没有直接提到的中间表。
+  brief_zh: 用图神经网络编码数据库表、字段和主外键关系，辅助模型在新数据库上生成 SQL。
   figure_note: 图 3 从已选的学期表出发。要统计注册人数，解码器还需沿外键找到记录学生与学期对应关系的中间表。
-  summary_en: Uses foreign keys and earlier column choices to find missing join tables.
+  summary_en: Encodes tables, columns and key relationships with a graph neural network to generate SQL for unseen databases.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -284,9 +284,9 @@
   code_url: https://github.com/InfiAgent/InfiAgent
   abstract: InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给出正确结果。作者构建了带参考答案和输出格式要求的分析题，让智能体规划步骤、编写并执行 Python，再核对最终答案。论文还比较了不同模型，并用同一框架评测专门训练的数据分析智能体。
   short_title: InfiAgent-DABench
-  brief_zh: 让智能体运行 Python 分析 CSV，按参考答案核对结果。
+  brief_zh: 在可执行环境中评测智能体能否分析 CSV 文件，并通过统一答案格式自动核对结果。
   figure_note: 图 1 的沙箱执行代码并把输出交还智能体。评分环节检查智能体据此提交的答案，代码成功运行只完成了中间一步。
-  summary_en: Tests whether agents can run Python on CSV files and return the requested answer.
+  summary_en: Evaluates end-to-end CSV analysis in an executable environment, using standardized answer formats for automatic scoring.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -369,9 +369,9 @@
     year: 2026
   abstract: BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并在执行失败后修正操作。环境由数据库、知识库和用户模拟器组成，涵盖查询以及会改变数据库状态的增删改任务。作者分别测试按指定协议交互和在预算内自主选择动作两种设置。
   short_title: BIRD-INTERACT
-  brief_zh: 通过模拟用户测试智能体能否问清需求并修复失败的数据库操作。
+  brief_zh: 在带知识库和模拟用户的数据库环境中，评测智能体的主动探索、需求澄清及查询与增删改操作。
   figure_note: 图 3 中两种模式共享数据库和用户模拟器。区别在于由协议规定交互阶段，还是由智能体在预算内选择动作。
-  summary_en: Tests how agents clarify requests and recover from failed database operations with a simulated user.
+  summary_en: Evaluates exploration, clarification and CRUD tasks in an interactive database environment with a knowledge base and simulated users.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -396,11 +396,11 @@
     venue: EMNLP
     year: 2026
   code_url: https://github.com/ucbepic/DataAgentBench
-  abstract: DAB 评测数据智能体能否在不同数据库系统间完成一次查数请求。作者把开源数据拆分到多个数据库，构造连接键格式不一致、信息藏在自由文本中等情况，再用验证脚本检查智能体跨库查询、转换和合并后的答案。
+  abstract: DAB 面向真实企业中数据分散、重复或不一致，以及关键信息藏在文本中的分析场景。作者依据六个行业的生产 Data Agent 调研构建评测，包含 104 个问题、17 个数据集和 4 种数据库管理系统，要求智能体跨源检索、转换和合并证据，并以最终答案衡量端到端能力。
   short_title: Data Agent Benchmark
-  brief_zh: 跨数据库匹配格式不同的关联键，合并结构化记录和文本证据。
+  brief_zh: 评测智能体能否跨异构数据库和文本整合分散、不一致的数据，给出完整答案。
   figure_note: 图 1 将工具调用与跨库取数分开展示。对照两幅子图，可以追踪智能体怎样把前一个库的查询结果用于下一步操作。
-  summary_en: Tests joins across database systems when keys use different formats and some facts live in text.
+  summary_en: Evaluates whether agents can integrate fragmented, inconsistent data across heterogeneous databases and text to produce complete answers.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -429,9 +429,9 @@
   code_url: https://github.com/Satissss/LinkAlign
   abstract: 多个数据库里常有名称相近的表和字段。LinkAlign 根据用户问题反复检索候选库，利用检索结果改写问题并补查，过滤无关库，再从目标库中选出表和字段，供下游模型生成 SQL。各步骤既可按固定流程执行，也可由多个智能体协作完成。
   short_title: LinkAlign
-  brief_zh: 根据检索结果改写问题，从多个相似数据库中选出目标表和字段。
+  brief_zh: 通过多轮检索、无关信息过滤和表列提取，在大量相似数据库中定位目标库及查询所需字段。
   figure_note: 图 1 左下方标出了交接点。LinkAlign 交给下游模型的是选中的库、表和字段，后续模型据此编写 SQL。
-  summary_en: Rewrites a question using retrieval feedback to find the right database, tables and columns.
+  summary_en: Uses multi-round retrieval, irrelevant-information filtering and schema extraction to identify the relevant database, tables and columns.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -480,9 +480,9 @@
     year: 2026
   abstract: 小模型生成 SQL 时，先筛表可能漏掉关键表，保留完整库结构又会引入干扰。DSR-SQL 分别基于筛选后的库结构和完整结构生成候选查询，利用执行反馈修正，再选择或合并结果。作者还调整了表选择器的训练目标，让同一组表的不同排列得到相同处理。
   short_title: DSR-SQL
-  brief_zh: 同时尝试精简和完整的库结构，减少筛表遗漏。
+  brief_zh: 分别用精简和完整的数据库结构生成 SQL，再依据执行反馈修订和合并候选，弥补筛表遗漏。
   figure_note: 图 2 的 B 区保留两条生成路径。即使筛表器漏掉关键表，使用完整结构的分支仍可提供另一条候选查询。
-  summary_en: Compares SQL generated from filtered and full schemas to recover tables lost during pruning.
+  summary_en: Generates SQL from pruned and full schemas, then refines and merges candidates using execution feedback to recover missed schema elements.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -503,9 +503,9 @@
     year: 2026
   abstract: 值链接解决的问题是把用户说的值对应到数据库中实际存储的值。作者按引用识别、值检索和过滤等步骤比较现有方法，并构建 VLD-Bench，用 18 类词法或语义差异检验模型在表达变化后能否找到正确取值并生成 SQL。
   short_title: VLD-Bench
-  brief_zh: 测试同一个值换种说法后，模型能否找到数据库里的实际写法。
+  brief_zh: 系统比较值链接方法，并用 VLD-Bench 的 18 类表达差异检验模型能否匹配数据库中的实际取值。
   figure_note: 图 1 把识别问题中的取值、查找库内候选和过滤候选分开。虚线框中的索引构建和候选过滤是可选步骤。
-  summary_en: Tests whether models can match user expressions to stored values across 18 kinds of variation.
+  summary_en: Compares value-linking methods and tests whether they match stored values across 18 types of linguistic discrepancies in VLD-Bench.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -527,11 +527,11 @@
   publication:
     venue: EMNLP Industry
     year: 2026
-  abstract: 在金融数据库中，用户说的财务指标、币种或期间可能存成多个参考表中的整数键。FLINT 查找实体和相似查询，把业务术语及过滤条件映射到实际字段和值，再生成和执行 SQL，并根据反馈修正。作者在财务和交易两类数据上比较了执行成功与结果正确这两种指标。
+  abstract: FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、简单查询也需要多表关联的问题。系统用查找智能体将财务概念映射为参考表中的实际键值，检索专家编写的相似 SQL 模板，并沿外键链筛选相关表列，而非仅依赖名称相似度。作者用同一金融数据库上的两个数据集评测该系统，共涉及 359 个问题。
   short_title: FLINT
-  brief_zh: 把币种、财务指标与报告期映射到参考表中的实际键值。
+  brief_zh: 通过实体键值查找、相似 SQL 模板检索和外键链筛选，解决金融数据库中的不透明 ID 与复杂多表关联问题。
   figure_note: 图 1 的两路检索分别查相似查询与参考表，随后汇合到 SQL 生成。执行报错才会沿虚线回到修订环节。
-  summary_en: Maps currencies, financial metrics and reporting periods to keys in reference tables.
+  summary_en: Resolves opaque financial IDs and complex joins through reference-table lookup, query-template retrieval and foreign-key traversal.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -554,11 +554,11 @@
   publication:
     venue: ACL System Demonstrations
     year: 2025
-  abstract: ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库。系统先用术语库处理问题中的领域词，再检索相关历史问答与 SQL 示例，结合目标库元数据构造提示。作者评测了这套流程在企业数据库上对复杂查询的执行匹配率。
+  abstract: ADEPT-SQL 面向企业数据库中的专业术语、复杂表结构和模型计算成本问题。系统依次进行领域术语扩展、相关表列匹配和历史查询检索，再将表结构提示、术语消歧和相似 SQL 示例组合起来，引导较小的开源模型生成查询。作者在石油工程领域的真实数据库上评测执行准确率。
   short_title: ADEPT-SQL
-  brief_zh: 从术语库和历史查询中找出企业内部的业务规则。
+  brief_zh: 结合专业术语扩展、表列匹配和历史查询检索，为企业数据库中的小型开源模型提供 SQL 生成上下文。
   figure_note: 图 1 中，示例检索是否命中决定后续提示的内容。命中时带入历史问答，未命中时采用有针对性的零样本提示。
-  summary_en: Uses a glossary and prior queries to recover business rules behind unfamiliar column names.
+  summary_en: Combines domain terminology expansion, schema alignment and historical query retrieval to ground SQL generation by smaller open-source models.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -581,11 +581,11 @@
   publication:
     venue: AAE Workshop @ KDD
     year: 2025
-  abstract: LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代码组织成知识图谱。用户提问后，查询智能体检索相关表、列、连接关系和业务术语，生成 SQL 并尝试修复编译错误。作者用内部问题集分别评估表列召回率、编译成功率和答案质量。
+  abstract: LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知识图谱，并通过聚类为不同团队和业务域确定相关数据表。查询智能体从图谱检索并排序上下文，生成 SQL，自动修正不存在的引用和语法错误；对话界面同时支持数据发现、查询编写和调试。作者通过内部评测及消融实验分析各组件的贡献。
   short_title: LinkedIn Text-to-SQL
-  brief_zh: 从知识图谱检索表、连接路径和业务术语，修复编译错误。
+  brief_zh: 将企业元数据、历史 SQL、文档和代码构建为知识图谱，供查询智能体检索上下文、生成和修复 SQL。
   figure_note: 图 2 中的修复路径取决于错误类型。发现不存在的表或列时，研究智能体会重新查询图谱，补充有效的结构信息。
-  summary_en: Retrieves join paths and business terms from a knowledge graph and repairs compilation errors.
+  summary_en: Builds a knowledge graph from enterprise metadata, query logs, documents and code to support context retrieval, SQL generation and repair.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -610,9 +610,9 @@
     year: 2026
   abstract: 企业里的指标口径、报表规则和业务术语常写在内部文档中。EntSQL 把来自五个业务领域的问题、数据库、参考 SQL 和业务说明配成中英对齐样例，要求模型从长文档中找到适用规则，再写出查询。作者用执行结果比较模型在不同知识输入条件下的表现。
   short_title: EntSQL
-  brief_zh: 从企业长文档中找出适用的指标定义和报表规则。
+  brief_zh: 用包含企业私有业务知识的长文档评测模型能否理解指标口径和报表规则，并据此生成正确 SQL。
   figure_note: 图 1 从业务问题出发，将专家编写的 SQL 与证据、文档配对。后续翻译和交叉复核让中英文版本指向同一项业务要求。
-  summary_en: Tests whether models can find the right reporting rules in long business documents.
+  summary_en: Evaluates whether models can ground SQL generation in metric definitions and reporting rules found in long proprietary business documents.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -636,11 +636,11 @@
   publication:
     venue: Findings of EMNLP
     year: 2026
-  abstract: 作者把 Spider 和 BIRD 改造成两个企业场景评测集，扩大候选库表范围、改写并扩充表结构，再将问题所需的知识分散到文档中。配套的 DRAG 流程先检索表结构和业务知识，再生成 SQL，用于观察两个检索环节怎样影响查询结果。
+  abstract: 作者构建 BIRD-Ent 和 Spider-Ent，将原有评测扩展到企业级的海量候选库表、复杂表结构和分散业务知识场景，每个问题面对超过 4,000 列的检索范围。配套 DRAG 框架分别检索表结构和业务知识，再生成 SQL，以评估模型在大规模检索与复杂查询中的表现。
   short_title: DRAG
-  brief_zh: 分别检索表结构和业务知识，检验大规模企业库中的查询生成。
+  brief_zh: 构建 BIRD-Ent 和 Spider-Ent 企业级评测，并分别检索海量表结构与分散业务知识以生成 SQL。
   figure_note: 图 2 依次增加相似表、改写名称、把知识移入文档。三个步骤分别增加选表、识别字段和查找规则的难度。
-  summary_en: Separates schema retrieval from business knowledge retrieval in enterprise variants of Spider and BIRD.
+  summary_en: Introduces BIRD-Ent and Spider-Ent and retrieves schema and scattered business knowledge separately before SQL generation.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -670,9 +670,9 @@
   code_url: https://github.com/HKUSTDial/Alpha-SQL
   abstract: Alpha-SQL 用蒙特卡洛树搜索构造 SQL。语言模型在每个中间状态提出选表、定位字段值、生成或修订查询等动作，形成多条候选路径。系统比较候选 SQL 的执行结果，用结果一致性为搜索提供反馈，并从候选中选出最终查询。
   short_title: Alpha-SQL
-  brief_zh: 用树搜索探索候选查询，根据执行结果的一致性选择 SQL。
+  brief_zh: 在不微调模型的条件下，用蒙特卡洛树搜索探索 SQL 构造路径，并根据候选执行结果评估查询。
   figure_note: 图 3 左侧的模型提出下一步动作，中部搜索树扩展候选路径，右侧才根据执行结果的一致性选出查询。
-  summary_en: Searches alternative query paths and uses agreement among execution results to guide selection.
+  summary_en: Uses Monte Carlo tree search to explore SQL construction paths and scores candidates using execution results without fine-tuning.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -716,9 +716,9 @@
     year: 2026
   abstract: QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化改写。训练时，教师模型根据参考 SQL 构造并验证改写，再训练小模型从用户问题生成这种表示。推理时，系统先核查改写，再生成 SQL，并结合执行反馈和语义一致性检查修订查询。
   short_title: QBridge
-  brief_zh: 先将用户问题改写成结构化表达，再核查并生成 SQL。
+  brief_zh: 通过 Gold Query 将用户问题改写为与 SQL 对齐的中间表示，再用执行和语义反馈核验、修订查询。
   figure_note: 图 1 上半部用参考 SQL 训练改写器。下半部展示上线后的路径，系统会先检查改写，再据此生成查询。
-  summary_en: Checks a structured rewrite of the request before generating and revising SQL.
+  summary_en: Rewrites questions into a SQL-aligned Gold Query representation and refines queries using execution and semantic feedback.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -742,9 +742,9 @@
   code_url: https://github.com/Lancelot-Xie/SDE-SQL
   abstract: 仅看表结构，模型很难判断问题中的名称对应哪一列、库里如何拼写。SDE-SQL 先执行辅助 SQL，分别试查目标列和单个条件，再检查多条件组合，依据返回数据生成查询。若查询能执行却返回空集，模型会拆开子查询定位问题，再试查替代条件并修订 SQL。
   short_title: SDE-SQL
-  brief_zh: 逐个试查筛选条件，定位查询返回空集的原因。
+  brief_zh: 不依赖预设问句—SQL 示例，主动执行 SQL 探针，获取真实取值和字段信息并逐步修订查询。
   figure_note: 图 1 的两轮辅助查询先核实单项条件，再检查组合条件。执行状态决定接下来要修复报错还是排查空结果。
-  summary_en: Tests predicates separately to find out why a query returns no rows.
+  summary_en: Uses self-driven SQL probes to learn database contents and refine queries without in-context question–SQL demonstrations.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -769,9 +769,9 @@
     year: 2026
   abstract: 当问题中的名称与库内取值不同，或连接多个表时遇到同名列，SQL-TRAIL 会先执行试探性查询，再根据返回值或报错修改 SQL。作者用教师模型的多轮示范训练小模型调用数据库，再用强化学习同时奖励最终执行结果正确和在题目难度允许的轮次内完成查询。
   short_title: SQL-TRAIL
-  brief_zh: 训练模型借助试探查询和报错修正字段引用。
+  brief_zh: 通过多轮强化学习训练模型主动查库、依据执行反馈纠错，并按问题难度调整探索轮数。
   figure_note: 图 2 的例子先查询部门名称，随后遇到同名列报错。模型据此修正连接时的列引用，下方给出学习这些操作的训练过程。
-  summary_en: Trains models to probe stored values and resolve ambiguous column references.
+  summary_en: Uses multi-turn reinforcement learning to train database exploration and feedback-driven repair, adapting the turn budget to question difficulty.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -795,9 +795,9 @@
   code_url: https://github.com/taichengguo/MTSQL-R1
   abstract: 多轮查询中，一条能执行的 SQL 也可能漏掉用户在前几轮指定的条件。MTSQL-R1 先用模型自己生成并答对的轨迹做监督微调，再用过程和结果奖励训练模型。模型执行候选查询，检查返回结果，再对照历史实体与条件核验，发现冲突就修改并重新执行，最后提交本轮 SQL。
   short_title: MTSQL-R1
-  brief_zh: 核对多轮对话中的实体与历史条件，防止遗漏用户先前的限制。
+  brief_zh: 训练智能体反复生成、执行和修订 SQL，同时借助持久对话记忆核验跨轮意图与条件的一致性。
   figure_note: 图 2 中间的对话展示了两种反馈。数据库报错帮助纠正字段名，对话记忆则用于检查修改后是否仍满足前文要求。
-  summary_en: Checks candidate results against entities and constraints from previous turns.
+  summary_en: Trains agents to iteratively generate, execute and refine SQL while using persistent dialogue memory to verify cross-turn coherence.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -824,9 +824,9 @@
   code_url: https://github.com/YangHaolin0526/MARS-SQL
   abstract: 面对涉及多表连接和子查询的问题，MARS-SQL 用三个智能体分担表列筛选、SQL 生成和候选验证。生成智能体通过多轮强化学习，学会执行中间查询并依据返回值或错误调整下一步。验证智能体读入问题和完整交互轨迹，按判为正确的平均概率排序，返回得分最高的轨迹中的 SQL。
   short_title: MARS-SQL
-  brief_zh: 让不同智能体分担表列选择、交互式生成和候选验证。
+  brief_zh: 将表列匹配、SQL 生成和候选验证分配给三个智能体，并通过多轮强化学习训练生成智能体利用执行反馈。
   figure_note: 图 2 中，生成智能体与数据库的多轮交互形成多条轨迹。验证智能体比较完整轨迹，再从得分最高的一条取出 SQL。
-  summary_en: Uses separate agents to select schema elements, interact with the database and verify query histories.
+  summary_en: Separates schema grounding, generation and validation into three agents, training the generation agent with multi-turn reinforcement learning and execution feedback.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -855,11 +855,11 @@
     venue: ICML
     year: 2026
   code_url: https://github.com/LLM-Cube/SquRL
-  abstract: 简单查询走完整流程会增加延迟，复杂问题又常需结合多种推理方法。SquRL 根据问题和数据库模式，从已有 Text-to-SQL 方法中挑选组件并组合成工作流，执行后得到 SQL。训练时先从简单到复杂试跑模板，用首个答对的流程做示范，再根据执行结果与耗时调整选择策略。
+  abstract: SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分布外问题的限制，训练模型在推理时从候选方法组件中动态构建工作流。作者设计规则奖励，并在每轮训练中随机屏蔽部分候选组件，鼓励模型探索不同组合，同时利用伪奖励提高训练效率。实验比较动态构建与固定工作流在常规、复杂和分布外问题上的表现。
   short_title: SquRL
-  brief_zh: 根据问题难度选择查询流程，兼顾正确率和耗时。
+  brief_zh: 通过强化学习让模型按当前问题动态组合 Text-to-SQL 工作流，而非为所有查询使用固定流程。
   figure_note: 图 2 上方以固定流程为参照。下方的策略可以为不同问题选用不同组件，因此简单问题可以省去部分计算步骤。
-  summary_en: Learns which SQL workflow fits a question under accuracy and latency constraints.
+  summary_en: Uses reinforcement learning to construct Text-to-SQL workflows dynamically for each question instead of relying on one fixed pipeline.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -913,9 +913,9 @@
   code_url: https://github.com/magic-YuanTian/PV-SQL
   abstract: PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一类是生成 SQL 时遗漏问题中的要求。智能体先试查少量记录，确认名称缩写、字段含义等信息，再结合规则提取的约束生成 SQL。验证器检查语法、执行结果和对应的 SQL 结构，把报错或遗漏的约束交给模型逐轮修订。
   short_title: PV-SQL
-  brief_zh: 对照用户要求逐项检查 SQL，找出能运行却漏掉的条件。
+  brief_zh: 先执行 SQL 探针核实字段和取值，再用规则生成的约束清单逐项检查、修订查询。
   figure_note: 图 2 的试查已确认加州缩写和延迟发货的定义，验证器仍发现年份条件缺失。查准字段值与覆盖全部要求是两项独立检查。
-  summary_en: Checks generated SQL against explicit constraints after probing the database for values.
+  summary_en: Probes the database to clarify columns and values, then iteratively checks and refines SQL against a rule-derived checklist.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -968,9 +968,9 @@
     year: 2025
   abstract: 当同一个词可能指向不同表或列时，RTS 在选择表和列的过程中识别容易出错的位置。它用共形预测校准语言模型各隐藏层的分类器，汇总预测后定位有疑问的表或列。系统可以暂停作答，也可以请用户确认候选项，再将选中的表和列交给 SQL 生成模型。
   short_title: RTS
-  brief_zh: 识别模型拿不准的表和列，决定何时请用户确认。
+  brief_zh: 在表列匹配时识别模型不确定的选择，据此决定是否暂停作答或请用户确认。
   figure_note: 图 2 中的 race 有多种解释。三个分支分别展示暂停作答、请用户核实表名，以及让用户从候选项中给出线索。
-  summary_en: Flags uncertain schema choices so a system can abstain or request confirmation.
+  summary_en: Detects uncertain schema-linking decisions to determine when to abstain or ask the user for confirmation.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -996,9 +996,9 @@
   code_url: https://github.com/CedricPei/ROSE
   abstract: 预测 SQL 与参考 SQL 的执行结果可能碰巧一致，也可能因问题有多种合理解释而不同。ROSE 在结果不同时先让模型独立判断预测查询能否回答问题，再用参考查询质疑获认可的答案。结果相同时直接进入质疑环节。它给出二元评分，还能标记疑似参考查询错误和问题歧义。
   short_title: ROSE
-  brief_zh: 结合用户意图复核执行结果，识别歧义和参考查询错误。
+  brief_zh: 先依据用户意图判断 SQL 是否正确，再用参考查询反驳或复核判断，识别歧义与参考答案错误。
   figure_note: 图 1 的红线先独立判断预测查询，再用参考查询质疑判断。蓝线对应执行结果相同的情形，仍要经过质疑环节。
-  summary_en: Challenges apparent SQL matches to flag ambiguous questions and faulty references.
+  summary_en: Judges SQL against user intent, then uses the reference query to challenge the judgment and flag ambiguity or reference errors.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1021,9 +1021,9 @@
   code_url: https://github.com/RUCKBReasoning/OmniSQL
   abstract: 为了让模型学会处理不同领域和难度的查询，作者从网页表格推演业务场景，构造带主外键的关系数据库，再按复杂度生成 SQL。系统为每条 SQL 生成不同风格的提问，筛选语义一致的表述，并按执行结果投票选出推理过程。作者将这些样本整理成 SynSQL-2.5M，并与 Spider 和 BIRD 样本一起微调出 OmniSQL 系列模型。
   short_title: OmniSQL
-  brief_zh: 从网页表格合成关系数据库、查询和不同风格的问句。
+  brief_zh: 自动合成包含数据库、问句、SQL 和推理过程的 250 万条训练样本，并训练开源 OmniSQL 模型。
   figure_note: 图 1 从数据表逐步构造 SQL、问题和推理说明。每一步各有筛选条件，前一步留下的样本决定下一步的输入。
-  summary_en: Builds relational databases and varied training questions from web tables.
+  summary_en: Synthesizes 2.5 million database, question, SQL and reasoning examples to train open-source OmniSQL models.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1045,9 +1045,9 @@
   code_url: https://github.com/TsinghuaDatabaseGroup/OpenSQL
   abstract: 只有问题和标准 SQL 的训练样本，难以教会模型如何筛选字段和比较候选查询。OpenSQL 从这些样本合成表列选择、不同 SQL 写法和候选比较的训练数据。推理时，模型先筛表再细查字段，按公用表表达式、子查询和普通查询等写法生成候选，逐对检查子句和语义，选出最终 SQL。
   short_title: OpenSQL
-  brief_zh: 从问句与 SQL 对合成选列、改写和比较候选的训练样本。
+  brief_zh: 将少量问句—SQL 对扩展为表列选择、查询推理和候选比较的中间监督，训练开源查询模型。
   figure_note: 图 1 上方把多种 SQL 写法送入两两比较，下方标明各环节的训练样本来源。两部分对照可看出比较器怎样获得监督信号。
-  summary_en: Derives schema selection and query comparison examples from question–SQL pairs.
+  summary_en: Expands limited question–SQL pairs into intermediate supervision for schema linking, query reasoning and candidate selection.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1096,9 +1096,9 @@
   code_url: https://github.com/YiboWANG214/MERIT
   abstract: 交互式查询开始时，智能体需要确定整体策略，执行中则要根据刚收到的数据库反馈选择下一步。MERIT 在任务开始时检索历史任务经验，每轮再用当前查询、上一步动作和观察结果检索操作片段。两层都先按相似度召回，再由各自的选择器挑出提示，分别用最终任务结果和过程奖励训练。
   short_title: MERIT
-  brief_zh: 在任务开始时检索历史策略，每轮操作前再查相似步骤。
+  brief_zh: 通过强化学习优化双层记忆检索，在任务开始时寻找历史策略，每轮操作前再检索相关经验。
   figure_note: 图 2 中，两层记忆更新的时机不同。任务层在起点读、终点写，操作层随每轮反馈更新，对应的奖励也分为最终结果与过程表现。
-  summary_en: Retrieves a strategy at the start of a task and relevant tool actions at each turn.
+  summary_en: 'Learns two memory retrieval policies with reinforcement learning: one for task-level strategies and another for turn-level experience.'
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1121,11 +1121,11 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 在同一个数据库上回答不同问题时，智能体往往重复查看表结构、读取文档和试查数据。AgentSM 将已有或离线合成的操作轨迹按探索、执行、验证分段保存。规划智能体检索同库相似问题的轨迹，借助模式匹配智能体定位表列，再迭代执行和修正 SQL，返回查询与结果。
+  abstract: AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证的问题，将既有或离线合成的执行轨迹整理为可解释、可复用的结构化程序，而非仅保存原始对话或操作日志。智能体利用这些语义记忆指导后续的库表探索、查询执行及验证，减少重复交互，并在 Spider 2.0 上评估准确率、Token 用量和轨迹长度。
   short_title: AgentSM
-  brief_zh: 复用同一数据库上的历史操作，减少重复查表和试查。
+  brief_zh: 将历史探索、执行和验证轨迹整理为可复用的结构化程序，指导后续查询，减少重复试查。
   figure_note: 图 3 左侧把历史轨迹拆段保存，右侧先检索同库经验，再进行本轮表列匹配。复用的操作仍需在当前问题下执行和验证。
-  summary_en: Reuses exploration and verification steps from earlier questions on the same database.
+  summary_en: Encodes prior exploration, execution and verification traces as reusable structured programs to reduce repeated database interactions.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1151,9 +1151,9 @@
   code_url: https://github.com/ucbepic/docetl
   abstract: 从长合同中一次提取多类条款容易遗漏内容。DocETL 接收用户用 YAML 描述的处理流程，智能体可按条款类型拆分抽取任务，或将长文分块、补入邻近上下文再汇总。系统为任务生成检查标准，在样本文档上比较候选方案，选出用于处理整批文档的流程。
   short_title: DocETL
-  brief_zh: 在样本文档上比较拆分、分块和汇总策略，再处理完整文档集。
+  brief_zh: 自动重写复杂文档处理流程，并用样本文档和任务专用检查标准选择更准确的拆分、分块及汇总方案。
   figure_note: 图 1 以按人汇总违规记录为例。优化器可以拆开抽取任务，也可以分块处理文档，随后继续评估新生成的操作。
-  summary_en: Compares extraction and chunking strategies on a sample before processing a document collection.
+  summary_en: Automatically rewrites document-processing pipelines and evaluates candidate plans on samples using task-specific validation criteria.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1209,11 +1209,11 @@
     venue: PVLDB
     year: 2025
   code_url: https://github.com/lotus-data/lotus
-  abstract: LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条件，例如从论文摘要中找出声称超过某个基线的工作并生成综述。系统为每种算子指定参考算法，优化时用低成本模型预判，再将难以判断的记录交给参考模型。统计准确性保证针对单个算子与参考算法的一致程度，未覆盖整条查询。
+  abstract: LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受自然语言条件的语义算子。每个算子以高质量参考算法定义预期行为，优化器在满足统计准确性要求的前提下选择成本更低的实现。作者展示了多种算子的加速方法；其准确性保证针对单个算子与参考算法的一致程度，而非整条查询的最终正确性。
   short_title: LOTUS
-  brief_zh: 用自然语言定义筛选、连接、排序和聚合操作。
+  brief_zh: 将自然语言条件引入筛选、连接和聚合等语义算子，在单算子统计准确性约束下优化执行成本。
   figure_note: 图 1 先检索相关论文，再按摘要中的基线比较筛选，最后汇总入选摘要。筛选条件决定哪些论文会进入最终综述。
-  summary_en: Lets developers express filters, joins, ranking and aggregation in natural language.
+  summary_en: Adds natural-language criteria to semantic operators such as filters, joins and aggregations, optimizing cost under operator-level statistical accuracy guarantees.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1238,9 +1238,9 @@
   code_url: https://github.com/yunjiazhang/ReAcTable
   abstract: 表格中的一列可能同时包含姓名和国家缩写，回答按国家统计的问题需要先拆出信息。ReAcTable 让模型每轮选择执行 SQL、运行 Python 或直接回答。执行器把变换后的中间表交回模型，供下一轮继续筛选和聚合，系统还可对多次尝试的答案进行投票。
   short_title: ReAcTable
-  brief_zh: 交替执行 SQL 和 Python，从中间表继续筛选和聚合。
+  brief_zh: 根据中间表选择执行 SQL 或 Python，逐步变换数据并回答表格问题。
   figure_note: 图 1 先用 SQL 选出前十名车手，接着用 Python 拆出国家缩写，最后交回 SQL 按国家计数。
-  summary_en: Switches between SQL and Python as each intermediate table reveals the next step.
+  summary_en: Chooses SQL or Python based on intermediate tables, transforming data iteratively to answer table questions.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1292,9 +1292,9 @@
     year: 2026
   abstract: 这篇综述按研究目标将大模型 Text-to-SQL 方法分为两类。一类改进问题理解、表列匹配、候选搜索和验证，另一类研究如何在数据、算力或部署约束下获得和使用这些能力。作者对照文献中的准确率和资源报告，说明比较系统时应核对模型、数据划分、候选预算以及是否计入重试和验证开销。
   short_title: Reasoning and Efficiency in Text-to-SQL
-  brief_zh: 比较查询推理方法及其训练、搜索和验证成本。
+  brief_zh: 按推理能力与资源效率两类研究目标梳理 Text-to-SQL，并比较不同训练、搜索和验证条件下的结果。
   figure_note: 图 4 左侧按推理任务组织方法，右侧按资源开销组织方法。对照两侧可同时考察候选搜索的收益和计算代价。
-  summary_en: Explains how retries, candidate budgets and verification costs affect system comparisons.
+  summary_en: Organizes Text-to-SQL by reasoning and efficiency objectives and compares evidence under different training, search and verification budgets.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1348,9 +1348,9 @@
   code_url: https://github.com/Jiayuan-Bai/JudgeSQL
   abstract: 同一问题生成多条 SQL 后，出现次数最多的结果也可能答错。JudgeSQL 按执行结果分组，每组抽一条代表查询，由经过推理蒸馏和强化学习的评判模型结合问题、模式和返回结果进行双向两两比较。系统将各组胜场数乘以组内候选数，返回得分最高组的代表 SQL。
   short_title: JudgeSQL
-  brief_zh: 按执行结果分组，让评判模型比较每组的代表查询。
+  brief_zh: 按执行结果将候选 SQL 分组，结合评判模型的两两比较与组内候选数量进行加权排序。
   figure_note: 图 2 先把同一结果的候选合并，每组只派一条查询参与比较。组内候选数在最后计算加权胜场时才起作用。
-  summary_en: Ranks groups of equivalent results by comparing representative queries in pairs.
+  summary_en: Groups SQL candidates by execution result and combines pairwise judge preferences with group size in a weighted tournament.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1374,9 +1374,9 @@
     year: 2025
   abstract: DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计算笔记本中。平台从历史脚本和数据血缘中提取业务知识，结合企业术语构建知识图谱，供各任务智能体查阅。智能体通过共享缓冲区交换中间结果，按单元格依赖选择上下文，用户可以修改生成的 SQL、Python 代码或图表后继续分析。
   short_title: DataLab
-  brief_zh: 在同一本可编辑笔记本中完成取数、分析和制图。
+  brief_zh: 以可编辑计算笔记本统一数据准备、查询和制图，通过企业知识与智能体间的信息共享贯通 BI 工作流。
   figure_note: 图 1 上层展示不同智能体操作的笔记本，下层说明领域知识、通信和单元格依赖怎样决定它们能读取哪些上下文。
-  summary_en: Connects preparation, analysis and visualization in a shared, editable notebook.
+  summary_en: Unifies data preparation, querying and visualization in an editable notebook, with enterprise knowledge and inter-agent information sharing.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1431,11 +1431,11 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 在企业数据库中，业务指标可能依赖难以辨认的列名、跨表连接和特定 SQL 方言。QUVI 让智能体在人工维护的语义层上提出结构化查询，由编译器把维度、指标与连接关系翻译为目标方言的 SQL 片段。智能体从片段中提取物理字段，补写窗口函数等复杂逻辑，再提交最终 SQL 执行。
+  abstract: QUVI 面向物理表众多、字段含义不透明且 SQL 方言不同的企业数据库，将业务意图与物理执行分离。智能体先在人工维护的语义层上构造语义模型查询（SMQ），由确定性引擎编译为目标方言的 SQL；再检查、组合这些 SQL 并补写复杂分析逻辑，交给目标数据库执行。系统支持 SQLite、BigQuery 和 Snowflake 等后端。
   short_title: QUVI
-  brief_zh: 将语义层中的指标和维度编译为目标方言的 SQL 片段。
+  brief_zh: 让智能体生成语义模型查询（SMQ），由确定性引擎编译为目标方言 SQL，再由智能体组合、检查和执行。
   figure_note: 图 1 将语义层编译、查询路由和结果提交分开。编译器提供 SQL 片段，智能体还需补全最终查询，执行后再提交结果。
-  summary_en: Compiles shared metrics and dimensions into SQL fragments for different database dialects.
+  summary_en: Lets an agent express intent as semantic model queries (SMQs), compiles them deterministically into dialect-specific SQL, and supports further composition and execution.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1460,9 +1460,9 @@
   code_url: https://github.com/Snowflake-Labs/ReFoRCE
   abstract: 面对包含大量相似表和嵌套字段的数据库，ReFoRCE 先合并相似表的结构说明，必要时再筛选相关表。模型并行生成多条 SQL，依据执行反馈修正后对结果投票。若最高票并列，智能体才额外查询字段的类型和取值，再生成候选并投票决定答案。
   short_title: ReFoRCE
-  brief_zh: 先对候选结果投票，平票时再探查字段类型和取值。
+  brief_zh: 压缩大型数据库结构，并行生成和修订 SQL，以执行结果投票；对不确定的候选再主动探查字段。
   figure_note: 图 1 的港口例子中，首轮投票未能选出答案。系统随后检查列值，修正候选并重新投票，额外探查由平票触发。
-  summary_en: Probes column types and values when parallel SQL attempts tie in a vote.
+  summary_en: Compresses large schemas, generates and refines SQL candidates in parallel, and uses execution voting with further column exploration for ambiguous cases.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1490,9 +1490,9 @@
   code_url: https://github.com/ShayanTalaei/CHESS
   abstract: CHESS 从问题中提取关键词，在数据库中查找对应取值，并从目录中检索字段解释。面对大型数据库，它先筛列、选表，再确定生成 SQL 所需的字段。候选查询若报错或返回空集，模型会依据执行反馈修订。在算力充足的配置中，模型还会针对候选间的语义差异编写自然语言测试，选出通过测试最多的查询。
   short_title: CHESS
-  brief_zh: 检索字段解释和实际取值，筛选大库中的相关表列。
+  brief_zh: 将值与字段说明检索、表列筛选、候选 SQL 生成和自然语言测试交给四类智能体协作完成。
   figure_note: 图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
-  summary_en: Retrieves column descriptions and cell values to narrow large schemas before writing SQL.
+  summary_en: Coordinates four specialized agents for value and metadata retrieval, schema pruning, candidate generation and natural-language unit testing.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1551,9 +1551,9 @@
   code_url: https://github.com/TsinghuaDatabaseGroup/DB-GPT
   abstract: D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志查找根因。系统先从诊断文档整理知识并登记工具，再按告警为不同领域的智能体检索相关知识与工具。各智能体用树搜索比较诊断路径，遇到多重原因时交叉复核，汇总证据、根因和处理建议形成报告。
   short_title: D-Bot
-  brief_zh: 结合告警、运行指标和日志定位数据库故障。
+  brief_zh: 从数据库诊断文档提取知识，检索相关工具，并通过树搜索和智能体协作定位告警根因、生成处理建议。
   figure_note: 图 3 左侧准备文档和工具，中间按告警选择诊断路径。右侧的多位专家在汇总报告前交叉核对各自找到的原因。
-  summary_en: Correlates alerts, runtime metrics and logs to diagnose database incidents.
+  summary_en: Extracts diagnostic knowledge, retrieves relevant tools and uses tree search and agent collaboration to identify root causes and propose remedies.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1578,9 +1578,9 @@
   code_url: https://github.com/fdabench/FDABench2
   abstract: FDABench2 将共享数据和业务知识的分析问题排成任务序列，考察智能体能否复用操作步骤、把学到的知识用于新问题，以及在数据或规则改变后区分新旧口径。作者根据匿名企业反馈组织公开数据，用参考程序和专家复核任务。评测让智能体带着不同的历史经验回答同一问题，比较正确率、工具调用量和成本。
   short_title: FDABench2
-  brief_zh: 测试智能体能否复用经验，并在业务规则变更后更新判断。
+  brief_zh: 以连续分析任务评测智能体能否复用分析步骤、学习数据空间知识，并适应数据或业务口径变化。
   figure_note: 图 2 上半部说明关联任务如何构造和验证，下半部对照答案与操作轨迹。可分别检查正确率是否提升、工具调用是否减少。
-  summary_en: Tests whether agents reuse experience and adapt when business definitions change.
+  summary_en: Evaluates procedural reuse, data-space understanding and adaptation to data or business-definition changes across sustained workloads.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1607,11 +1607,11 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 字节跳动将大数据作业诊断和分析查询分成三类检查，分别判断证据是否充分、计划是否符合约束、结果是否达到目标。运维智能体按缺失条件补查日志或修订诊断，执行后还要核验作业是否恢复。分析任务中，模型用 Pacta 描述计划，编译器检查指标口径、维度和连接是否改变统计粒度，再生成 SQL 并由系统核对结果。
+  abstract: 字节跳动以版本化领域知识定义证据、计划和结果三类契约，分别检查诊断依据是否充分、分析计划是否合法以及任务是否真正完成。系统按检查结果补取证据或修订计划，必要时由人授权操作；分析任务中，模型使用 Pacta 领域语言表达计划，编译器依据受信任的指标、维度和统计粒度定义确定性生成 SQL，最终以结果条件判断任务是否完成。
   short_title: ByteDance Data Agent
-  brief_zh: 按证据、计划和结果检查大数据作业诊断与分析查询。
+  brief_zh: 以证据、计划、结果三类契约约束大数据诊断与分析，并用 Pacta 领域语言和确定性编译器生成受业务语义约束的 SQL。
   figure_note: 图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
-  summary_en: Checks evidence, plan constraints and outcomes in analytics and job diagnosis.
+  summary_en: Uses evidence, plan and outcome contracts for big-data diagnosis and analytics, with Pacta and deterministic compilation for semantically constrained SQL.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1668,9 +1668,9 @@
     year: 2026
   abstract: 检索漏表时，模型仍可能写出未展示的表名或使用未提供的标识符，得到与参考查询一致的结果。GEX 在执行匹配的基础上检查表名来源、标识符重映射后的结果和自然键常量的依据。作者固定检索到的表，在改名和重映射后的数据库副本上重新生成查询，比较哪种分数更能预测迁移表现。
   short_title: GEX
-  brief_zh: 通过表名和标识符重映射，检验答对的查询是否依赖隐藏信息。
+  brief_zh: 提出 GEX 指标，通过检查检索证据及重映射后的执行结果，识别依赖隐藏库表或旧标识符的正确查询。
   figure_note: 图 1 固定一次检索结果，再分别在原库和重映射副本上生成查询。两次表现的差异有助于判断模型是否依赖记住的标识符。
-  summary_en: Renames tables and identifiers to test whether correct answers depend on hidden schema knowledge.
+  summary_en: Introduces grounded execution match (GEX) to identify apparently correct SQL that relies on unretrieved tables or familiar identifier values.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1717,11 +1717,11 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 语义层查询翻译器在生成 SQL 的同时，也让智能体看见实际表名和列名。作者增加一个只返回字段映射的替代工具，比较完整翻译、只读查表和直接移除工具三种条件下的任务成功率。实验显示，翻译操作和获取字段信息对成功率的影响可能方向相反，直接消融会掩盖这种差异。
+  abstract: 工具消融可能同时移除工具的执行能力和它提供的信息渠道，因而无法区分二者的贡献。作者以语义层 SQL 翻译器为例，引入只返回物理字段映射、不执行翻译的只读替代工具，并与保留或移除翻译器的条件对比。实验表明，执行功能与信息获取的贡献可能方向相反，直接消融可能掩盖这一差异。
   short_title: SQL Tool Ablation
-  brief_zh: 分开衡量语义层工具提供字段信息和翻译 SQL 的作用。
+  brief_zh: 用只读替代工具保留字段信息但移除 SQL 翻译功能，分离工具的执行贡献和信息获取贡献。
   figure_note: 图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
-  summary_en: Isolates the value of column mappings from the effect of translating a semantic query.
+  summary_en: Uses a read-only substitute that preserves schema information without translation to separate a tool's operational and informational contributions.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1746,9 +1746,9 @@
     year: 2026
   abstract: 把问题拆成子问题再组合 SQL，能否提高查询准确率？作者固定数据库、表结构上下文和最终验证流程，比较直接生成、选择性分解和默认分解。试验中，分解解决了部分直接生成失败的问题，也引入了新错误，整体准确率未显著提高，推理耗时增加。
   short_title: Rethinking Decomposition
-  brief_zh: 在相同验证条件下比较直接生成与分步求解的准确率和延迟。
+  brief_zh: 在控制输入和验证流程的试点实验中，比较直接生成与任务分解，未观察到分解带来的显著准确率提升。
   figure_note: 图 1 的两条路径从相同上下文出发，在验证前重新汇合。这样可把中间是否拆分问题作为比较重点。
-  summary_en: Compares direct generation and decomposition under the same schema and validation conditions.
+  summary_en: Compares direct generation and decomposition under controlled conditions and finds no statistically significant accuracy gain from decomposition in the pilot study.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1808,9 +1808,9 @@
   code_url: https://github.com/MrBlankness/DiagSQL
   abstract: 训练 SQL 诊断模型时，给整段回答同一个奖励可能让正确判断和错误理由一起得到强化。DiagSQL 把回答拆成格式、正误标签、错误类型与理由等片段，分别给对应词元分配奖励，并根据错误共现关系调整评分。验证器输出结构化诊断，供上游模型修订 SQL。
   short_title: DiagSQL
-  brief_zh: 输出错误类型和原因，帮助生成模型修订语义有误的 SQL。
+  brief_zh: 通过分段奖励和错误共现约束训练 SQL 诊断验证器，区分正确判断与错误理由，输出针对性纠错信息。
   figure_note: 图 3 左侧展示验证器怎样把诊断结果交还生成器。右侧将标签、错误类别和理由分别打分，避免正确的标签掩盖错误的解释。
-  summary_en: Diagnoses semantic errors and explains how a generator can revise the query.
+  summary_en: Trains a SQL diagnostic validator with segmented rewards and error co-occurrence signals to provide targeted feedback and reduce reinforcement of incorrect reasoning.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1835,11 +1835,11 @@
     venue: arXiv
     year: 2026
   code_url: https://github.com/bird-bench/BIRD-RL
-  abstract: 调试会改写数据的 SQL 时，智能体需要看到自己前几步造成的变化，同时避免其他训练轨迹的改动干扰判断。BIRD-RL 将一条轨迹绑定到独立数据库副本，复用前按需恢复状态。模型先模仿诊断和工具调用，再按最终修复方案通过测试的比例学习单轮求解与多轮调试。
+  abstract: BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能体。系统采用轨迹级持久执行基础设施，在隔离不同训练轨迹数据库状态的同时安全复用数据库副本，并通过四阶段强化学习课程交替训练基础推理和基于交互反馈的探索能力。作者在 BIRD-CRITIC 等任务上评测 SQL 调试和生成能力。
   short_title: BIRD-RL
-  brief_zh: 为每条训练轨迹隔离数据库状态，支持多轮调试写操作。
+  brief_zh: 通过隔离并复用数据库状态和分阶段强化学习，训练智能体在有状态数据库环境中进行多轮 SQL 调试与生成。
   figure_note: 图 1 左侧逐步引入交互训练，右侧说明数据库副本如何分配和恢复。同一轨迹可以观察自己的改动，后续轨迹从恢复后的状态开始。
-  summary_en: Isolates database state per training run so agents can debug changes across turns.
+  summary_en: Combines trajectory-isolated database reuse with staged reinforcement learning for multi-turn SQL debugging and generation in stateful environments.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1863,7 +1863,7 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 查询智能体看到执行结果后，有时仍会把答对的 SQL 判成错误。RefGRPO 要求模型先根据反馈判断答案对错，再把末轮自评与实际结果比对，判断准确便增加奖励，答错但识别出错误也能获奖。训练前期侧重校准，后期下调额外奖励，得到的自评可用于筛选待提交的答案。
+  abstract: RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的反思偏差。训练时将智能体的自我判断与真实任务结果比较，判断一致便获得额外校准奖励，并动态调整奖励权重。该机制不需要额外的奖励模型、模型裁判或人工标注，旨在同时改善任务表现与自我判断的准确性。
   short_title: RefGRPO
   brief_zh: 奖励能正确判断自身答案对错的智能体。
   figure_note: 图 1 的四格把答案对错与自评对错分开。即使查询答错，只要模型准确识别了错误，仍能获得自评奖励。
@@ -1931,9 +1931,9 @@
     year: 2025
   abstract: SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据库元数据和模型对问题的理解中收集可疑子句，用弱监督汇总这些信号并估计查询是否正确。模型每轮优先修复一个关键问题，重新检测后再继续，最后比较原查询与修订版，选出更符合提问的版本。
   short_title: SQLens
-  brief_zh: 利用查询计划和元数据排查能执行却答非所问的 SQL。
+  brief_zh: 结合数据库和语言模型提供的错误信号，定位语法正确但语义有误的 SQL 子句，并指导逐步修正。
   figure_note: 图 1 中，修复器每次处理选择器指出的一项问题，再把新查询送回检测器。最后的审核器决定采用原稿还是修订稿。
-  summary_en: Uses query plans and metadata to detect SQL that runs but answers the wrong question.
+  summary_en: Combines database and LLM error signals to detect semantically incorrect SQL clauses and guide iterative correction.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -1955,9 +1955,9 @@
     year: 2025
   abstract: 用户报告 SQL 问题时，模型需要根据故障描述和原查询判断哪里出错，并保留用户原意。BIRD-CRITIC 在新数据库环境中重现真实问题，要求修订后的 SQL 通过该任务的全部测试。作者还构建 SIX-GYM，从正确查询反推故障，借助修复计划生成交互轨迹并微调出 BIRD-FIXER。
   short_title: SWE-SQL
-  brief_zh: 根据真实故障描述修复查询，用测试用例核对修订结果。
+  brief_zh: 构建 BIRD-CRITIC 重现真实 SQL 故障并用测试用例评测修复，同时构造训练环境培养 SQL 调试智能体。
   figure_note: 图 2 将用户报告里的故障移入新的数据库环境。问题、错误查询、参考修复和测试随环境一起重写，以便复现并验证同一类错误。
-  summary_en: Recreates reported SQL failures and checks repairs against task-specific tests.
+  summary_en: Introduces BIRD-CRITIC for test-based repair of real SQL issues and a training environment for SQL debugging agents.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2017,9 +2017,9 @@
     year: 2026
   abstract: 单轮采样难以为复杂查询生成正确的训练样本。MSI-SQL 反复采样、执行并筛选结果与参考 SQL 一致的样本，每轮从初始模型重新训练，同时让模型学习补全被遮蔽的表名和连接条件。推理时再对模型自己的候选做遮蔽和补全，按候选间执行结果的相似度选出最终 SQL。
   short_title: MSI-SQL
-  brief_zh: 通过遮蔽并补全表名和连接条件，训练模型比较候选查询。
+  brief_zh: 反复生成并验证复杂查询的训练样本，以遮蔽 SQL 补全约束推理，再结合候选一致性选择最终查询。
   figure_note: 图 1 右侧区分了两种补全任务。训练时可遮蔽参考查询，推理时只能从模型自己的候选出发，再根据结果相似度投票。
-  summary_en: Trains on masked table names and joins, then compares completions across candidates.
+  summary_en: Iteratively generates and verifies training examples, anchors reasoning with masked SQL completion, and selects queries through mask-augmented consistency.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2041,11 +2041,11 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 企业分析师提出指标监测或异常归因请求后，QwenPaw-Data 的 DataBridge 从元数据、业务知识和历史任务中查找指标口径、可用表和分析证据。Skill-Hub 提供取数、异常检测和维度下钻等方法，Host 将它们编排成可恢复的执行流程。系统交付报告、图表和中间结果，并保留各项结论对应的数据来源与操作记录。
+  abstract: QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge 以元数据图、知识图和执行轨迹图提供业务语义与证据；Skill-Hub 将专家分析方法封装成可复用、可验证的技能；Host 在可控运行环境中组织执行并保存分析产物。系统将语义、方法、轨迹和反馈持续沉淀回知识资产，支撑后续分析任务，作者在阿里巴巴内部场景及公开评测中验证该架构。
   short_title: QwenPaw-Data
-  brief_zh: 串联指标检索、异常检测和下钻分析，保留结论对应的数据来源。
+  brief_zh: 用 DataBridge 组织数据证据、Skill-Hub 沉淀专家方法、Host 执行分析并保存产物，将反馈持续转化为可复用知识。
   figure_note: 图 1 中，DataBridge 提供证据，Skill-Hub 提供分析方法。Host 负责调度两者，并在流程中断后恢复执行。
-  summary_en: Traces reports and charts back to metric definitions, source data and analysis steps.
+  summary_en: Organizes evidence with DataBridge, expert methods with Skill-Hub and execution with Host, continuously feeding analysis traces and feedback into reusable assets.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2074,9 +2074,9 @@
     year: 2026
   abstract: 企业系统把工单等对象存成嵌套字段，并通过多种关系连接，生成 SQL 时容易漏表或重复计数。作者构建 DevRev NL2SQL 基准，并设计每次只生成一条候选 SQL 的智能体。它按需读取子字段信息，执行前检查连接和聚合粒度，失败后根据错误类型与尝试记录补查表结构或修正查询。
   short_title: DevRev NL2SQL
-  brief_zh: 处理嵌套字段与多表关联，检查聚合粒度，避免重复计数。
+  brief_zh: 构建嵌套企业 Schema 评测，并通过按需元数据检索、连接与聚合粒度检查及错误修复控制单候选 SQL 生成成本。
   figure_note: 图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
-  summary_en: Checks nested fields, join paths and aggregation grain before running enterprise queries.
+  summary_en: Introduces a nested enterprise-schema benchmark and a cost-aware single-generation agent using on-demand metadata, join and grain checks, and error repair.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2108,9 +2108,9 @@
   code_url: https://github.com/Tencent/APEX-SQL-Project
   abstract: 表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
   short_title: APEX-SQL
-  brief_zh: 并行试查候选字段，核实取值格式和跨表关联。
+  brief_zh: 用逻辑计划提出数据假设，并行探查真实字段与关联关系，再按探查结果和操作检查规则生成、修订 SQL。
   figure_note: 图 2 上半部用逻辑计划指导表列探查，下半部根据具体操作检索编写提示，再用试查证据核对最终 SQL。
-  summary_en: Probes candidate columns in parallel to verify stored formats and join relationships.
+  summary_en: Uses logical plans to form data hypotheses, parallel profiling to verify columns and relationships, and exploration directives to generate and refine SQL.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2166,9 +2166,9 @@
     year: 2026
   abstract: UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨来源数据，评测智能体能否重新发现这些趋势并写出分析摘要。配套的 ReActInsight 根据字段名称、类型和样例值寻找数据间的连接关系，把业务目标拆成子问题。它在沙箱中执行和修正 SQL 或 Python 代码，再依据图表和计算结果汇总发现。
   short_title: UniDataBench
-  brief_zh: 测试智能体能否跨来源发现趋势并写出分析摘要。
+  brief_zh: 用跨来源合成数据检验分析智能体能否复现真实行业报告中的趋势，并提出能够发现关联、拆解任务和修正代码的 ReActInsight。
   figure_note: 图 3 用销售下滑展示分析顺序。先定位跨来源关联，再分解问题、执行代码，最后把计算结果和图表写入结论。
-  summary_en: Tests whether agents can recover trends across structured records and documents.
+  summary_en: Evaluates multi-source insight discovery using data synthesized from industry reports, and introduces ReActInsight for linkage discovery, goal decomposition and code repair.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2227,9 +2227,9 @@
   code_url: https://github.com/TextQLLabs/Argo-Bench
   abstract: Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企业数据仓库，将模拟器中的欺诈标签和后续经营结果留给评分器使用。智能体只能通过给定时点前的仓库数据还原业务事实，借助 SQL 和 Python 提交预测、预算分配等决策。评分器根据隐藏状态和模拟后果打分，每项任务另有可执行的参考解。
   short_title: Argo-Bench
-  brief_zh: 根据指定时点前的经营数据做预测和预算决策。
+  brief_zh: 模拟企业外卖平台及数据仓库，以隐藏真实状态和模拟决策后果评测智能体的预测、分析及预算分配能力。
   figure_note: 图 1 下半部以预测为例。智能体只能访问截至四月底的数据，评分器可用五月的实际结果衡量预测质量。
-  summary_en: Scores predictions and budget decisions against hidden outcomes in a simulated delivery business.
+  summary_en: Simulates an enterprise delivery platform and warehouse to evaluate predictions, analyses and budget decisions against hidden states and simulated outcomes.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2257,9 +2257,9 @@
   code_url: https://github.com/chris265100/TSSDA
   abstract: 时序查询的时间窗口、采样间隔和算子组合相互约束，直接套用已有查询容易产生重复或无效样本。TSSDA 把语法和语义依赖组织成生成步骤，根据已有样本分布和执行反馈调整下一步选择，并在相似的时序条件下复用生成经验。作者据此构建 TERN，将问句与时序 SQL 配对，分基础、标准和分析三档评测。
   short_title: TSSDA
-  brief_zh: 按时间窗口、采样间隔与算子约束生成时序查询。
+  brief_zh: 根据时序 SQL 的语法和语义约束自主生成多样化问句—SQL 数据，构建 TERN 评测基准。
   figure_note: 图 2 将工业数据结构和语法约束转换成可选步骤。执行反馈与历史经验共同影响下一步选用哪种时序操作。
-  summary_en: Generates time-series questions and SQL under sampling and window constraints.
+  summary_en: Autonomously generates diverse time-series question–SQL pairs under syntactic and semantic constraints to build the TERN benchmark.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2285,11 +2285,11 @@
     venue: arXiv
     year: 2026
   code_url: https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction
-  abstract: 当用户的问题有多种解释，或数据库缺少答案所需的信息时，ABISS 让系统和掌握隐藏意图的模拟用户进行多轮对话。系统可以追问、提交 SQL 或说明无法作答的原因。评测分别检查系统能否识别问题类型、问到关键信息，并按用户意图给出查询或解释。
+  abstract: ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八类问题分类，并通过多智能体生成和分阶段校验构建评测样例。智能体与掌握隐藏意图的模拟用户多轮交互，可选择追问、提交 SQL 或说明无法作答的原因。作者发现，模型的重要失误是未能识别歧义便直接作答；获得缺失信息后，SQL 准确率更接近预先提供信息的设置。
   short_title: ABISS
-  brief_zh: 当问题有歧义或缺少数据时，评估系统能否问到关键条件。
+  brief_zh: 通过动态模拟用户评测智能体能否识别歧义或不可回答的问题，选择追问、生成 SQL 或说明无法作答。
   figure_note: 图 2 左侧构造并验证问题，右侧展示评测时的交互。隐藏意图由模拟用户掌握，系统要通过提问获得所需信息。
-  summary_en: Tests whether agents ask useful follow-ups or explain why the data cannot answer a request.
+  summary_en: Uses dynamic simulated users to evaluate whether agents recognize ambiguity or unanswerability and choose to clarify, generate SQL or explain why they cannot answer.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:
@@ -2314,7 +2314,7 @@
   publication:
     venue: arXiv
     year: 2026
-  abstract: 这篇综述按人和智能体分别承担哪些决策与执行责任，把数据任务从人工操作到完全自主分成六级。作者对照数据管理、准备、查询和分析中的代表系统，重点讨论从按既定步骤执行到在人工监督下自行设计跨任务流程还缺哪些能力。文中把依赖预定义操作、只能局部修正计划的系统归为接近第三级的原型。
+  abstract: 这篇综述借鉴自动驾驶的分级思路，按人和智能体承担的决策、执行与监督责任，将数据智能体从 L0 人工操作到 L5 完全自主分成六级。作者梳理数据管理、准备和分析中的专用及综合系统，重点讨论 L2 的既定流程执行如何迈向 L3 的自主流程编排，并展望更主动、能提出新方法的数据智能体。
   short_title: A Survey of Data Agents
   brief_zh: 从人和智能体各自承担的决策与执行责任，理解六级自主性。
   figure_note: 图 1 中间按决策与执行职责划分等级。向上对照数据任务、向下对照模型和数据源，可区分任务类型与自主程度。
@@ -2346,9 +2346,9 @@
     venue: SIGMOD
     year: 2026
   abstract: 这篇教程按谁决定目标、安排步骤和承担监督责任，将数据智能体的自主性划分为 L0 至 L5。作者用数据库诊断、数据准备、查询和报告生成等案例，说明系统如何从提供建议发展到执行人工设计的流程，再到尝试在人类监督下自行规划。主动发现任务的 L4 和能提出并验证新方法的 L5 属于作者展望的研究方向。
-  brief_zh: 用数据库诊断、数据准备和分析案例解释从辅助到自主的变化。
+  brief_zh: 以 L0–L5 自主等级梳理数据管理、准备和分析系统，解释从固定流程执行到自主编排的关键变化。
   figure_note: 图 1 沿自主等级排列不同任务中的人机分工。横向比较同一任务，可以追踪人从设计步骤到监督执行的角色变化。
-  summary_en: Uses diagnosis, preparation and reporting examples to explain how human oversight changes across autonomy levels.
+  summary_en: Maps data management, preparation and analysis systems to L0–L5 autonomy levels, highlighting the shift from predefined workflows to autonomous orchestration.
   content_basis: fulltext
   checked_at: '2026-12-12'
   browse:

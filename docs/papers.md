@@ -32,7 +32,7 @@ BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并
 
 EMNLP 2026 · Paper
 
-DAB 评测数据智能体能否在不同数据库系统间完成一次查数请求。作者把开源数据拆分到多个数据库，构造连接键格式不一致、信息藏在自由文本中等情况，再用验证脚本检查智能体跨库查询、转换和合并后的答案。
+DAB 面向真实企业中数据分散、重复或不一致，以及关键信息藏在文本中的分析场景。作者依据六个行业的生产 Data Agent 调研构建评测，包含 104 个问题、17 个数据集和 4 种数据库管理系统，要求智能体跨源检索、转换和合并证据，并以最终答案衡量端到端能力。
 
 [![Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents · 图 1](../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
 
@@ -84,7 +84,7 @@ PACMMOD (SIGMOD) 2026 · Paper
 
 EMNLP Industry 2026 · Paper
 
-在金融数据库中，用户说的财务指标、币种或期间可能存成多个参考表中的整数键。FLINT 查找实体和相似查询，把业务术语及过滤条件映射到实际字段和值，再生成和执行 SQL，并根据反馈修正。作者在财务和交易两类数据上比较了执行成功与结果正确这两种指标。
+FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、简单查询也需要多表关联的问题。系统用查找智能体将财务概念映射为参考表中的实际键值，检索专家编写的相似 SQL 模板，并沿外键链筛选相关表列，而非仅依赖名称相似度。作者用同一金融数据库上的两个数据集评测该系统，共涉及 359 个问题。
 
 [![From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data · 图 1](../assets/papers/P20_fig1.png)](https://aclanthology.org/2026.emnlp-industry.42.pdf#page=3)
 
@@ -118,7 +118,7 @@ arXiv 2026 · Paper
 
 Findings of EMNLP 2026 · Paper
 
-作者把 Spider 和 BIRD 改造成两个企业场景评测集，扩大候选库表范围、改写并扩充表结构，再将问题所需的知识分散到文档中。配套的 DRAG 流程先检索表结构和业务知识，再生成 SQL，用于观察两个检索环节怎样影响查询结果。
+作者构建 BIRD-Ent 和 Spider-Ent，将原有评测扩展到企业级的海量候选库表、复杂表结构和分散业务知识场景，每个问题面对超过 4,000 列的检索范围。配套 DRAG 框架分别检索表结构和业务知识，再生成 SQL，以评估模型在大规模检索与复杂查询中的表现。
 
 [![Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge · 图 2](../assets/papers/P24_fig2.png)](https://aclanthology.org/2026.findings-emnlp.1971.pdf#page=3)
 
@@ -218,7 +218,7 @@ ICML 2026 · Paper
 
 ICML 2026 · Paper
 
-简单查询走完整流程会增加延迟，复杂问题又常需结合多种推理方法。SquRL 根据问题和数据库模式，从已有 Text-to-SQL 方法中挑选组件并组合成工作流，执行后得到 SQL。训练时先从简单到复杂试跑模板，用首个答对的流程做示范，再根据执行结果与耗时调整选择策略。
+SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分布外问题的限制，训练模型在推理时从候选方法组件中动态构建工作流。作者设计规则奖励，并在每轮训练中随机屏蔽部分候选组件，鼓励模型探索不同组合，同时利用伪奖励提高训练效率。实验比较动态构建与固定工作流在常规、复杂和分布外问题上的表现。
 
 [![Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL · 图 2](../assets/papers/P32_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26eg/wang26eg.pdf#page=5)
 
@@ -332,7 +332,7 @@ EMNLP 2026 · Paper
 
 arXiv 2026 · Paper
 
-在同一个数据库上回答不同问题时，智能体往往重复查看表结构、读取文档和试查数据。AgentSM 将已有或离线合成的操作轨迹按探索、执行、验证分段保存。规划智能体检索同库相似问题的轨迹，借助模式匹配智能体定位表列，再迭代执行和修正 SQL，返回查询与结果。
+AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证的问题，将既有或离线合成的执行轨迹整理为可解释、可复用的结构化程序，而非仅保存原始对话或操作日志。智能体利用这些语义记忆指导后续的库表探索、查询执行及验证，减少重复交互，并在 Spider 2.0 上评估准确率、Token 用量和轨迹长度。
 
 [![AgentSM: Semantic Memory for Agentic Text-to-SQL · 图 3](../assets/papers/P42_fig3.png)](https://arxiv.org/pdf/2601.15709#page=4)
 
@@ -412,7 +412,7 @@ arXiv 2026 · Paper
 
 arXiv 2026 · Paper
 
-在企业数据库中，业务指标可能依赖难以辨认的列名、跨表连接和特定 SQL 方言。QUVI 让智能体在人工维护的语义层上提出结构化查询，由编译器把维度、指标与连接关系翻译为目标方言的 SQL 片段。智能体从片段中提取物理字段，补写窗口函数等复杂逻辑，再提交最终 SQL 执行。
+QUVI 面向物理表众多、字段含义不透明且 SQL 方言不同的企业数据库，将业务意图与物理执行分离。智能体先在人工维护的语义层上构造语义模型查询（SMQ），由确定性引擎编译为目标方言的 SQL；再检查、组合这些 SQL 并补写复杂分析逻辑，交给目标数据库执行。系统支持 SQLite、BigQuery 和 Snowflake 等后端。
 
 [![A Semantic-Layer-Mediated Agent for Natural Language to SQL over Heterogeneous Enterprise Databases · 图 1](../assets/papers/P53_fig1.png)](https://arxiv.org/pdf/2606.31041#page=2)
 
@@ -446,7 +446,7 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 arXiv 2026 · Paper
 
-字节跳动将大数据作业诊断和分析查询分成三类检查，分别判断证据是否充分、计划是否符合约束、结果是否达到目标。运维智能体按缺失条件补查日志或修订诊断，执行后还要核验作业是否恢复。分析任务中，模型用 Pacta 描述计划，编译器检查指标口径、维度和连接是否改变统计粒度，再生成 SQL 并由系统核对结果。
+字节跳动以版本化领域知识定义证据、计划和结果三类契约，分别检查诊断依据是否充分、分析计划是否合法以及任务是否真正完成。系统按检查结果补取证据或修订计划，必要时由人授权操作；分析任务中，模型使用 Pacta 领域语言表达计划，编译器依据受信任的指标、维度和统计粒度定义确定性生成 SQL，最终以结果条件判断任务是否完成。
 
 [![Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · 图 1](../assets/papers/P59_fig1.png)](https://arxiv.org/pdf/2612.10222#page=5)
 
@@ -512,7 +512,7 @@ SQL 即使返回看似合理的结果，也可能误解了问题。SQLConsensus 
 
 arXiv 2026 · Paper
 
-语义层查询翻译器在生成 SQL 的同时，也让智能体看见实际表名和列名。作者增加一个只返回字段映射的替代工具，比较完整翻译、只读查表和直接移除工具三种条件下的任务成功率。实验显示，翻译操作和获取字段信息对成功率的影响可能方向相反，直接消融会掩盖这种差异。
+工具消融可能同时移除工具的执行能力和它提供的信息渠道，因而无法区分二者的贡献。作者以语义层 SQL 翻译器为例，引入只返回物理字段映射、不执行翻译的只读替代工具，并与保留或移除翻译器的条件对比。实验表明，执行功能与信息获取的贡献可能方向相反，直接消融可能掩盖这一差异。
 
 [![What Does Tool Ablation Measure? A Text-to-SQL Agent Study · 图 2](../assets/papers/P63_fig2.png)](https://arxiv.org/pdf/2611.41327#page=7)
 
@@ -578,7 +578,7 @@ NeurIPS 2026 · Paper
 
 arXiv 2026 · Paper
 
-调试会改写数据的 SQL 时，智能体需要看到自己前几步造成的变化，同时避免其他训练轨迹的改动干扰判断。BIRD-RL 将一条轨迹绑定到独立数据库副本，复用前按需恢复状态。模型先模仿诊断和工具调用，再按最终修复方案通过测试的比例学习单轮求解与多轮调试。
+BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能体。系统采用轨迹级持久执行基础设施，在隔离不同训练轨迹数据库状态的同时安全复用数据库副本，并通过四阶段强化学习课程交替训练基础推理和基于交互反馈的探索能力。作者在 BIRD-CRITIC 等任务上评测 SQL 调试和生成能力。
 
 [![BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments · 图 1](../assets/papers/P67_fig1.png)](https://arxiv.org/pdf/2610.29426#page=2)
 
@@ -594,7 +594,7 @@ arXiv 2026 · Paper
 
 arXiv 2026 · Paper
 
-查询智能体看到执行结果后，有时仍会把答对的 SQL 判成错误。RefGRPO 要求模型先根据反馈判断答案对错，再把末轮自评与实际结果比对，判断准确便增加奖励，答错但识别出错误也能获奖。训练前期侧重校准，后期下调额外奖励，得到的自评可用于筛选待提交的答案。
+RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的反思偏差。训练时将智能体的自我判断与真实任务结果比较，判断一致便获得额外校准奖励，并动态调整奖励权重。该机制不需要额外的奖励模型、模型裁判或人工标注，旨在同时改善任务表现与自我判断的准确性。
 
 [![Closing the Reflection Gap: A Free Calibration Bonus for Agentic RL · 图 1](../assets/papers/P68_fig1.png)](https://arxiv.org/pdf/2606.14211#page=1)
 
@@ -644,7 +644,7 @@ Findings of EMNLP 2026 · Paper
 
 arXiv 2026 · Paper
 
-企业分析师提出指标监测或异常归因请求后，QwenPaw-Data 的 DataBridge 从元数据、业务知识和历史任务中查找指标口径、可用表和分析证据。Skill-Hub 提供取数、异常检测和维度下钻等方法，Host 将它们编排成可恢复的执行流程。系统交付报告、图表和中间结果，并保留各项结论对应的数据来源与操作记录。
+QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge 以元数据图、知识图和执行轨迹图提供业务语义与证据；Skill-Hub 将专家分析方法封装成可复用、可验证的技能；Host 在可控运行环境中组织执行并保存分析产物。系统将语义、方法、轨迹和反馈持续沉淀回知识资产，支撑后续分析任务，作者在阿里巴巴内部场景及公开评测中验证该架构。
 
 [![QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report) · 图 1](../assets/papers/P74_fig1.png)](https://arxiv.org/pdf/2607.11019#page=7)
 
@@ -784,7 +784,7 @@ arXiv 2026 · Paper
 
 arXiv 2026 · Paper
 
-当用户的问题有多种解释，或数据库缺少答案所需的信息时，ABISS 让系统和掌握隐藏意图的模拟用户进行多轮对话。系统可以追问、提交 SQL 或说明无法作答的原因。评测分别检查系统能否识别问题类型、问到关键信息，并按用户意图给出查询或解释。
+ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八类问题分类，并通过多智能体生成和分阶段校验构建评测样例。智能体与掌握隐藏意图的模拟用户多轮交互，可选择追问、提交 SQL 或说明无法作答的原因。作者发现，模型的重要失误是未能识别歧义便直接作答；获得缺失信息后，SQL 准确率更接近预先提供信息的设置。
 
 [![ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction · 图 2](../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
 
@@ -802,7 +802,7 @@ arXiv 2026 · Paper
 
 arXiv 2026 · Paper
 
-这篇综述按人和智能体分别承担哪些决策与执行责任，把数据任务从人工操作到完全自主分成六级。作者对照数据管理、准备、查询和分析中的代表系统，重点讨论从按既定步骤执行到在人工监督下自行设计跨任务流程还缺哪些能力。文中把依赖预定义操作、只能局部修正计划的系统归为接近第三级的原型。
+这篇综述借鉴自动驾驶的分级思路，按人和智能体承担的决策、执行与监督责任，将数据智能体从 L0 人工操作到 L5 完全自主分成六级。作者梳理数据管理、准备和分析中的专用及综合系统，重点讨论 L2 的既定流程执行如何迈向 L3 的自主流程编排，并展望更主动、能提出新方法的数据智能体。
 
 [![A Survey of Data Agents: Emerging Paradigm or Overstated Hype? · 图 1](../assets/papers/P83_fig1.png)](https://arxiv.org/pdf/2510.23587#page=1)
 
@@ -912,7 +912,7 @@ DCG-SQL 用当前问题和数据库的表列关系来挑选提示示例。模型
 
 ACL System Demonstrations 2025 · Paper
 
-ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库。系统先用术语库处理问题中的领域词，再检索相关历史问答与 SQL 示例，结合目标库元数据构造提示。作者评测了这套流程在企业数据库上对复杂查询的执行匹配率。
+ADEPT-SQL 面向企业数据库中的专业术语、复杂表结构和模型计算成本问题。系统依次进行领域术语扩展、相关表列匹配和历史查询检索，再将表结构提示、术语消歧和相似 SQL 示例组合起来，引导较小的开源模型生成查询。作者在石油工程领域的真实数据库上评测执行准确率。
 
 [![ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases · 图 1](../assets/papers/P21_fig1.png)](https://aclanthology.org/2025.acl-demo.27.pdf#page=2)
 
@@ -928,7 +928,7 @@ ADEPT-SQL 面向表列名称和业务术语难以直接对应的企业数据库�
 
 AAE Workshop @ KDD 2025 · Paper
 
-LinkedIn 的企业分析系统把库表元数据、历史查询、文档和代码组织成知识图谱。用户提问后，查询智能体检索相关表、列、连接关系和业务术语，生成 SQL 并尝试修复编译错误。作者用内部问题集分别评估表列召回率、编译成功率和答案质量。
+LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知识图谱，并通过聚类为不同团队和业务域确定相关数据表。查询智能体从图谱检索并排序上下文，生成 SQL，自动修正不存在的引用和语法错误；对话界面同时支持数据发现、查询编写和调试。作者通过内部评测及消融实验分析各组件的贡献。
 
 [![Text-to-SQL for Enterprise Data Analytics · 图 2](../assets/papers/P22_fig2.png)](https://arxiv.org/pdf/2507.14372#page=3)
 
@@ -1058,7 +1058,7 @@ PVLDB 2025 · Paper
 
 PVLDB 2025 · Paper
 
-LOTUS 允许开发者用自然语言描述筛选、连接、排序和聚合条件，例如从论文摘要中找出声称超过某个基线的工作并生成综述。系统为每种算子指定参考算法，优化时用低成本模型预判，再将难以判断的记录交给参考模型。统计准确性保证针对单个算子与参考算法的一致程度，未覆盖整条查询。
+LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受自然语言条件的语义算子。每个算子以高质量参考算法定义预期行为，优化器在满足统计准确性要求的前提下选择成本更低的实现。作者展示了多种算子的加速方法；其准确性保证针对单个算子与参考算法的一致程度，而非整条查询的最终正确性。
 
 [![Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS · 图 1](../assets/papers/P45_fig1.png)](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf#page=2)
 

@@ -6,6 +6,8 @@ from navigation import TASKS, TOPICS
 LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports & Docs"),
            "project": ("开源项目", "Open Source"), "benchmark": ("数据集与评测基准", "Datasets & Benchmarks"),
            "resource": ("学习与检索", "Learning & Search")}
+TYPE_ICONS = {"paper": ("file", "论文", "Paper"), "project": ("github", "项目", "Project"),
+              "report": ("graph", "报告", "Report"), "benchmark": ("meter", "评测", "Benchmark")}
 EXAMPLES = {
     "understanding": ("数据发现 · 模式链接 · 上下文工程 · 语义层",
                       "Data discovery · Schema linking · Context engineering · Semantic layers"),
@@ -43,6 +45,12 @@ def detail(r, label):
 
 def item(r, related, zh):
     title = name(r, zh)
+    icon = ""
+    if r["type"] in TYPE_ICONS:
+        filename, cn, en = TYPE_ICONS[r["type"]]
+        kind = cn if zh else en
+        icon = (f' <img src="assets/icons/{filename}.svg" width="14" height="14" '
+                f'align="absmiddle" alt="{kind}" title="{kind}">')
     summary = r["brief_zh"] if zh else r["summary_en"]
     pub = r.get("publication", {})
     citation = " ".join(str(v) for v in (pub.get("venue") or r.get("organization"),
@@ -53,7 +61,39 @@ def item(r, related, zh):
         if label == title:
             label = "评测" if zh else "Benchmark"
         links.append(detail(target, label))
-    return f"- [{title}]({r['source']}) — {summary} <sub>{' · '.join(links)}</sub>"
+    return f"- [{title}]({r['source']}){icon} — {summary} <sub>{' · '.join(links)}</sub>"
+
+
+def overview(zh):
+    foundation, workflow, retry = (("数据基础", "查询与分析", "修正计划") if zh else
+                                   ("Data foundations", "Querying and analysis", "Revise the plan"))
+    return [
+        "```mermaid", "flowchart TB",
+        f'  subgraph data["{foundation}"]',
+        "    direction LR",
+        '    M("数据管理<br/>监控与诊断数据库") ~~~ P("数据准备<br/>清洗与转换数据")' if zh else
+        '    M("Data management<br/>Monitor databases") ~~~ P("Data preparation<br/>Clean and transform data")',
+        "  end",
+        f'  subgraph agent["{workflow}"]',
+        "    direction LR",
+        '    A("01 数据理解<br/>选表、确认指标口径")' if zh else '    A("01 Grounding<br/>Identify tables and metrics")',
+        '    B("02 查询生成<br/>将问题转化为 SQL")' if zh else '    B("02 Query generation<br/>Translate requests into SQL")',
+        '    C("03 自主执行<br/>调用工具、分析结果")' if zh else '    C("03 Agentic execution<br/>Run tools and analyze data")',
+        "    A --> B --> C",
+        "  end",
+        '  D("04 可信性与评测<br/>核验结果、定位错误")' if zh else
+        '  D("04 Evaluation<br/>Verify results, trace errors")',
+        "  data --> agent --> D",
+        f"  D -. {retry} .-> agent",
+        "  style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b",
+        "  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73",
+        "  classDef source fill:#fff,stroke:#91a4b7,color:#253850",
+        "  classDef step fill:#fff,stroke:#5284ce,color:#163f78",
+        "  class M,P source", "  class A,B,C step",
+        "  style D fill:#e2f7f0,stroke:#309882,color:#075e52",
+        "  linkStyle 1,2 stroke:#5284ce,stroke-width:1.5px",
+        "```", "",
+    ]
 
 
 def homepage(entries, zh):
@@ -75,8 +115,9 @@ def homepage(entries, zh):
              f'<p align="center">{description}</p>', "",
              definition, "",
              '<a id="top"></a>', "", "### 领域入门" if zh else "### Getting Started", "",
-             start, "", "---", "",
-             "### 核心研究主题" if zh else "### Research Topics", ""]
+             start, "", "### 数据智能体全景图" if zh else "### Data Agents at a Glance", ""]
+    lines += overview(zh)
+    lines += ["### 核心研究主题" if zh else "### Research Topics", ""]
     labels = {key: t["name" if zh else "en"] for key, t in TOPICS.items()}
     areas = []
     for i, (key, topic) in enumerate(TOPICS.items(), 1):
@@ -105,7 +146,7 @@ def homepage(entries, zh):
                     attached.add(target)
 
     groups = defaultdict(list)
-    guides, other = [], []
+    guides, learning = [], []
     for rid, r in entries.items():
         if rid in attached:
             continue
@@ -113,12 +154,13 @@ def homepage(entries, zh):
         topics = browse.get("topics", {})
         key = topics.get("primary") or next(iter(topics.get("secondary", [])), None)
         if browse.get("guide"):
-            guides.append(r)
+            if r["type"] == "resource":
+                learning.append(r)
+            else:
+                guides.append(r)
         elif key:
             tag = next(t for t in browse["tags"] if t in TOPICS[key]["tags"])
             groups[tag].append(r)
-        else:
-            other.append(r)
 
     back = "[↑ 返回目录](#top)" if zh else "[↑ Back to contents](#top)"
     for key, topic in TOPICS.items():
@@ -133,9 +175,10 @@ def homepage(entries, zh):
         lines += [f"[{index}](docs/topics/{key}.md) · {back}", ""]
     lines += ['<a id="guides"></a>', "", "## 综述与教程" if zh else "## Surveys & Tutorials", ""]
     lines += [item(r, related[r["id"]], zh) for r in guides]
-    if other:
-        lines += ["", "### 论文检索与扩展阅读" if zh else "### Literature Search & Further Reading", "",
-                  " · ".join(detail(r, name(r, zh)) for r in other)]
+    if learning:
+        lines += ["", "### 其他学习资料" if zh else "### Other Learning Resources", ""]
+        brief = "brief_zh" if zh else "summary_en"
+        lines += [f"- [{name(r, zh)}]({r['source']}) — {r[brief]}" for r in learning]
     lines += ["", f"{back} · {switch} · " + ("[参与维护](CONTRIBUTING.md)" if zh else
               "[Contribute](https://github.com/Ran2424/awesome-data-agent/issues/new/choose)")]
     return lines

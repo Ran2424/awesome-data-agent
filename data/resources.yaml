@@ -177,6 +177,7 @@
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
+    guide: true
     topics:
       primary: null
       secondary: []
@@ -193,6 +194,7 @@
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
+    guide: true
     topics:
       primary: null
       secondary: []
@@ -208,6 +210,7 @@
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
+    guide: true
     topics:
       primary: null
       secondary: []
