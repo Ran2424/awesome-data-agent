@@ -98,9 +98,13 @@ def paper_card(r, up="", extra="", preview_dir=None):
         meta += " · 摘要待核"
     elif r.get("content_basis") == "abstract":
         meta += " · 仅核对原摘要"
-    links = f"[论文原文]({r['source']})"
+    paper_label = "![](../assets/icons/file.svg) 论文原文" if preview_dir else "论文原文"
+    links = f"[{paper_label}]({r['source']})"
     if r.get("code_url"):
-        links += f" · [官方代码]({r['code_url']})"
+        code_label = "官方代码"
+        if preview_dir and urlsplit(r["code_url"]).hostname == "github.com":
+            code_label = "![](../assets/icons/github.svg) " + code_label
+        links += f" · [{code_label}]({r['code_url']})"
     lines = [f"**[{r['title']}]({r['source']})**", "", meta, "",
              r.get("abstract") or "摘要待补", ""]
     previews = list(preview_dir.glob(f"{r['id']}_fig*.png")) if preview_dir else []
@@ -111,7 +115,7 @@ def paper_card(r, up="", extra="", preview_dir=None):
         number = preview.stem.split("_fig")[-1]
         if not number.isdigit() or preview.is_symlink() or preview.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
             raise ValueError(f"{preview.name} 需要按论文编号和图号命名的 PNG")
-        alt = f"{r['id']} · {r['title']} · 图 {number}"
+        alt = f"{r['title']} · 图 {number}"
         image = f"![{alt}](../assets/papers/{preview.name})"
         source = r.get("figure_source", r["source"])
         lines += [f"[{image}]({source})", ""]

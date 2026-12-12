@@ -90,8 +90,9 @@ def build(root=ROOT):
             for r in group:
                 rid = r["id"]
                 lines += [f'<a id="{rid.lower()}"></a>', ""]
+                topics = topic_links(r, "topics/")
                 if kind == "paper":
-                    lines += paper_card(r, extra=rid, preview_dir=root / "assets" / "papers")
+                    lines += paper_card(r, extra=topics, preview_dir=root / "assets" / "papers")
                 else:
                     lines += [f"**[{r['title']}]({r['source']})**", ""] + summary_lines(r)
                     refs = f"[{'仓库' if kind == 'project' else '原文'}]({r['source']})"
@@ -102,8 +103,10 @@ def build(root=ROOT):
                     lines += [f"{refs}{figure_link(r)} · {rid}", ""]
                 if related[rid]:
                     lines += [" · ".join(related[rid]), ""]
-                meta = f"核读 {r['checked_at']} · {BASIS[r['content_basis']]}"
-                lines += [" · ".join(filter(None, [topic_links(r, 'topics/'), meta])), "", "---", ""]
+                if kind != "paper":
+                    meta = f"核读 {r['checked_at']} · {BASIS[r['content_basis']]}"
+                    lines += [" · ".join(filter(None, [topics, meta])), ""]
+                lines += ["---", ""]
         write(docs / f"{kind}s.md", lines)
 
     for task, label in TASKS.items():
