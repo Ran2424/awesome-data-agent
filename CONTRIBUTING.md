@@ -29,7 +29,8 @@
   publication: {venue: EMNLP, year: 2025}
   code_url: https://github.com/Satissss/LinkAlign
   abstract: 多个数据库里常有名称相近的表和字段。LinkAlign 根据用户问题反复检索候选库，利用检索结果改写问题并补查，过滤无关库，再从目标库中选出表和字段，供下游模型生成 SQL。各步骤既可按固定流程执行，也可由多个智能体协作完成。
-  summary_en: LinkAlign uses retrieval results to rewrite a question and narrow the search across similar databases. It then selects the tables and columns the SQL generator needs.
+  brief_zh: 根据检索结果改写问题，从多个相似数据库中选出目标表和字段。
+  summary_en: Rewrites a question using retrieval feedback to find the right database, tables and columns.
   content_basis: abstract_and_intro
   checked_at: '2026-12-12'
   browse:
@@ -40,9 +41,9 @@
     tasks: [querying]
 ```
 
-所有条目必填 `id`、`type`、`title`、`source`、`content_basis`、`checked_at` 和 `summary_en`。英文简介用一至三句概括问题、方法或用途，与中文说明保持一致。题名含中文时可用 `title_en` 提供英文名。论文另填 `abstract`，其他类型另填 `summary`。
+所有条目必填 `id`、`type`、`title`、`source`、`content_basis`、`checked_at`、`brief_zh` 和 `summary_en`。论文另填 `abstract`，其他类型另填 `summary`，用于详情页。
 
-首页可用 `short_title` 指定中英文通用的名称，用 `brief_zh` 提供一句话中文简介。缺省时沿用条目题名和中文摘要或简介。英文版使用 `summary_en`。
+**首页一句话简介**　中文首页使用 `brief_zh`，英文首页使用 `summary_en`。各用一句话说明具体做法、用途或评测对象，保留一个能区分该条目的细节，避免重复标题或整段复制详情。仅作为关联链接展示的条目也填写这两个字段。可用 `short_title` 指定中英文通用的简称，题名含中文时可用 `title_en` 提供英文名。
 
 论文摘要用 2–4 句中文交代研究问题、方法和输出。对照正文的实验与结论，避免照译原摘要。会议或期刊与年份填在 `publication`。只有预印本时写 arXiv 与所读版本年份。`code_url` 只填作者指明的实现地址。缺项可省略。
 

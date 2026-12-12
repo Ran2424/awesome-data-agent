@@ -43,7 +43,7 @@ def detail(r, label):
 
 def item(r, related, zh):
     title = name(r, zh)
-    summary = (r.get("brief_zh") or r.get("abstract") or r.get("summary")) if zh else r["summary_en"]
+    summary = r["brief_zh"] if zh else r["summary_en"]
     pub = r.get("publication", {})
     citation = " ".join(str(v) for v in (pub.get("venue") or r.get("organization"),
                                          pub.get("year") or r.get("first_public")) if v)

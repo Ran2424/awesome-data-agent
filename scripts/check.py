@@ -32,7 +32,11 @@ def load_catalog(root=ROOT):
                 if not isinstance(r.get(key), str) or not r[key].strip():
                     raise ValueError(f"{path.name} 缺少 {key}")
             rid = r["id"]
-            for key in ("title_en", "short_title", "brief_zh", "figure_note"):
+            brief = r.get("brief_zh")
+            if (not isinstance(brief, str) or not brief.strip() or len(brief.splitlines()) != 1
+                    or re.search(r"[。！？]\s*\S", brief)):
+                raise ValueError(f"{rid} 的 brief_zh 需要一句中文首页简介")
+            for key in ("title_en", "short_title", "figure_note"):
                 if key in r and (not isinstance(r[key], str) or not r[key].strip()):
                     raise ValueError(f"{rid} 的 {key} 应为非空文本")
             if ("figure_note" in r and not r.get("figure_source") and not r.get("figure_url")

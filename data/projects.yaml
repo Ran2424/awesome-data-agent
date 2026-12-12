@@ -301,7 +301,8 @@
   title: DocETL
   source: https://github.com/ucbepic/docetl
   summary: DocETL 让用户用提示词和输出字段定义文档处理流程。例如，map 调用模型逐条为工单标注类别和优先级，reduce 按类别分组，再让模型根据组内原文生成摘要。用户还可调用 MOAR 优化器，按自定义指标和调用成本比较改换模型、重写提示词或拆分算子的方案，再执行选定的流程。
-  summary_en: DocETL uses prompts and output schemas to define document transformations. Its optimizer compares models, prompts and ways to split operations against quality and cost criteria.
+  brief_zh: 用提示词和输出字段定义文档处理流程，按质量与成本比较不同方案。
+  summary_en: Defines document transformations with prompts and output schemas and compares alternatives by quality and cost.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -345,7 +346,8 @@
   title: LinkAlign
   source: https://github.com/Satissss/LinkAlign
   summary: LinkAlign 为多库 Text-to-SQL 提供选库和字段匹配工具。程序先用原问题检索建表语句，再让模型根据命中内容推断缺失信息，补写问题后继续检索。补查时可按文件名排除已命中的库，或只跳过看过的文本块。调用方可用多库模板选出一个库，再把该库的建表语句交给模型，提取生成 SQL 所需的表名和列名。
-  summary_en: LinkAlign searches database definitions, rewrites questions to fill gaps and repeats retrieval. It can select one database and extract the tables and columns needed for SQL generation.
+  brief_zh: 根据多轮检索结果改写问题，选出生成 SQL 所需的数据库、表和字段。
+  summary_en: Refines questions through repeated retrieval to select a database, tables and columns for SQL generation.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -364,7 +366,8 @@
   title: MARS-SQL
   source: https://github.com/YangHaolin0526/MARS-SQL
   summary: MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先发出试探查询，依据执行结果调整下一步，再提交最终 SQL。训练时，程序比较候选与参考查询在同一数据库上返回的行集合，为同题多条轨迹计算奖励。推理时可按执行结果投票，或让生成式奖励模型结合推理记录与执行反馈，按回答“是”的概率挑选候选。
-  summary_en: MARS-SQL trains models to issue exploratory queries and adjust their next steps. Inference can select candidates by result voting or by scoring the reasoning and execution history.
+  brief_zh: 训练模型执行试探查询，根据数据库返回的结果调整后续 SQL。
+  summary_en: Trains models to adjust SQL based on the results of exploratory queries.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -594,7 +597,8 @@
   title: APEX-SQL
   source: https://github.com/Tencent/APEX-SQL-Project
   summary: APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验对字段用途和取值格式的假设。模型先把问题拆成不依赖具体表名的计算步骤，再按表并行探查，汇总证据选出所需字段。生成阶段，程序按计划中的关键词匹配 SQL 编写提示，智能体根据查询结果和报错决定继续探查、修改候选或确认答案。
-  summary_en: APEX-SQL converts a question into logical steps and probes candidate tables in parallel. The agent uses observed values, operation-specific guidance and database errors to refine SQL.
+  brief_zh: 将问题拆成计算步骤，并行探查候选表，用实际取值和报错修订 SQL。
+  summary_en: Breaks questions into steps, probes candidate tables in parallel and revises SQL using observed values and errors.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -640,7 +644,8 @@
   title: MERIT
   source: https://github.com/YiboWANG214/MERIT
   summary: MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务开始时，智能体按用户问题检索完整交互轨迹，参考过去的解题策略。每轮行动前，它结合当前问题、上一轮动作和观察，查找相似情境下的工具调用及结果。两层都先按向量相似度召回候选，再用 PPO 训练的选择器筛选，训练信号分别来自任务最终奖励和过程奖励模型。
-  summary_en: MERIT trains two memory selectors. One retrieves complete strategies at the start of a task and the other selects relevant tool calls and observations before each action.
+  brief_zh: 分别检索历史解题策略和单步工具调用记录，指导多轮 SQL 生成。
+  summary_en: Retrieves past strategies and individual tool calls separately to guide multi-turn SQL generation.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -659,7 +664,8 @@
   title: DataAgentBench
   source: https://github.com/ucbepic/DataAgentBench
   summary: DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能体处理格式不一致的关联键、非结构化文本和领域规则。内置智能体可用只读查询取数，再用容器中的 Python 处理跨库结果。每题有独立校验器，可按题意接受并列答案。榜单先计算每题多次运行的通过率，在各数据集内取平均，再对数据集等权平均。
-  summary_en: DataAgentBench tests cross-database analysis with 54 questions across 12 datasets. Task-specific validators handle cases such as tied answers, and each dataset receives equal weight.
+  brief_zh: 用只读查询和 Python 处理跨库问题，按各题规则校验答案。
+  summary_en: Combines read-only queries and Python for cross-database analysis and checks answers with task-specific validators.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -678,7 +684,8 @@
   title: DataSpace
   source: https://github.com/HKUSTDial/DataSpace
   summary: DataSpace 评测智能体能否从同一任务的表格、数据库、文档和视频中找出证据，合并为完整的 CSV 结果表。评测器忽略列名和列序，按每题规定的类型、单位和精度尝试一一匹配各列，再核对整行及重复次数。只有整表匹配才算答对。410 道题均公开输入，其中 60 道提供参考表和判分配置，可在本地计分。
-  summary_en: DataSpace checks complete CSV answers assembled from multiple media. It matches columns by type, unit and precision, then checks rows and duplicate counts. Sixty tasks include local scoring files.
+  brief_zh: 按类型、单位和精度对齐 CSV 列，再核对各行内容及重复次数。
+  summary_en: Aligns CSV columns by type, unit and precision before comparing rows and duplicate counts.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:
@@ -786,7 +793,8 @@
   title: DiagSQL
   source: https://github.com/MrBlankness/DiagSQL
   summary: DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型结合问题、辅助证据、库表结构和 SQL 执行反馈判断正误，列出错误类型与理由，供 GPT-4o 改写查询。训练时将标签和各项错误的奖励分配给诊断文本中的对应片段，再按错误子类的共现关系调整奖惩。项目分别评测诊断标签准确率和改写前后的查询执行准确率。
-  summary_en: DiagSQL diagnoses semantic errors using the question, evidence, schema and execution feedback. It measures diagnosis accuracy separately from the effect of rewriting on query results.
+  brief_zh: 结合表结构和执行反馈诊断 SQL 语义错误，给出供改写使用的理由。
+  summary_en: Diagnoses SQL semantic errors from schemas and execution feedback and explains what to revise.
   content_basis: readme
   checked_at: '2026-12-13'
   browse:

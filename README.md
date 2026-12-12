@@ -206,7 +206,7 @@ One task can span several topics. Querying covers table selection, SQL generatio
 - [nao](https://github.com/getnao/nao) — Joins warehouse results with local files in DuckDB and builds shareable reports. <sub>[Details](docs/projects.md#o20)</sub>
 - [Lightdash](https://github.com/lightdash/lightdash) — Shares metric definitions between dashboards and analytics agents through dbt or YAML. <sub>[Details](docs/projects.md#o24)</sub>
 - [Data Formulator](https://github.com/microsoft/data-formulator) — Branches from earlier analysis steps to compare transformations and charts side by side. <sub>[Details](docs/projects.md#o34)</sub>
-- [DABstep](https://huggingface.co/blog/dabstep) — DABstep combines synthetic payment records, fee rules and manuals. Its grader uses adaptive numeric tolerances, fuzzy text matching and element-wise list comparison. <sub>[Details](docs/benchmarks.md#b25)</sub>
+- [DABstep](https://huggingface.co/blog/dabstep) — Tests whether agents can calculate fees and fraud rates from synthetic payment records, pricing rules and manuals. <sub>[Details](docs/benchmarks.md#b25)</sub>
 
 ### Combining data sources
 
@@ -294,10 +294,10 @@ One task can span several topics. Querying covers table selection, SQL generatio
 - [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261) — Uses diagnosis, preparation and reporting examples to explain how human oversight changes across autonomy levels. <sub>[SIGMOD 2026](docs/papers.md#p84)</sub>
 - [Awesome Data Agent Papers](https://github.com/SJTU-DMTai/Awesome-Data-Agent-Papers) — A research reading list organized by area, with links to papers and implementations. <sub>[Details](docs/resources.md#w06)</sub>
 - [Analytics Agent Articles](https://github.com/GetCassis/analytics-agent-articles) — A collection of engineering articles about building analytics agents, organized by team and problem. <sub>[Details](docs/resources.md#w09)</sub>
-- [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) — This data engineering guide links to a roadmap for newcomers and lists course introductions and software requirements for beginner and intermediate boot camps. Readers can browse hands-on projects, book recommendations, interview tips, company engineering blogs and white papers, or find tools by category, including workflow orchestration, data warehousing and data quality. <sub>[Details](docs/resources.md#w15)</sub>
-- [Awesome Text2SQL](https://github.com/eosphoros-ai/Awesome-Text2SQL) — This Text-to-SQL guide groups research by surveys, classic models, foundation models, and fine-tuning. Readers can find papers, code, and dataset links for benchmarks such as Spider, compare the definitions of execution accuracy and exact match, and explore fine-tuning tools in the projects section. <sub>[Details](docs/resources.md#w16)</sub>
-- [Awesome-LLM-based-Text2SQL](https://github.com/DEEP-PolyU/Awesome-LLM-based-Text2SQL) — This collection groups papers on LLM-based text-to-SQL by in-context learning and fine-tuning. It lists surveys, original datasets, and datasets with additional annotations. Readers can compare results on benchmarks such as BIRD and Spider and follow links to papers, code, and open-source projects. <sub>[Details](docs/resources.md#w17)</sub>
-- [Awesome Data Agents](https://github.com/HKUSTDial/awesome-data-agents) — This companion to A Survey of Data Agents organizes papers by autonomy level and task, including database tuning, data cleaning, text-to-SQL, and report generation. It also links to comparisons of research prototypes and commercial products, benchmarks, and slides from the SIGMOD 2026 tutorial. <sub>[Details](docs/resources.md#w18)</sub>
+- [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) — Guides readers through data engineering tools and workflows with a learning roadmap and hands-on projects. <sub>[Details](docs/resources.md#w15)</sub>
+- [Awesome Text2SQL](https://github.com/eosphoros-ai/Awesome-Text2SQL) — Organizes Text-to-SQL tutorials and papers by model family and training approach. <sub>[Details](docs/resources.md#w16)</sub>
+- [Awesome-LLM-based-Text2SQL](https://github.com/DEEP-PolyU/Awesome-LLM-based-Text2SQL) — Groups Text-to-SQL papers, datasets and projects by in-context learning and fine-tuning methods. <sub>[Details](docs/resources.md#w17)</sub>
+- [Awesome Data Agents](https://github.com/HKUSTDial/awesome-data-agents) — Indexes papers, case studies and SIGMOD tutorial slides by agent autonomy and data task. <sub>[Details](docs/resources.md#w18)</sub>
 
 ### Literature Search & Further Reading
 

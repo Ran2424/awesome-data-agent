@@ -292,7 +292,7 @@
 - [Reasoning and Efficiency in Text-to-SQL](https://www.mdpi.com/2079-9292/15/21/5003) — 比较查询推理方法及其训练、搜索和验证成本。 <sub>[Electronics 2026](docs/papers.md#p48)</sub>
 - [A Survey of Data Agents](https://arxiv.org/abs/2510.23587) — 从人和智能体各自承担的决策与执行责任，理解六级自主性。 <sub>[arXiv 2026](docs/papers.md#p83)</sub>
 - [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261) — 用数据库诊断、数据准备和分析案例解释从辅助到自主的变化。 <sub>[SIGMOD 2026](docs/papers.md#p84)</sub>
-- [Awesome Data Agent Papers](https://github.com/SJTU-DMTai/Awesome-Data-Agent-Papers) — 按研究领域收集数据智能体论文，并列出论文与代码链接。 <sub>[详情](docs/resources.md#w06)</sub>
+- [Awesome Data Agent Papers](https://github.com/SJTU-DMTai/Awesome-Data-Agent-Papers) — 按研究方向查找数据智能体论文及配套代码。 <sub>[详情](docs/resources.md#w06)</sub>
 - [Analytics Agent Articles](https://github.com/GetCassis/analytics-agent-articles) — 按团队和工程问题查找企业分析智能体的实践文章。 <sub>[详情](docs/resources.md#w09)</sub>
 - [The Data Engineering Handbook](https://github.com/DataExpert-io/data-engineer-handbook) — 从入门路线图和实战项目了解数据工程工具与工作流程。 <sub>[详情](docs/resources.md#w15)</sub>
 - [Awesome Text2SQL](https://github.com/eosphoros-ai/Awesome-Text2SQL) — 按模型路线查找自然语言转 SQL 的教程和论文。 <sub>[详情](docs/resources.md#w16)</sub>
