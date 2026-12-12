@@ -88,24 +88,30 @@ def validate_paper(record):
             raise ValueError(f"{record['id']} 官方代码需要 HTTPS 链接")
 
 
-def paper_card(r, up="", extra="", preview_dir=None):
+def publication_label(r):
     pub = r.get("publication", {})
     venue = pub.get("venue", "")
     year = pub.get("year") or r.get("first_public", "")
-    info = " ".join(str(v) for v in (venue, year) if v)
+    return " ".join(str(v) for v in (venue, year) if v)
+
+
+def paper_card(r, up="", extra="", preview_dir=None, title_url=None):
+    info = publication_label(r)
+    if title_url and info:
+        info = f"**{info}**"
     meta = (info + " · " if info else "") + "Paper"
     if r.get("abstract") and r.get("content_basis") in {"workbook", "prior_notes"}:
         meta += " · 摘要待核"
     elif r.get("content_basis") == "abstract":
         meta += " · 仅核对原摘要"
-    paper_label = "![](../assets/icons/file.svg) 论文原文" if preview_dir else "论文原文"
+    paper_label = f"![]({up}../assets/icons/file.svg) 论文原文" if preview_dir else "论文原文"
     links = f"[{paper_label}]({r['source']})"
     if r.get("code_url"):
         code_label = "官方代码"
         if preview_dir and urlsplit(r["code_url"]).hostname == "github.com":
-            code_label = "![](../assets/icons/github.svg) " + code_label
+            code_label = f"![]({up}../assets/icons/github.svg) " + code_label
         links += f" · [{code_label}]({r['code_url']})"
-    lines = [f"**[{r['title']}]({r['source']})**", "", meta, "",
+    lines = [f"**[{r['title']}]({title_url or r['source']})**", "", meta, "",
              r.get("abstract") or "摘要待补", ""]
     previews = list(preview_dir.glob(f"{r['id']}_fig*.png")) if preview_dir else []
     if previews:
@@ -116,7 +122,7 @@ def paper_card(r, up="", extra="", preview_dir=None):
         if not number.isdigit() or preview.is_symlink() or preview.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
             raise ValueError(f"{preview.name} 需要按论文编号和图号命名的 PNG")
         alt = f"{r['title']} · 图 {number}"
-        image = f"![{alt}](../assets/papers/{preview.name})"
+        image = f"![{alt}]({up}../assets/papers/{preview.name})"
         source = r.get("figure_source", r["source"])
         lines += [f"[{image}]({source})", ""]
     else:
@@ -159,10 +165,43 @@ def navigation(records, docs, local=None):
         if name:
             systems.setdefault(name, []).append(r)
 
+    assets = docs.parent / "assets"
+    previews = {}
+    benchmark_papers = {}
+    if public:
+        previews = {p.stem: p for folder in ("projects", "reports")
+                    for p in (assets / folder).glob("*") if p.suffix in {".png", ".jpg"}}
+        for paper in records:
+            if paper["type"] == "paper":
+                for rel in paper.get("relations", []):
+                    if rel["type"] == "introduces_benchmark":
+                        benchmark_papers[rel["target"]] = paper
+
     def card(r, role="", system=False):
         rid = r["id"]
         up = "" if system else "../"
         dest = f"{up}{r['type']}s.md#{rid.lower()}" if public else r["source"]
+        if public and not system:
+            kind = r["type"]
+            if kind == "paper":
+                return paper_card(r, up, role, assets / "papers", dest)
+            label, link = {"project": ("项目", "项目仓库"), "report": ("报告", "报告原文"),
+                           "benchmark": ("评测", "评测来源"), "resource": ("学习资源", "资源入口")}[kind]
+            meta = " · ".join(filter(None, (label, r.get("organization"), r.get("first_public"))))
+            preview = previews.get(rid)
+            if paper := benchmark_papers.get(rid):
+                meta += f" · [提出论文 · {publication_label(paper)}](../papers.md#{paper['id'].lower()})"
+                if r.get("figure_source") and r["figure_source"] == paper.get("figure_source"):
+                    preview = next((assets / "papers").glob(f"{paper['id']}_fig*.png"), None)
+            lines = [f"**[{r['title']}]({dest})**", "", meta, ""] + summary_lines(r, up)
+            if preview:
+                image = f"![{r['title']} · 核心图](../../assets/{preview.relative_to(assets)})"
+                lines += [f"[{image}]({r.get('figure_source', r['source'])})", ""]
+            icon = "github" if urlsplit(r["source"]).hostname == "github.com" else "file"
+            links = f"[![](../../assets/icons/{icon}.svg) {link}]({r['source']})"
+            if r.get("source_zh"):
+                links += f" · [中文原文]({r['source_zh']})"
+            return lines + [f"{links} · {role}", ""]
         if r["type"] == "paper":
             ref = f"[{rid}]({dest})" if public else rid + " · " + local[rid].replace("](", f"]({up}")
             return paper_card(r, up, " · ".join(v for v in (ref, role) if v))
@@ -195,12 +234,16 @@ def navigation(records, docs, local=None):
                     extra += not primary
                     groups[tags[0]].append((not primary, r))
                     for tag in tags[1:]:
-                        refs[tag].append(r["id"])
+                        refs[tag].append(r)
             home.append(f"| [{topic['name']}]({prefix}topics/{key}.md) · {topic['en']} | {topic['question']} | {main} | {extra} |")
-            page = [f"# {topic['name']} · {topic['en']}", "",
-                    f"[返回目录]({back}) · 主主题 {main} 条 · 关联 {extra} 条", "",
-                    topic["question"], "", topic["boundary"], ""]
-            if not public:
+            if public:
+                page = ['<a id="top"></a>', "", f"# {topic['name']} · {topic['en']}", "",
+                        f"[返回目录]({back}) · 共 {main + extra} 条 · 主主题 {main} 条 · 关联 {extra} 条", "",
+                        f"> **{topic['question']}**", ">", f"> {topic['boundary']}", ""]
+            else:
+                page = [f"# {topic['name']} · {topic['en']}", "",
+                        f"[返回目录]({back}) · 主主题 {main} 条 · 关联 {extra} 条", "",
+                        topic["question"], "", topic["boundary"], ""]
                 page += ["候选初分，未正式收录。workbook 表示原表简介，prior_notes 表示前期笔记。", ""]
             page += [" · ".join(f"[{topic['tags'][tag]} ({len(group) + len(refs[tag])})](#{tag})"
                               for tag, group in groups.items() if group or refs[tag]) or "暂无条目。", ""]
@@ -208,13 +251,28 @@ def navigation(records, docs, local=None):
                 if not group and not refs[tag]:
                     continue
                 page += [f'<a id="{tag}"></a>', "", f"## {topic['tags'][tag]}", ""]
-                if refs[tag]:
-                    page += ["同页参见　" + " · ".join(f"[{i}](#item-{i.lower()})" for i in refs[tag]), ""]
-                for secondary, r in sorted(group, key=lambda pair: pair[0]):
-                    names = [topic["tags"][t] for t in r["browse"]["tags"] if t in groups]
+                if refs[tag] and not public:
+                    page += ["同页参见　" + " · ".join(f"[{r['id']}](#item-{r['id'].lower()})" for r in refs[tag]), ""]
+                for index, (secondary, r) in enumerate(sorted(group, key=lambda pair: pair[0])):
+                    tags = [t for t in r["browse"]["tags"] if t in groups]
                     role = "关联" if secondary else "主主题"
+                    if public and index:
+                        page += ["---", ""]
                     page += [f'<a id="item-{r["id"].lower()}"></a>', ""]
-                    page += card(r, role + " · " + "、".join(names))
+                    if public:
+                        names = " · ".join(f"[{topic['tags'][t]}](#{t})" for t in tags)
+                    else:
+                        names = "、".join(topic["tags"][t] for t in tags)
+                    page += card(r, role + " · " + names)
+                if public:
+                    if refs[tag]:
+                        page += ["**同页相关资料**", ""]
+                        for r in refs[tag]:
+                            label = publication_label(r) if r["type"] == "paper" else r.get("organization")
+                            suffix = f" · {label}" if label else ""
+                            page.append(f"- [{r['title']}](#item-{r['id'].lower()}){suffix}")
+                        page.append("")
+                    page += ["[↑ 返回主题导航](#top)", ""]
             (docs / "topics" / f"{key}.md").write_text("\n".join(page).rstrip() + "\n")
         home.append("")
 

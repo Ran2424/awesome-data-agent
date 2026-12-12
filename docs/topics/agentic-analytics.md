@@ -1,10 +1,12 @@
+<a id="top"></a>
+
 # 自主执行与数据分析 · Agentic Execution & Analytics
 
-[返回目录](../../README.md) · 主主题 59 条 · 关联 36 条
+[返回目录](../../README.md) · 共 95 条 · 主主题 59 条 · 关联 36 条
 
-如何根据反馈安排下一步，完成查询与分析？
-
-收录工具执行、规划、交互、记忆与分析工作流。只提供 Agent 模式，未讨论执行过程时不据此归类。
+> **如何根据反馈安排下一步，完成查询与分析？**
+>
+> 收录工具执行、规划、交互、记忆与分析工作流。只提供 Agent 模式，未讨论执行过程时不据此归类。
 
 [工具调用与数据库探查 (31)](#exploration) · [规划、工作流与多智能体 (23)](#orchestration) · [交互与需求澄清 (16)](#interaction) · [经验记忆、技能与持续学习 (10)](#memory) · [数据分析、可视化与 BI (35)](#analytics) · [多源分析 (16)](#multi-source) · [数据科学与建模 (11)](#data-science)
 
@@ -12,888 +14,1396 @@
 
 ## 工具调用与数据库探查
 
-同页参见　[P31](#item-p31) · [P41](#item-p41) · [P42](#item-p42) · [O01](#item-o01) · [O14](#item-o14) · [O34](#item-o34) · [B08](#item-b08) · [B18](#item-b18) · [B24](#item-b24)
-
 <a id="item-p28"></a>
 
-**[SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes](https://aclanthology.org/2026.acl-long.116/)**
+**[SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes](../papers.md#p28)**
 
-ACL 2026 · Paper
+**ACL 2026** · Paper
 
 仅看表结构，模型很难判断问题中的名称对应哪一列、库里如何拼写。SDE-SQL 先执行辅助 SQL，分别试查目标列和单个条件，再检查多条件组合，依据返回数据生成查询。若查询能执行却返回空集，模型会拆开子查询定位问题，再试查替代条件并修订 SQL。
 
-[论文原文](https://aclanthology.org/2026.acl-long.116/) · [官方代码](https://github.com/Lancelot-Xie/SDE-SQL) · [图示 · PDF 第 2 页](https://aclanthology.org/2026.acl-long.116.pdf#page=2) · [P28](../papers.md#p28) · 主主题 · 工具调用与数据库探查
+[![SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes · 图 1](../../assets/papers/P28_fig1.png)](https://aclanthology.org/2026.acl-long.116.pdf#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.116/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Lancelot-Xie/SDE-SQL) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p29"></a>
 
-**[SQL-Trail: Multi-Turn Reinforcement Learning with Interleaved Feedback for Text-to-SQL](https://aclanthology.org/2026.acl-long.1677/)**
+**[SQL-Trail: Multi-Turn Reinforcement Learning with Interleaved Feedback for Text-to-SQL](../papers.md#p29)**
 
-ACL 2026 · Paper
+**ACL 2026** · Paper
 
 当问题中的名称与库内取值不同，或连接多个表时遇到同名列，SQL-TRAIL 会先执行试探性查询，再根据返回值或报错修改 SQL。作者用教师模型的多轮示范训练小模型调用数据库，再用强化学习同时奖励最终执行结果正确和在题目难度允许的轮次内完成查询。
 
-[论文原文](https://aclanthology.org/2026.acl-long.1677/) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.acl-long.1677.pdf#page=4) · [P29](../papers.md#p29) · 主主题 · 工具调用与数据库探查
+[![SQL-Trail: Multi-Turn Reinforcement Learning with Interleaved Feedback for Text-to-SQL · 图 2](../../assets/papers/P29_fig2.png)](https://aclanthology.org/2026.acl-long.1677.pdf#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1677/) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p49"></a>
 
-**[Holmes-SQL: Benchmarking LLM Agents on Evidence-Aware Investigative Reasoning over Structured Databases](https://aclanthology.org/2026.emnlp-main.1267/)**
+**[Holmes-SQL: Benchmarking LLM Agents on Evidence-Aware Investigative Reasoning over Structured Databases](../papers.md#p49)**
 
-EMNLP 2026 · Paper
+**EMNLP 2026** · Paper
 
 Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步查什么，并权衡不同记录的证明力。智能体只拿到案情片段和表结构，需要多轮执行 SQL，还原现场、确认受害者和嫌疑人，最后提交作案者编号。评测分别记录查询错误、证据召回、案件解答和误指无辜者的情况。
 
-[论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [官方代码](https://github.com/anpc849/Holmes-SQL) · [图示 · PDF 第 5 页](https://aclanthology.org/2026.emnlp-main.1267.pdf#page=5) · [P49](../papers.md#p49) · 主主题 · 工具调用与数据库探查
+[![Holmes-SQL: Benchmarking LLM Agents on Evidence-Aware Investigative Reasoning over Structured Databases · 图 2](../../assets/papers/P49_fig2.png)](https://aclanthology.org/2026.emnlp-main.1267.pdf#page=5)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/anpc849/Holmes-SQL) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p54"></a>
 
-**[ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration](https://arxiv.org/abs/2502.00675)**
+**[ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration](../papers.md#p54)**
 
-arXiv 2025 · Paper
+**arXiv 2025** · Paper
 
 面对包含大量相似表和嵌套字段的数据库，ReFoRCE 先合并相似表的结构说明，必要时再筛选相关表。模型并行生成多条 SQL，依据执行反馈修正后对结果投票。若最高票并列，智能体才额外查询字段的类型和取值，再生成候选并投票决定答案。
 
-[论文原文](https://arxiv.org/abs/2502.00675) · [官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2502.00675#page=2) · [P54](../papers.md#p54) · 主主题 · 工具调用与数据库探查
+[![ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration · 图 1](../../assets/papers/P54_fig1.png)](https://arxiv.org/pdf/2502.00675#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p76"></a>
 
-**[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](https://doi.org/10.1145/3770855.3818075)**
+**[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](../papers.md#p76)**
 
-KDD 2026 · Paper
+**KDD 2026** · Paper
 
 表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
 
-[论文原文](https://doi.org/10.1145/3770855.3818075) · [官方代码](https://github.com/Tencent/APEX-SQL-Project) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2602.16720#page=4) · [P76](../papers.md#p76) · 主主题 · 工具调用与数据库探查
+[![APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL · 图 2](../../assets/papers/P76_fig2.png)](https://arxiv.org/pdf/2602.16720#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p77"></a>
 
-**[PExA: Parallel Exploration Agent for Complex Text-to-SQL](https://aclanthology.org/2026.acl-short.48/)**
+**[PExA: Parallel Exploration Agent for Complex Text-to-SQL](../papers.md#p77)**
 
-ACL 2026 · Paper
+**ACL 2026** · Paper
 
 为减少复杂查询逐步探查数据库的等待时间，PExA 把用户问题拆成可独立验证的测试项，并行生成和执行短 SQL。规划器根据返回内容决定是否还需补测，生成器再依据已验证的测试结果合成完整查询。系统执行最终 SQL，并将其反译成自然语言核对原问题。
 
-[论文原文](https://aclanthology.org/2026.acl-short.48/) · [图示 · PDF 第 3 页](https://aclanthology.org/2026.acl-short.48.pdf#page=3) · [P77](../papers.md#p77) · 主主题 · 工具调用与数据库探查、规划、工作流与多智能体
+[![PExA: Parallel Exploration Agent for Complex Text-to-SQL · 图 1](../../assets/papers/P77_fig1.png)](https://aclanthology.org/2026.acl-short.48.pdf#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-short.48/) · 主主题 · [工具调用与数据库探查](#exploration) · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-i05"></a>
 
-**[Add and configure data sources in Fabric data agent](../reports.md#i05)** · [I05 原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources)
+**[Add and configure data sources in Fabric data agent](../reports.md#i05)**
 
-Microsoft · 主主题 · 工具调用与数据库探查、多源分析
+报告 · Microsoft
 
 Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来源说明如何选源、限定查询范围和配置示例。SQL 服务按向量相似度检索问句与 SQL 示例，辅助生成 T-SQL。Power BI 语义模型的预览配置则允许在问题匹配时直接运行预写的 DAX。使用本体时，智能体依据实体绑定定位底层来源，由该来源按提问者权限执行查询。
 
+[![](../../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources) · 主主题 · [工具调用与数据库探查](#exploration) · [多源分析](#multi-source)
+
+---
+
 <a id="item-o10"></a>
 
-**[LangChain · SQLDatabaseToolkit](../projects.md#o10)** · [O10 原文](https://github.com/langchain-ai/langchain)
+**[LangChain · SQLDatabaseToolkit](../projects.md#o10)**
 
-主主题 · 工具调用与数据库探查
+项目
 
 LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表结构与样例行、检查 SQL 和执行查询四种工具。检查工具把 SQL 和数据库方言交给模型，要求它排查空值处理、连接列等常见错误。执行工具独立接收 SQL，返回结果或数据库报错。遇到未知列时，智能体可重查表结构，修改语句后重试。
 
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/langchain-ai/langchain) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-o25"></a>
 
-**[MCP Toolbox for Databases](../projects.md#o25)** · [O25 原文](https://github.com/googleapis/mcp-toolbox)
+**[MCP Toolbox for Databases](../projects.md#o25)**
 
-主主题 · 工具调用与数据库探查
+项目
 
 MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能体可以复用同一套查询。以 PostgreSQL 为例，开发者可把酒店名称匹配规则写入 SQL，智能体只传酒店名，服务端按声明绑定参数并通过连接池执行。开发助手还可加载另一组工具，自行提交 SQL、检查查询计划或查看锁。
 
+[![MCP Toolbox for Databases · 核心图](../../assets/projects/O25.png)](https://github.com/googleapis/mcp-toolbox/blob/5224f42ed68e70309192d64c98d890af16bf8454/docs/en/documentation/introduction/architecture.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/googleapis/mcp-toolbox) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-o26"></a>
 
-**[APEX-SQL](../projects.md#o26)** · [O26 原文](https://github.com/Tencent/APEX-SQL-Project)
+**[APEX-SQL](../projects.md#o26)**
 
-主主题 · 工具调用与数据库探查
+项目
 
 APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验对字段用途和取值格式的假设。模型先把问题拆成不依赖具体表名的计算步骤，再按表并行探查，汇总证据选出所需字段。生成阶段，程序按计划中的关键词匹配 SQL 编写提示，智能体根据查询结果和报错决定继续探查、修改候选或确认答案。
 
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · 主主题 · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-p09"></a>
 
-**[StructGPT: A General Framework for Large Language Model to Reason over Structured Data](https://aclanthology.org/2023.emnlp-main.574/)**
+**[StructGPT: A General Framework for Large Language Model to Reason over Structured Data](../papers.md#p09)**
 
-EMNLP 2023 · Paper
+**EMNLP 2023** · Paper
 
 StructGPT 为知识图谱、数据表和关系数据库提供不同的读取接口。模型先根据问题选取关系、表或字段，再读取相应记录，将返回的数据转成文本，继续取证或生成答案。在数据库任务中，这个过程最终输出可执行的 SQL。
 
-[论文原文](https://aclanthology.org/2023.emnlp-main.574/) · [官方代码](https://github.com/RUCAIBox/StructGPT) · [图示 · PDF 第 4 页](https://aclanthology.org/2023.emnlp-main.574.pdf#page=4) · [P09](../papers.md#p09) · 关联 · 工具调用与数据库探查
+[![StructGPT: A General Framework for Large Language Model to Reason over Structured Data · 图 1](../../assets/papers/P09_fig1.png)](https://aclanthology.org/2023.emnlp-main.574.pdf#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2023.emnlp-main.574/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCAIBox/StructGPT) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p33"></a>
 
-**[When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](https://aclanthology.org/2026.emnlp-main.465/)**
+**[When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](../papers.md#p33)**
 
-EMNLP 2026 · Paper
+**EMNLP 2026** · Paper
 
 交互式查询中的业务阈值、字段含义和用户意图散落在不同来源，过早提交 SQL 会把有限的交互预算花在反复试错上。PASCAL 根据缺失信息的需求程度和获取成本，先提供数据库结构、检索知识库，再向用户确认剩余歧义。重复报错会触发换源或追问，后续问题可复用上一阶段的证据和成功查询。
 
-[论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [官方代码](https://github.com/authurlord/PASCAL_Release) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.emnlp-main.465.pdf#page=4) · [P33](../papers.md#p33) · 关联 · 工具调用与数据库探查、交互与需求澄清
+[![When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL · 图 2](../../assets/papers/P33_fig2.png)](https://aclanthology.org/2026.emnlp-main.465.pdf#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · 关联 · [工具调用与数据库探查](#exploration) · [交互与需求澄清](#interaction)
+
+---
 
 <a id="item-p34"></a>
 
-**[PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents](https://aclanthology.org/2026.findings-acl.1286/)**
+**[PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents](../papers.md#p34)**
 
-Findings of ACL 2026 · Paper
+**Findings of ACL 2026** · Paper
 
 PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一类是生成 SQL 时遗漏问题中的要求。智能体先试查少量记录，确认名称缩写、字段含义等信息，再结合规则提取的约束生成 SQL。验证器检查语法、执行结果和对应的 SQL 结构，把报错或遗漏的约束交给模型逐轮修订。
 
-[论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [官方代码](https://github.com/magic-YuanTian/PV-SQL) · [图示 · PDF 第 5 页](https://aclanthology.org/2026.findings-acl.1286.pdf#page=5) · [P34](../papers.md#p34) · 关联 · 工具调用与数据库探查
+[![PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents · 图 2](../../assets/papers/P34_fig2.png)](https://aclanthology.org/2026.findings-acl.1286.pdf#page=5)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/magic-YuanTian/PV-SQL) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p46"></a>
 
-**[ReAcTable: Enhancing ReAct for Table Question Answering](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf)**
+**[ReAcTable: Enhancing ReAct for Table Question Answering](../papers.md#p46)**
 
-PVLDB 2024 · Paper
+**PVLDB 2024** · Paper
 
 表格中的一列可能同时包含姓名和国家缩写，回答按国家统计的问题需要先拆出信息。ReAcTable 让模型每轮选择执行 SQL、运行 Python 或直接回答。执行器把变换后的中间表交回模型，供下一轮继续筛选和聚合，系统还可对多次尝试的答案进行投票。
 
-[论文原文](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf) · [官方代码](https://github.com/yunjiazhang/ReAcTable) · [图示 · PDF 第 2 页](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf#page=2) · [P46](../papers.md#p46) · 关联 · 工具调用与数据库探查
+[![ReAcTable: Enhancing ReAct for Table Question Answering · 图 1](../../assets/papers/P46_fig1.png)](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yunjiazhang/ReAcTable) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p63"></a>
 
-**[What Does Tool Ablation Measure? A Text-to-SQL Agent Study](https://arxiv.org/abs/2611.41327)**
+**[What Does Tool Ablation Measure? A Text-to-SQL Agent Study](../papers.md#p63)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 语义层查询翻译器在生成 SQL 的同时，也让智能体看见实际表名和列名。作者增加一个只返回字段映射的替代工具，比较完整翻译、只读查表和直接移除工具三种条件下的任务成功率。实验显示，翻译操作和获取字段信息对成功率的影响可能方向相反，直接消融会掩盖这种差异。
 
-[论文原文](https://arxiv.org/abs/2611.41327) · [图示 · PDF 第 7 页](https://arxiv.org/pdf/2611.41327#page=7) · [P63](../papers.md#p63) · 关联 · 工具调用与数据库探查
+[![What Does Tool Ablation Measure? A Text-to-SQL Agent Study · 图 2](../../assets/papers/P63_fig2.png)](https://arxiv.org/pdf/2611.41327#page=7)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p67"></a>
 
-**[BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments](https://arxiv.org/abs/2610.29426)**
+**[BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments](../papers.md#p67)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 调试会改写数据的 SQL 时，智能体需要看到自己前几步造成的变化，同时避免其他训练轨迹的改动干扰判断。BIRD-RL 将一条轨迹绑定到独立数据库副本，复用前按需恢复状态。模型先模仿诊断和工具调用，再按最终修复方案通过测试的比例学习单轮求解与多轮调试。
 
-[论文原文](https://arxiv.org/abs/2610.29426) · [官方代码](https://github.com/bird-bench/BIRD-RL) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2610.29426#page=2) · [P67](../papers.md#p67) · 关联 · 工具调用与数据库探查
+[![BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments · 图 1](../../assets/papers/P67_fig1.png)](https://arxiv.org/pdf/2610.29426#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.29426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/bird-bench/BIRD-RL) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p71"></a>
 
-**[SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html)**
+**[SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](../papers.md#p71)**
 
-NeurIPS 2025 · Paper
+**NeurIPS 2025** · Paper
 
 用户报告 SQL 问题时，模型需要根据故障描述和原查询判断哪里出错，并保留用户原意。BIRD-CRITIC 在新数据库环境中重现真实问题，要求修订后的 SQL 通过该任务的全部测试。作者还构建 SIX-GYM，从正确查询反推故障，借助修复计划生成交互轨迹并微调出 BIRD-FIXER。
 
-[论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · [图示 · PDF 第 3 页](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3) · [P71](../papers.md#p71) · 关联 · 工具调用与数据库探查
+[![SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications · 图 2](../../assets/papers/P71_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p75"></a>
 
-**[A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark](https://arxiv.org/abs/2609.04641)**
+**[A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark](../papers.md#p75)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 企业系统把工单等对象存成嵌套字段，并通过多种关系连接，生成 SQL 时容易漏表或重复计数。作者构建 DevRev NL2SQL 基准，并设计每次只生成一条候选 SQL 的智能体。它按需读取子字段信息，执行前检查连接和聚合粒度，失败后根据错误类型与尝试记录补查表结构或修正查询。
 
-[论文原文](https://arxiv.org/abs/2609.04641) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2609.04641#page=5) · [P75](../papers.md#p75) · 关联 · 工具调用与数据库探查
+[![A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark · 图 1](../../assets/papers/P75_fig1.png)](https://arxiv.org/pdf/2609.04641#page=5)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-i07"></a>
 
-**[AIP Analyst • Capabilities](../reports.md#i07)** · [I07 原文](https://www.palantir.com/docs/foundry/aip-analyst/capabilities)
+**[AIP Analyst • Capabilities](../reports.md#i07)**
 
-Palantir · 关联 · 工具调用与数据库探查、数据分析、可视化与 BI、交互与需求澄清、经验记忆、技能与持续学习
+报告 · Palantir
 
 Palantir AIP Analyst 可按名称、别名或描述查找本体中的对象类型，沿关系查找关联对象，形成对象集后执行分组聚合或 SQL 查询。需要分析底层数据时，可按对象类型找到支撑数据集，将查询结果接入后续 SQL。用户能逐项开关工具，智能体也能按类别调整工具，并在问题含糊时追问。
 
+[![AIP Analyst • Capabilities · 核心图](../../assets/reports/I07.png)](https://www.palantir.com/docs/resources/foundry/aip-analyst/aip-analyst-tools.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://www.palantir.com/docs/foundry/aip-analyst/capabilities) · 关联 · [工具调用与数据库探查](#exploration) · [数据分析、可视化与 BI](#analytics) · [交互与需求澄清](#interaction) · [经验记忆、技能与持续学习](#memory)
+
+---
+
 <a id="item-o04"></a>
 
-**[Dataherald](../projects.md#o04)** · [O04 原文](https://github.com/Dataherald/dataherald)
+**[Dataherald](../projects.md#o04)**
 
-关联 · 工具调用与数据库探查
+项目
 
 Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按数据库连接检索相似问题及其示例 SQL，并取回管理员指令。选表工具按问题与表描述的向量相似度筛选候选表，再调整示例 SQL 引用表的相关性分数。智能体可查看表结构、核对字段取值，并根据试执行报错修改查询。
 
+[![Dataherald · 核心图](../../assets/projects/O04.png)](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Dataherald/dataherald) · 关联 · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-o05"></a>
 
-**[Vanna（原仓库已归档）](../projects.md#o05)** · [O05 原文](https://github.com/vanna-ai/vanna)
+**[Vanna（原仓库已归档）](../projects.md#o05)**
 
-关联 · 工具调用与数据库探查、数据分析、可视化与 BI
+项目
 
 Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注册表按用户组筛选模型可见的工具，执行前再核验权限。模型生成 SQL 后，查询工具把非空 SELECT 结果制成表格，另存 CSV 供绘图工具读取，只将预览和文件名交给模型。工具授权与行级过滤需分开处理，随附的 SQLite 执行器直接执行传入的 SQL。
 
+[![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [工具调用与数据库探查](#exploration) · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o16"></a>
 
-**[MARS-SQL](../projects.md#o16)** · [O16 原文](https://github.com/YangHaolin0526/MARS-SQL)
+**[MARS-SQL](../projects.md#o16)**
 
-关联 · 工具调用与数据库探查、规划、工作流与多智能体
+项目
 
 MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先发出试探查询，依据执行结果调整下一步，再提交最终 SQL。训练时，程序比较候选与参考查询在同一数据库上返回的行集合，为同题多条轨迹计算奖励。推理时可按执行结果投票，或让生成式奖励模型结合推理记录与执行反馈，按回答“是”的概率挑选候选。
+
+[![MARS-SQL · 核心图](../../assets/projects/O16.png)](https://raw.githubusercontent.com/YangHaolin0526/MARS-SQL/0ece2afaba42b66ec99c8cbc3252ea091f1ba4c0/figs/sql_agent0925.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/YangHaolin0526/MARS-SQL) · 关联 · [工具调用与数据库探查](#exploration) · [规划、工作流与多智能体](#orchestration)
+
+**同页相关资料**
+
+- [MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](#item-p31) · ICML 2026
+- [Learning to Retrieve: Dual-Level Long-Term Memory for Text-to-SQL Agents](#item-p41) · EMNLP 2026
+- [AgentSM: Semantic Memory for Agentic Text-to-SQL](#item-p42) · arXiv 2026
+- [DB-GPT](#item-o01)
+- [BIRD-INTERACT](#item-o14)
+- [Data Formulator](#item-o34)
+- [Data Agent Benchmark (DAB)](#item-b08)
+- [Argo-Bench](#item-b18)
+- [DA-Code](#item-b24)
+
+[↑ 返回主题导航](#top)
 
 <a id="orchestration"></a>
 
 ## 规划、工作流与多智能体
 
-同页参见　[P15](#item-p15) · [P42](#item-p42) · [P51](#item-p51) · [P52](#item-p52) · [P74](#item-p74) · [P77](#item-p77) · [I17](#item-i17) · [O01](#item-o01) · [O16](#item-o16)
-
 <a id="item-p31"></a>
 
-**[MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](https://proceedings.mlr.press/v306/yang26dh.html)**
+**[MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](../papers.md#p31)**
 
-ICML 2026 · Paper
+**ICML 2026** · Paper
 
 面对涉及多表连接和子查询的问题，MARS-SQL 用三个智能体分担表列筛选、SQL 生成和候选验证。生成智能体通过多轮强化学习，学会执行中间查询并依据返回值或错误调整下一步。验证智能体读入问题和完整交互轨迹，按判为正确的平均概率排序，返回得分最高的轨迹中的 SQL。
 
-[论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [官方代码](https://github.com/YangHaolin0526/MARS-SQL) · [图示 · PDF 第 3 页](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26dh/yang26dh.pdf#page=3) · [P31](../papers.md#p31) · 主主题 · 规划、工作流与多智能体、工具调用与数据库探查
+[![MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL · 图 2](../../assets/papers/P31_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26dh/yang26dh.pdf#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · 主主题 · [规划、工作流与多智能体](#orchestration) · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p32"></a>
 
-**[Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL](https://proceedings.mlr.press/v306/wang26eg.html)**
+**[Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL](../papers.md#p32)**
 
-ICML 2026 · Paper
+**ICML 2026** · Paper
 
 简单查询走完整流程会增加延迟，复杂问题又常需结合多种推理方法。SquRL 根据问题和数据库模式，从已有 Text-to-SQL 方法中挑选组件并组合成工作流，执行后得到 SQL。训练时先从简单到复杂试跑模板，用首个答对的流程做示范，再根据执行结果与耗时调整选择策略。
 
-[论文原文](https://proceedings.mlr.press/v306/wang26eg.html) · [官方代码](https://github.com/LLM-Cube/SquRL) · [图示 · PDF 第 5 页](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26eg/wang26eg.pdf#page=5) · [P32](../papers.md#p32) · 主主题 · 规划、工作流与多智能体
+[![Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL · 图 2](../../assets/papers/P32_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26eg/wang26eg.pdf#page=5)
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/wang26eg.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/LLM-Cube/SquRL) · 主主题 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p56"></a>
 
-**[MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL](https://aclanthology.org/2025.coling-main.36/)**
+**[MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL](../papers.md#p56)**
 
-COLING 2025 · Paper
+**COLING 2025** · Paper
 
 复杂问题涉及多步计算，过长的数据库模式还会把无关列带入 SQL。MAC-SQL 在模式过长时先筛选相关表和字段，再把问题拆成子问题，逐步合成查询。修正智能体调用 SQLite 检查查询并根据反馈改写错误 SQL。作者还用三个角色的指令样本微调 Code Llama，得到 SQL-Llama。
 
-[论文原文](https://aclanthology.org/2025.coling-main.36/) · [官方代码](https://github.com/wbbeyourself/MAC-SQL) · [图示 · PDF 第 2 页](https://aclanthology.org/2025.coling-main.36.pdf#page=2) · [P56](../papers.md#p56) · 主主题 · 规划、工作流与多智能体
+[![MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL · 图 2](../../assets/papers/P56_fig2.png)](https://aclanthology.org/2025.coling-main.36.pdf#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · 主主题 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p64"></a>
 
-**[Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL](https://arxiv.org/abs/2611.38183)**
+**[Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL](../papers.md#p64)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 把问题拆成子问题再组合 SQL，能否提高查询准确率？作者固定数据库、表结构上下文和最终验证流程，比较直接生成、选择性分解和默认分解。试验中，分解解决了部分直接生成失败的问题，也引入了新错误，整体准确率未显著提高，推理耗时增加。
 
-[论文原文](https://arxiv.org/abs/2611.38183) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/2611.38183#page=3) · [P64](../papers.md#p64) · 主主题 · 规划、工作流与多智能体
+[![Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL · 图 1](../../assets/papers/P64_fig1.png)](https://arxiv.org/pdf/2611.38183#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · 主主题 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-i26"></a>
 
-**[Building effective agents](../reports.md#i26)** · [I26 原文](https://www.anthropic.com/engineering/building-effective-agents)
+**[Building effective agents](../reports.md#i26)**
 
-Anthropic · 主主题 · 规划、工作流与多智能体
+报告 · Anthropic
 
 Anthropic 用“谁决定下一步”区分工作流和自主智能体。即使由模型临时拆分子任务，只要分派、执行和汇总的顺序由代码规定，仍属于工作流。当任务的步骤和轮数难以预知时，智能体可根据工具返回值或代码执行结果选择下一步，遇阻时请求人工判断，并通过迭代上限控制成本。
 
+[![Building effective agents · 核心图](../../assets/reports/I26.png)](https://assets.claude.com/ecba32d35b19d94e892c3c89c3bf59b130e25eb0.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://www.anthropic.com/engineering/building-effective-agents) · 主主题 · [规划、工作流与多智能体](#orchestration)
+
+---
+
 <a id="item-o27"></a>
 
-**[SquRL](../projects.md#o27)** · [O27 原文](https://github.com/Satissss/SquRL)
+**[SquRL](../projects.md#o27)**
 
-主主题 · 规划、工作流与多智能体
+项目
 
 SquRL 训练小型语言模型按问题和数据库模式编排 Text-to-SQL 工作流。模型可以从不同方案中选取解析、生成和优化组件，组合出适合当前问题的流程。训练时先用问题与工作流配对做监督微调，再结合组件列表的格式分和 Squrve 后端的评测分更新策略。推理时，Squrve 的 ForkGatherAgent 探索多条候选流程，由选择器选出最终 SQL。
 
+[![SquRL · 核心图](../../assets/projects/O27.png)](https://raw.githubusercontent.com/Satissss/SquRL/8659dbfa3dba990512f423771f92b81fe2514333/assets/overview.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Satissss/SquRL) · 主主题 · [规划、工作流与多智能体](#orchestration)
+
+---
+
 <a id="item-p13"></a>
 
-**[Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html)**
+**[Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](../papers.md#p13)**
 
-ICLR 2025 · Paper
+**ICLR 2025** · Paper
 
 Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型需要查阅库表元数据、SQL 方言文档和项目代码，执行一条或多条查询，并根据运行结果修改代码。作者用 632 个任务评测了这一过程。
 
-[论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · [图示 · PDF 第 2 页](https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf#page=2) · [P13](../papers.md#p13) · 关联 · 规划、工作流与多智能体
+[![Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows · 图 1](../../assets/papers/P13_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p43"></a>
 
-**[DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](https://doi.org/10.14778/3746405.3746426)**
+**[DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](../papers.md#p43)**
 
-PVLDB 2025 · Paper
+**PVLDB 2025** · Paper
 
 从长合同中一次提取多类条款容易遗漏内容。DocETL 接收用户用 YAML 描述的处理流程，智能体可按条款类型拆分抽取任务，或将长文分块、补入邻近上下文再汇总。系统为任务生成检查标准，在样本文档上比较候选方案，选出用于处理整批文档的流程。
 
-[论文原文](https://doi.org/10.14778/3746405.3746426) · [官方代码](https://github.com/ucbepic/docetl) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2410.12189#page=2) · [P43](../papers.md#p43) · 关联 · 规划、工作流与多智能体
+[![DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing · 图 1](../../assets/papers/P43_fig1.png)](https://arxiv.org/pdf/2410.12189#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p44"></a>
 
-**[AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf)**
+**[AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework](../papers.md#p44)**
 
-PVLDB 2025 · Paper
+**PVLDB 2025** · Paper
 
 用户问哪个国家二月获得的奖牌最多，表里却只在选手姓名旁标出国家代码，日期和奖牌数也可能格式不一。AutoPrep 先把问题写成类似 SQL 的分析草稿，逐个子句确定要派生、规范化或保留哪些列。不同智能体分工编写和执行 Python 代码，依据报错修正程序，再把处理后的表交给问答模型。
 
-[论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [官方代码](https://github.com/ruc-datalab/AutoPrep) · [图示 · PDF 第 6 页](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf#page=6) · [P44](../papers.md#p44) · 关联 · 规划、工作流与多智能体
+[![AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework · 图 4](../../assets/papers/P44_fig4.png)](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf#page=6)
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p57"></a>
 
-**[D-Bot: Database Diagnosis System using Large Language Models](https://doi.org/10.14778/3675034.3675043)**
+**[D-Bot: Database Diagnosis System using Large Language Models](../papers.md#p57)**
 
-PVLDB 2024 · Paper
+**PVLDB 2024** · Paper
 
 D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志查找根因。系统先从诊断文档整理知识并登记工具，再按告警为不同领域的智能体检索相关知识与工具。各智能体用树搜索比较诊断路径，遇到多重原因时交叉复核，汇总证据、根因和处理建议形成报告。
 
-[论文原文](https://doi.org/10.14778/3675034.3675043) · [官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2312.01454#page=4) · [P57](../papers.md#p57) · 关联 · 规划、工作流与多智能体
+[![D-Bot: Database Diagnosis System using Large Language Models · 图 3](../../assets/papers/P57_fig3.png)](https://arxiv.org/pdf/2312.01454#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p83"></a>
 
-**[A Survey of Data Agents: Emerging Paradigm or Overstated Hype?](https://arxiv.org/abs/2510.23587)**
+**[A Survey of Data Agents: Emerging Paradigm or Overstated Hype?](../papers.md#p83)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 这篇综述按人和智能体分别承担哪些决策与执行责任，把数据任务从人工操作到完全自主分成六级。作者对照数据管理、准备、查询和分析中的代表系统，重点讨论从按既定步骤执行到在人工监督下自行设计跨任务流程还缺哪些能力。文中把依赖预定义操作、只能局部修正计划的系统归为接近第三级的原型。
 
-[论文原文](https://arxiv.org/abs/2510.23587) · [图示 · PDF 第 1 页](https://arxiv.org/pdf/2510.23587#page=1) · [P83](../papers.md#p83) · 关联 · 规划、工作流与多智能体
+[![A Survey of Data Agents: Emerging Paradigm or Overstated Hype? · 图 1](../../assets/papers/P83_fig1.png)](https://arxiv.org/pdf/2510.23587#page=1)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2510.23587) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p84"></a>
 
-**[Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261)**
+**[Data Agents: Levels, State of the Art, and Open Problems](../papers.md#p84)**
 
-SIGMOD 2026 · Paper
+**SIGMOD 2026** · Paper
 
 这篇教程按谁决定目标、安排步骤和承担监督责任，将数据智能体的自主性划分为 L0 至 L5。作者用数据库诊断、数据准备、查询和报告生成等案例，说明系统如何从提供建议发展到执行人工设计的流程，再到尝试在人类监督下自行规划。主动发现任务的 L4 和能提出并验证新方法的 L5 属于作者展望的研究方向。
 
-[论文原文](https://arxiv.org/abs/2602.04261) · [图示 · PDF 第 1 页](https://arxiv.org/pdf/2602.04261#page=1) · [P84](../papers.md#p84) · 关联 · 规划、工作流与多智能体
+[![Data Agents: Levels, State of the Art, and Open Problems · 图 1](../../assets/papers/P84_fig1.png)](https://arxiv.org/pdf/2602.04261#page=1)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2602.04261) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-i25"></a>
 
-**[Creating AI agent solutions for warehouse data access and security](../reports.md#i25)** · [I25 原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/)
+**[Creating AI agent solutions for warehouse data access and security](../reports.md#i25)**
 
-Meta · 关联 · 规划、工作流与多智能体
+报告 · Meta
 
 跨团队探索数据时，用户往往只需查看少量记录，按团队角色审批却难以判断这次访问的用途。Meta 让使用方智能体结合近期活动、个人资料和查询形式推断任务，所有方智能体据此查阅表列说明与操作规程，给出预览决定及理由。系统按每日访问额度和风险规则约束预览，并用历史请求做每日回归评测。
 
+[![Creating AI agent solutions for warehouse data access and security · 核心图](../../assets/reports/I25.png)](https://engineering.fb.com/wp-content/uploads/2025/07/image12.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+---
+
 <a id="item-b06"></a>
 
-**[Spider 2.0](../benchmarks.md#b06)** · [B06 原文](https://spider2-sql.github.io/)
+**[Spider 2.0](../benchmarks.md#b06)**
 
-关联 · 规划、工作流与多智能体
+评测 · [提出论文 · ICLR 2025](../papers.md#p13)
 
 Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文档的工作环境。智能体需要找到相关字段、辨认 SQL 方言，并通过一次或多次查询交付结果。不同赛道使用的数据库和工具环境不同。
+
+[![](../../assets/icons/file.svg) 评测来源](https://spider2-sql.github.io/) · 关联 · [规划、工作流与多智能体](#orchestration)
+
+**同页相关资料**
+
+- [Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents](#item-p15) · EMNLP 2026
+- [AgentSM: Semantic Memory for Agentic Text-to-SQL](#item-p42) · arXiv 2026
+- [DataLab: A Unified Platform for LLM-Powered Business Intelligence](#item-p51) · ICDE 2025
+- [Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](#item-p52) · arXiv 2026
+- [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
+- [PExA: Parallel Exploration Agent for Complex Text-to-SQL](#item-p77) · ACL 2026
+- [Agentic data science with the Data Agent Kit](#item-i17) · Google Cloud
+- [DB-GPT](#item-o01)
+- [MARS-SQL](#item-o16)
+
+[↑ 返回主题导航](#top)
 
 <a id="interaction"></a>
 
 ## 交互与需求澄清
 
-同页参见　[P33](#item-p33) · [I07](#item-i07) · [O18](#item-o18) · [O34](#item-o34)
-
 <a id="item-p03"></a>
 
-**[CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases](https://aclanthology.org/D19-1204/)**
+**[CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases](../papers.md#p03)**
 
-EMNLP-IJCNLP 2019 · Paper
+**EMNLP-IJCNLP 2019** · Paper
 
 多轮查数时，用户可能省略上文提过的条件，也可能中途改变查询范围。CoSQL 收集了用户与 SQL 专家的对话，记录专家如何追问含糊的需求、执行查询并解释结果。作者在训练时未见过的数据库上分别评测模型能否识别用户意图、结合对话历史生成 SQL，以及用自然语言说明查询和结果。
 
-[论文原文](https://aclanthology.org/D19-1204/) · [图示 · PDF 第 1 页](https://aclanthology.org/D19-1204.pdf#page=1) · [P03](../papers.md#p03) · 主主题 · 交互与需求澄清
+[![CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases · 图 1](../../assets/papers/P03_fig1.png)](https://aclanthology.org/D19-1204.pdf#page=1)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/D19-1204/) · 主主题 · [交互与需求澄清](#interaction)
+
+---
 
 <a id="item-p14"></a>
 
-**[BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html)**
+**[BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions](../papers.md#p14)**
 
-ICLR 2026 · Paper
+**ICLR 2026** · Paper
 
 BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并在执行失败后修正操作。环境由数据库、知识库和用户模拟器组成，涵盖查询以及会改变数据库状态的增删改任务。作者分别测试按指定协议交互和在预算内自主选择动作两种设置。
 
-[论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · [图示 · PDF 第 6 页](https://proceedings.iclr.cc/paper_files/paper/2026/file/496b549556509bbb9770bf9d335c5800-Paper-Conference.pdf#page=6) · [P14](../papers.md#p14) · 主主题 · 交互与需求澄清
+[![BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions · 图 3](../../assets/papers/P14_fig3.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/496b549556509bbb9770bf9d335c5800-Paper-Conference.pdf#page=6)
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · 主主题 · [交互与需求澄清](#interaction)
+
+---
 
 <a id="item-p30"></a>
 
-**[MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](https://aclanthology.org/2026.acl-long.1563/)**
+**[MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](../papers.md#p30)**
 
-ACL 2026 · Paper
+**ACL 2026** · Paper
 
 多轮查询中，一条能执行的 SQL 也可能漏掉用户在前几轮指定的条件。MTSQL-R1 先用模型自己生成并答对的轨迹做监督微调，再用过程和结果奖励训练模型。模型执行候选查询，检查返回结果，再对照历史实体与条件核验，发现冲突就修改并重新执行，最后提交本轮 SQL。
 
-[论文原文](https://aclanthology.org/2026.acl-long.1563/) · [官方代码](https://github.com/taichengguo/MTSQL-R1) · [图示 · PDF 第 3 页](https://aclanthology.org/2026.acl-long.1563.pdf#page=3) · [P30](../papers.md#p30) · 主主题 · 交互与需求澄清、经验记忆、技能与持续学习
+[![MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training · 图 2](../../assets/papers/P30_fig2.png)](https://aclanthology.org/2026.acl-long.1563.pdf#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1563/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/taichengguo/MTSQL-R1) · 主主题 · [交互与需求澄清](#interaction) · [经验记忆、技能与持续学习](#memory)
+
+---
 
 <a id="item-p82"></a>
 
-**[ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](https://arxiv.org/abs/2607.23340)**
+**[ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](../papers.md#p82)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 当用户的问题有多种解释，或数据库缺少答案所需的信息时，ABISS 让系统和掌握隐藏意图的模拟用户进行多轮对话。系统可以追问、提交 SQL 或说明无法作答的原因。评测分别检查系统能否识别问题类型、问到关键信息，并按用户意图给出查询或解释。
 
-[论文原文](https://arxiv.org/abs/2607.23340) · [官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [图示 · PDF 第 5 页](https://arxiv.org/pdf/2607.23340#page=5) · [P82](../papers.md#p82) · 主主题 · 交互与需求澄清
+[![ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction · 图 2](../../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.23340) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 主主题 · [交互与需求澄清](#interaction)
+
+---
 
 <a id="item-o14"></a>
 
-**[BIRD-INTERACT](../projects.md#o14)** · [O14 原文](https://github.com/bird-bench/BIRD-Interact)
+**[BIRD-INTERACT](../projects.md#o14)**
 
-主主题 · 交互与需求澄清、工具调用与数据库探查
+项目
 
 BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定顺序澄清需求、提交 SQL 和处理追问，智能体模式允许模型在预算内自行选择查文档、试跑 SQL 或询问模拟用户。ADK 版在首轮通过测试后重新执行提交的 SQL 并保存数据库快照，让后续任务能接着使用首轮创建的表或修改的数据。
 
+[![BIRD-INTERACT · 核心图](../../assets/projects/O14.png)](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/bird-bench/BIRD-Interact) · 主主题 · [交互与需求澄清](#interaction) · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-b07"></a>
 
-**[BIRD-INTERACT](../benchmarks.md#b07)** · [B07 原文](https://bird-interact.github.io/)
+**[BIRD-INTERACT](../benchmarks.md#b07)**
 
-主主题 · 交互与需求澄清
+评测 · [提出论文 · ICLR 2026](../papers.md#p14)
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
+[![](../../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · 主主题 · [交互与需求澄清](#interaction)
+
+---
+
 <a id="item-b16"></a>
 
-**[ABISS](../benchmarks.md#b16)** · [B16 原文](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction)
+**[ABISS](../benchmarks.md#b16)**
 
-主主题 · 交互与需求澄清
+评测 · [提出论文 · arXiv 2026](../papers.md#p82)
 
 ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQL 系统能否区分可回答、有歧义和无法回答的问题。系统最多可向模拟用户追问三次。可回答题和歧义题按最终 SQL 的执行结果与用户意图对应的参考结果是否等价计分，允许多返回列。无法回答时须解释原因，由掌握隐藏信息的评审模型多数表决。
 
+[![ABISS · 核心图](../../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 主主题 · [交互与需求澄清](#interaction)
+
+---
+
 <a id="item-p36"></a>
 
-**[Reliable Text-to-SQL with Adaptive Abstention](https://doi.org/10.1145/3709719)**
+**[Reliable Text-to-SQL with Adaptive Abstention](../papers.md#p36)**
 
-PACMMOD (SIGMOD) 2025 · Paper
+**PACMMOD (SIGMOD) 2025** · Paper
 
 当同一个词可能指向不同表或列时，RTS 在选择表和列的过程中识别容易出错的位置。它用共形预测校准语言模型各隐藏层的分类器，汇总预测后定位有疑问的表或列。系统可以暂停作答，也可以请用户确认候选项，再将选中的表和列交给 SQL 生成模型。
 
-[论文原文](https://doi.org/10.1145/3709719) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2501.10858#page=2) · [P36](../papers.md#p36) · 关联 · 交互与需求澄清
+[![Reliable Text-to-SQL with Adaptive Abstention · 图 2](../../assets/papers/P36_fig2.png)](https://arxiv.org/pdf/2501.10858#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · 关联 · [交互与需求澄清](#interaction)
+
+---
 
 <a id="item-p60"></a>
 
-**[FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](https://arxiv.org/abs/2612.14463)**
+**[FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](../papers.md#p60)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 FINCH 2.0 用合成金融数据库和多轮对话评测模型何时应生成 SQL、追问或拒答。规划器先固定各轮的正确动作、现象标签和上下文依赖，再由语言模型编写对话，经自动校验和专家抽检。基准分别衡量动作选择、查询结果和扰动前后的一致表现，揭示模型在哪些歧义或跨轮指代下容易直接作答。
 
-[论文原文](https://arxiv.org/abs/2612.14463) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2612.14463#page=2) · [P60](../papers.md#p60) · 关联 · 交互与需求澄清
+[![FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL · 图 1](../../assets/papers/P60_fig1.png)](https://arxiv.org/pdf/2612.14463#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.14463) · 关联 · [交互与需求澄清](#interaction)
+
+---
 
 <a id="item-i24"></a>
 
-**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)** · [I24 原文](https://www.uber.com/us/en/blog/query-gpt/)
+**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)**
 
-Uber · 关联 · 交互与需求澄清
+报告 · Uber
 
 随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
 
+[![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 关联 · [交互与需求澄清](#interaction)
+
+---
+
 <a id="item-b03"></a>
 
-**[CoSQL](../benchmarks.md#b03)** · [B03 原文](https://yale-lily.github.io/cosql)
+**[CoSQL](../benchmarks.md#b03)**
 
-关联 · 交互与需求澄清
+评测 · [提出论文 · EMNLP-IJCNLP 2019](../papers.md#p03)
 
 CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结构和对话历史，逐轮为可查询的问题生成 SQL。遇到歧义时，输入可包含用户已确认的澄清内容。榜单按单问和整段对话分别统计忽略常量值的 SQL 结构匹配率和带值执行匹配率。另两项任务按 BLEU、逻辑正确率和语法评分评价查询结果解说，按准确率评价用户对话行为分类。
 
+[![CoSQL · 核心图](../../assets/papers/P03_fig1.png)](https://aclanthology.org/D19-1204.pdf#page=1)
+
+[![](../../assets/icons/file.svg) 评测来源](https://yale-lily.github.io/cosql) · 关联 · [交互与需求澄清](#interaction)
+
+---
+
 <a id="item-b14"></a>
 
-**[FINCH 2.0](../benchmarks.md#b14)** · [B14 原文](https://arxiv.org/abs/2612.14463)
+**[FINCH 2.0](../benchmarks.md#b14)**
 
-关联 · 交互与需求澄清
+评测 · [提出论文 · arXiv 2026](../papers.md#p60)
 
 评测在合成金融数据库上逐轮回放英文对话。模型根据完整库表结构、当前问题和同一话题下的用户前文，提交 SQLite 查询、提出澄清问题或解释拒答原因。追问不会改变后续对话。原题及其所有对抗变体均须选对动作，可回答时查询结果与参考结果按单元格计算的 F₂ 还须达到 0.80，才算该轮通过。整段对话须每轮都通过。
+
+[![FINCH 2.0 · 核心图](../../assets/papers/P60_fig1.png)](https://arxiv.org/pdf/2612.14463#page=2)
+
+[![](../../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · 关联 · [交互与需求澄清](#interaction)
+
+**同页相关资料**
+
+- [When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](#item-p33) · EMNLP 2026
+- [AIP Analyst • Capabilities](#item-i07) · Palantir
+- [DataFoundry / DataGallery DataAgent](#item-o18)
+- [Data Formulator](#item-o34)
+
+[↑ 返回主题导航](#top)
 
 <a id="memory"></a>
 
 ## 经验记忆、技能与持续学习
 
-同页参见　[P30](#item-p30) · [P74](#item-p74) · [I07](#item-i07) · [I11](#item-i11)
-
 <a id="item-p41"></a>
 
-**[Learning to Retrieve: Dual-Level Long-Term Memory for Text-to-SQL Agents](https://aclanthology.org/2026.emnlp-main.1986/)**
+**[Learning to Retrieve: Dual-Level Long-Term Memory for Text-to-SQL Agents](../papers.md#p41)**
 
-EMNLP 2026 · Paper
+**EMNLP 2026** · Paper
 
 交互式查询开始时，智能体需要确定整体策略，执行中则要根据刚收到的数据库反馈选择下一步。MERIT 在任务开始时检索历史任务经验，每轮再用当前查询、上一步动作和观察结果检索操作片段。两层都先按相似度召回，再由各自的选择器挑出提示，分别用最终任务结果和过程奖励训练。
 
-[论文原文](https://aclanthology.org/2026.emnlp-main.1986/) · [官方代码](https://github.com/YiboWANG214/MERIT) · [图示 · PDF 第 4 页](https://aclanthology.org/2026.emnlp-main.1986.pdf#page=4) · [P41](../papers.md#p41) · 主主题 · 经验记忆、技能与持续学习、工具调用与数据库探查
+[![Learning to Retrieve: Dual-Level Long-Term Memory for Text-to-SQL Agents · 图 2](../../assets/papers/P41_fig2.png)](https://aclanthology.org/2026.emnlp-main.1986.pdf#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1986/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/YiboWANG214/MERIT) · 主主题 · [经验记忆、技能与持续学习](#memory) · [工具调用与数据库探查](#exploration)
+
+---
 
 <a id="item-p42"></a>
 
-**[AgentSM: Semantic Memory for Agentic Text-to-SQL](https://arxiv.org/abs/2601.15709)**
+**[AgentSM: Semantic Memory for Agentic Text-to-SQL](../papers.md#p42)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 在同一个数据库上回答不同问题时，智能体往往重复查看表结构、读取文档和试查数据。AgentSM 将已有或离线合成的操作轨迹按探索、执行、验证分段保存。规划智能体检索同库相似问题的轨迹，借助模式匹配智能体定位表列，再迭代执行和修正 SQL，返回查询与结果。
 
-[论文原文](https://arxiv.org/abs/2601.15709) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2601.15709#page=4) · [P42](../papers.md#p42) · 主主题 · 经验记忆、技能与持续学习、工具调用与数据库探查、规划、工作流与多智能体
+[![AgentSM: Semantic Memory for Agentic Text-to-SQL · 图 3](../../assets/papers/P42_fig3.png)](https://arxiv.org/pdf/2601.15709#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2601.15709) · 主主题 · [经验记忆、技能与持续学习](#memory) · [工具调用与数据库探查](#exploration) · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p58"></a>
 
-**[From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](https://arxiv.org/abs/2612.16865)**
+**[From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](../papers.md#p58)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 FDABench2 将共享数据和业务知识的分析问题排成任务序列，考察智能体能否复用操作步骤、把学到的知识用于新问题，以及在数据或规则改变后区分新旧口径。作者根据匿名企业反馈组织公开数据，用参考程序和专家复核任务。评测让智能体带着不同的历史经验回答同一问题，比较正确率、工具调用量和成本。
 
-[论文原文](https://arxiv.org/abs/2612.16865) · [官方代码](https://github.com/fdabench/FDABench2) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2612.16865#page=4) · [P58](../papers.md#p58) · 主主题 · 经验记忆、技能与持续学习、多源分析
+[![From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents · 图 2](../../assets/papers/P58_fig2.png)](https://arxiv.org/pdf/2612.16865#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.16865) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/fdabench/FDABench2) · 主主题 · [经验记忆、技能与持续学习](#memory) · [多源分析](#multi-source)
+
+---
 
 <a id="item-o29"></a>
 
-**[MERIT](../projects.md#o29)** · [O29 原文](https://github.com/YiboWANG214/MERIT)
+**[MERIT](../projects.md#o29)**
 
-主主题 · 经验记忆、技能与持续学习
+项目
 
 MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务开始时，智能体按用户问题检索完整交互轨迹，参考过去的解题策略。每轮行动前，它结合当前问题、上一轮动作和观察，查找相似情境下的工具调用及结果。两层都先按向量相似度召回候选，再用 PPO 训练的选择器筛选，训练信号分别来自任务最终奖励和过程奖励模型。
 
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/YiboWANG214/MERIT) · 主主题 · [经验记忆、技能与持续学习](#memory)
+
+---
+
 <a id="item-b13"></a>
 
-**[FDABench2](../benchmarks.md#b13)** · [B13 原文](https://github.com/fdabench/FDABench2)
+**[FDABench2](../benchmarks.md#b13)**
 
-主主题 · 经验记忆、技能与持续学习、数据分析、可视化与 BI
+评测 · [提出论文 · arXiv 2026](../papers.md#p58)
 
 智能体在同一数据空间内依次处理分析请求，可查阅只读数据库、文件和文档，并按实验设置沿用前题日志、笔记或程序。评测考查能否复用分析步骤、迁移业务知识，以及规则变更后能否区分新旧规则的适用范围。每题按指定字段提交 JSON，数值按容差核对，列表等按指定规则比对，全部确定性检查通过才算答对，过程评分项不计入准确率。Lite 中有 142 题由维护者判分。
 
+[![FDABench2 · 核心图](../../assets/papers/P58_fig2.png)](https://arxiv.org/pdf/2612.16865#page=4)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/fdabench/FDABench2) · 主主题 · [经验记忆、技能与持续学习](#memory) · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-p81"></a>
 
-**[TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark](https://arxiv.org/abs/2611.02132)**
+**[TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark](../papers.md#p81)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 时序查询的时间窗口、采样间隔和算子组合相互约束，直接套用已有查询容易产生重复或无效样本。TSSDA 把语法和语义依赖组织成生成步骤，根据已有样本分布和执行反馈调整下一步选择，并在相似的时序条件下复用生成经验。作者据此构建 TERN，将问句与时序 SQL 配对，分基础、标准和分析三档评测。
 
-[论文原文](https://arxiv.org/abs/2611.02132) · [官方代码](https://github.com/chris265100/TSSDA) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2611.02132#page=4) · [P81](../papers.md#p81) · 关联 · 经验记忆、技能与持续学习
+[![TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark · 图 2](../../assets/papers/P81_fig2.png)](https://arxiv.org/pdf/2611.02132#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.02132) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/chris265100/TSSDA) · 关联 · [经验记忆、技能与持续学习](#memory)
+
+**同页相关资料**
+
+- [MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](#item-p30) · ACL 2026
+- [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
+- [AIP Analyst • Capabilities](#item-i07) · Palantir
+- [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI
+
+[↑ 返回主题导航](#top)
 
 <a id="analytics"></a>
 
 ## 数据分析、可视化与 BI
 
-同页参见　[P78](#item-p78) · [P85](#item-p85) · [P86](#item-p86) · [I07](#item-i07) · [O05](#item-o05) · [O18](#item-o18) · [O22](#item-o22) · [O33](#item-o33) · [B13](#item-b13) · [B21](#item-b21) · [B24](#item-b24) · [B26](#item-b26)
-
 <a id="item-p11"></a>
 
-**[InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](https://proceedings.mlr.press/v235/hu24s.html)**
+**[InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](../papers.md#p11)**
 
-ICML 2024 · Paper
+**ICML 2024** · Paper
 
 InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给出正确结果。作者构建了带参考答案和输出格式要求的分析题，让智能体规划步骤、编写并执行 Python，再核对最终答案。论文还比较了不同模型，并用同一框架评测专门训练的数据分析智能体。
 
-[论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [官方代码](https://github.com/InfiAgent/InfiAgent) · [图示 · PDF 第 2 页](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2) · [P11](../papers.md#p11) · 主主题 · 数据分析、可视化与 BI、数据科学与建模
+[![InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks · 图 1](../../assets/papers/P11_fig1.png)](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/InfiAgent/InfiAgent) · 主主题 · [数据分析、可视化与 BI](#analytics) · [数据科学与建模](#data-science)
+
+---
 
 <a id="item-p51"></a>
 
-**[DataLab: A Unified Platform for LLM-Powered Business Intelligence](https://doi.org/10.1109/ICDE65448.2025.00326)**
+**[DataLab: A Unified Platform for LLM-Powered Business Intelligence](../papers.md#p51)**
 
-ICDE 2025 · Paper
+**ICDE 2025** · Paper
 
 DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计算笔记本中。平台从历史脚本和数据血缘中提取业务知识，结合企业术语构建知识图谱，供各任务智能体查阅。智能体通过共享缓冲区交换中间结果，按单元格依赖选择上下文，用户可以修改生成的 SQL、Python 代码或图表后继续分析。
 
-[论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · [图示 · PDF 第 3 页](https://arxiv.org/pdf/2412.02205#page=3) · [P51](../papers.md#p51) · 主主题 · 数据分析、可视化与 BI、规划、工作流与多智能体
+[![DataLab: A Unified Platform for LLM-Powered Business Intelligence · 图 1](../../assets/papers/P51_fig1.png)](https://arxiv.org/pdf/2412.02205#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · 主主题 · [数据分析、可视化与 BI](#analytics) · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p52"></a>
 
-**[Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](https://arxiv.org/abs/2605.21027)**
+**[Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](../papers.md#p52)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 企业限制直接访问数据库时，Analytic Agent 通过已有分析 API 回答指标查询和趋势分析问题。它从用户有权访问的组织目录中匹配团队或部门，选择接口，用日期函数处理时间范围，再构造和校验请求。系统将返回值整理成表格，按需生成图表，并按企业策略隐藏敏感信息。
 
-[论文原文](https://arxiv.org/abs/2605.21027) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2605.21027#page=2) · [P52](../papers.md#p52) · 主主题 · 数据分析、可视化与 BI、规划、工作流与多智能体
+[![Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs · 图 2](../../assets/papers/P52_fig2.png)](https://arxiv.org/pdf/2605.21027#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2605.21027) · 主主题 · [数据分析、可视化与 BI](#analytics) · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p80"></a>
 
-**[Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows](https://arxiv.org/abs/2610.02122)**
+**[Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows](../papers.md#p80)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企业数据仓库，将模拟器中的欺诈标签和后续经营结果留给评分器使用。智能体只能通过给定时点前的仓库数据还原业务事实，借助 SQL 和 Python 提交预测、预算分配等决策。评分器根据隐藏状态和模拟后果打分，每项任务另有可执行的参考解。
 
-[论文原文](https://arxiv.org/abs/2610.02122) · [官方代码](https://github.com/TextQLLabs/Argo-Bench) · [图示 · PDF 第 2 页](https://arxiv.org/pdf/2610.02122#page=2) · [P80](../papers.md#p80) · 主主题 · 数据分析、可视化与 BI、数据科学与建模
+[![Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows · 图 1](../../assets/papers/P80_fig1.png)](https://arxiv.org/pdf/2610.02122#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.02122) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TextQLLabs/Argo-Bench) · 主主题 · [数据分析、可视化与 BI](#analytics) · [数据科学与建模](#data-science)
+
+---
 
 <a id="item-i12"></a>
 
-**[Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions](../reports.md#i12)** · [I12 原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions)
+**[Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions](../reports.md#i12)**
 
-Anthropic · 主主题 · 数据分析、可视化与 BI
+报告 · Anthropic
 
 Slack 用户往往只看到一两个数字，难以察觉指标口径已变。Anthropic 让 Claude Tag 每次会话重读数据仓库项目中的技能文件，按团队约定做漏斗分析或预测，并检索同期故障记录解释指标波动。团队限制共享服务账号可读的表和列，按业务域跟踪经语义层查询的比例，借此发现过时的技能或尚未覆盖的问题。
 
+[![Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions · 核心图](../../assets/reports/I12.png)](https://assets.claude.com/6b2efdbb4fb54c3220f5c57ab7db76ec0e2fdf38.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · 主主题 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-i15"></a>
 
-**[Inside Vera, DoorDash’s Data Agent](../reports.md#i15)** · [I15 原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)
+**[Inside Vera, DoorDash’s Data Agent](../reports.md#i15)**
 
-DoorDash · 主主题 · 数据分析、可视化与 BI
+报告 · DoorDash · 2026-09-16
 
 DoorDash 的数据源分散，同一指标在不同业务线可能有不同口径。Vera 并行检索业务人员编写的指标说明和已建模的表、字段与关联关系，将查询限制在已验证的数据源内。团队从日常讨论和工单中提炼评测题，由业务负责人审核，用这些题决定新知识何时可以启用，并检查系统是否选对表、答对问题。
 
+[![Inside Vera, DoorDash’s Data Agent · 核心图](../../assets/reports/I15.png)](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)
+
+[![](../../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · 主主题 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-i21"></a>
 
-**[Now everyone can put data to work](../reports.md#i21)** · [I21 原文](https://openai.com/index/put-data-to-work/)
+**[Now everyone can put data to work](../reports.md#i21)**
 
-OpenAI · 主主题 · 数据分析、可视化与 BI、多源分析
+报告 · OpenAI
 
 ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它结合获准连接的数据源和企业文档，借助 dbt、已有 BI 看板等提供的指标定义和数据关系解释结果，查询沿用连接账户的表、行、列权限。用户可追问并查看证据，把分析转成团队能编辑、刷新和共享的交互式看板。
 
+[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · 主主题 · [数据分析、可视化与 BI](#analytics) · [多源分析](#multi-source)
+
+---
+
 <a id="item-o07"></a>
 
-**[PandasAI](../projects.md#o07)** · [O07 原文](https://github.com/Sinaptik-AI/pandas-ai)
+**[PandasAI](../projects.md#o07)**
 
-主主题 · 数据分析、可视化与 BI
+项目
 
 PandasAI 让用户用自然语言查询一个或多个数据框并生成图表。模型根据表信息和问题编写 Python 代码，按提示用 SQL 完成关联、分组和聚合。程序检查代码中是否调用指定的查询函数，对普通数据框用 DuckDB 执行查询。若执行或解析结果时报错，系统会把代码和异常信息交回模型修改，在重试次数内重新执行。
 
+[![PandasAI · 核心图](../../assets/projects/O07.png)](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Sinaptik-AI/pandas-ai) · 主主题 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o20"></a>
 
-**[nao](../projects.md#o20)** · [O20 原文](https://github.com/getnao/nao)
+**[nao](../projects.md#o20)**
 
-主主题 · 数据分析、可视化与 BI
+项目
 
 nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析智能体可读的文件。用户在对话中提问，智能体可调用数仓查询，再用本地 DuckDB 联查已有结果与文件，并将分析做成可分享的交互式报表。团队修改上下文后，可用预设问题重跑测试，将实际结果与参考 SQL 的查询结果比对。
 
+[![nao · 核心图](../../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 主主题 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o24"></a>
 
-**[Lightdash](../projects.md#o24)** · [O24 原文](https://github.com/lightdash/lightdash)
+**[Lightdash](../projects.md#o24)**
 
-主主题 · 数据分析、可视化与 BI
+项目
 
 Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义的指标、维度和表连接。智能体选定字段和筛选条件后，查询工具先核对模型，后端再根据所选字段和强制筛选条件确定要连接的表，生成 SQL。核心 BI 可开源自托管，云版提供智能体，自托管实例在生产环境使用该智能体工具需企业订阅。
 
+[![Lightdash · 核心图](../../assets/projects/O24.png)](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/lightdash/lightdash) · 主主题 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o34"></a>
 
-**[Data Formulator](../projects.md#o34)** · [O34 原文](https://github.com/microsoft/data-formulator)
+**[Data Formulator](../projects.md#o34)**
 
-主主题 · 数据分析、可视化与 BI、交互与需求澄清、工具调用与数据库探查
+项目
 
 Data Formulator 把分析问题、派生表和可编辑图表串成可分支的 Data Thread。分析者可以回到同一步提出不同问题，并排比较结果。智能体提交 Python 数据转换代码和图表规格，运行时执行后把结果摘要或错误交回智能体，供它决定下一步。生成报告时可按标识引用本轮图表。
 
+[![Data Formulator · 核心图](../../assets/projects/O34.png)](https://raw.githubusercontent.com/microsoft/data-formulator/5477f0e236426dc8f74a498ec400414fba7fbc0f/public/data-formulator-screenshot.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/microsoft/data-formulator) · 主主题 · [数据分析、可视化与 BI](#analytics) · [交互与需求澄清](#interaction) · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-b05"></a>
 
-**[InfiAgent-DABench](../benchmarks.md#b05)** · [B05 原文](https://github.com/InfiAgent/InfiAgent)
+**[InfiAgent-DABench](../benchmarks.md#b05)**
 
-主主题 · 数据分析、可视化与 BI、数据科学与建模
+评测 · [提出论文 · ICML 2024](../papers.md#p11)
 
 智能体根据 CSV 文件、问题和计算约束，在 Python 沙箱中运行代码，可根据报错修改代码，最后提交统计量或模型预测准确率等答案。论文中的评测流程用 GPT-3.5 统一答案格式，再用正则表达式提取各项结果，与标准答案逐项精确匹配。全部子题答对才算整题正确，准确率按整题计算。该基准只评有确定答案的问题，不评图表质量。
 
+[![InfiAgent-DABench · 核心图](../../assets/papers/P11_fig1.png)](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/InfiAgent/InfiAgent) · 主主题 · [数据分析、可视化与 BI](#analytics) · [数据科学与建模](#data-science)
+
+---
+
 <a id="item-b18"></a>
 
-**[Argo-Bench](../benchmarks.md#b18)** · [B18 原文](https://github.com/TextQLLabs/Argo-Bench)
+**[Argo-Bench](../benchmarks.md#b18)**
 
-主主题 · 数据分析、可视化与 BI、工具调用与数据库探查、数据科学与建模
+评测 · [提出论文 · arXiv 2026](../papers.md#p80)
 
 Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智能体按题目限定的时间范围用只读 SQL 探查数据仓库，在 Python 中分析并提交封禁名单、预测值或看板数据源。远程服务按对应版本的隐藏答案给提交记录打分，文字回答不计分。无密钥时，本地只能统计正式任务的提交率。重建仓库后，分数与 v1.1 不可直接比较。
 
+[![Argo-Bench · 核心图](../../assets/papers/P80_fig1.png)](https://arxiv.org/pdf/2610.02122#page=2)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/TextQLLabs/Argo-Bench) · 主主题 · [数据分析、可视化与 BI](#analytics) · [工具调用与数据库探查](#exploration) · [数据科学与建模](#data-science)
+
+---
+
 <a id="item-b25"></a>
 
-**[DABstep](../benchmarks.md#b25)** · [B25 原文](https://huggingface.co/blog/dabstep)
+**[DABstep](../benchmarks.md#b25)**
 
-主主题 · 数据分析、可视化与 BI、多源分析
+评测
 
 DABstep 以 Adyen 的支付分析工作为原型，首版用合成数据考查欺诈率和手续费等问题。智能体可反复执行代码，结合交易表、费率规则和业务手册，按题目要求提交短文本、数值或列表。排行榜按题判对错，数值采用自适应容差，字符串归一化后按相似度阈值匹配，列表归一化后逐项比较。
 
+[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/blog/dabstep) · 主主题 · [数据分析、可视化与 BI](#analytics) · [多源分析](#multi-source)
+
+---
+
 <a id="item-w09"></a>
 
-**[Analytics Agent Articles](../resources.md#w09)** · [W09 原文](https://github.com/GetCassis/analytics-agent-articles)
+**[Analytics Agent Articles](../resources.md#w09)**
 
-主主题 · 数据分析、可视化与 BI
+学习资源
 
 收集企业数据团队建设分析智能体的文章，提供按团队和问题浏览的入口。
 
+[![](../../assets/icons/github.svg) 资源入口](https://github.com/GetCassis/analytics-agent-articles) · 主主题 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-p74"></a>
 
-**[QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](https://arxiv.org/abs/2607.11019)**
+**[QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](../papers.md#p74)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 企业分析师提出指标监测或异常归因请求后，QwenPaw-Data 的 DataBridge 从元数据、业务知识和历史任务中查找指标口径、可用表和分析证据。Skill-Hub 提供取数、异常检测和维度下钻等方法，Host 将它们编排成可恢复的执行流程。系统交付报告、图表和中间结果，并保留各项结论对应的数据来源与操作记录。
 
-[论文原文](https://arxiv.org/abs/2607.11019) · [图示 · PDF 第 7 页](https://arxiv.org/pdf/2607.11019#page=7) · [P74](../papers.md#p74) · 关联 · 数据分析、可视化与 BI、经验记忆、技能与持续学习、规划、工作流与多智能体
+[![QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report) · 图 1](../../assets/papers/P74_fig1.png)](https://arxiv.org/pdf/2607.11019#page=7)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.11019) · 关联 · [数据分析、可视化与 BI](#analytics) · [经验记忆、技能与持续学习](#memory) · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-i11"></a>
 
-**[Inside OpenAI’s in-house data agent](../reports.md#i11)** · [I11 原文](https://openai.com/index/inside-our-in-house-data-agent/)
+**[Inside OpenAI’s in-house data agent](../reports.md#i11)**
 
-OpenAI · 关联 · 数据分析、可视化与 BI、经验记忆、技能与持续学习
+报告 · OpenAI
 
 相似数据表可能只在流量范围上有差别，单看字段和历史查询很难选对。OpenAI 的内部数据智能体用 Codex 追溯建表代码，每天将提取的口径、表使用记录和专家注释合并建索引。分析时按需检索，遇到意外空结果就检查连接和筛选条件，修正后重试。团队用人工编写的参考 SQL 及其执行结果持续检查回归。
 
+[![Inside OpenAI’s in-house data agent · 核心图](../../assets/reports/I11.png)](https://images.ctfassets.net/kftzwdyauwt9/1ZQ17A7DpqoQwM5FY5mPQb/db3ec91b07b5c4760d212fb918df53f7/oai_in-house_data_agent_How_it_works_desktop-light.svg?w=1800&fm=png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · 关联 · [数据分析、可视化与 BI](#analytics) · [经验记忆、技能与持续学习](#memory)
+
+---
+
 <a id="item-i20"></a>
 
-**[What’s new with Google Data Cloud](../reports.md#i20)** · [I20 原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud)
+**[What’s new with Google Data Cloud](../reports.md#i20)**
 
-Google Cloud · 关联 · 数据分析、可视化与 BI
+报告 · Google Cloud
 
 Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge Catalog 把不同平台的指标公式、关联路径和底表组织成上下文图，供智能体查询时复用。团队可将已发布的 BigQuery 智能体配置导出到 Git，用 Cloud Build 跨环境部署。汇总还介绍了用合成数据和参考答案测试智能体、按语义评估 SQL 的方法。
 
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · 关联 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o01"></a>
 
-**[DB-GPT](../projects.md#o01)** · [O01 原文](https://github.com/eosphoros-ai/DB-GPT)
+**[DB-GPT](../projects.md#o01)**
 
-关联 · 数据分析、可视化与 BI、工具调用与数据库探查、规划、工作流与多智能体
+项目
 
 DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的定义和可复用的工作流。生成 SQL 前，智能体可在当前数据源中查找业务术语，按版本读取指标公式与维度。查询工具检查 SQL 是否只读，执行后将结果预览交给模型，并保留 SQL 和结果表供用户复查。工作流可并行安排趋势分析与数据质量检查，再汇总复核数字。
 
+[![DB-GPT · 核心图](../../assets/projects/O01.png)](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/eosphoros-ai/DB-GPT) · 关联 · [数据分析、可视化与 BI](#analytics) · [工具调用与数据库探查](#exploration) · [规划、工作流与多智能体](#orchestration)
+
+---
+
 <a id="item-o02"></a>
 
-**[WrenAI](../projects.md#o02)** · [O02 原文](https://github.com/Canner/WrenAI)
+**[WrenAI](../projects.md#o02)**
 
-关联 · 数据分析、可视化与 BI
+项目
 
 WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队用 MDL 定义模型、指标和表间关系，智能体检索相关定义与已确认的查询示例，针对逻辑模型编写 SQL。WrenAI 的 Rust 引擎展开模型和计算字段，规划器把展开结果写入公用表表达式（CTE），转换成目标数据库的 SQL 方言，再由连接器提交执行。
 
+[![WrenAI · 核心图](../../assets/projects/O02.png)](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Canner/WrenAI) · 关联 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o19"></a>
 
-**[Datus Agent](../projects.md#o19)** · [O19 原文](https://github.com/Datus-ai/Datus-agent)
+**[Datus Agent](../projects.md#o19)**
 
-关联 · 数据分析、可视化与 BI
+项目
 
 Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可检索的知识库，供不同业务域的子智能体生成 SQL、查询指标和制作报表。其中 AskMetrics 优先沿主题树匹配已有指标，核对计算公式与字段含义后选定分组和时间粒度，由 Dosi 编译并执行查询。若现有指标无法回答问题，默认会说明缺口，不自行编写 SQL 补算。
 
+[![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o21"></a>
 
-**[DataHub Analytics Agent](../projects.md#o21)** · [O21 原文](https://github.com/datahub-project/analytics-agent)
+**[DataHub Analytics Agent](../projects.md#o21)**
 
-关联 · 数据分析、可视化与 BI
+项目
 
 DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执行，再根据结果生成图表。接入可选的 DataHub 目录后，智能体可检索指标定义，核对文档推荐的表与实际字段。若用户在对话中纠正了口径，智能体还可据此提议修订文档，经用户确认后写回目录，供后续查询检索。
 
+[![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/datahub-project/analytics-agent) · 关联 · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o23"></a>
 
-**[SQLBot](../projects.md#o23)** · [O23 原文](https://github.com/dataease/SQLBot)
+**[SQLBot](../projects.md#o23)**
 
-关联 · 数据分析、可视化与 BI
+项目
 
 SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词及同义词匹配数据表，再用完整意图检索相似问法及对应的 SQL 示例。模型结合表结构、术语和示例生成 SQL。后端从语句中解析实际引用的表，在启用清单检查时核对访问范围，再按请求返回 SQL、查询结果或图表。
+
+[![SQLBot · 核心图](../../assets/projects/O23.png)](https://github.com/user-attachments/assets/8bc40db1-2602-4b68-9802-b9be36281967)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/dataease/SQLBot) · 关联 · [数据分析、可视化与 BI](#analytics)
+
+**同页相关资料**
+
+- [UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](#item-p78) · ACL 2026
+- [DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models](#item-p85) · EMNLP 2024
+- [DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](#item-p86) · EMNLP 2026
+- [AIP Analyst • Capabilities](#item-i07) · Palantir
+- [Vanna（原仓库已归档）](#item-o05)
+- [DataFoundry / DataGallery DataAgent](#item-o18)
+- [DeepAnalyze](#item-o22)
+- [Data Agent Kit](#item-o33)
+- [FDABench2](#item-b13)
+- [UniDataBench](#item-b21)
+- [DA-Code](#item-b24)
+- [DSAgentBench](#item-b26)
+
+[↑ 返回主题导航](#top)
 
 <a id="multi-source"></a>
 
 ## 多源分析
 
-同页参见　[P58](#item-p58) · [I05](#item-i05) · [I21](#item-i21) · [O22](#item-o22) · [B25](#item-b25)
-
 <a id="item-p15"></a>
 
-**[Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents](https://aclanthology.org/2026.emnlp-main.1872/)**
+**[Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents](../papers.md#p15)**
 
-EMNLP 2026 · Paper
+**EMNLP 2026** · Paper
 
 DAB 评测数据智能体能否在不同数据库系统间完成一次查数请求。作者把开源数据拆分到多个数据库，构造连接键格式不一致、信息藏在自由文本中等情况，再用验证脚本检查智能体跨库查询、转换和合并后的答案。
 
-[论文原文](https://aclanthology.org/2026.emnlp-main.1872/) · [官方代码](https://github.com/ucbepic/DataAgentBench) · [图示 · PDF 第 2 页](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2) · [P15](../papers.md#p15) · 主主题 · 多源分析、规划、工作流与多智能体
+[![Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents · 图 1](../../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1872/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/DataAgentBench) · 主主题 · [多源分析](#multi-source) · [规划、工作流与多智能体](#orchestration)
+
+---
 
 <a id="item-p78"></a>
 
-**[UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](https://aclanthology.org/2026.acl-long.1556/)**
+**[UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](../papers.md#p78)**
 
-ACL 2026 · Paper
+**ACL 2026** · Paper
 
 UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨来源数据，评测智能体能否重新发现这些趋势并写出分析摘要。配套的 ReActInsight 根据字段名称、类型和样例值寻找数据间的连接关系，把业务目标拆成子问题。它在沙箱中执行和修正 SQL 或 Python 代码，再依据图表和计算结果汇总发现。
 
-[论文原文](https://aclanthology.org/2026.acl-long.1556/) · [图示 · PDF 第 6 页](https://aclanthology.org/2026.acl-long.1556.pdf#page=6) · [P78](../papers.md#p78) · 主主题 · 多源分析、数据分析、可视化与 BI
+[![UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data · 图 3](../../assets/papers/P78_fig3.png)](https://aclanthology.org/2026.acl-long.1556.pdf#page=6)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1556/) · 主主题 · [多源分析](#multi-source) · [数据分析、可视化与 BI](#analytics)
+
+---
 
 <a id="item-p79"></a>
 
-**[DataSpace: Benchmarking Data Agents for Verifiable Analytics over Heterogeneous Workspaces](https://arxiv.org/abs/2608.03451)**
+**[DataSpace: Benchmarking Data Agents for Verifiable Analytics over Heterogeneous Workspaces](../papers.md#p79)**
 
-arXiv 2026 · Paper
+**arXiv 2026** · Paper
 
 DataSpace 要求智能体在同一工作区的数据库、文件、文档和视频中定位分析所需的信息，提交包含全部结果的 CSV 表。作者从可执行的 Text-to-SQL 任务出发，转换语言、抽样关联记录并将证据分布到不同载体，经专家复核后固定答案。评测器按任务指定的类型、精度和行序规则核对整张表。
 
-[论文原文](https://arxiv.org/abs/2608.03451) · [官方代码](https://github.com/HKUSTDial/DataSpace) · [图示 · PDF 第 4 页](https://arxiv.org/pdf/2608.03451#page=4) · [P79](../papers.md#p79) · 主主题 · 多源分析
+[![DataSpace: Benchmarking Data Agents for Verifiable Analytics over Heterogeneous Workspaces · 图 2](../../assets/papers/P79_fig2.png)](https://arxiv.org/pdf/2608.03451#page=4)
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2608.03451) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DataSpace) · 主主题 · [多源分析](#multi-source)
+
+---
 
 <a id="item-o08"></a>
 
-**[MindsDB · MindsHub 查询引擎](../projects.md#o08)** · [O08 原文](https://github.com/mindsdb/mindshub)
+**[MindsDB · MindsHub 查询引擎](../projects.md#o08)**
 
-主主题 · 多源分析
+项目
 
 MindsHub 工作台通过 MindsDB 查询引擎访问多个数据源。引擎把一条 SQL 拆成执行步骤，将数据源能处理的计算下推给原生引擎。跨库连接只能部分下推时，执行器从各源取回结果，按表别名区分同名列，再在本地按连接条件合并数据。源端不支持的语法仍可能报错。
 
+[![MindsDB · MindsHub 查询引擎 · 核心图](../../assets/projects/O08.png)](https://raw.githubusercontent.com/mindsdb/data-vault/37ccd07febc9c4a20bd5c1fcd4f677efac553dc9/docs/assets/mindsdb-fqe.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/mindsdb/mindshub) · 主主题 · [多源分析](#multi-source)
+
+---
+
 <a id="item-o18"></a>
 
-**[DataFoundry / DataGallery DataAgent](../projects.md#o18)** · [O18 原文](https://github.com/datagallery-ai/DataAgent)
+**[DataFoundry / DataGallery DataAgent](../projects.md#o18)**
 
-主主题 · 多源分析、数据分析、可视化与 BI、交互与需求澄清
+项目
 
 DataFoundry 是面向多源数据分析的工作台。智能体先查看表结构，再由 Data Gateway 检查并执行只读 SQL。后端保存运行事件、SQL 审计记录和结果表，用户可以从检查点分支，保留原分析路径。选中表格局部追问时，后端核对会话，从结果预览中提取所选行列，连同列名和预览行数交给模型。
 
+[![DataFoundry / DataGallery DataAgent · 核心图](../../assets/projects/O18.png)](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/datagallery-ai/DataAgent) · 主主题 · [多源分析](#multi-source) · [数据分析、可视化与 BI](#analytics) · [交互与需求澄清](#interaction)
+
+---
+
 <a id="item-o30"></a>
 
-**[DataAgentBench](../projects.md#o30)** · [O30 原文](https://github.com/ucbepic/DataAgentBench)
+**[DataAgentBench](../projects.md#o30)**
 
-主主题 · 多源分析
+项目
 
 DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能体处理格式不一致的关联键、非结构化文本和领域规则。内置智能体可用只读查询取数，再用容器中的 Python 处理跨库结果。每题有独立校验器，可按题意接受并列答案。榜单先计算每题多次运行的通过率，在各数据集内取平均，再对数据集等权平均。
 
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/DataAgentBench) · 主主题 · [多源分析](#multi-source)
+
+---
+
 <a id="item-o31"></a>
 
-**[DataSpace](../projects.md#o31)** · [O31 原文](https://github.com/HKUSTDial/DataSpace)
+**[DataSpace](../projects.md#o31)**
 
-主主题 · 多源分析
+项目
 
 DataSpace 评测智能体能否从同一任务的表格、数据库、文档和视频中找出证据，合并为完整的 CSV 结果表。评测器忽略列名和列序，按每题规定的类型、单位和精度尝试一一匹配各列，再核对整行及重复次数。只有整表匹配才算答对。410 道题均公开输入，其中 60 道提供参考表和判分配置，可在本地计分。
 
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/HKUSTDial/DataSpace) · 主主题 · [多源分析](#multi-source)
+
+---
+
 <a id="item-b08"></a>
 
-**[Data Agent Benchmark (DAB)](../benchmarks.md#b08)** · [B08 原文](https://github.com/ucbepic/DataAgentBench)
+**[Data Agent Benchmark (DAB)](../benchmarks.md#b08)**
 
-主主题 · 多源分析、工具调用与数据库探查
+评测 · [提出论文 · EMNLP 2026](../papers.md#p15)
 
 智能体根据自然语言问题和库表说明，可反复只读查询多个数据库并运行 Python，对齐格式不一致的关联键，从文本中提取信息，按业务规则计算并提交答案。逐题脚本检查数值是否在容差内、集合元素是否齐全。Pass@1 先在各数据集内平均每题通过率，再对各数据集等权平均。仅覆盖答案确定的只读分析。
 
+[![Data Agent Benchmark (DAB) · 核心图](../../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · 主主题 · [多源分析](#multi-source) · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-b19"></a>
 
-**[DataSpace](../benchmarks.md#b19)** · [B19 原文](https://huggingface.co/datasets/HKUSTDial/DataSpace)
+**[DataSpace](../benchmarks.md#b19)**
 
-主主题 · 多源分析
+评测 · [提出论文 · arXiv 2026](../papers.md#p79)
 
 智能体收到自然语言问题和独立工作目录，可用 SQL、代码及文档和视频解析工具整合多源证据，提交完整的 CSV 结果表。评测器忽略列名和列序，按类型和精度规范化数值，逐行核对内容及重复次数，仅在题目要求排序时检查行序。整表匹配才算答对，未提交的题目计为错误。官方统计全部 410 题的正确率，公开答案仅供本地核验其中 60 题。
 
+[![DataSpace · 核心图](../../assets/papers/P79_fig2.png)](https://arxiv.org/pdf/2608.03451#page=4)
+
+[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · 主主题 · [多源分析](#multi-source)
+
+---
+
 <a id="item-b21"></a>
 
-**[UniDataBench](../benchmarks.md#b21)** · [B21 原文](https://aclanthology.org/2026.acl-long.1556/)
+**[UniDataBench](../benchmarks.md#b21)**
 
-主主题 · 多源分析、数据分析、可视化与 BI
+评测 · [提出论文 · ACL 2026](../papers.md#p78)
 
 智能体用代码读取基于行业报告合成的 CSV、SQLite、NoSQL 或文本资料，围绕业务问题提取分析结论。各方法提交相同数量的结论。评测器为每条参考结论选出 G-Eval 相似度最高的生成结论，取这些分数的均值，另将生成结论的摘要与参考摘要对照，评估连贯性和正确性。基准考查能否找回预设规律，不衡量开放式探索能力。
 
+[![UniDataBench · 核心图](../../assets/papers/P78_fig3.png)](https://aclanthology.org/2026.acl-long.1556.pdf#page=6)
+
+[![](../../assets/icons/file.svg) 评测来源](https://aclanthology.org/2026.acl-long.1556/) · 主主题 · [多源分析](#multi-source) · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o09"></a>
 
-**[LlamaIndex · SQL 检索与联合查询](../projects.md#o09)** · [O09 原文](https://github.com/run-llama/llama_index)
+**[LlamaIndex · SQL 检索与联合查询](../projects.md#o09)**
 
-关联 · 多源分析
+项目
 
 LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题选出相关表，再把表结构和可选的样例行、列值交给模型生成 SQL，避免把整个库的表结构塞进提示词。联合查询引擎还能用 SQL 查出的实体改写问题，例如先找出人口最多的城市，再查该市的文化活动，最后合并数据库和文档两边的回答。
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/run-llama/llama_index) · 关联 · [多源分析](#multi-source)
+
+**同页相关资料**
+
+- [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](#item-p58) · arXiv 2026
+- [Add and configure data sources in Fabric data agent](#item-i05) · Microsoft
+- [Now everyone can put data to work](#item-i21) · OpenAI
+- [DeepAnalyze](#item-o22)
+- [DABstep](#item-b25)
+
+[↑ 返回主题导航](#top)
 
 <a id="data-science"></a>
 
 ## 数据科学与建模
 
-同页参见　[P11](#item-p11) · [P80](#item-p80) · [B05](#item-b05) · [B18](#item-b18)
-
 <a id="item-p85"></a>
 
-**[DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models](https://aclanthology.org/2024.emnlp-main.748/)**
+**[DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models](../papers.md#p85)**
 
-EMNLP 2024 · Paper
+**EMNLP 2024** · Paper
 
 DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务放入可执行的工作环境。基线智能体 DA-Agent 读取任务与本地文件，通过 Bash、Python 和 SQL 检查数据、运行代码并依据反馈修正，最后提交结果文件或文本。评测脚本按输出类型核对表格和图表，或对机器学习指标做归一化评分。
 
-[论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [官方代码](https://github.com/yiyihum/da-code) · [图示 · PDF 第 3 页](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3) · [P85](../papers.md#p85) · 主主题 · 数据科学与建模、数据分析、可视化与 BI
+[![DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models · 图 2](../../assets/papers/P85_fig2.png)](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · 主主题 · [数据科学与建模](#data-science) · [数据分析、可视化与 BI](#analytics)
+
+---
 
 <a id="item-p86"></a>
 
-**[DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](https://aclanthology.org/2026.emnlp-main.107/)**
+**[DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](../papers.md#p86)**
 
-EMNLP 2026 · Paper
+**EMNLP 2026** · Paper
 
 DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏览器和终端，完成取数、特征工程、建模或可视化等任务。智能体根据屏幕截图和可选的无障碍树读取中间状态，决定下一步操作。逐题编写的脚本检查最终产物、分析结果和模型表现，允许智能体自行选择完成路径。
 
-[论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [官方代码](https://github.com/vis-nlp/DSAgentBench) · [图示 · PDF 第 6 页](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6) · [P86](../papers.md#p86) · 主主题 · 数据科学与建模、数据分析、可视化与 BI
+[![DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments? · 图 4](../../assets/papers/P86_fig4.png)](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6)
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · 主主题 · [数据科学与建模](#data-science) · [数据分析、可视化与 BI](#analytics)
+
+---
 
 <a id="item-i17"></a>
 
-**[Agentic data science with the Data Agent Kit](../reports.md#i17)** · [I17 原文](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit)
+**[Agentic data science with the Data Agent Kit](../reports.md#i17)**
 
-Google Cloud · 主主题 · 数据科学与建模、规划、工作流与多智能体
+报告 · Google Cloud
 
 文章以支付欺诈复核为例，展示如何用 Data Agent Kit 将手动分析改为每日任务。智能体生成 PySpark 笔记本和 dbt 项目，开发者审核去重与关联逻辑，用有标签的交易训练随机森林。工具将 YAML 定义转成 Airflow DAG，每日导入、清洗数据并复用模型评分，将欺诈概率达到 50% 的无标签交易写入 Spanner 供人工复核。
 
+[![Agentic data science with the Data Agent Kit · 核心图](../../assets/reports/I17.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/5_spanner_results.max-1800x1800.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit) · 主主题 · [数据科学与建模](#data-science) · [规划、工作流与多智能体](#orchestration)
+
+---
+
 <a id="item-o22"></a>
 
-**[DeepAnalyze](../projects.md#o22)** · [O22 原文](https://github.com/ruc-datalab/DeepAnalyze)
+**[DeepAnalyze](../projects.md#o22)**
 
-主主题 · 数据科学与建模、数据分析、可视化与 BI、多源分析
+项目
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 
+[![DeepAnalyze · 核心图](../../assets/projects/O22.jpg)](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ruc-datalab/DeepAnalyze) · 主主题 · [数据科学与建模](#data-science) · [数据分析、可视化与 BI](#analytics) · [多源分析](#multi-source)
+
+---
+
 <a id="item-b24"></a>
 
-**[DA-Code](../benchmarks.md#b24)** · [B24 原文](https://github.com/yiyihum/da-code)
+**[DA-Code](../benchmarks.md#b24)**
 
-主主题 · 数据科学与建模、数据分析、可视化与 BI、工具调用与数据库探查
+评测 · [提出论文 · EMNLP 2024](../papers.md#p85)
 
 共 500 道数据整理、探索性分析和机器学习题。智能体按题意在 Docker 沙箱中用 Bash、Python 和 SQL 探查文件与数据库，根据执行反馈修改代码。表格须在指定列上与参考结果一致，图表须匹配数据和指定绘图属性。机器学习结果按各题指标相对基线和最佳成绩归一化到 0～1。仓库仅附 100 个样例，全量数据需另取。
 
+[![DA-Code · 核心图](../../assets/papers/P85_fig2.png)](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/yiyihum/da-code) · 主主题 · [数据科学与建模](#data-science) · [数据分析、可视化与 BI](#analytics) · [工具调用与数据库探查](#exploration)
+
+---
+
 <a id="item-b26"></a>
 
-**[DSAgentBench](../benchmarks.md#b26)** · [B26 原文](https://github.com/vis-nlp/DSAgentBench)
+**[DSAgentBench](../benchmarks.md#b26)**
 
-主主题 · 数据科学与建模、数据分析、可视化与 BI
+评测 · [提出论文 · EMNLP 2026](../papers.md#p86)
 
 智能体接收自然语言任务，依据截图或无障碍树操作 Ubuntu 桌面，在 VS Code 或 Jupyter 中清洗数据、查询数据库或建模，按要求保存脚本、图表或模型。评测器按题检查文件、数值误差或模型性能，分项给分。部分图表和报告通过规则检查后，再由模型评审。每题满分 1 分，论文将得分达到 0.95 的任务计为成功。
 
+[![DSAgentBench · 核心图](../../assets/papers/P86_fig4.png)](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6)
+
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/vis-nlp/DSAgentBench) · 主主题 · [数据科学与建模](#data-science) · [数据分析、可视化与 BI](#analytics)
+
+---
+
 <a id="item-o33"></a>
 
-**[Data Agent Kit](../projects.md#o33)** · [O33 原文](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin)
+**[Data Agent Kit](../projects.md#o33)**
 
-关联 · 数据科学与建模、数据分析、可视化与 BI
+项目
 
 Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，可按自然语言要求生成 dbt 转换、BigQuery SQL 和建模笔记本。对需要反复查看查询结果的分析，技能要求智能体在能执行单元时逐步核对输出，再决定下一步。独立文件模式下，插件先写完整笔记本，等用户运行并保存后再读取结果、定位错误。
+
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin) · 关联 · [数据科学与建模](#data-science) · [数据分析、可视化与 BI](#analytics)
+
+**同页相关资料**
+
+- [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](#item-p11) · ICML 2024
+- [Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows](#item-p80) · arXiv 2026
+- [InfiAgent-DABench](#item-b05)
+- [Argo-Bench](#item-b18)
+
+[↑ 返回主题导航](#top)
