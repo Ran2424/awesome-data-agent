@@ -202,33 +202,29 @@ def navigation(records, docs, local=None):
             systems.setdefault(name, []).append(r)
 
     assets = docs.parent / "assets"
-    benchmark_papers = {}
+    linked_papers = {}
     if public:
         for paper in records:
             if paper["type"] == "paper":
                 for rel in paper.get("relations", []):
-                    if rel["type"] == "introduces_benchmark":
-                        benchmark_papers[rel["target"]] = paper
+                    if rel["type"] in ("introduces_benchmark", "has_official_implementation"):
+                        linked_papers.setdefault(rel["target"], paper)
 
     def card(r, role="", system=False):
         rid = r["id"]
         up = "" if system else "../"
         dest = f"{up}{r['type']}s.md#{rid.lower()}" if public else r["source"]
-        if public and not system:
+        if public:
             kind = r["type"]
             if kind == "paper":
                 return paper_card(r, up, role, assets / "papers", dest)
-            return resource_card(r, assets, role, benchmark_papers.get(rid), up, dest)
+            paper = linked_papers.get(rid) if system or kind == "benchmark" else None
+            return resource_card(r, assets, role, paper, up, dest)
+        local_ref = local[rid].replace("](", f"]({up}")
         if r["type"] == "paper":
-            ref = f"[{rid}]({dest})" if public else rid + " · " + local[rid].replace("](", f"]({up}")
+            ref = rid + " · " + local_ref
             return paper_card(r, up, " · ".join(v for v in (ref, role) if v))
-        if public:
-            info = " · ".join(x for x in (r.get("organization"), role) if x)
-            return [f"**[{r['title']}]({dest})** · [{rid} 原文]({r['source']})", "",
-                    info, ""] + summary_lines(r, up)
-        labels = [role, r["type"], r.get("content_basis", "待核")]
-        if not public:
-            labels.append(local[rid].replace("](", f"]({up}"))
+        labels = [role, r["type"], r.get("content_basis", "待核"), local_ref]
         return [f"**[{rid} · {r['title']}]({dest})**", "",
                 " · ".join(v for v in labels if v), ""] + summary_lines(r, up)
 
@@ -293,21 +289,42 @@ def navigation(records, docs, local=None):
             (docs / "topics" / f"{key}.md").write_text("\n".join(page).rstrip() + "\n")
         home.append("")
 
-    page = ["# 系统与工业实践", "", f"[返回目录]({'../' if public else ''}README.md)", "",
-            "按系统、工具或工程案例归集资料。各条说明以对应来源为限，未列出的能力仍需核实。", ""]
+    ordered = sorted(systems.items(), key=lambda pair: pair[0].casefold())
+    total = sum(map(len, systems.values()))
     if public:
-        page += [" · ".join(f"[{name}](#sys-{systems[name][0]['id'].lower()})"
-                          for name in sorted(systems, key=str.casefold)), ""]
-    for name, group in sorted(systems.items(), key=lambda pair: pair[0].casefold()):
+        kinds = {"paper": "论文", "report": "报告", "project": "项目", "benchmark": "评测", "resource": "资源"}
+        page = ['<a id="top"></a>', "", "# 系统与工业实践 · Systems & Industry Case Studies", "",
+                f"[首页](../README.md) · {len(systems)} 个系统与案例 · {total} 条资料", "",
+                "**案例选读**　[Uber 如何确认候选表](#sys-i24) · [WrenAI 如何将指标转成 SQL](#sys-o02) · "
+                "[DoorDash 如何核验指标口径](#sys-i15)", "",
+                "<details>", "<summary>按名称查找系统与案例（A–Z）</summary>", "",
+                "| 系统与案例 | 类型 | 一句话简介 |", "| --- | --- | --- |"]
+        for name, group in ordered:
+            for r in group:
+                brief = r["brief_zh"].replace("|", r"\|")
+                page.append(f"| [{name}](#sys-{r['id'].lower()}) | {kinds[r['type']]} | {brief} |")
+        page += ["", "</details>", ""]
+    else:
+        page = ["# 系统与工业实践", "", "[返回目录](README.md)", "",
+                "按系统、工具或工程案例归集资料。各条说明以对应来源为限，未列出的能力仍需核实。", ""]
+    for name, group in ordered:
+        for index, r in enumerate(group):
+            if public:
+                if index:
+                    page += ["---", ""]
+                page += [f'<a id="sys-{r["id"].lower()}"></a>', ""]
+            lines = card(r, topic_links(r, "topics/"), system=True)
+            if public and len(group) == 1 and name == r["title"]:
+                lines[0] = "## " + lines[0]
+            elif not index:
+                page += [f"## {name}", ""]
+            page += lines
         if public:
-            page += [f'<a id="sys-{group[0]["id"].lower()}"></a>', ""]
-        page += [f"## {name}", ""]
-        for r in group:
-            page += card(r, topic_links(r, "topics/"), system=True)
+            page += ["[↑ 返回系统目录](#top)", ""]
     if not systems:
         page.append("暂无条目。")
     (docs / "systems.md").write_text("\n".join(page).rstrip() + "\n")
-    home += [f"[系统与工业实践]({prefix}systems.md) · {sum(map(len, systems.values()))} 条资料", ""]
+    home += [f"[系统与工业实践]({prefix}systems.md) · {total} 条资料", ""]
     if guide:
         home += ["## 领域入门", ""]
         for r in guide:
