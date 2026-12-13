@@ -66,33 +66,10 @@ def home_groups(entries, zh):
 
 
 def overview(zh):
-    foundation = "数据基础" if zh else "Data foundations"
-    workflow = "查询与分析" if zh else "Querying and analysis"
+    image = ("![数据智能体全景图](assets/overview.zh-CN.svg)" if zh else
+             "![Data Agents at a Glance](assets/overview.en.svg)")
     return [
-        "```mermaid", "flowchart TB",
-        f'  subgraph data["{foundation}"]',
-        "    direction LR",
-        '    M("数据管理<br/>监控与诊断数据库") ~~~ P("数据准备<br/>清洗与转换数据")' if zh else
-        '    M("Management<br/>Monitor systems") ~~~ P("Preparation<br/>Clean data")',
-        "  end",
-        f'  subgraph agent["{workflow}"]',
-        "    direction LR",
-        '    A("01 数据理解<br/>选表、确认指标口径")' if zh else '    A("01 Grounding<br/>Match fields")',
-        '    B("02 查询生成<br/>构造可执行查询")' if zh else '    B("02 Querying<br/>Generate SQL")',
-        '    C("03 自主执行<br/>调用工具、分析结果")' if zh else '    C("03 Execution<br/>Analyze results")',
-        "    A <--> B <--> C",
-        "  end",
-        '  D("04 可信性、安全性与评测<br/>检查权限、核验结果")' if zh else
-        '  D("04 Trust, Security<br/>and Evaluation")',
-        "  data --> agent", "  agent -.- D",
-        "  style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b",
-        "  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73",
-        "  style D fill:#e2f7f0,stroke:#309882,color:#075e52",
-        "  classDef source fill:#fff,stroke:#91a4b7,color:#253850",
-        "  classDef step fill:#fff,stroke:#5284ce,color:#163f78",
-        "  class M,P source", "  class A,B,C step",
-        "  linkStyle 1,2 stroke:#5284ce,stroke-width:1.5px",
-        "```", "",
+        image, "",
         ("权限检查、结果核验和运行监测贯穿数据理解、查询生成与执行分析。智能体可以根据结果重新选表或修改查询。" if zh else
          "Access checks, verification and monitoring span all three activities. Results can prompt an agent to "
          "revisit its choice of tables or revise a query."), "",

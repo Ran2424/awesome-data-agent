@@ -16,31 +16,7 @@
 
 ### 数据智能体全景图
 
-```mermaid
-flowchart TB
-  subgraph data["数据基础"]
-    direction LR
-    M("数据管理<br/>监控与诊断数据库") ~~~ P("数据准备<br/>清洗与转换数据")
-  end
-  subgraph agent["查询与分析"]
-    direction LR
-    A("01 数据理解<br/>选表、确认指标口径")
-    B("02 查询生成<br/>构造可执行查询")
-    C("03 自主执行<br/>调用工具、分析结果")
-    A <--> B <--> C
-  end
-  D("04 可信性、安全性与评测<br/>检查权限、核验结果")
-  data --> agent
-  agent -.- D
-  style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b
-  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73
-  style D fill:#e2f7f0,stroke:#309882,color:#075e52
-  classDef source fill:#fff,stroke:#91a4b7,color:#253850
-  classDef step fill:#fff,stroke:#5284ce,color:#163f78
-  class M,P source
-  class A,B,C step
-  linkStyle 1,2 stroke:#5284ce,stroke-width:1.5px
-```
+![数据智能体全景图](assets/overview.zh-CN.svg)
 
 权限检查、结果核验和运行监测贯穿数据理解、查询生成与执行分析。智能体可以根据结果重新选表或修改查询。
 

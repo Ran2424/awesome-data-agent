@@ -16,31 +16,7 @@ We maintain a collection of research papers, technical reports, open-source proj
 
 ### Data Agents at a Glance
 
-```mermaid
-flowchart TB
-  subgraph data["Data foundations"]
-    direction LR
-    M("Management<br/>Monitor systems") ~~~ P("Preparation<br/>Clean data")
-  end
-  subgraph agent["Querying and analysis"]
-    direction LR
-    A("01 Grounding<br/>Match fields")
-    B("02 Querying<br/>Generate SQL")
-    C("03 Execution<br/>Analyze results")
-    A <--> B <--> C
-  end
-  D("04 Trust, Security<br/>and Evaluation")
-  data --> agent
-  agent -.- D
-  style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b
-  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73
-  style D fill:#e2f7f0,stroke:#309882,color:#075e52
-  classDef source fill:#fff,stroke:#91a4b7,color:#253850
-  classDef step fill:#fff,stroke:#5284ce,color:#163f78
-  class M,P source
-  class A,B,C step
-  linkStyle 1,2 stroke:#5284ce,stroke-width:1.5px
-```
+![Data Agents at a Glance](assets/overview.en.svg)
 
 Access checks, verification and monitoring span all three activities. Results can prompt an agent to revisit its choice of tables or revise a query.
 
