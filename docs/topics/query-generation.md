@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-# 查询生成与结构化推理 · Query Generation & Reasoning
+# <img src="../../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成与结构化推理 · Query Generation & Reasoning
 
 [返回目录](../../README.md) · 共 94 条 · 主主题 45 条 · 关联 49 条
 

@@ -44,16 +44,16 @@ flowchart TB
 
 ### Research Topics
 
-01　**[Data Understanding & Grounding](#understanding)**<br>
+01　**[<img src="assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> Data Understanding & Grounding](#understanding)**<br>
 　　Which tables and columns match the question, and how does the business define each metric?
 
-02　**[Query Generation & Reasoning](#query-generation)**<br>
+02　**[<img src="assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> Query Generation & Reasoning](#query-generation)**<br>
 　　How can a system turn a question into SQL, a semantic query or an API request?
 
-03　**[Agentic Execution & Analytics](#agentic-analytics)**<br>
+03　**[<img src="assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> Agentic Execution & Analytics](#agentic-analytics)**<br>
 　　How can an agent break down a task, use tools and adapt its plan as results come in?
 
-04　**[Reliability & Evaluation](#reliability)**<br>
+04　**[<img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> Reliability & Evaluation](#reliability)**<br>
 　　How can we test for double counting, missing data and unauthorized access?
 
 ### Related Areas
@@ -68,7 +68,7 @@ flowchart TB
 
 <a id="understanding"></a>
 
-## Data Understanding & Grounding
+## <img src="assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> Data Understanding & Grounding
 
 ### Finding data
 
@@ -120,7 +120,7 @@ flowchart TB
 
 <a id="query-generation"></a>
 
-## Query Generation & Reasoning
+## <img src="assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> Query Generation & Reasoning
 
 ### Text-to-SQL
 
@@ -176,7 +176,7 @@ flowchart TB
 
 <a id="agentic-analytics"></a>
 
-## Agentic Execution & Analytics
+## <img src="assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> Agentic Execution & Analytics
 
 ### Exploring databases with tools
 
@@ -251,7 +251,7 @@ flowchart TB
 
 <a id="reliability"></a>
 
-## Reliability & Evaluation
+## <img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> Reliability & Evaluation
 
 ### Verifying results
 

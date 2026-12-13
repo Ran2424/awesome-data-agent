@@ -14,7 +14,7 @@
 
 WikiSQL 测试模型能否把自然语言问题转成单表 SQL。按榜单规则，模型推理时只接收问题和表结构，不能直接读取表中数据。模型逐题提交目标列、聚合操作和筛选条件。执行准确率统计查询结果与参考答案一致的比例，逻辑形式准确率统计查询与参考查询完全匹配的比例。不同查询可能在同一张表上碰巧得到相同结果。
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/salesforce/WikiSQL) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/salesforce/WikiSQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -28,7 +28,7 @@ Spider 要求模型根据单轮自然语言问题和指定数据库的表结构�
 
 [![Spider · 核心图](../assets/papers/P02_fig2.png)](https://aclanthology.org/D18-1425.pdf#page=3)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/taoyds/spider) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/taoyds/spider) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -42,7 +42,7 @@ CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结�
 
 [![CoSQL · 核心图](../assets/papers/P03_fig1.png)](https://aclanthology.org/D19-1204.pdf#page=1)
 
-[![](../assets/icons/file.svg) 评测来源](https://yale-lily.github.io/cosql) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 评测来源](https://yale-lily.github.io/cosql) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -56,7 +56,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 [![BIRD · 核心图](../assets/papers/P08_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3)
 
-[![](../assets/icons/file.svg) 评测来源](https://bird-bench.github.io/) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 评测来源](https://bird-bench.github.io/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -70,7 +70,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 [![InfiAgent-DABench · 核心图](../assets/papers/P11_fig1.png)](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf#page=2)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/InfiAgent/InfiAgent) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/InfiAgent/InfiAgent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -82,7 +82,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文档的工作环境。智能体需要找到相关字段、辨认 SQL 方言，并通过一次或多次查询交付结果。不同赛道使用的数据库和工具环境不同。
 
-[![](../assets/icons/file.svg) 评测来源](https://spider2-sql.github.io/) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 评测来源](https://spider2-sql.github.io/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -94,7 +94,7 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
-[![](../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -108,7 +108,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 [![Data Agent Benchmark (DAB) · 核心图](../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -120,7 +120,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 BIRD-Ent 从 BIRD 扩展出包含大量候选表的数据库环境，把解题所需的外部知识拆入文档。系统需要同时找到相关表和业务规则，再生成 SQL。
 
-[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -132,7 +132,7 @@ BIRD-Ent 从 BIRD 扩展出包含大量候选表的数据库环境，把解题�
 
 Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩写和冗余表列，考查模型在相似结构中定位字段并生成 SQL 的能力。
 
-[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -144,7 +144,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 VLD-Bench 在 BIRD 和 Spider 的问句中引入拼写错误、改述等 18 类取值差异，共生成 2,020 题。系统可检索数据库索引，返回候选值。评测统计候选值的精确率，每题找齐参考 SQL 所需的全部值才算完全召回。端到端测试按生成 SQL 与参考 SQL 执行结果一致的比例计分，适合比较同一系统在改写前后的表现。
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/athenarc/experimental-analysis-of-value-linking) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/athenarc/experimental-analysis-of-value-linking) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -158,7 +158,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 [![EntSQL · 核心图](../assets/papers/P23_fig1.png)](https://arxiv.org/pdf/2606.03363#page=3)
 
-[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -172,7 +172,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 [![FDABench2 · 核心图](../assets/papers/P58_fig2.png)](https://arxiv.org/pdf/2612.16865#page=4)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/fdabench/FDABench2) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/fdabench/FDABench2) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -186,7 +186,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 [![FINCH 2.0 · 核心图](../assets/papers/P60_fig1.png)](https://arxiv.org/pdf/2612.14463#page=2)
 
-[![](../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -198,7 +198,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/haonanw98/careful-bench) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/haonanw98/careful-bench) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -212,7 +212,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 [![ABISS · 核心图](../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -224,7 +224,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 TERN 收录来自 32 个工业时序数据库的 13,182 组自然语言问题与参考查询。模型根据问题和数据库模式，按目标方言的语法及可用时序算子生成查询。基础、标准和分析三个子集分别考查简单查询、中等难度查询和多步时序运算。执行成功率（SER）统计能运行的预测占比，执行准确率（EX）要求结果与参考查询一致。
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/chris265100/TSSDA) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/chris265100/TSSDA) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -238,7 +238,7 @@ Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智�
 
 [![Argo-Bench · 核心图](../assets/papers/P80_fig1.png)](https://arxiv.org/pdf/2610.02122#page=2)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/TextQLLabs/Argo-Bench) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/TextQLLabs/Argo-Bench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -252,7 +252,7 @@ Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智�
 
 [![DataSpace · 核心图](../assets/papers/P79_fig2.png)](https://arxiv.org/pdf/2608.03451#page=4)
 
-[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -264,7 +264,7 @@ Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智�
 
 DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Snowflake 中 15 类实体的数组展开和多跳关联。论文中的系统可查表结构、根据执行反馈修订 SQL。只有通过静态检查与改写、在实际数据库执行成功，且 GPT-5.2 根据问题、SQL、表结构和前五行结果判定答案正确，才算正确。论文附录列出发布计划，未提供数据下载地址。
 
-[![](../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2609.04641) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2609.04641) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -278,7 +278,7 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 
 [![UniDataBench · 核心图](../assets/papers/P78_fig3.png)](https://aclanthology.org/2026.acl-long.1556.pdf#page=6)
 
-[![](../assets/icons/file.svg) 评测来源](https://aclanthology.org/2026.acl-long.1556/) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 评测来源](https://aclanthology.org/2026.acl-long.1556/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -292,7 +292,7 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 
 [![BIRD-CRITIC · 核心图](../assets/papers/P71_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/bird-bench/BIRD-CRITIC-1) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/bird-bench/BIRD-CRITIC-1) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -306,7 +306,7 @@ PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和�
 
 [![PARROT · 核心图](../assets/papers/P72_fig2.png)](https://arxiv.org/pdf/2509.23338#page=4)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/OpenDataBox/PARROT) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/OpenDataBox/PARROT) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -320,7 +320,7 @@ PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和�
 
 [![DA-Code · 核心图](../assets/papers/P85_fig2.png)](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/yiyihum/da-code) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/yiyihum/da-code) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md)
 
 ---
 
@@ -332,7 +332,7 @@ PARROT 主集含 598 对跨方言 SQL。系统根据源方言、目标方言和�
 
 DABstep 以 Adyen 的支付分析工作为原型，首版用合成数据考查欺诈率和手续费等问题。智能体可反复执行代码，结合交易表、费率规则和业务手册，按题目要求提交短文本、数值或列表。排行榜按题判对错，数值采用自适应容差，字符串归一化后按相似度阈值匹配，列表归一化后逐项比较。
 
-[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/blog/dabstep) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/blog/dabstep) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -346,7 +346,7 @@ DABstep 以 Adyen 的支付分析工作为原型，首版用合成数据考查�
 
 [![DSAgentBench · 核心图](../assets/papers/P86_fig4.png)](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/vis-nlp/DSAgentBench) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/vis-nlp/DSAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md)
 
 ---
 

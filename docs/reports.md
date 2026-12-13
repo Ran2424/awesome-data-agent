@@ -20,7 +20,7 @@ Slack 用户往往只看到一两个数字，难以察觉指标口径已变。An
 
 [![Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions · 核心图](../assets/reports/I12.png)](https://assets.claude.com/6b2efdbb4fb54c3220f5c57ab7db76ec0e2fdf38.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -34,7 +34,7 @@ Anthropic 用“谁决定下一步”区分工作流和自主智能体。即使�
 
 [![Building effective agents · 核心图](../assets/reports/I26.png)](https://assets.claude.com/ecba32d35b19d94e892c3c89c3bf59b130e25eb0.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://www.anthropic.com/engineering/building-effective-agents) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 报告原文](https://www.anthropic.com/engineering/building-effective-agents) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -54,7 +54,7 @@ ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏�
 
 [![The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents · 核心图](../assets/reports/I16.png)](https://clickhouse.com/uploads/jury_scoring_136c3e4d58.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) · [可信性与评测](topics/reliability.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 报告原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 相关项目 [Data Agent MNIST](projects.md#o32)
 
@@ -74,7 +74,7 @@ ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏�
 
 为减少 SQL 能执行却用错收入口径或查到过期数据的情况，DataHub Analytics Agent 在生成 SQL 前通过 MCP 和 Agent Context Kit 查询企业目录，按术语表解释指标，优先选取文档齐全、负责人活跃的表，并在数据过期时提示用户。对话中遇到未定义的术语或缺失的表说明时，智能体向目录提交草案，供数据团队审核。
 
-[![](../assets/icons/file.svg) 报告原文](https://datahub.com/blog/datahub-analytics-agent/) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 报告原文](https://datahub.com/blog/datahub-analytics-agent/) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 相关项目 [DataHub Analytics Agent](projects.md#o21)
 
@@ -94,7 +94,7 @@ ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏�
 
 Databricks 建议从少量表和常见业务问题入手配置 Genie Agent。用列描述和同义词帮助 Genie 选列，用知识库中的 SQL 表达式统一指标和筛选口径，再用完整查询示范复杂问法。对于销售分析缺少时间范围等情况，用文字规定何时追问。配置者检查生成的 SQL，将审核过的问题及不同问法用于回归测试。
 
-[![](../assets/icons/file.svg) 报告原文](https://docs.databricks.com/aws/en/genie-agents/best-practices) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 报告原文](https://docs.databricks.com/aws/en/genie-agents/best-practices) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -114,7 +114,7 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 [![Inside Vera, DoorDash’s Data Agent · 核心图](../assets/reports/I15.png)](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)
 
-[![](../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -132,7 +132,7 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 BigQuery 建议先把关联表连接成视图，减少智能体猜错连接条件的机会。配置业务上下文时，优先提供已验证查询，让匹配的问题直接执行预设 SQL，再用术语表把业务概念对应到具体列，用自然语言指令规定财务日历等通用规则。若多个团队对同一指标的定义有分歧，可拆分智能体，避免指令冲突。
 
-[![](../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/bigquery/docs/conversational-analytics) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/bigquery/docs/conversational-analytics) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -144,7 +144,7 @@ BigQuery 建议先把关联表连接成视图，减少智能体猜错连接条�
 
 Looker 对话分析让 Gemini 根据 LookML 字段定义和智能体指令，把业务用语映射到维度与度量。遇到“NY”这类可能指城市或州的取值，智能体可抽样检查字段或向用户追问。智能体选定字段、筛选条件、排序和返回条数后，Looker 按模型中的关联、聚合和权限规则生成并执行查询，再由 Gemini 解读结果。
 
-[![](../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/looker/docs/conversational-analytics-overview) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/looker/docs/conversational-analytics-overview) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -158,7 +158,7 @@ Looker 对话分析让 Gemini 根据 LookML 字段定义和智能体指令，把
 
 [![Agentic data science with the Data Agent Kit · 核心图](../assets/reports/I17.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/5_spanner_results.max-1800x1800.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md)
+[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md)
 
 相关项目 [Data Agent Kit](projects.md#o33)
 
@@ -174,7 +174,7 @@ Google Cloud 将智能体运行监测与对话审计分开。内置智能体的�
 
 [![New AI agent observability and governance across BigQuery and Looker · 核心图](../assets/reports/I18.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/1_-_Unified_Agent_Observability_Framework_.max-1600x1600.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -188,7 +188,7 @@ Google Cloud 用内部模拟器测试数据智能体能否识别相互矛盾的�
 
 [![Frontier and Center: Why your data agents need a “wind tunnel” · 核心图](../assets/reports/I19.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/2_pMgxVcc.max-900x900.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -200,7 +200,7 @@ Google Cloud 用内部模拟器测试数据智能体能否识别相互矛盾的�
 
 Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge Catalog 把不同平台的指标公式、关联路径和底表组织成上下文图，供智能体查询时复用。团队可将已发布的 BigQuery 智能体配置导出到 Git，用 Cloud Build 跨环境部署。汇总还介绍了用合成数据和参考答案测试智能体、按语义评估 SQL 的方法。
 
-[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -220,7 +220,7 @@ Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge 
 
 [![Creating AI agent solutions for warehouse data access and security · 核心图](../assets/reports/I25.png)](https://engineering.fb.com/wp-content/uploads/2025/07/image12.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/) · [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 报告原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -238,7 +238,7 @@ Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge 
 
 Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来源说明如何选源、限定查询范围和配置示例。SQL 服务按向量相似度检索问句与 SQL 示例，辅助生成 T-SQL。Power BI 语义模型的预览配置则允许在问题匹配时直接运行预写的 DAX。使用本体时，智能体依据实体绑定定位底层来源，由该来源按提问者权限执行查询。
 
-[![](../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -252,7 +252,7 @@ Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来�
 
 [![Use Ontology as context in Fabric data agent · 核心图](../assets/reports/I06.png)](https://learn.microsoft.com/en-us/fabric/data-science/media/data-agent-ontology-as-context/view-run-steps.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/fabric/data-science/data-agent-ontology-sources) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/fabric/data-science/data-agent-ontology-sources) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -272,7 +272,7 @@ Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来�
 
 [![Inside OpenAI’s in-house data agent · 核心图](../assets/reports/I11.png)](https://images.ctfassets.net/kftzwdyauwt9/1ZQ17A7DpqoQwM5FY5mPQb/db3ec91b07b5c4760d212fb918df53f7/oai_in-house_data_agent_How_it_works_desktop-light.svg?w=1800&fm=png)
 
-[![](../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -284,7 +284,7 @@ Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来�
 
 ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它结合获准连接的数据源和企业文档，借助 dbt、已有 BI 看板等提供的指标定义和数据关系解释结果，查询沿用连接账户的表、行、列权限。用户可追问并查看证据，把分析转成团队能编辑、刷新和共享的交互式看板。
 
-[![](../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -302,7 +302,7 @@ ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它�
 
 Oracle Select AI 指南区分了两类多表查询问题。模型看不到表间关系时，可在 AI 配置中开启主外键元数据。若模型仍反复选错连接条件，可从 V$SQL 找出常用连接，按业务规则写入视图，并把常用指标公式定义为视图列。大型数据库还可按问题检索相关对象，给用户提问和模型回复留出上下文空间。
 
-[![](../assets/icons/file.svg) 报告原文](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/best-practices-for-select-ai-sql-generation.html) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 报告原文](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/best-practices-for-select-ai-sql-generation.html) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -322,7 +322,7 @@ Palantir AIP Analyst 可按名称、别名或描述查找本体中的对象类�
 
 [![AIP Analyst • Capabilities · 核心图](../assets/reports/I07.png)](https://www.palantir.com/docs/resources/foundry/aip-analyst/aip-analyst-tools.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://www.palantir.com/docs/foundry/aip-analyst/capabilities) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 报告原文](https://www.palantir.com/docs/foundry/aip-analyst/capabilities) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -340,7 +340,7 @@ Palantir AIP Analyst 可按名称、别名或描述查找本体中的对象类�
 
 Snowflake Cortex Analyst 将用户问题和经核验的 SQL 成对保存在语义模型的 verified_queries 中。SQL 必须引用模型定义的逻辑表和列，以便沿用模型中的指标口径。维护者检查查询及结果，修正并重跑后再保存。遇到相似问题时，系统参考库中示例生成 SQL，调用方可从 API 响应的 confidence 字段追溯所用示例。
 
-[![](../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -352,7 +352,7 @@ Snowflake Cortex Analyst 将用户问题和经核验的 SQL 成对保存在语�
 
 Snowflake 用语义视图中的已验证查询评测 Cortex Analyst。为避免直接命中参考答案，系统从临时视图中移除入选的问句与 SQL，保留其余示例引导生成。评判模型对照生成查询与参考查询的执行结果打分。修改语义视图后，团队可在同一题集上复测，逐条检查哪些原先答对的问题改后答错了。
 
-[![](../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -372,7 +372,7 @@ Snowflake 用语义视图中的已验证查询评测 Cortex Analyst。为避免�
 
 [![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
 
-[![](../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -390,7 +390,7 @@ Snowflake 用语义视图中的已验证查询评测 Cortex Analyst。为避免�
 
 nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 张表起步，整理表结构、样本行、dbt 模型、关联规则和指标口径。团队把真实问题和参考 SQL 配成测试用例，每次改动上下文后重跑，比较各类问题的准确率、耗时和成本。若移除规则文件后表现更好，就清理或重写规则。上线后再把失败对话补入测试集。
 
-[![](../assets/icons/file.svg) 报告原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 报告原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 相关项目 [nao](projects.md#o20)
 

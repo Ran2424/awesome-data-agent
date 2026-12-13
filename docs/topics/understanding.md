@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-# 数据理解与知识对齐 · Data Understanding & Grounding
+# <img src="../../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐 · Data Understanding & Grounding
 
 [返回目录](../../README.md) · 共 72 条 · 主主题 32 条 · 关联 40 条
 

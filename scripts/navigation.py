@@ -7,6 +7,8 @@ CONFIG = Path(__file__).resolve().parents[1] / "config" / "taxonomy.yaml"
 taxonomy = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 TOPICS = taxonomy["topics"]
 TASKS = taxonomy["tasks"]
+SHORT_TOPICS = {"understanding": "数据理解", "query-generation": "查询生成",
+                "agentic-analytics": "执行与分析", "reliability": "可信性与评测"}
 TAGS = {tag: key for key, topic in TOPICS.items() for tag in topic["tags"]}
 if len(TAGS) != sum(len(t["tags"]) for t in TOPICS.values()):
     raise ValueError("每个导航标签只能属于一个主题")
@@ -169,8 +171,6 @@ def resource_card(r, assets, extra, paper=None, up="", title_url=None):
     links = f"[![]({up}../assets/icons/{icon}.svg) {link}]({r['source']})"
     if r.get("source_zh"):
         links += f" · [中文原文]({r['source_zh']})"
-    if not up and r.get("revision"):
-        links += f" · [对应版本]({r['source']}/tree/{r['revision']})"
     if not preview and not r.get("figure_url"):
         links += figure_link(r, up)
     if extra:
@@ -178,11 +178,23 @@ def resource_card(r, assets, extra, paper=None, up="", title_url=None):
     return lines + [links, ""]
 
 
-def topic_links(r, prefix):
+def topic_label(key, label, up=""):
+    if key not in SHORT_TOPICS:
+        return label
+    return f'<img src="{up}assets/icons/{key}.svg" width="18" height="18" align="absmiddle" alt=""> {label}'
+
+
+def topic_links(r, prefix, *, public=False):
     t = r.get("browse", {}).get("topics", {})
     primary = t.get("primary")
     keys = ([primary] if primary else []) + t.get("secondary", [])
-    return " · ".join(f"[{TOPICS[k]['name']}]({prefix}{k}.md)" for k in keys)
+    links = []
+    for key in keys:
+        label = TOPICS[key]["name"]
+        if public:
+            label = topic_label(key, SHORT_TOPICS.get(key, label), "../")
+        links.append(f"[{label}]({prefix}{key}.md)")
+    return " · ".join(links)
 
 
 def navigation(records, docs, local=None):
@@ -250,7 +262,7 @@ def navigation(records, docs, local=None):
                         refs[tag].append(r)
             home.append(f"| [{topic['name']}]({prefix}topics/{key}.md) · {topic['en']} | {topic['question']} | {main} | {extra} |")
             if public:
-                page = ['<a id="top"></a>', "", f"# {topic['name']} · {topic['en']}", "",
+                page = ['<a id="top"></a>', "", f"# {topic_label(key, topic['name'], '../../')} · {topic['en']}", "",
                         f"[返回目录]({back}) · 共 {main + extra} 条 · 主主题 {main} 条 · 关联 {extra} 条", "",
                         f"> **{topic['question']}**", ">", f"> {topic['boundary']}", ""]
             else:
@@ -313,7 +325,7 @@ def navigation(records, docs, local=None):
                 if index:
                     page += ["---", ""]
                 page += [f'<a id="sys-{r["id"].lower()}"></a>', ""]
-            lines = card(r, topic_links(r, "topics/"), system=True)
+            lines = card(r, topic_links(r, "topics/", public=public), system=True)
             if public and len(group) == 1 and name == r["title"]:
                 lines[0] = "## " + lines[0]
             elif not index:

@@ -1,7 +1,7 @@
 """Build both README lists from the public topic taxonomy and catalog links."""
 from collections import defaultdict
 
-from navigation import TOPICS
+from navigation import TOPICS, topic_label
 
 LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports & Docs"),
            "project": ("开源项目", "Open Source"), "benchmark": ("数据集与评测基准", "Datasets & Benchmarks"),
@@ -126,7 +126,7 @@ def homepage(entries, zh):
              start, "", "### 数据智能体全景图" if zh else "### Data Agents at a Glance", ""]
     lines += overview(zh)
     lines += ["### 核心研究主题" if zh else "### Research Topics", ""]
-    labels = {key: t["name" if zh else "en"] for key, t in TOPICS.items()}
+    labels = {key: topic_label(key, t["name" if zh else "en"]) for key, t in TOPICS.items()}
     areas = []
     for i, (key, topic) in enumerate(TOPICS.items(), 1):
         if topic.get("area") == "related":

@@ -69,7 +69,7 @@ def build(root=ROOT):
             for r in group:
                 rid = r["id"]
                 lines += [f'<a id="{rid.lower()}"></a>', ""]
-                topics = topic_links(r, "topics/")
+                topics = topic_links(r, "topics/", public=True)
                 if kind == "paper":
                     lines += paper_card(r, extra=topics, preview_dir=root / "assets" / "papers")
                 elif kind in guides:
@@ -105,7 +105,8 @@ def check_links(root=ROOT):
             raise ValueError(f"{page} 存在重复锚点")
         anchors[page] = set(ids) | set(re.findall(r"^#+ (.+)$", text, re.M))
     for page in pages:
-        for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+        text = page.read_text(encoding="utf-8")
+        for link in re.findall(r"\]\(([^)]+)\)", text) + re.findall(r'<img src="([^"]+)"', text):
             if link.startswith(("https://", "http://")):
                 continue
             path, _, anchor = link.partition("#")

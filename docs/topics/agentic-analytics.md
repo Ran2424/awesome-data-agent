@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-# 自主执行与数据分析 · Agentic Execution & Analytics
+# <img src="../../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 自主执行与数据分析 · Agentic Execution & Analytics
 
 [返回目录](../../README.md) · 共 95 条 · 主主题 59 条 · 关联 36 条
 

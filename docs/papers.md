@@ -20,7 +20,7 @@ BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并
 
 > **读图**　图 3 中两种模式共享数据库和用户模拟器。区别在于由协议规定交互阶段，还是由智能体在预算内选择动作。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [BIRD-INTERACT](benchmarks.md#b07)
 
@@ -38,7 +38,7 @@ DAB 面向真实企业中数据分散、重复或不一致，以及关键信息�
 
 > **读图**　图 1 将工具调用与跨库取数分开展示。对照两幅子图，可以追踪智能体怎样把前一个库的查询结果用于下一步操作。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1872/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/DataAgentBench) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1872/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/DataAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 配套实现 [DataAgentBench](projects.md#o30) · 提出评测 [Data Agent Benchmark (DAB)](benchmarks.md#b08)
 
@@ -56,7 +56,7 @@ EMNLP 2026 · Paper
 
 > **读图**　图 2 的 B 区保留两条生成路径。即使筛表器漏掉关键表，使用完整结构的分支仍可提供另一条候选查询。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1688/) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1688/) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -72,7 +72,7 @@ PACMMOD (SIGMOD) 2026 · Paper
 
 > **读图**　图 1 把识别问题中的取值、查找库内候选和过滤候选分开。虚线框中的索引构建和候选过滤是可选步骤。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802029) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802029) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 提出评测 [VLD-Bench](benchmarks.md#b11)
 
@@ -90,7 +90,7 @@ FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、�
 
 > **读图**　图 1 的两路检索分别查相似查询与参考表，随后汇合到 SQL 生成。执行报错才会沿虚线回到修订环节。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -106,7 +106,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 1 从业务问题出发，将专家编写的 SQL 与证据、文档配对。后续翻译和交叉复核让中英文版本指向同一项业务要求。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03363) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03363) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 提出评测 [EntSQL](benchmarks.md#b12)
 
@@ -124,7 +124,7 @@ Findings of EMNLP 2026 · Paper
 
 > **读图**　图 2 依次增加相似表、改写名称、把知识移入文档。三个步骤分别增加选表、识别字段和查找规则的难度。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.1971/) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.1971/) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 提出评测 [BIRD-Ent](benchmarks.md#b09) · 提出评测 [Spider-Ent](benchmarks.md#b10)
 
@@ -142,7 +142,7 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 
 > **读图**　图 1 上半部用参考 SQL 训练改写器。下半部展示上线后的路径，系统会先检查改写，再据此生成查询。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.402/) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.402/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -158,7 +158,7 @@ ACL 2026 · Paper
 
 > **读图**　图 1 的两轮辅助查询先核实单项条件，再检查组合条件。执行状态决定接下来要修复报错还是排查空结果。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.116/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Lancelot-Xie/SDE-SQL) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.116/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Lancelot-Xie/SDE-SQL) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -174,7 +174,7 @@ ACL 2026 · Paper
 
 > **读图**　图 2 的例子先查询部门名称，随后遇到同名列报错。模型据此修正连接时的列引用，下方给出学习这些操作的训练过程。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1677/) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1677/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -190,7 +190,7 @@ ACL 2026 · Paper
 
 > **读图**　图 2 中间的对话展示了两种反馈。数据库报错帮助纠正字段名，对话记忆则用于检查修改后是否仍满足前文要求。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1563/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/taichengguo/MTSQL-R1) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1563/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/taichengguo/MTSQL-R1) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -206,7 +206,7 @@ ICML 2026 · Paper
 
 > **读图**　图 2 中，生成智能体与数据库的多轮交互形成多条轨迹。验证智能体比较完整轨迹，再从得分最高的一条取出 SQL。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 配套实现 [MARS-SQL](projects.md#o16)
 
@@ -224,7 +224,7 @@ SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分�
 
 > **读图**　图 2 上方以固定流程为参照。下方的策略可以为不同问题选用不同组件，因此简单问题可以省去部分计算步骤。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/wang26eg.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/LLM-Cube/SquRL) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/wang26eg.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/LLM-Cube/SquRL) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -240,7 +240,7 @@ EMNLP 2026 · Paper
 
 > **读图**　图 2 中，控制器既决定下一步从哪里取证，也保留成功的查询。用户追问时，已有查询可成为新一轮的起点。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -256,7 +256,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 > **读图**　图 2 的试查已确认加州缩写和延迟发货的定义，验证器仍发现年份条件缺失。查准字段值与覆盖全部要求是两项独立检查。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/magic-YuanTian/PV-SQL) · [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/magic-YuanTian/PV-SQL) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -272,7 +272,7 @@ ACL 2026 · Paper
 
 > **读图**　图 2 把反译后的语义比较放在执行检查之前。前一步决定保留哪份草稿，后一步处理格式或执行问题。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.837/) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.837/) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -288,7 +288,7 @@ ACL 2026 · Paper
 
 > **读图**　图 1 的红线先独立判断预测查询，再用参考查询质疑判断。蓝线对应执行结果相同的情形，仍要经过质疑环节。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.257/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/CedricPei/ROSE) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.257/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/CedricPei/ROSE) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -304,7 +304,7 @@ PVLDB 2026 · Paper
 
 > **读图**　图 1 上方把多种 SQL 写法送入两两比较，下方标明各环节的训练样本来源。两部分对照可看出比较器怎样获得监督信号。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3801059.3801074) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/OpenSQL) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3801059.3801074) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/OpenSQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -320,7 +320,7 @@ EMNLP 2026 · Paper
 
 > **读图**　图 2 中，两层记忆更新的时机不同。任务层在起点读、终点写，操作层随每轮反馈更新，对应的奖励也分为最终结果与过程表现。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1986/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/YiboWANG214/MERIT) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1986/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/YiboWANG214/MERIT) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 配套实现 [MERIT](projects.md#o29)
 
@@ -338,7 +338,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 3 左侧把历史轨迹拆段保存，右侧先检索同库经验，再进行本轮表列匹配。复用的操作仍需在当前问题下执行和验证。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2601.15709) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2601.15709) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -354,7 +354,7 @@ Electronics 2026 · Paper
 
 > **读图**　图 4 左侧按推理任务组织方法，右侧按资源开销组织方法。对照两侧可同时考察候选搜索的收益和计算代价。
 
-[![](../assets/icons/file.svg) 论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -370,7 +370,7 @@ Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步
 
 > **读图**　图 2 从案件脚本同时生成数据库记录和评分依据。证据清单可用来检查调查过程，即使最终答案错误，也能看出遗漏了哪些线索。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/anpc849/Holmes-SQL) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/anpc849/Holmes-SQL) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -386,7 +386,7 @@ EMNLP 2026 · Paper
 
 > **读图**　图 2 先把同一结果的候选合并，每组只派一条查询参与比较。组内候选数在最后计算加权胜场时才起作用。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1880/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Jiayuan-Bai/JudgeSQL) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1880/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Jiayuan-Bai/JudgeSQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -402,7 +402,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 2 中，请求校验失败会退回接口选择步骤。通过校验的请求才会进入取数与绘图流程。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2605.21027) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2605.21027) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -418,7 +418,7 @@ QUVI 面向物理表众多、字段含义不透明且 SQL 方言不同的企业�
 
 > **读图**　图 1 将语义层编译、查询路由和结果提交分开。编译器提供 SQL 片段，智能体还需补全最终查询，执行后再提交结果。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.31041) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.31041) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -434,7 +434,7 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 > **读图**　图 2 上半部说明关联任务如何构造和验证，下半部对照答案与操作轨迹。可分别检查正确率是否提升、工具调用是否减少。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.16865) · [![](../assets/icons/github.svg) 官方代码](https://github.com/fdabench/FDABench2) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.16865) · [![](../assets/icons/github.svg) 官方代码](https://github.com/fdabench/FDABench2) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [FDABench2](benchmarks.md#b13)
 
@@ -452,7 +452,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · [可信性与评测](topics/reliability.md) · [数据管理](topics/management.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [数据管理](topics/management.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -468,7 +468,7 @@ FINCH 2.0 用合成金融数据库和多轮对话评测模型何时应生成 SQL
 
 > **读图**　图 1 按轮次列出对话动作和参考查询。对照用户省略或改写的内容，可以看出哪些条件应从上一轮继承。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.14463) · [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.14463) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 提出评测 [FINCH 2.0](benchmarks.md#b14)
 
@@ -486,7 +486,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 1 固定一次检索结果，再分别在原库和重映射副本上生成查询。两次表现的差异有助于判断模型是否依赖记住的标识符。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · [可信性与评测](topics/reliability.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -502,7 +502,7 @@ SQL 即使返回看似合理的结果，也可能误解了问题。SQLConsensus 
 
 > **读图**　图 2 中，只有复现原结果的四条候选进入结构比较。其余候选会影响结果一致性分数，但不参与子句对照。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.05176) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ldi-kyunghee/SQLConsensus) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.05176) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ldi-kyunghee/SQLConsensus) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -518,7 +518,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · [可信性与评测](topics/reliability.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -534,7 +534,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 1 的两条路径从相同上下文出发，在验证前重新汇合。这样可把中间是否拆分问题作为比较重点。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -550,7 +550,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 2 从成功与失败轨迹提取子句级信号。训练出的奖励模型评价中间步骤，执行结果则负责评价整条查询。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03327) · [![](../assets/icons/github.svg) 官方代码](https://github.com/banrichard/RL-NL2SQL) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03327) · [![](../assets/icons/github.svg) 官方代码](https://github.com/banrichard/RL-NL2SQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -566,7 +566,7 @@ NeurIPS 2026 · Paper
 
 > **读图**　图 3 左侧展示验证器怎样把诊断结果交还生成器。右侧将标签、错误类别和理由分别打分，避免正确的标签掩盖错误的解释。
 
-[![](../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/155455) · [![](../assets/icons/github.svg) 官方代码](https://github.com/MrBlankness/DiagSQL) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/155455) · [![](../assets/icons/github.svg) 官方代码](https://github.com/MrBlankness/DiagSQL) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 配套实现 [DiagSQL](projects.md#o36)
 
@@ -584,7 +584,7 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 > **读图**　图 1 左侧逐步引入交互训练，右侧说明数据库副本如何分配和恢复。同一轨迹可以观察自己的改动，后续轨迹从恢复后的状态开始。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.29426) · [![](../assets/icons/github.svg) 官方代码](https://github.com/bird-bench/BIRD-RL) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.29426) · [![](../assets/icons/github.svg) 官方代码](https://github.com/bird-bench/BIRD-RL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -600,7 +600,7 @@ RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的
 
 > **读图**　图 1 的四格把答案对错与自评对错分开。即使查询答错，只要模型准确识别了错误，仍能获得自评奖励。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.14211) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.14211) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -616,7 +616,7 @@ NeurIPS 2026 · Paper
 
 > **读图**　图 1 上半部对照已有评测的覆盖范围。下半部沿整段交互检查约束，再分别统计完全通过的任务和只满足部分要求的任务。
 
-[![](../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [CAREFUL](benchmarks.md#b15)
 
@@ -634,7 +634,7 @@ Findings of EMNLP 2026 · Paper
 
 > **读图**　图 1 右侧区分了两种补全任务。训练时可遮蔽参考查询，推理时只能从模型自己的候选出发，再根据结果相似度投票。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.2390/) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.2390/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -650,7 +650,7 @@ QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge �
 
 > **读图**　图 1 中，DataBridge 提供证据，Skill-Hub 提供分析方法。Host 负责调度两者，并在流程中断后恢复执行。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.11019) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.11019) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -666,7 +666,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 提出评测 [DevRev NL2SQL](benchmarks.md#b20)
 
@@ -684,7 +684,7 @@ KDD 2026 · Paper
 
 > **读图**　图 2 上半部用逻辑计划指导表列探查，下半部根据具体操作检索编写提示，再用试查证据核对最终 SQL。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 配套实现 [APEX-SQL](projects.md#o26)
 
@@ -702,7 +702,7 @@ ACL 2026 · Paper
 
 > **读图**　图 1 中，短查询的结果先回到规划器，由它决定是否补测。完整 SQL 还需经过执行和语义核对。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-short.48/) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-short.48/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -718,7 +718,7 @@ UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨�
 
 > **读图**　图 3 用销售下滑展示分析顺序。先定位跨来源关联，再分解问题、执行代码，最后把计算结果和图表写入结论。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1556/) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1556/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [UniDataBench](benchmarks.md#b21)
 
@@ -736,7 +736,7 @@ DataSpace 要求智能体在同一工作区的数据库、文件、文档和视�
 
 > **读图**　图 2 从已有 SQL 任务生成多种载体中的证据。复核后同时得到智能体可见的工作区，以及评分器使用的答案表和判分配置。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2608.03451) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DataSpace) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2608.03451) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DataSpace) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 配套实现 [DataSpace](projects.md#o31) · 提出评测 [DataSpace](benchmarks.md#b19)
 
@@ -754,7 +754,7 @@ Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企
 
 > **读图**　图 1 下半部以预测为例。智能体只能访问截至四月底的数据，评分器可用五月的实际结果衡量预测质量。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.02122) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TextQLLabs/Argo-Bench) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.02122) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TextQLLabs/Argo-Bench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [Argo-Bench](benchmarks.md#b18)
 
@@ -772,7 +772,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 2 将工业数据结构和语法约束转换成可选步骤。执行反馈与历史经验共同影响下一步选用哪种时序操作。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.02132) · [![](../assets/icons/github.svg) 官方代码](https://github.com/chris265100/TSSDA) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.02132) · [![](../assets/icons/github.svg) 官方代码](https://github.com/chris265100/TSSDA) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 提出评测 [TERN](benchmarks.md#b17)
 
@@ -790,7 +790,7 @@ ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八�
 
 > **读图**　图 2 左侧构造并验证问题，右侧展示评测时的交互。隐藏意图由模拟用户掌握，系统要通过提问获得所需信息。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.23340) · [![](../assets/icons/github.svg) 官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.23340) · [![](../assets/icons/github.svg) 官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [ABISS](benchmarks.md#b16)
 
@@ -808,7 +808,7 @@ arXiv 2026 · Paper
 
 > **读图**　图 1 中间按决策与执行职责划分等级。向上对照数据任务、向下对照模型和数据源，可区分任务类型与自主程度。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2510.23587) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2510.23587) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 技术文档 [Awesome Data Agents](resources.md#w18)
 
@@ -826,7 +826,7 @@ SIGMOD 2026 · Paper
 
 > **读图**　图 1 沿自主等级排列不同任务中的人机分工。横向比较同一任务，可以追踪人从设计步骤到监督执行的角色变化。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2602.04261) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2602.04261) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 技术文档 [Awesome Data Agents](resources.md#w18)
 
@@ -844,7 +844,7 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 
 > **读图**　图 4 从任务配置初始化虚拟机。智能体通过界面操作软件，最后由脚本检查产物，因此不同操作路径可以得到相同评分。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [DSAgentBench](benchmarks.md#b26)
 
@@ -866,7 +866,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 > **读图**　图 1 把方言文档和项目代码放在查询环境里。模型可在执行过程中继续查阅这些材料，修正下一条语句。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 提出评测 [Spider 2.0](benchmarks.md#b06)
 
@@ -884,7 +884,7 @@ EMNLP 2025 · Paper
 
 > **读图**　图 1 左下方标出了交接点。LinkAlign 交给下游模型的是选中的库、表和字段，后续模型据此编写 SQL。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.emnlp-main.51/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Satissss/LinkAlign) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.emnlp-main.51/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Satissss/LinkAlign) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 配套实现 [LinkAlign](projects.md#o15)
 
@@ -902,7 +902,7 @@ DCG-SQL 用当前问题和数据库的表列关系来挑选提示示例。模型
 
 > **读图**　图 1 先删去无关表列，再把词语与保留字段之间的联系编码成图。检索器用这张图找示例，生成器据此写查询。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.748/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/jjklle/DCG-SQL) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.748/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/jjklle/DCG-SQL) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -918,7 +918,7 @@ ADEPT-SQL 面向企业数据库中的专业术语、复杂表结构和模型计�
 
 > **读图**　图 1 中，示例检索是否命中决定后续提示的内容。命中时带入历史问答，未命中时采用有针对性的零样本提示。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-demo.27/) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-demo.27/) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -934,7 +934,7 @@ LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知�
 
 > **读图**　图 2 中的修复路径取决于错误类型。发现不存在的表或列时，研究智能体会重新查询图谱，补充有效的结构信息。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2507.14372) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2507.14372) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -950,7 +950,7 @@ Alpha-SQL 用蒙特卡洛树搜索构造 SQL。语言模型在每个中间状态
 
 > **读图**　图 3 左侧的模型提出下一步动作，中部搜索树扩展候选路径，右侧才根据执行结果的一致性选出查询。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/li25dt.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/Alpha-SQL) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/li25dt.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/Alpha-SQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -966,7 +966,7 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 
 > **读图**　图 1 左侧的两张图分别描述问题和库表。对齐后的节点关系进入右侧的子任务提示，用来确定每步涉及的字段。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/zhang25k.html) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/zhang25k.html) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -982,7 +982,7 @@ PACMMOD (SIGMOD) 2025 · Paper
 
 > **读图**　图 2 中的 race 有多种解释。三个分支分别展示暂停作答、请用户核实表名，以及让用户从候选项中给出线索。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · [可信性与评测](topics/reliability.md) · [数据理解与知识对齐](topics/understanding.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -998,7 +998,7 @@ PVLDB 2025 · Paper
 
 > **读图**　图 1 从数据表逐步构造 SQL、问题和推理说明。每一步各有筛选条件，前一步留下的样本决定下一步的输入。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3749646.3749723) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/OmniSQL) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3749646.3749723) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/OmniSQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1014,7 +1014,7 @@ ACL 2025 · Paper
 
 > **读图**　图 2 中，初次失败的样本有两种用途。参考 SQL 可帮助重新生成推理过程，失败记录也可作为验证器的反例。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.1187/) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.1187/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1030,7 +1030,7 @@ PVLDB 2025 · Paper
 
 > **读图**　图 1 以按人汇总违规记录为例。优化器可以拆开抽取任务，也可以分块处理文档，随后继续评估新生成的操作。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · [数据准备](topics/preparation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 配套实现 [DocETL](projects.md#o13)
 
@@ -1048,7 +1048,7 @@ PVLDB 2025 · Paper
 
 > **读图**　图 4 的奖牌统计需要按国家和月份分组。流程先从姓名旁提取国家代码，并统一日期和计数格式，再把表交给分析器。
 
-[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · [数据准备](topics/preparation.md) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1064,7 +1064,7 @@ LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受�
 
 > **读图**　图 1 先检索相关论文，再按摘要中的基线比较筛选，最后汇总入选摘要。筛选条件决定哪些论文会进入最终综述。
 
-[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/lotus-data/lotus) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/lotus-data/lotus) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -1080,7 +1080,7 @@ ACM Computing Surveys 2025 · Paper
 
 > **读图**　图 1 左侧关注推理时怎样组合问题、库表和示例，右侧关注怎样准备训练数据并评估微调后的模型。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -1096,7 +1096,7 @@ DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计
 
 > **读图**　图 1 上层展示不同智能体操作的笔记本，下层说明领域知识、通信和单元格依赖怎样决定它们能读取哪些上下文。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -1112,7 +1112,7 @@ arXiv 2025 · Paper
 
 > **读图**　图 1 的港口例子中，首轮投票未能选出答案。系统随后检查列值，修正候选并重新投票，额外探查由平票触发。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -1128,7 +1128,7 @@ COLING 2025 · Paper
 
 > **读图**　图 2 中，Selector 控制输入规模，Decomposer 组合子查询，Refiner 再利用数据库反馈改写生成结果。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -1144,7 +1144,7 @@ SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据
 
 > **读图**　图 1 中，修复器每次处理选择器指出的一项问题，再把新查询送回检测器。最后的审核器决定采用原稿还是修订稿。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -1160,7 +1160,7 @@ NeurIPS 2025 · Paper
 
 > **读图**　图 2 将用户报告里的故障移入新的数据库环境。问题、错误查询、参考修复和测试随环境一起重写，以便复现并验证同一类错误。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 提出评测 [BIRD-CRITIC](benchmarks.md#b22)
 
@@ -1178,7 +1178,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 > **读图**　图 2 从公开查询和企业任务出发，经脱敏和标注得到方言对。语法核查与结果核查分别处理能否运行和含义是否一致。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2509.23338) · [![](../assets/icons/github.svg) 官方代码](https://github.com/OpenDataBox/PARROT) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2509.23338) · [![](../assets/icons/github.svg) 官方代码](https://github.com/OpenDataBox/PARROT) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [PARROT](benchmarks.md#b23)
 
@@ -1200,7 +1200,7 @@ PVLDB 2024 · Paper
 
 > **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 ---
 
@@ -1216,7 +1216,7 @@ InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给
 
 > **读图**　图 1 的沙箱执行代码并把输出交还智能体。评分环节检查智能体据此提交的答案，代码成功运行只完成了中间一步。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/InfiAgent/InfiAgent) · [自主执行与数据分析](topics/agentic-analytics.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/InfiAgent/InfiAgent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [InfiAgent-DABench](benchmarks.md#b05)
 
@@ -1234,7 +1234,7 @@ TAG 研究同时需要数据库计算和语言理解的问题，例如汇总票�
 
 > **读图**　图 1 的电影案例把任务拆成选片和读评论。票房字段可以排序，判断影片是否经典、概括评论还需要语言模型。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2408.14717) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TAG-Research/TAG-Bench) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2408.14717) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TAG-Research/TAG-Bench) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1250,7 +1250,7 @@ PVLDB 2024 · Paper
 
 > **读图**　图 1 先用 SQL 选出前十名车手，接着用 Python 拆出国家缩写，最后交回 SQL 按国家计数。
 
-[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/yunjiazhang/ReAcTable) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/yunjiazhang/ReAcTable) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -1266,7 +1266,7 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 > **读图**　图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1282,7 +1282,7 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 > **读图**　图 3 左侧准备文档和工具，中间按告警选择诊断路径。右侧的多位专家在汇总报告前交叉核对各自找到的原因。
 
-[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · [数据管理](topics/management.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · [数据管理](topics/management.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -1298,7 +1298,7 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 > **读图**　图 2 中，任务设计者同时准备数据、执行环境和评分脚本。另一位标注者再核对难度与评分规则，检查任务能否复现。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · [自主执行与数据分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [DA-Code](benchmarks.md#b24)
 
@@ -1320,7 +1320,7 @@ AAAI 2023 · Paper
 
 > **读图**　图 2 从下往上读。底部对表列排序，顶部先生成红色的 SQL 骨架，再补齐蓝色的查询细节。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2302.05965) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/RESDSQL) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2302.05965) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/RESDSQL) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -1336,7 +1336,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 > **读图**　图 2 将提问与编写 SQL 分给不同的标注者。两组人都要先通过各自的培训考核，才进入正式标注。
 
-[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · [查询生成与结构化推理](topics/query-generation.md) · [数据理解与知识对齐](topics/understanding.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [BIRD](benchmarks.md#b04)
 
@@ -1354,7 +1354,7 @@ StructGPT 为知识图谱、数据表和关系数据库提供不同的读取接�
 
 > **读图**　图 1 底部的接口决定每次返回哪些数据。上方循环把返回值转成文本，让模型选择继续读取还是作答。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2023.emnlp-main.574/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCAIBox/StructGPT) · [查询生成与结构化推理](topics/query-generation.md) · [自主执行与数据分析](topics/agentic-analytics.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2023.emnlp-main.574/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCAIBox/StructGPT) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
 
 ---
 
@@ -1374,7 +1374,7 @@ EMNLP 2021 · Paper
 
 > **读图**　图 2 中，灰格表示候选未进入检查范围。红叉表示解析失败，绿勾表示保留原有模型分数。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2021.emnlp-main.779/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ServiceNow/picard) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2021.emnlp-main.779/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ServiceNow/picard) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1394,7 +1394,7 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 > **读图**　图 4 的树展开到 WHERE 时，解码器用下方的问题与字段表示给各列打分，决定条件落在哪一列。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1414,7 +1414,7 @@ EMNLP-IJCNLP 2019 · Paper
 
 > **读图**　图 1 中，用户确认仍只考虑有电视休息室的宿舍后，专家用 EXCEPT 排除其中有自习室的宿舍。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/D19-1204/) · [自主执行与数据分析](topics/agentic-analytics.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/D19-1204/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 提出评测 [CoSQL](benchmarks.md#b03)
 
@@ -1432,7 +1432,7 @@ ACL 2019 · Paper
 
 > **读图**　图 3 从已选的学期表出发。要统计注册人数，解码器还需沿外键找到记录学生与学期对应关系的中间表。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/P19-1448/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/benbogin/spider-schema-gnn) · [数据理解与知识对齐](topics/understanding.md) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/P19-1448/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/benbogin/spider-schema-gnn) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -1452,7 +1452,7 @@ Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 
 
 > **读图**　图 2 把 SQL 复核与问句改写分开。前者检查查询逻辑，后者检查自然语言是否准确表达了查询意图。
 
-[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/D18-1425/) · [查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/D18-1425/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
 
 提出评测 [Spider](benchmarks.md#b02)
 
@@ -1474,7 +1474,7 @@ Seq2SQL 根据一个自然语言问题和一张表的列名生成 SQL。它分�
 
 > **读图**　图 3 中的车手姓名决定筛选条件。要数出结果，模型还要分别选出 COUNT 和被统计的 Engine 列。
 
-[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/1709.00103) · [查询生成与结构化推理](topics/query-generation.md)
+[![](../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/1709.00103) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 提出评测 [WikiSQL](benchmarks.md#b01)
 

@@ -108,7 +108,7 @@ ACM 数字图书馆收录计算机领域的期刊、杂志和会议论文集。�
 
 [原文](https://github.com/GetCassis/analytics-agent-articles) · W09
 
-[自主执行与数据分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 官方原文
+[<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · 核读 2026-12-12 · 官方原文
 
 ---
 
@@ -192,7 +192,7 @@ Slava Kurilyak 整理的 AI 智能体项目目录。可按开发框架、长期�
 
 [原文](https://github.com/eosphoros-ai/Awesome-Text2SQL) · W16
 
-[查询生成与结构化推理](topics/query-generation.md) · [可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
+[<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
 
 ---
 
@@ -204,7 +204,7 @@ Slava Kurilyak 整理的 AI 智能体项目目录。可按开发框架、长期�
 
 [原文](https://github.com/DEEP-PolyU/Awesome-LLM-based-Text2SQL) · W17
 
-[查询生成与结构化推理](topics/query-generation.md) · 核读 2026-12-13 · README
+[<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · 核读 2026-12-13 · README
 
 ---
 

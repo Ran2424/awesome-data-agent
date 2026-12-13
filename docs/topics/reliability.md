@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-# 可信性与评测 · Reliability & Evaluation
+# <img src="../../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测 · Reliability & Evaluation
 
 [返回目录](../../README.md) · 共 82 条 · 主主题 24 条 · 关联 58 条
 

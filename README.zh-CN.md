@@ -44,16 +44,16 @@ flowchart TB
 
 ### 核心研究主题
 
-01　**[数据理解与知识对齐](#understanding)**<br>
+01　**[<img src="assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐](#understanding)**<br>
 　　面对多张相似的表，如何选对字段，并从业务文档中确认指标口径？
 
-02　**[查询生成与结构化推理](#query-generation)**<br>
+02　**[<img src="assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成与结构化推理](#query-generation)**<br>
 　　如何把自然语言需求转化为 SQL、语义查询或 API 请求？
 
-03　**[自主执行与数据分析](#agentic-analytics)**<br>
+03　**[<img src="assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 自主执行与数据分析](#agentic-analytics)**<br>
 　　智能体如何拆解任务、调用工具，并根据中间结果调整分析计划？
 
-04　**[可信性与评测](#reliability)**<br>
+04　**[<img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](#reliability)**<br>
 　　如何发现重复计数、数据遗漏或越权访问，并评测系统的可靠性？
 
 ### 扩展领域
@@ -68,7 +68,7 @@ flowchart TB
 
 <a id="understanding"></a>
 
-## 数据理解与知识对齐
+## <img src="assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐
 
 ### 数据库与表发现
 
@@ -120,7 +120,7 @@ flowchart TB
 
 <a id="query-generation"></a>
 
-## 查询生成与结构化推理
+## <img src="assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成与结构化推理
 
 ### 自然语言转 SQL
 
@@ -176,7 +176,7 @@ flowchart TB
 
 <a id="agentic-analytics"></a>
 
-## 自主执行与数据分析
+## <img src="assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 自主执行与数据分析
 
 ### 工具调用与数据库探查
 
@@ -251,7 +251,7 @@ flowchart TB
 
 <a id="reliability"></a>
 
-## 可信性与评测
+## <img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测
 
 ### 查询与证据验证
 
