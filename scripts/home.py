@@ -1,5 +1,5 @@
 """Build both README lists from the public topic taxonomy and catalog links."""
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 from navigation import TOPICS, topic_label
 
@@ -43,24 +43,27 @@ def item(r, related, zh):
 
 def overview(zh):
     foundation = "数据基础" if zh else "Data foundations"
-    safeguards = "04 可信性、安全性与评测" if zh else "04 Trust, Security & Eval."
+    workflow = "查询与分析" if zh else "Querying and analysis"
     return [
         "```mermaid", "flowchart TB",
         f'  subgraph data["{foundation}"]',
         "    direction LR",
         '    M("数据管理<br/>监控与诊断数据库") ~~~ P("数据准备<br/>清洗与转换数据")' if zh else
-        '    M("Data management<br/>Monitor databases") ~~~ P("Data preparation<br/>Clean and transform data")',
+        '    M("Management<br/>Monitor systems") ~~~ P("Preparation<br/>Clean data")',
         "  end",
-        f'  subgraph agent["{safeguards}"]',
+        f'  subgraph agent["{workflow}"]',
         "    direction LR",
-        '    A("01 数据理解<br/>选表、确认指标口径")' if zh else '    A("01 Grounding<br/>Identify tables and metrics")',
-        '    B("02 查询生成<br/>构造可执行查询")' if zh else '    B("02 Query generation<br/>Build executable queries")',
-        '    C("03 自主执行<br/>调用工具、分析结果")' if zh else '    C("03 Agentic execution<br/>Run tools and analyze data")',
+        '    A("01 数据理解<br/>选表、确认指标口径")' if zh else '    A("01 Grounding<br/>Match fields")',
+        '    B("02 查询生成<br/>构造可执行查询")' if zh else '    B("02 Querying<br/>Generate SQL")',
+        '    C("03 自主执行<br/>调用工具、分析结果")' if zh else '    C("03 Execution<br/>Analyze results")',
         "    A <--> B <--> C",
         "  end",
-        "  data --> agent",
+        '  D("04 可信性、安全性与评测<br/>检查权限、核验结果")' if zh else
+        '  D("04 Trust, Security<br/>and Evaluation")',
+        "  data --> agent", "  agent -.- D",
         "  style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b",
-        "  style agent fill:#e2f7f0,stroke:#309882,color:#075e52",
+        "  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73",
+        "  style D fill:#e2f7f0,stroke:#309882,color:#075e52",
         "  classDef source fill:#fff,stroke:#91a4b7,color:#253850",
         "  classDef step fill:#fff,stroke:#5284ce,color:#163f78",
         "  class M,P source", "  class A,B,C step",
@@ -113,48 +116,38 @@ def homepage(entries, zh):
               " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), ""]
 
     related = defaultdict(list)
-    attached = set()
+    groups = defaultdict(list)
+    guides, learning, search = [], [], []
     for r in entries.values():
         if r["type"] == "paper":
             for rel in r.get("relations", []):
                 if rel["type"] in {"has_official_implementation", "introduces_benchmark"}:
-                    target = rel["target"]
-                    related[r["id"]].append(entries[target])
-                    attached.add(target)
-
-    tag_counts = Counter(tag for r in entries.values() for tag in r.get("browse", {}).get("tags", []))
-    groups = defaultdict(list)
-    guides, learning = [], []
-    for rid, r in entries.items():
-        if rid in attached:
-            continue
+                    related[r["id"]].append(entries[rel["target"]])
         browse = r.get("browse", {})
-        topics = browse.get("topics", {})
-        key = topics.get("primary") or next(iter(topics.get("secondary", [])), None)
+        for tag in browse.get("tags", []):
+            groups[tag].append(r)
         if browse.get("guide"):
             if r["type"] == "resource":
                 learning.append(r)
             else:
                 guides.append(r)
-        elif key:
-            tag = next(t for t in browse["tags"] if t in TOPICS[key]["tags"])
-            groups[tag].append(r)
+        elif not browse.get("tags"):
+            search.append(r)
 
     back = "[↑ 返回目录](#top)" if zh else "[↑ Back to contents](#top)"
     for key, topic in TOPICS.items():
         lines += [f'<a id="{key}"></a>', "", f"## {labels[key]}", ""]
         for tag, info in topic["tags"].items():
-            count = tag_counts[tag]
+            count = len(groups[tag])
             if not count:
                 continue
             if len(topic["tags"]) > 1:
                 title = info["name" if zh else "en"]
                 question = info["question" if zh else "question_en"]
-                link = f"全部 {count} 条" if zh else f"All {count} resources"
-                lines += [f'<a id="tag-{tag}"></a>', "", f"### {title}", "",
+                link = "主题详情" if zh else "Topic details"
+                lines += [f'<a id="tag-{tag}"></a>', "", f"### {title} · {count}", "",
                           f"{question} [{link}](docs/topics/{key}.md#{tag})", ""]
-            if groups[tag]:
-                lines += [item(r, related[r["id"]], zh) for r in groups[tag]] + [""]
+            lines += [item(r, related[r["id"]], zh) for r in groups[tag]] + [""]
         index = "查看全部相关资料" if zh else "Full topic index"
         lines += [f"[{index}](docs/topics/{key}.md) · {back}", ""]
     lines += ['<a id="guides"></a>', "", "## 综述与教程" if zh else "## Surveys & Tutorials", ""]
@@ -162,6 +155,9 @@ def homepage(entries, zh):
     if learning:
         lines += ["", "### 其他学习资料" if zh else "### Other Learning Resources", ""]
         lines += [item(r, [], zh) for r in learning]
+    if search:
+        lines += ["", "### 学术检索与通用资源" if zh else "### Academic Search & General Resources", ""]
+        lines += [item(r, related[r["id"]], zh) for r in search]
     lines += ["", f"{back} · {switch} · " + ("[参与维护](CONTRIBUTING.md)" if zh else
               "[Contribute](https://github.com/Ran2424/awesome-data-agent/issues/new/choose)")]
     return lines
