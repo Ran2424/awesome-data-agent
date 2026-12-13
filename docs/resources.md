@@ -192,7 +192,7 @@ Slava Kurilyak 整理的 AI 智能体项目目录。可按开发框架、长期�
 
 [原文](https://github.com/eosphoros-ai/Awesome-Text2SQL) · W16
 
-[<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · 核读 2026-12-13 · README
+[<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · 核读 2026-12-13 · README
 
 ---
 

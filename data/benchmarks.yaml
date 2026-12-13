@@ -272,6 +272,7 @@
     - evaluation
     - interaction
     - text-to-sql
+    - governance
   figure_source: https://arxiv.org/pdf/2612.14463#page=2
   brief_zh: 用金融对话及其对抗变体测试模型何时应查询、追问或拒答。
   summary_en: Tests when to query, clarify or decline across financial dialogues and adversarial variants.

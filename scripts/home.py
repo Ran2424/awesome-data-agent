@@ -1,5 +1,5 @@
 """Build both README lists from the public topic taxonomy and catalog links."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from navigation import TOPICS, topic_label
 
@@ -8,31 +8,6 @@ LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports
            "resource": ("学习与检索", "Learning & Search")}
 TYPE_ICONS = {"paper": ("book", "论文", "Paper"), "project": ("code", "项目", "Project"),
               "report": ("graph-bar-horizontal", "报告", "Report"), "benchmark": ("check-circle", "评测", "Benchmark")}
-QUESTIONS = {
-    "understanding": ("面对多张相似的表，如何选对字段，并从业务文档中确认指标口径？",
-                      "Which tables and columns match the question, and how does the business define each metric?"),
-    "query-generation": ("如何把自然语言需求转化为 SQL、语义查询或 API 请求？",
-                         "How can a system turn a question into SQL, a semantic query or an API request?"),
-    "agentic-analytics": ("智能体如何拆解任务、调用工具，并根据中间结果调整分析计划？",
-                          "How can an agent break down a task, use tools and adapt its plan as results come in?"),
-    "reliability": ("如何发现重复计数、数据遗漏或越权访问，并评测系统的可靠性？",
-                    "How can we test for double counting, missing data and unauthorized access?"),
-}
-TAG_LABELS = {
-    "data-discovery": "Finding data", "schema-linking": "Matching tables and columns",
-    "value-linking": "Matching stored values", "context-engineering": "Retrieving rules and examples",
-    "semantic-layer": "Defining business metrics", "ontology": "Connecting business entities",
-    "text-to-sql": "Text-to-SQL", "table-reasoning": "Answering questions over tables",
-    "complex-sql": "Complex queries", "query-compilation": "Rewriting and compiling queries",
-    "model-training": "Training models and generating data", "candidate-search": "Choosing a query",
-    "exploration": "Exploring databases with tools", "orchestration": "Planning and coordinating agents",
-    "interaction": "Clarifying requests", "memory": "Reusing past experience",
-    "analytics": "Business analysis and visualization", "multi-source": "Combining data sources",
-    "data-science": "Data science and modeling", "verification": "Verifying results",
-    "uncertainty": "Deciding when to abstain", "debugging": "Diagnosing and fixing errors",
-    "governance": "Permissions and business rules", "efficiency": "Cost and performance",
-    "evaluation": "Evaluation and monitoring",
-}
 
 
 def name(r, zh):
@@ -67,8 +42,8 @@ def item(r, related, zh):
 
 
 def overview(zh):
-    foundation, workflow, retry = (("数据基础", "查询与分析", "修正计划") if zh else
-                                   ("Data foundations", "Querying and analysis", "Revise the plan"))
+    foundation = "数据基础" if zh else "Data foundations"
+    safeguards = "04 可信性、安全性与评测" if zh else "04 Trust, Security & Eval."
     return [
         "```mermaid", "flowchart TB",
         f'  subgraph data["{foundation}"]',
@@ -76,25 +51,24 @@ def overview(zh):
         '    M("数据管理<br/>监控与诊断数据库") ~~~ P("数据准备<br/>清洗与转换数据")' if zh else
         '    M("Data management<br/>Monitor databases") ~~~ P("Data preparation<br/>Clean and transform data")',
         "  end",
-        f'  subgraph agent["{workflow}"]',
+        f'  subgraph agent["{safeguards}"]',
         "    direction LR",
         '    A("01 数据理解<br/>选表、确认指标口径")' if zh else '    A("01 Grounding<br/>Identify tables and metrics")',
         '    B("02 查询生成<br/>构造可执行查询")' if zh else '    B("02 Query generation<br/>Build executable queries")',
         '    C("03 自主执行<br/>调用工具、分析结果")' if zh else '    C("03 Agentic execution<br/>Run tools and analyze data")',
-        "    A --> B --> C",
+        "    A <--> B <--> C",
         "  end",
-        '  D("04 可信性与评测<br/>核验结果、定位错误")' if zh else
-        '  D("04 Evaluation<br/>Verify results, trace errors")',
-        "  data --> agent --> D",
-        f"  D -. {retry} .-> agent",
+        "  data --> agent",
         "  style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b",
-        "  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73",
+        "  style agent fill:#e2f7f0,stroke:#309882,color:#075e52",
         "  classDef source fill:#fff,stroke:#91a4b7,color:#253850",
         "  classDef step fill:#fff,stroke:#5284ce,color:#163f78",
         "  class M,P source", "  class A,B,C step",
-        "  style D fill:#e2f7f0,stroke:#309882,color:#075e52",
         "  linkStyle 1,2 stroke:#5284ce,stroke-width:1.5px",
         "```", "",
+        ("权限检查、结果核验和运行监测贯穿数据理解、查询生成与执行分析。智能体可以根据结果重新选表或修改查询。" if zh else
+         "Access checks, verification and monitoring span all three activities. Results can prompt an agent to "
+         "revisit its choice of tables or revise a query."), "",
     ]
 
 
@@ -133,7 +107,7 @@ def homepage(entries, zh):
             areas.append(f"[{labels[key]}](#{key})")
         else:
             lines += [f"{i:02}　**[{labels[key]}](#{key})**<br>",
-                      "　　" + QUESTIONS[key][lang], ""]
+                      "　　" + topic["question" if zh else "question_en"], ""]
     lines += ["### 扩展领域" if zh else "### Related Areas", "", " · ".join(areas), "",
               '<a id="library"></a>', "", "### 资料索引" if zh else "### Resource Library", "",
               " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), ""]
@@ -148,6 +122,7 @@ def homepage(entries, zh):
                     related[r["id"]].append(entries[target])
                     attached.add(target)
 
+    tag_counts = Counter(tag for r in entries.values() for tag in r.get("browse", {}).get("tags", []))
     groups = defaultdict(list)
     guides, learning = [], []
     for rid, r in entries.items():
@@ -168,12 +143,18 @@ def homepage(entries, zh):
     back = "[↑ 返回目录](#top)" if zh else "[↑ Back to contents](#top)"
     for key, topic in TOPICS.items():
         lines += [f'<a id="{key}"></a>', "", f"## {labels[key]}", ""]
-        for tag, label in topic["tags"].items():
-            if not groups[tag]:
+        for tag, info in topic["tags"].items():
+            count = tag_counts[tag]
+            if not count:
                 continue
             if len(topic["tags"]) > 1:
-                lines += [f"### {label if zh else TAG_LABELS[tag]}", ""]
-            lines += [item(r, related[r["id"]], zh) for r in groups[tag]] + [""]
+                title = info["name" if zh else "en"]
+                question = info["question" if zh else "question_en"]
+                link = f"全部 {count} 条" if zh else f"All {count} resources"
+                lines += [f'<a id="tag-{tag}"></a>', "", f"### {title}", "",
+                          f"{question} [{link}](docs/topics/{key}.md#{tag})", ""]
+            if groups[tag]:
+                lines += [item(r, related[r["id"]], zh) for r in groups[tag]] + [""]
         index = "查看全部相关资料" if zh else "Full topic index"
         lines += [f"[{index}](docs/topics/{key}.md) · {back}", ""]
     lines += ['<a id="guides"></a>', "", "## 综述与教程" if zh else "## Surveys & Tutorials", ""]

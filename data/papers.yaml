@@ -543,6 +543,7 @@
     - value-linking
     - context-engineering
     - complex-sql
+    - schema-linking
     system: FLINT
     tasks:
     - querying
@@ -701,9 +702,11 @@
   browse:
     topics:
       primary: query-generation
-      secondary: []
+      secondary:
+      - understanding
     tags:
     - complex-sql
+    - schema-linking
     tasks:
     - querying
   figure_source: https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhang25k/zhang25k.pdf#page=3
@@ -890,14 +893,15 @@
   checked_at: '2026-12-12'
   browse:
     topics:
-      primary: understanding
+      primary: agentic-analytics
       secondary:
-      - agentic-analytics
+      - understanding
       - reliability
     tags:
-    - context-engineering
+    - orchestration
     - exploration
     - interaction
+    - context-engineering
     - efficiency
     tasks:
     - querying
@@ -1535,6 +1539,7 @@
       - reliability
     tags:
     - orchestration
+    - complex-sql
     - text-to-sql
     - schema-linking
     - debugging
@@ -1620,11 +1625,15 @@
       secondary:
       - management
       - query-generation
+      - understanding
+      - agentic-analytics
     tags:
     - verification
     - governance
     - database-operations
     - query-compilation
+    - semantic-layer
+    - orchestration
     system: ByteDance
     tasks:
     - management
@@ -1653,6 +1662,7 @@
     - uncertainty
     - evaluation
     - interaction
+    - governance
     tasks:
     - querying
   figure_source: https://arxiv.org/pdf/2612.14463#page=2
@@ -2149,11 +2159,13 @@
       primary: agentic-analytics
       secondary:
       - reliability
+      - query-generation
     tags:
     - exploration
     - orchestration
     - verification
     - efficiency
+    - complex-sql
     tasks:
     - querying
   figure_source: https://aclanthology.org/2026.acl-short.48.pdf#page=3

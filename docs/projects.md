@@ -72,7 +72,7 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 
 [![Vanna（原仓库已归档） · 核心图](../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
 
 ---
 
@@ -98,7 +98,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 [![PandasAI · 核心图](../assets/projects/O07.png)](https://raw.githubusercontent.com/Sinaptik-AI/pandas-ai/bbbb771d31062d81f6fa19bafb40620d5cbe48f4/assets/histogram-chart.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/Sinaptik-AI/pandas-ai) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/Sinaptik-AI/pandas-ai) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -136,7 +136,7 @@ LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题
 
 LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表结构与样例行、检查 SQL 和执行查询四种工具。检查工具把 SQL 和数据库方言交给模型，要求它排查空值处理、连接列等常见错误。执行工具独立接收 SQL，返回结果或数据库报错。遇到未知列时，智能体可重查表结构，修改语句后重试。
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/langchain-ai/langchain) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/langchain-ai/langchain) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -164,7 +164,7 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 [![Cube · 核心图](../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -178,7 +178,7 @@ DocETL 让用户用提示词和输出字段定义文档处理流程。例如，m
 
 [![DocETL · 核心图](../assets/projects/O13.png)](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -192,7 +192,7 @@ BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定�
 
 [![BIRD-INTERACT · 核心图](../assets/projects/O14.png)](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/bird-bench/BIRD-Interact) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/bird-bench/BIRD-Interact) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -234,7 +234,7 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 
 [![DataFoundry / DataGallery DataAgent · 核心图](../assets/projects/O18.png)](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/datagallery-ai/DataAgent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/datagallery-ai/DataAgent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -248,7 +248,7 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 [![Datus Agent · 核心图](../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -262,7 +262,7 @@ nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析
 
 [![nao · 核心图](../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 报告与文档 [How to Build Your In-House Analytics Agent Fully with Open Source](reports.md#i23)
 
@@ -348,7 +348,7 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验对字段用途和取值格式的假设。模型先把问题拆成不依赖具体表名的计算步骤，再按表并行探查，汇总证据选出所需字段。生成阶段，程序按计划中的关键词匹配 SQL 编写提示，智能体根据查询结果和报错决定继续探查、修改候选或确认答案。
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -386,7 +386,7 @@ MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务
 
 DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能体处理格式不一致的关联键、非结构化文本和领域规则。内置智能体可用只读查询取数，再用容器中的 Python 处理跨库结果。每题有独立校验器，可按题意接受并列答案。榜单先计算每题多次运行的通过率，在各数据集内取平均，再对数据集等权平均。
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/DataAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/DataAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -398,7 +398,7 @@ DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能
 
 DataSpace 评测智能体能否从同一任务的表格、数据库、文档和视频中找出证据，合并为完整的 CSV 结果表。评测器忽略列名和列序，按每题规定的类型、单位和精度尝试一一匹配各列，再核对整行及重复次数。只有整表匹配才算答对。410 道题均公开输入，其中 60 道提供参考表和判分配置，可在本地计分。
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/HKUSTDial/DataSpace) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/HKUSTDial/DataSpace) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -412,7 +412,7 @@ Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智
 
 [![Data Agent MNIST · 核心图](../assets/projects/O32.png)](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png)
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/ClickHouse/data-agent-mnist) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/ClickHouse/data-agent-mnist) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 报告与文档 [The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents](reports.md#i16)
 
@@ -466,7 +466,7 @@ Semantic Model Generator 从 Snowflake 表和视图生成供 Cortex Analyst 使�
 
 DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型结合问题、辅助证据、库表结构和 SQL 执行反馈判断正误，列出错误类型与理由，供 GPT-4o 改写查询。训练时将标签和各项错误的奖励分配给诊断文本中的对应片段，再按错误子类的共现关系调整奖惩。项目分别评测诊断标签准确率和改写前后的查询执行准确率。
 
-[![](../assets/icons/github.svg) 项目仓库](https://github.com/MrBlankness/DiagSQL) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+[![](../assets/icons/github.svg) 项目仓库](https://github.com/MrBlankness/DiagSQL) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 

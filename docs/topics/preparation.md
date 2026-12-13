@@ -4,15 +4,17 @@
 
 [返回目录](../../README.md) · 共 10 条 · 主主题 3 条 · 关联 7 条
 
-> **如何把原始资料转换为可用数据？**
+> **如何将原始资料转换为可用数据？**
 >
 > 处理、清洗或集成数据。为一次查询选择字段归入数据理解。
 
-[清洗、抽取与转换 (10)](#transformation)
+[清洗、抽取、集成与转换 (10)](#transformation)
 
 <a id="transformation"></a>
 
-## 清洗、抽取与转换
+## 清洗、抽取、集成与转换 · Cleaning, Extraction, Integration & Transformation
+
+如何从表格和文档中抽取信息、统一格式并整合数据？
 
 <a id="item-p43"></a>
 
@@ -26,7 +28,7 @@
 
 > **读图**　图 1 以按人汇总违规记录为例。优化器可以拆开抽取任务，也可以分块处理文档，随后继续评估新生成的操作。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3746405.3746426) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -42,7 +44,7 @@
 
 > **读图**　图 4 的奖牌统计需要按国家和月份分组。流程先从姓名旁提取国家代码，并统一日期和计数格式，再把表交给分析器。
 
-[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 主主题 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 主主题 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -56,7 +58,7 @@ DocETL 让用户用提示词和输出字段定义文档处理流程。例如，m
 
 [![DocETL · 核心图](../../assets/projects/O13.png)](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 主主题 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -72,7 +74,7 @@ DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计
 
 > **读图**　图 1 上层展示不同智能体操作的笔记本，下层说明领域知识、通信和单元格依赖怎样决定它们能读取哪些上下文。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65448.2025.00326) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -88,7 +90,7 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 > **读图**　图 2 中，任务设计者同时准备数据、执行环境和评分脚本。另一位标注者再核对难度与评分规则，检查任务能否复现。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -102,7 +104,7 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 [![Agentic data science with the Data Agent Kit · 核心图](../../assets/reports/I17.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/5_spanner_results.max-1800x1800.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -116,7 +118,7 @@ DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、�
 
 [![DeepAnalyze · 核心图](../../assets/projects/O22.jpg)](https://raw.githubusercontent.com/ruc-datalab/DeepAnalyze/afc697a11675c59683b9f6596c3ab3b3d661182a/assets/deepanalyze.jpg)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ruc-datalab/DeepAnalyze) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ruc-datalab/DeepAnalyze) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -128,7 +130,7 @@ DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、�
 
 Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，可按自然语言要求生成 dbt 转换、BigQuery SQL 和建模笔记本。对需要反复查看查询结果的分析，技能要求智能体在能执行单元时逐步核对输出，再决定下一步。独立文件模式下，插件先写完整笔记本，等用户运行并保存后再读取结果、定位错误。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -142,7 +144,7 @@ Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，�
 
 [![DA-Code · 核心图](../../assets/papers/P85_fig2.png)](https://aclanthology.org/2024.emnlp-main.748.pdf#page=3)
 
-[![](../../assets/icons/github.svg) 评测来源](https://github.com/yiyihum/da-code) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/yiyihum/da-code) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 
@@ -156,6 +158,6 @@ Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，�
 
 [![DSAgentBench · 核心图](../../assets/papers/P86_fig4.png)](https://aclanthology.org/2026.emnlp-main.107.pdf#page=6)
 
-[![](../../assets/icons/github.svg) 评测来源](https://github.com/vis-nlp/DSAgentBench) · 关联 · [清洗、抽取与转换](#transformation)
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/vis-nlp/DSAgentBench) · 关联 · [清洗、抽取、集成与转换](#transformation)
 
 [↑ 返回主题导航](#top)

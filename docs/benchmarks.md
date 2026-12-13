@@ -56,7 +56,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 [![BIRD · 核心图](../assets/papers/P08_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3)
 
-[![](../assets/icons/file.svg) 评测来源](https://bird-bench.github.io/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 评测来源](https://bird-bench.github.io/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -94,7 +94,7 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
-[![](../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -108,7 +108,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 [![Data Agent Benchmark (DAB) · 核心图](../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -186,7 +186,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 [![FINCH 2.0 · 核心图](../assets/papers/P60_fig1.png)](https://arxiv.org/pdf/2612.14463#page=2)
 
-[![](../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+[![](../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -198,7 +198,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/haonanw98/careful-bench) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/haonanw98/careful-bench) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -212,7 +212,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 [![ABISS · 核心图](../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 ---
 
@@ -252,7 +252,7 @@ Argo-Bench v1.5 围绕模拟纽约外卖平台设置了 209 道运营题。智�
 
 [![DataSpace · 核心图](../assets/papers/P79_fig2.png)](https://arxiv.org/pdf/2608.03451#page=4)
 
-[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 
@@ -292,7 +292,7 @@ DevRev NL2SQL 用 900 道自然语言问题测试嵌套查询生成，涉及 Sno
 
 [![BIRD-CRITIC · 核心图](../assets/papers/P71_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2025/file/8bfbf4ec87e1e331f0b1adc483b53b6b-Paper-Conference.pdf#page=3)
 
-[![](../assets/icons/github.svg) 评测来源](https://github.com/bird-bench/BIRD-CRITIC-1) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测](topics/reliability.md)
+[![](../assets/icons/github.svg) 评测来源](https://github.com/bird-bench/BIRD-CRITIC-1) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 

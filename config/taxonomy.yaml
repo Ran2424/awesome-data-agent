@@ -9,60 +9,168 @@ topics:
   understanding:
     name: 数据理解与知识对齐
     en: Data Understanding & Grounding
-    question: 如何找到相关数据，理解字段取值和业务指标？
-    boundary: 收录数据定位、字段匹配和业务定义。若重点是把已知定义编译成查询，优先归入查询生成。
+    question: 如何找到相关数据源、表和字段，并结合业务知识确认取值与指标口径？
+    question_en: Which sources, tables and fields answer the question, and how does the business define their values and metrics?
+    boundary: 数据发现定位来源，结构匹配确定表、字段与连接路径，取值匹配确认具体编码。指标定义属于业务语义，将定义转成可执行查询属于查询编译。
     tags:
-      data-discovery: 数据库与表发现
-      schema-linking: 表与字段匹配
-      value-linking: 实体与取值匹配
-      context-engineering: 文档、示例与上下文检索
-      semantic-layer: 业务指标与语义层
-      ontology: 知识图谱与本体
+      data-discovery:
+        name: 数据发现与数据源定位
+        en: Data Discovery & Source Retrieval
+        question: 哪些数据库、表、文件或 API 包含所需数据？
+        question_en: Which databases, tables, files or APIs contain the data?
+      schema-linking:
+        name: 数据库结构匹配
+        en: Schema Linking
+        question: 问题中的概念对应哪些表和字段，表之间应沿哪些键关联？
+        question_en: Which tables, columns and join paths correspond to the concepts in the question?
+      value-linking:
+        name: 实体与取值匹配
+        en: Entity & Value Linking
+        question: 用户提到的实体、别名或类别在数据中用什么值或编码表示？
+        question_en: Which stored values or identifiers represent the names, aliases and categories in the question?
+      context-engineering:
+        name: 上下文工程与知识检索
+        en: Context Engineering & Knowledge Retrieval
+        question: 如何筛选和组织元数据、业务文档与历史查询，给模型提供必要的上下文？
+        question_en: How can an agent select and organize metadata, documentation and past queries for its current task?
+      semantic-layer:
+        name: 业务语义与语义层
+        en: Business Semantics & Semantic Layers
+        question: 如何统一定义指标、维度、关联关系与计算口径？
+        question_en: How can teams define metrics, dimensions, relationships and calculations consistently?
+      ontology:
+        name: 知识图谱与本体
+        en: Knowledge Graphs & Ontologies
+        question: 如何表达业务实体及其关系，并映射到底层数据？
+        question_en: How can a system represent business entities and their relationships and map them to data?
   query-generation:
     name: 查询生成与结构化推理
     en: Query Generation & Reasoning
-    question: 如何将用户需求转化为查询或计算逻辑？
-    boundary: 收录查询表达、模型训练与候选选择。使用搜索或强化学习本身不足以判定为自主执行。
+    question: 如何把自然语言需求转化为正确、可执行的 SQL、语义查询或计算逻辑？
+    question_en: How can a system turn a request into SQL, a semantic query or a computation that answers it correctly?
+    boundary: 基础生成关注如何写出 SQL，复杂查询关注如何拆分和组合计算，候选搜索关注如何在多个方案中选择。训练数据和优化方法按训练目标归类。
     tags:
-      text-to-sql: 自然语言转 SQL
-      table-reasoning: 表格推理与问答
-      complex-sql: 复杂查询生成
-      query-compilation: 查询改写、语义算子与编译
-      model-training: 专用模型、训练与数据合成
-      candidate-search: 候选搜索与选择
+      text-to-sql:
+        name: SQL 生成与约束解码
+        en: SQL Generation & Constrained Decoding
+        question: 如何从问题生成 SQL，并在生成过程中约束语法和字段引用？
+        question_en: How can a model generate SQL from a question and constrain syntax and column references as it decodes?
+      table-reasoning:
+        name: 表格理解与推理
+        en: Table Understanding & Reasoning
+        question: 如何读懂表格结构，结合多行多列的信息计算答案？
+        question_en: How can a model interpret table structure and reason across rows and columns?
+      complex-sql:
+        name: 复杂查询分解与构造
+        en: Complex Query Decomposition & Construction
+        question: 如何把多表连接、嵌套查询和聚合拆成子问题，再组合成完整查询？
+        question_en: How can joins, nested queries and aggregations be decomposed and assembled into one query?
+      query-compilation:
+        name: 查询表示、改写与编译
+        en: Query Representation, Rewriting & Compilation
+        question: 如何把中间表示、语义算子或一种 SQL 方言转换为目标引擎可执行的查询？
+        question_en: How can an engine translate an intermediate representation, semantic operator or SQL dialect into an executable query?
+      model-training:
+        name: 模型训练与数据构建
+        en: Model Training & Data Construction
+        question: 如何构建训练样本并利用示范、偏好或执行反馈训练查询模型？
+        question_en: How can examples, preferences and execution feedback be used to train query models?
+      candidate-search:
+        name: 查询搜索与候选选择
+        en: Query Search & Candidate Selection
+        question: 如何探索多条查询路径，并依据评分或执行结果选出候选 SQL？
+        question_en: How can a system explore alternative queries and select one using scores or execution results?
   agentic-analytics:
     name: 自主执行与数据分析
     en: Agentic Execution & Analytics
-    question: 如何根据反馈安排下一步，完成查询与分析？
-    boundary: 收录工具执行、规划、交互、记忆与分析工作流。只提供 Agent 模式，未讨论执行过程时不据此归类。
+    question: 智能体如何规划任务、调用工具、探索数据，并根据中间结果调整分析步骤？
+    question_en: How can an agent plan a task, use tools, explore data and adapt its analysis as results come in?
+    boundary: 前四个方向解释智能体如何规划、探索、交互与复用经验，后三个方向按业务分析、多源分析与建模组织。实际执行中各环节可以反复交替。
     tags:
-      exploration: 工具调用与数据库探查
-      orchestration: 规划、工作流与多智能体
-      interaction: 交互与需求澄清
-      memory: 经验记忆、技能与持续学习
-      analytics: 数据分析、可视化与 BI
-      multi-source: 多源分析
-      data-science: 数据科学与建模
+      orchestration:
+        name: 任务规划与智能体编排
+        en: Task Planning & Agent Orchestration
+        question: 如何拆解目标、分配工作，并根据反馈决定下一步行动？
+        question_en: How does an agent break down a goal, delegate work and choose its next action?
+      exploration:
+        name: 工具调用与数据探索
+        en: Tool Use & Data Exploration
+        question: 如何通过试探查询、代码或 API 调用查明数据结构与实际内容？
+        question_en: How can exploratory queries, code and API calls reveal the structure and contents of data?
+      interaction:
+        name: 多轮交互与需求澄清
+        en: Multi-turn Interaction & Clarification
+        question: 何时需要追问，如何将用户补充或修正的条件带入后续查询？
+        question_en: When should an agent ask for clarification, and how should it use corrections in later turns?
+      memory:
+        name: 记忆、技能与持续学习
+        en: Memory, Skills & Continual Learning
+        question: 如何保存和复用已验证的经验、工具操作与用户纠正的信息？
+        question_en: How can an agent retain and reuse successful strategies, tool calls and user corrections?
+      analytics:
+        name: 业务数据分析与可视化
+        en: Business Analytics & Visualization
+        question: 如何计算业务指标、解释变化并生成图表或报告？
+        question_en: How can an agent calculate metrics, explain changes and present findings in charts or reports?
+      multi-source:
+        name: 多源与混合数据分析
+        en: Multi-source & Hybrid Data Analytics
+        question: 如何对齐多个数据库、文档和其他数据源中的实体与证据？
+        question_en: How can an agent reconcile entities and evidence across databases, documents and other sources?
+      data-science:
+        name: 自动化数据科学与建模
+        en: Automated Data Science & Modeling
+        question: 智能体如何完成统计分析、特征构建、模型训练和实验比较？
+        question_en: How can agents automate statistical analysis, feature engineering, model training and experiments?
   reliability:
-    name: 可信性与评测
-    en: Reliability & Evaluation
-    question: 如何验证结果、识别错误、遵守约束并衡量表现？
-    boundary: 收录验证、诊断、治理和测量方法。基准优先按所测能力归类，仅在涉及评测设计等问题时关联本主题。
+    name: 可信性、安全性与评测
+    en: Trustworthiness, Security & Evaluation
+    question: 如何核验查询与分析结果，保障数据访问和操作安全，并评测智能体的表现？
+    question_en: How can we verify results, protect data access and operations, and evaluate agent performance?
+    boundary: 安全与治理贯穿检索、生成和执行。验证检查单次结果，诊断定位并修复错误，系统评测与可观测性关注成组测试和运行表现。
     tags:
-      verification: 查询与证据验证
-      uncertainty: 不确定性与拒答
-      debugging: 错误诊断与修复
-      governance: 权限与业务规则
-      efficiency: 成本与效率
-      evaluation: 评测协议、指标与运行监测
+      verification:
+        name: 查询与结果验证
+        en: Query & Result Verification
+        question: 如何判断一条查询及其结果是否满足用户要求，并有数据支持？
+        question_en: Does the query satisfy the request, and does the data support the answer?
+      uncertainty:
+        name: 置信度估计与不确定性处理
+        en: Confidence Estimation & Uncertainty Handling
+        question: 如何识别证据不足或问题含糊的情况，决定补查、追问还是拒答？
+        question_en: How can an agent assess uncertainty and decide whether to gather evidence, clarify or abstain?
+      debugging:
+        name: 错误诊断与修复
+        en: Error Diagnosis & Repair
+        question: 如何定位错误的连接、遗漏的条件或执行故障，并验证修复是否有效？
+        question_en: How can an agent trace faulty joins, missing conditions or execution failures and check a repair?
+      governance:
+        name: 安全、隐私与数据治理
+        en: Security, Privacy & Data Governance
+        question: 如何限制数据和工具访问、保护敏感信息，并审计智能体的操作？
+        question_en: How can teams control access to data and tools, protect sensitive information and audit agent actions?
+      efficiency:
+        name: 成本与执行效率
+        en: Cost & Execution Efficiency
+        question: 如何衡量并降低查询延迟、模型调用费用和数据库资源消耗？
+        question_en: How can teams measure and reduce latency, model costs and database resource use?
+      evaluation:
+        name: 系统评测与可观测性
+        en: System Evaluation & Observability
+        question: 如何设计评测集和评分规则，并在运行中追踪性能变化与失败原因？
+        question_en: How can teams design tests and metrics, monitor performance and trace failures in production?
   preparation:
     name: 数据准备
     en: Data Preparation
     area: related
-    question: 如何把原始资料转换为可用数据？
+    question: 如何将原始资料转换为可用数据？
     boundary: 处理、清洗或集成数据。为一次查询选择字段归入数据理解。
     tags:
-      transformation: 清洗、抽取与转换
+      transformation:
+        name: 清洗、抽取、集成与转换
+        en: Cleaning, Extraction, Integration & Transformation
+        question: 如何从表格和文档中抽取信息、统一格式并整合数据？
+        question_en: How can tools extract, normalize and integrate data from tables and documents?
   management:
     name: 数据管理
     en: Data Management
@@ -70,4 +178,8 @@ topics:
     question: 如何管理、诊断和优化数据库运行？
     boundary: 关注数据库运行和维护。查找生成 SQL 的语义错误归入可信性与评测。
     tags:
-      database-operations: 数据库诊断与运维
+      database-operations:
+        name: 数据库诊断、优化与运维
+        en: Database Diagnosis, Optimization & Operations
+        question: 如何结合运行指标和查询日志定位故障、调整配置或优化执行？
+        question_en: How can metrics and logs guide fault diagnosis, configuration tuning and query optimization?

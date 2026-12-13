@@ -1,18 +1,20 @@
 <a id="top"></a>
 
-# <img src="../../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性与评测 · Reliability & Evaluation
+# <img src="../../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性、安全性与评测 · Trustworthiness, Security & Evaluation
 
-[返回目录](../../README.md) · 共 82 条 · 主主题 24 条 · 关联 58 条
+[返回目录](../../README.md) · 共 83 条 · 主主题 24 条 · 关联 59 条
 
-> **如何验证结果、识别错误、遵守约束并衡量表现？**
+> **如何核验查询与分析结果，保障数据访问和操作安全，并评测智能体的表现？**
 >
-> 收录验证、诊断、治理和测量方法。基准优先按所测能力归类，仅在涉及评测设计等问题时关联本主题。
+> 安全与治理贯穿检索、生成和执行。验证检查单次结果，诊断定位并修复错误，系统评测与可观测性关注成组测试和运行表现。
 
-[查询与证据验证 (23)](#verification) · [不确定性与拒答 (8)](#uncertainty) · [错误诊断与修复 (18)](#debugging) · [权限与业务规则 (11)](#governance) · [成本与效率 (15)](#efficiency) · [评测协议、指标与运行监测 (45)](#evaluation)
+[查询与结果验证 (23)](#verification) · [置信度估计与不确定性处理 (8)](#uncertainty) · [错误诊断与修复 (18)](#debugging) · [安全、隐私与数据治理 (15)](#governance) · [成本与执行效率 (15)](#efficiency) · [系统评测与可观测性 (45)](#evaluation)
 
 <a id="verification"></a>
 
-## 查询与证据验证
+## 查询与结果验证 · Query & Result Verification
+
+如何判断一条查询及其结果是否满足用户要求，并有数据支持？
 
 <a id="item-p34"></a>
 
@@ -26,7 +28,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 > **读图**　图 2 的试查已确认加州缩写和延迟发货的定义，验证器仍发现年份条件缺失。查准字段值与覆盖全部要求是两项独立检查。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/magic-YuanTian/PV-SQL) · 主主题 · [查询与证据验证](#verification) · [错误诊断与修复](#debugging)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.1286/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/magic-YuanTian/PV-SQL) · 主主题 · [查询与结果验证](#verification) · [错误诊断与修复](#debugging)
 
 ---
 
@@ -42,7 +44,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 > **读图**　图 2 把反译后的语义比较放在执行检查之前。前一步决定保留哪份草稿，后一步处理格式或执行问题。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.837/) · 主主题 · [查询与证据验证](#verification) · [错误诊断与修复](#debugging) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.837/) · 主主题 · [查询与结果验证](#verification) · [错误诊断与修复](#debugging) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -58,7 +60,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 > **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 主主题 · [查询与证据验证](#verification) · [权限与业务规则](#governance)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 主主题 · [查询与结果验证](#verification) · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -74,7 +76,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 > **读图**　图 2 中间的对话展示了两种反馈。数据库报错帮助纠正字段名，对话记忆则用于检查修改后是否仍满足前文要求。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1563/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/taichengguo/MTSQL-R1) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1563/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/taichengguo/MTSQL-R1) · 关联 · [查询与结果验证](#verification)
 
 ---
 
@@ -90,7 +92,7 @@ Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步
 
 > **读图**　图 2 从案件脚本同时生成数据库记录和评分依据。证据清单可用来检查调查过程，即使最终答案错误，也能看出遗漏了哪些线索。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/anpc849/Holmes-SQL) · 关联 · [查询与证据验证](#verification) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1267/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/anpc849/Holmes-SQL) · 关联 · [查询与结果验证](#verification) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -106,7 +108,7 @@ Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步
 
 > **读图**　图 2 先把同一结果的候选合并，每组只派一条查询参与比较。组内候选数在最后计算加权胜场时才起作用。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1880/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Jiayuan-Bai/JudgeSQL) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1880/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Jiayuan-Bai/JudgeSQL) · 关联 · [查询与结果验证](#verification)
 
 ---
 
@@ -122,7 +124,7 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 > **读图**　图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 关联 · [查询与结果验证](#verification)
 
 ---
 
@@ -138,7 +140,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 > **读图**　图 2 从公开查询和企业任务出发，经脱敏和标注得到方言对。语法核查与结果核查分别处理能否运行和含义是否一致。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2509.23338) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/OpenDataBox/PARROT) · 关联 · [查询与证据验证](#verification) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2509.23338) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/OpenDataBox/PARROT) · 关联 · [查询与结果验证](#verification) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -154,7 +156,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 > **读图**　图 2 上半部用逻辑计划指导表列探查，下半部根据具体操作检索编写提示，再用试查证据核对最终 SQL。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [查询与结果验证](#verification)
 
 ---
 
@@ -170,7 +172,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 > **读图**　图 1 中，短查询的结果先回到规划器，由它决定是否补测。完整 SQL 还需经过执行和语义核对。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-short.48/) · 关联 · [查询与证据验证](#verification) · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-short.48/) · 关联 · [查询与结果验证](#verification) · [成本与执行效率](#efficiency)
 
 ---
 
@@ -182,7 +184,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 LangChain 的 SQLDatabaseToolkit 为智能体提供列出可用表、读取表结构与样例行、检查 SQL 和执行查询四种工具。检查工具把 SQL 和数据库方言交给模型，要求它排查空值处理、连接列等常见错误。执行工具独立接收 SQL，返回结果或数据库报错。遇到未知列时，智能体可重查表结构，修改语句后重试。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/langchain-ai/langchain) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/langchain-ai/langchain) · 关联 · [查询与结果验证](#verification)
 
 ---
 
@@ -196,7 +198,7 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 [![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [查询与结果验证](#verification)
 
 ---
 
@@ -208,7 +210,7 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验对字段用途和取值格式的假设。模型先把问题拆成不依赖具体表名的计算步骤，再按表并行探查，汇总证据选出所需字段。生成阶段，程序按计划中的关键词匹配 SQL 编写提示，智能体根据查询结果和报错决定继续探查、修改候选或确认答案。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [查询与证据验证](#verification)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [查询与结果验证](#verification)
 
 **同页相关资料**
 
@@ -227,7 +229,9 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 <a id="uncertainty"></a>
 
-## 不确定性与拒答
+## 置信度估计与不确定性处理 · Confidence Estimation & Uncertainty Handling
+
+如何识别证据不足或问题含糊的情况，决定补查、追问还是拒答？
 
 <a id="item-p36"></a>
 
@@ -241,7 +245,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 > **读图**　图 2 中的 race 有多种解释。三个分支分别展示暂停作答、请用户核实表名，以及让用户从候选项中给出线索。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · 主主题 · [不确定性与拒答](#uncertainty)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · 主主题 · [置信度估计与不确定性处理](#uncertainty)
 
 ---
 
@@ -257,7 +261,7 @@ FINCH 2.0 用合成金融数据库和多轮对话评测模型何时应生成 SQL
 
 > **读图**　图 1 按轮次列出对话动作和参考查询。对照用户省略或改写的内容，可以看出哪些条件应从上一轮继承。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.14463) · 主主题 · [不确定性与拒答](#uncertainty) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.14463) · 主主题 · [置信度估计与不确定性处理](#uncertainty) · [系统评测与可观测性](#evaluation) · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -273,7 +277,7 @@ SQL 即使返回看似合理的结果，也可能误解了问题。SQLConsensus 
 
 > **读图**　图 2 中，只有复现原结果的四条候选进入结构比较。其余候选会影响结果一致性分数，但不参与子句对照。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.05176) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ldi-kyunghee/SQLConsensus) · 主主题 · [不确定性与拒答](#uncertainty) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.05176) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ldi-kyunghee/SQLConsensus) · 主主题 · [置信度估计与不确定性处理](#uncertainty) · [查询与结果验证](#verification)
 
 ---
 
@@ -289,7 +293,7 @@ RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的
 
 > **读图**　图 1 的四格把答案对错与自评对错分开。即使查询答错，只要模型准确识别了错误，仍能获得自评奖励。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.14211) · 主主题 · [不确定性与拒答](#uncertainty)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.14211) · 主主题 · [置信度估计与不确定性处理](#uncertainty)
 
 ---
 
@@ -303,7 +307,7 @@ RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的
 
 [![FINCH 2.0 · 核心图](../../assets/papers/P60_fig1.png)](https://arxiv.org/pdf/2612.14463#page=2)
 
-[![](../../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · 主主题 · [不确定性与拒答](#uncertainty) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 评测来源](https://arxiv.org/abs/2612.14463) · 主主题 · [置信度估计与不确定性处理](#uncertainty) · [系统评测与可观测性](#evaluation) · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -319,7 +323,7 @@ ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八�
 
 > **读图**　图 2 左侧构造并验证问题，右侧展示评测时的交互。隐藏意图由模拟用户掌握，系统要通过提问获得所需信息。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.23340) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 关联 · [不确定性与拒答](#uncertainty) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.23340) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 关联 · [置信度估计与不确定性处理](#uncertainty) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -333,7 +337,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 [![ABISS · 核心图](../../assets/papers/P82_fig2.png)](https://arxiv.org/pdf/2607.23340#page=5)
 
-[![](../../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 关联 · [不确定性与拒答](#uncertainty)
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 关联 · [置信度估计与不确定性处理](#uncertainty)
 
 **同页相关资料**
 
@@ -343,7 +347,9 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 <a id="debugging"></a>
 
-## 错误诊断与修复
+## 错误诊断与修复 · Error Diagnosis & Repair
+
+如何定位错误的连接、遗漏的条件或执行故障，并验证修复是否有效？
 
 <a id="item-p66"></a>
 
@@ -357,7 +363,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 > **读图**　图 3 左侧展示验证器怎样把诊断结果交还生成器。右侧将标签、错误类别和理由分别打分，避免正确的标签掩盖错误的解释。
 
-[![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/155455) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/MrBlankness/DiagSQL) · 主主题 · [错误诊断与修复](#debugging) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/155455) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/MrBlankness/DiagSQL) · 主主题 · [错误诊断与修复](#debugging) · [查询与结果验证](#verification)
 
 ---
 
@@ -373,7 +379,7 @@ SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据
 
 > **读图**　图 1 中，修复器每次处理选择器指出的一项问题，再把新查询送回检测器。最后的审核器决定采用原稿还是修订稿。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html) · 主主题 · [错误诊断与修复](#debugging) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html) · 主主题 · [错误诊断与修复](#debugging) · [查询与结果验证](#verification)
 
 ---
 
@@ -389,7 +395,7 @@ SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据
 
 > **读图**　图 2 将用户报告里的故障移入新的数据库环境。问题、错误查询、参考修复和测试随环境一起重写，以便复现并验证同一类错误。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · 主主题 · [错误诊断与修复](#debugging) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · 主主题 · [错误诊断与修复](#debugging) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -401,7 +407,7 @@ SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据
 
 DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型结合问题、辅助证据、库表结构和 SQL 执行反馈判断正误，列出错误类型与理由，供 GPT-4o 改写查询。训练时将标签和各项错误的奖励分配给诊断文本中的对应片段，再按错误子类的共现关系调整奖惩。项目分别评测诊断标签准确率和改写前后的查询执行准确率。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/MrBlankness/DiagSQL) · 主主题 · [错误诊断与修复](#debugging) · [查询与证据验证](#verification)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/MrBlankness/DiagSQL) · 主主题 · [错误诊断与修复](#debugging) · [查询与结果验证](#verification)
 
 ---
 
@@ -495,7 +501,7 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 
 > **读图**　图 2 从成功与失败轨迹提取子句级信号。训练出的奖励模型评价中间步骤，执行结果则负责评价整条查询。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03327) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/banrichard/RL-NL2SQL) · 关联 · [错误诊断与修复](#debugging) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03327) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/banrichard/RL-NL2SQL) · 关联 · [错误诊断与修复](#debugging) · [查询与结果验证](#verification)
 
 ---
 
@@ -539,7 +545,7 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 [![Inside OpenAI’s in-house data agent · 核心图](../../assets/reports/I11.png)](https://images.ctfassets.net/kftzwdyauwt9/1ZQ17A7DpqoQwM5FY5mPQb/db3ec91b07b5c4760d212fb918df53f7/oai_in-house_data_agent_How_it_works_desktop-light.svg?w=1800&fm=png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · 关联 · [错误诊断与修复](#debugging) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · 关联 · [错误诊断与修复](#debugging) · [系统评测与可观测性](#evaluation) · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -566,7 +572,9 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 <a id="governance"></a>
 
-## 权限与业务规则
+## 安全、隐私与数据治理 · Security, Privacy & Data Governance
+
+如何限制数据和工具访问、保护敏感信息，并审计智能体的操作？
 
 <a id="item-i25"></a>
 
@@ -578,7 +586,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 [![Creating AI agent solutions for warehouse data access and security · 核心图](../../assets/reports/I25.png)](https://engineering.fb.com/wp-content/uploads/2025/07/image12.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/) · 主主题 · [权限与业务规则](#governance) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/) · 主主题 · [安全、隐私与数据治理](#governance) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -590,7 +598,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
 
-[![](../../assets/icons/github.svg) 评测来源](https://github.com/haonanw98/careful-bench) · 主主题 · [权限与业务规则](#governance) · [成本与效率](#efficiency) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/haonanw98/careful-bench) · 主主题 · [安全、隐私与数据治理](#governance) · [成本与执行效率](#efficiency) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -606,7 +614,19 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 > **读图**　图 2 中，请求校验失败会退回接口选择步骤。通过校验的请求才会进入取数与绘图流程。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2605.21027) · 关联 · [权限与业务规则](#governance)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2605.21027) · 关联 · [安全、隐私与数据治理](#governance)
+
+---
+
+<a id="item-i05"></a>
+
+**[Add and configure data sources in Fabric data agent](../reports.md#i05)**
+
+报告 · Microsoft
+
+Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来源说明如何选源、限定查询范围和配置示例。SQL 服务按向量相似度检索问句与 SQL 示例，辅助生成 T-SQL。Power BI 语义模型的预览配置则允许在问题匹配时直接运行预写的 DAX。使用本体时，智能体依据实体绑定定位底层来源，由该来源按提问者权限执行查询。
+
+[![](../../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources) · 关联 · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -620,7 +640,7 @@ Slack 用户往往只看到一两个数字，难以察觉指标口径已变。An
 
 [![Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions · 核心图](../../assets/reports/I12.png)](https://assets.claude.com/6b2efdbb4fb54c3220f5c57ab7db76ec0e2fdf38.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · 关联 · [权限与业务规则](#governance) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · 关联 · [安全、隐私与数据治理](#governance) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -632,7 +652,7 @@ Slack 用户往往只看到一两个数字，难以察觉指标口径已变。An
 
 ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它结合获准连接的数据源和企业文档，借助 dbt、已有 BI 看板等提供的指标定义和数据关系解释结果，查询沿用连接账户的表、行、列权限。用户可追问并查看证据，把分析转成团队能编辑、刷新和共享的交互式看板。
 
-[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · 关联 · [权限与业务规则](#governance)
+[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · 关联 · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -646,7 +666,7 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 
 [![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [权限与业务规则](#governance)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -660,7 +680,7 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 [![Cube · 核心图](../../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 关联 · [权限与业务规则](#governance) · [成本与效率](#efficiency)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 关联 · [安全、隐私与数据治理](#governance) · [成本与执行效率](#efficiency)
 
 ---
 
@@ -674,19 +694,24 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 
 [![DataFoundry / DataGallery DataAgent · 核心图](../../assets/projects/O18.png)](https://raw.githubusercontent.com/datagallery-ai/DataAgent/5cf7d364e2eddf69f84a1ac2eb0a606e069c67a4/docs/assets/readme/runtime-flow.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/datagallery-ai/DataAgent) · 关联 · [权限与业务规则](#governance)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/datagallery-ai/DataAgent) · 关联 · [安全、隐私与数据治理](#governance)
 
 **同页相关资料**
 
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](#item-p59) · arXiv 2026
+- [FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](#item-p60) · arXiv 2026
 - [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026
+- [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI
 - [New AI agent observability and governance across BigQuery and Looker](#item-i18) · Google Cloud
+- [FINCH 2.0](#item-b14)
 
 [↑ 返回主题导航](#top)
 
 <a id="efficiency"></a>
 
-## 成本与效率
+## 成本与执行效率 · Cost & Execution Efficiency
+
+如何衡量并降低查询延迟、模型调用费用和数据库资源消耗？
 
 <a id="item-p08"></a>
 
@@ -700,7 +725,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 > **读图**　图 2 将提问与编写 SQL 分给不同的标注者。两组人都要先通过各自的培训考核，才进入正式标注。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 关联 · [成本与效率](#efficiency) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 关联 · [成本与执行效率](#efficiency) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -716,7 +741,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 > **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [成本与执行效率](#efficiency)
 
 ---
 
@@ -732,7 +757,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 > **读图**　图 2 中，控制器既决定下一步从哪里取证，也保留成功的查询。用户追问时，已有查询可成为新一轮的起点。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · 关联 · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · 关联 · [成本与执行效率](#efficiency)
 
 ---
 
@@ -748,7 +773,7 @@ LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受�
 
 > **读图**　图 1 先检索相关论文，再按摘要中的基线比较筛选，最后汇总入选摘要。筛选条件决定哪些论文会进入最终综述。
 
-[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/lotus-data/lotus) · 关联 · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/lotus-data/lotus) · 关联 · [成本与执行效率](#efficiency)
 
 ---
 
@@ -764,7 +789,7 @@ LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受�
 
 > **读图**　图 4 左侧按推理任务组织方法，右侧按资源开销组织方法。对照两侧可同时考察候选搜索的收益和计算代价。
 
-[![](../../assets/icons/file.svg) 论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · 关联 · [成本与效率](#efficiency) · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · 关联 · [成本与执行效率](#efficiency) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -780,7 +805,7 @@ LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受�
 
 > **读图**　图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 关联 · [成本与效率](#efficiency) · [错误诊断与修复](#debugging)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 关联 · [成本与执行效率](#efficiency) · [错误诊断与修复](#debugging)
 
 ---
 
@@ -794,7 +819,7 @@ DocETL 让用户用提示词和输出字段定义文档处理流程。例如，m
 
 [![DocETL · 核心图](../../assets/projects/O13.png)](https://raw.githubusercontent.com/ucbepic/docetl/e2aa4caccef6753fc06e4db9eaa923c0ad4b77e1/docs/assets/docetl-overview.svg)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 关联 · [成本与效率](#efficiency)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/docetl) · 关联 · [成本与执行效率](#efficiency)
 
 ---
 
@@ -808,7 +833,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 [![BIRD · 核心图](../../assets/papers/P08_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf#page=3)
 
-[![](../../assets/icons/file.svg) 评测来源](https://bird-bench.github.io/) · 关联 · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 评测来源](https://bird-bench.github.io/) · 关联 · [成本与执行效率](#efficiency)
 
 **同页相关资料**
 
@@ -824,7 +849,9 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 <a id="evaluation"></a>
 
-## 评测协议、指标与运行监测
+## 系统评测与可观测性 · System Evaluation & Observability
+
+如何设计评测集和评分规则，并在运行中追踪性能变化与失败原因？
 
 <a id="item-p37"></a>
 
@@ -838,7 +865,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 > **读图**　图 1 的红线先独立判断预测查询，再用参考查询质疑判断。蓝线对应执行结果相同的情形，仍要经过质疑环节。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.257/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/CedricPei/ROSE) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.257/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/CedricPei/ROSE) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification)
 
 ---
 
@@ -854,7 +881,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 > **读图**　图 1 固定一次检索结果，再分别在原库和重映射副本上生成查询。两次表现的差异有助于判断模型是否依赖记住的标识符。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification)
 
 ---
 
@@ -870,7 +897,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 > **读图**　图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 主主题 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 主主题 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -886,7 +913,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 > **读图**　图 1 上半部对照已有评测的覆盖范围。下半部沿整段交互检查约束，再分别统计完全通过的任务和只满足部分要求的任务。
 
-[![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [权限与业务规则](#governance) · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · 主主题 · [系统评测与可观测性](#evaluation) · [安全、隐私与数据治理](#governance) · [成本与执行效率](#efficiency)
 
 ---
 
@@ -898,7 +925,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 Snowflake 用语义视图中的已验证查询评测 Cortex Analyst。为避免直接命中参考答案，系统从临时视图中移除入选的问句与 SQL，保留其余示例引导生成。评判模型对照生成查询与参考查询的执行结果打分。修改语义视图后，团队可在同一题集上复测，逐条检查哪些原先答对的问题改后答错了。
 
-[![](../../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [查询与证据验证](#verification)
+[![](../../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification)
 
 ---
 
@@ -912,7 +939,7 @@ ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏�
 
 [![The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents · 核心图](../../assets/reports/I16.png)](https://clickhouse.com/uploads/jury_scoring_136c3e4d58.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 报告原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) · 主主题 · [系统评测与可观测性](#evaluation) · [成本与执行效率](#efficiency)
 
 ---
 
@@ -926,7 +953,7 @@ Google Cloud 将智能体运行监测与对话审计分开。内置智能体的�
 
 [![New AI agent observability and governance across BigQuery and Looker · 核心图](../../assets/reports/I18.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/1_-_Unified_Agent_Observability_Framework_.max-1600x1600.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [成本与效率](#efficiency) · [权限与业务规则](#governance)
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker) · 主主题 · [系统评测与可观测性](#evaluation) · [成本与执行效率](#efficiency) · [安全、隐私与数据治理](#governance)
 
 ---
 
@@ -940,7 +967,7 @@ Google Cloud 用内部模拟器测试数据智能体能否识别相互矛盾的�
 
 [![Frontier and Center: Why your data agents need a “wind tunnel” · 核心图](../../assets/reports/I19.png)](https://storage.googleapis.com/gweb-cloudblog-publish/images/2_pMgxVcc.max-900x900.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [查询与证据验证](#verification) · [不确定性与拒答](#uncertainty)
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification) · [置信度估计与不确定性处理](#uncertainty)
 
 ---
 
@@ -954,7 +981,7 @@ Data Agent MNIST 让团队用自己的数仓快照和业务问题比较查询智
 
 [![Data Agent MNIST · 核心图](../../assets/projects/O32.png)](https://raw.githubusercontent.com/ClickHouse/data-agent-mnist/a3c85e82ba47543a557c331e735336cdf6e9a5a9/docs/judge-panel.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ClickHouse/data-agent-mnist) · 主主题 · [评测协议、指标与运行监测](#evaluation) · [查询与证据验证](#verification)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ClickHouse/data-agent-mnist) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification)
 
 ---
 
@@ -970,7 +997,7 @@ Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 
 
 > **读图**　图 2 把 SQL 复核与问句改写分开。前者检查查询逻辑，后者检查自然语言是否准确表达了查询意图。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/D18-1425/) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/D18-1425/) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -986,7 +1013,7 @@ InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给
 
 > **读图**　图 1 的沙箱执行代码并把输出交还智能体。评分环节检查智能体据此提交的答案，代码成功运行只完成了中间一步。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/InfiAgent/InfiAgent) · 关联 · [评测协议、指标与运行监测](#evaluation) · [错误诊断与修复](#debugging)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/hu24s.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/InfiAgent/InfiAgent) · 关联 · [系统评测与可观测性](#evaluation) · [错误诊断与修复](#debugging)
 
 ---
 
@@ -1002,7 +1029,7 @@ BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并
 
 > **读图**　图 3 中两种模式共享数据库和用户模拟器。区别在于由协议规定交互阶段，还是由智能体在预算内选择动作。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1018,7 +1045,7 @@ BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并
 
 > **读图**　图 1 左侧关注推理时怎样组合问题、库表和示例，右侧关注怎样准备训练数据并评估微调后的模型。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1034,7 +1061,7 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 > **读图**　图 2 上半部说明关联任务如何构造和验证，下半部对照答案与操作轨迹。可分别检查正确率是否提升、工具调用是否减少。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.16865) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/fdabench/FDABench2) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.16865) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/fdabench/FDABench2) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1050,7 +1077,7 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 > **读图**　图 1 的两条路径从相同上下文出发，在验证前重新汇合。这样可把中间是否拆分问题作为比较重点。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · 关联 · [评测协议、指标与运行监测](#evaluation) · [成本与效率](#efficiency)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · 关联 · [系统评测与可观测性](#evaluation) · [成本与执行效率](#efficiency)
 
 ---
 
@@ -1066,7 +1093,7 @@ UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨�
 
 > **读图**　图 3 用销售下滑展示分析顺序。先定位跨来源关联，再分解问题、执行代码，最后把计算结果和图表写入结论。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1556/) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.1556/) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1082,7 +1109,7 @@ DataSpace 要求智能体在同一工作区的数据库、文件、文档和视�
 
 > **读图**　图 2 从已有 SQL 任务生成多种载体中的证据。复核后同时得到智能体可见的工作区，以及评分器使用的答案表和判分配置。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2608.03451) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DataSpace) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2608.03451) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DataSpace) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1098,7 +1125,7 @@ Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企
 
 > **读图**　图 1 下半部以预测为例。智能体只能访问截至四月底的数据，评分器可用五月的实际结果衡量预测质量。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.02122) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TextQLLabs/Argo-Bench) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.02122) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TextQLLabs/Argo-Bench) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1114,7 +1141,7 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 > **读图**　图 2 中，任务设计者同时准备数据、执行环境和评分脚本。另一位标注者再核对难度与评分规则，检查任务能否复现。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2024.emnlp-main.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/yiyihum/da-code) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1130,7 +1157,7 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 
 > **读图**　图 4 从任务配置初始化虚拟机。智能体通过界面操作软件，最后由脚本检查产物，因此不同操作路径可以得到相同评分。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1144,7 +1171,7 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 [![Inside Vera, DoorDash’s Data Agent · 核心图](../../assets/reports/I15.png)](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)
 
-[![](../../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1156,7 +1183,7 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge Catalog 把不同平台的指标公式、关联路径和底表组织成上下文图，供智能体查询时复用。团队可将已发布的 BigQuery 智能体配置导出到 Git，用 Cloud Build 跨环境部署。汇总还介绍了用合成数据和参考答案测试智能体、按语义评估 SQL 的方法。
 
-[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1168,7 +1195,7 @@ Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge 
 
 nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 张表起步，整理表结构、样本行、dbt 模型、关联规则和指标口径。团队把真实问题和参考 SQL 配成测试用例，每次改动上下文后重跑，比较各类问题的准确率、耗时和成本。若移除规则文件后表现更好，就清理或重写规则。上线后再把失败对话补入测试集。
 
-[![](../../assets/icons/file.svg) 报告原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1182,7 +1209,7 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 
 [![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1196,7 +1223,7 @@ BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定�
 
 [![BIRD-INTERACT · 核心图](../../assets/projects/O14.png)](https://raw.githubusercontent.com/bird-bench/BIRD-Interact/a0c1eedf9ed47e735687308311ea3d6cd2f32514/materials/workflow.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/bird-bench/BIRD-Interact) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/bird-bench/BIRD-Interact) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1210,7 +1237,7 @@ nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析
 
 [![nao · 核心图](../../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1222,7 +1249,7 @@ nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析
 
 DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能体处理格式不一致的关联键、非结构化文本和领域规则。内置智能体可用只读查询取数，再用容器中的 Python 处理跨库结果。每题有独立校验器，可按题意接受并列答案。榜单先计算每题多次运行的通过率，在各数据集内取平均，再对数据集等权平均。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/DataAgentBench) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/ucbepic/DataAgentBench) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1234,7 +1261,7 @@ DataAgentBench 用 12 个数据集的 54 道题评测跨库问答，要求智能
 
 DataSpace 评测智能体能否从同一任务的表格、数据库、文档和视频中找出证据，合并为完整的 CSV 结果表。评测器忽略列名和列序，按每题规定的类型、单位和精度尝试一一匹配各列，再核对整行及重复次数。只有整表匹配才算答对。410 道题均公开输入，其中 60 道提供参考表和判分配置，可在本地计分。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/HKUSTDial/DataSpace) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/HKUSTDial/DataSpace) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1246,7 +1273,7 @@ DataSpace 评测智能体能否从同一任务的表格、数据库、文档和�
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
-[![](../../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 评测来源](https://bird-interact.github.io/) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1260,7 +1287,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 [![Data Agent Benchmark (DAB) · 核心图](../../assets/papers/P15_fig1.png)](https://aclanthology.org/2026.emnlp-main.1872.pdf#page=2)
 
-[![](../../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 评测来源](https://github.com/ucbepic/DataAgentBench) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1274,7 +1301,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 [![DataSpace · 核心图](../../assets/papers/P79_fig2.png)](https://arxiv.org/pdf/2608.03451#page=4)
 
-[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/HKUSTDial/DataSpace) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1286,7 +1313,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 按综述、经典模型、基础模型和微调等栏目整理自然语言转 SQL 的研究资料。读者可查找 Spider 等数据集的论文、代码和下载入口，对照执行准确率与精确匹配率的定义，并从实践项目中找到微调工具。
 
-[![](../../assets/icons/github.svg) 资源入口](https://github.com/eosphoros-ai/Awesome-Text2SQL) · 关联 · [评测协议、指标与运行监测](#evaluation)
+[![](../../assets/icons/github.svg) 资源入口](https://github.com/eosphoros-ai/Awesome-Text2SQL) · 关联 · [系统评测与可观测性](#evaluation)
 
 **同页相关资料**
 

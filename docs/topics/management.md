@@ -8,11 +8,13 @@
 >
 > 关注数据库运行和维护。查找生成 SQL 的语义错误归入可信性与评测。
 
-[数据库诊断与运维 (3)](#database-operations)
+[数据库诊断、优化与运维 (3)](#database-operations)
 
 <a id="database-operations"></a>
 
-## 数据库诊断与运维
+## 数据库诊断、优化与运维 · Database Diagnosis, Optimization & Operations
+
+如何结合运行指标和查询日志定位故障、调整配置或优化执行？
 
 <a id="item-p57"></a>
 
@@ -26,7 +28,7 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 > **读图**　图 3 左侧准备文档和工具，中间按告警选择诊断路径。右侧的多位专家在汇总报告前交叉核对各自找到的原因。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · 主主题 · [数据库诊断与运维](#database-operations)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · 主主题 · [数据库诊断、优化与运维](#database-operations)
 
 ---
 
@@ -42,7 +44,7 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 > **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 关联 · [数据库诊断与运维](#database-operations)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 关联 · [数据库诊断、优化与运维](#database-operations)
 
 ---
 
@@ -56,6 +58,6 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 [![MCP Toolbox for Databases · 核心图](../../assets/projects/O25.png)](https://github.com/googleapis/mcp-toolbox/blob/5224f42ed68e70309192d64c98d890af16bf8454/docs/en/documentation/introduction/architecture.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/googleapis/mcp-toolbox) · 关联 · [数据库诊断与运维](#database-operations)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/googleapis/mcp-toolbox) · 关联 · [数据库诊断、优化与运维](#database-operations)
 
 [↑ 返回主题导航](#top)

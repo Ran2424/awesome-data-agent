@@ -44,6 +44,7 @@
     tags:
     - semantic-layer
     - context-engineering
+    - query-compilation
     - text-to-sql
     - analytics
     system: WrenAI
@@ -485,6 +486,7 @@
     - data-discovery
     - text-to-sql
     - analytics
+    - memory
     system: DataHub Analytics Agent
     tasks:
     - querying

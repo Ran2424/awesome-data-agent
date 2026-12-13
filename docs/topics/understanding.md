@@ -2,17 +2,19 @@
 
 # <img src="../../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐 · Data Understanding & Grounding
 
-[返回目录](../../README.md) · 共 72 条 · 主主题 32 条 · 关联 40 条
+[返回目录](../../README.md) · 共 74 条 · 主主题 32 条 · 关联 42 条
 
-> **如何找到相关数据，理解字段取值和业务指标？**
+> **如何找到相关数据源、表和字段，并结合业务知识确认取值与指标口径？**
 >
-> 收录数据定位、字段匹配和业务定义。若重点是把已知定义编译成查询，优先归入查询生成。
+> 数据发现定位来源，结构匹配确定表、字段与连接路径，取值匹配确认具体编码。指标定义属于业务语义，将定义转成可执行查询属于查询编译。
 
-[数据库与表发现 (7)](#data-discovery) · [表与字段匹配 (26)](#schema-linking) · [实体与取值匹配 (14)](#value-linking) · [文档、示例与上下文检索 (32)](#context-engineering) · [业务指标与语义层 (18)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
+[数据发现与数据源定位 (8)](#data-discovery) · [数据库结构匹配 (28)](#schema-linking) · [实体与取值匹配 (14)](#value-linking) · [上下文工程与知识检索 (32)](#context-engineering) · [业务语义与语义层 (19)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
 
 <a id="data-discovery"></a>
 
-## 数据库与表发现
+## 数据发现与数据源定位 · Data Discovery & Source Retrieval
+
+哪些数据库、表、文件或 API 包含所需数据？
 
 <a id="item-o09"></a>
 
@@ -22,7 +24,7 @@
 
 LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题选出相关表，再把表结构和可选的样例行、列值交给模型生成 SQL，避免把整个库的表结构塞进提示词。联合查询引擎还能用 SQL 查出的实体改写问题，例如先找出人口最多的城市，再查该市的文化活动，最后合并数据库和文档两边的回答。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/run-llama/llama_index) · 主主题 · [数据库与表发现](#data-discovery) · [实体与取值匹配](#value-linking)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/run-llama/llama_index) · 主主题 · [数据发现与数据源定位](#data-discovery) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -36,7 +38,7 @@ ClickHouse 从内部分析助手的日志中筛出 201 道业务题，把脱敏�
 
 [![The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents · 核心图](../../assets/reports/I16.png)](https://clickhouse.com/uploads/jury_scoring_136c3e4d58.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) · 关联 · [数据库与表发现](#data-discovery)
+[![](../../assets/icons/file.svg) 报告原文](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) · 关联 · [数据发现与数据源定位](#data-discovery)
 
 ---
 
@@ -50,12 +52,13 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 [![MCP Toolbox for Databases · 核心图](../../assets/projects/O25.png)](https://github.com/googleapis/mcp-toolbox/blob/5224f42ed68e70309192d64c98d890af16bf8454/docs/en/documentation/introduction/architecture.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/googleapis/mcp-toolbox) · 关联 · [数据库与表发现](#data-discovery)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/googleapis/mcp-toolbox) · 关联 · [数据发现与数据源定位](#data-discovery)
 
 **同页相关资料**
 
 - [LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL](#item-p16) · EMNLP 2025
 - [Introducing DataHub Analytics Agent](#item-i22) · DataHub
+- [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [LinkAlign](#item-o15)
 - [DataHub Analytics Agent](#item-o21)
 
@@ -63,7 +66,9 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 <a id="schema-linking"></a>
 
-## 表与字段匹配
+## 数据库结构匹配 · Schema Linking
+
+问题中的概念对应哪些表和字段，表之间应沿哪些键关联？
 
 <a id="item-p04"></a>
 
@@ -77,7 +82,7 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 > **读图**　图 3 从已选的学期表出发。要统计注册人数，解码器还需沿外键找到记录学生与学期对应关系的中间表。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/P19-1448/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/benbogin/spider-schema-gnn) · 主主题 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/P19-1448/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/benbogin/spider-schema-gnn) · 主主题 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -93,7 +98,7 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 > **读图**　图 4 的树展开到 WHERE 时，解码器用下方的问题与字段表示给各列打分，决定条件落在哪一列。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · 主主题 · [表与字段匹配](#schema-linking) · [实体与取值匹配](#value-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · 主主题 · [数据库结构匹配](#schema-linking) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -109,7 +114,7 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 > **读图**　图 1 左下方标出了交接点。LinkAlign 交给下游模型的是选中的库、表和字段，后续模型据此编写 SQL。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.emnlp-main.51/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Satissss/LinkAlign) · 主主题 · [表与字段匹配](#schema-linking) · [数据库与表发现](#data-discovery)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.emnlp-main.51/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Satissss/LinkAlign) · 主主题 · [数据库结构匹配](#schema-linking) · [数据发现与数据源定位](#data-discovery)
 
 ---
 
@@ -125,7 +130,7 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 > **读图**　图 2 的 B 区保留两条生成路径。即使筛表器漏掉关键表，使用完整结构的分支仍可提供另一条候选查询。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1688/) · 主主题 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.1688/) · 主主题 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -141,7 +146,7 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 
 > **读图**　图 2 依次增加相似表、改写名称、把知识移入文档。三个步骤分别增加选表、识别字段和查找规则的难度。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.1971/) · 主主题 · [表与字段匹配](#schema-linking) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-emnlp.1971/) · 主主题 · [数据库结构匹配](#schema-linking) · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -157,7 +162,7 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 > **读图**　图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 主主题 · [表与字段匹配](#schema-linking) · [文档、示例与上下文检索](#context-engineering) · [实体与取值匹配](#value-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 主主题 · [数据库结构匹配](#schema-linking) · [上下文工程与知识检索](#context-engineering) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -171,7 +176,7 @@ LinkAlign 为多库 Text-to-SQL 提供选库和字段匹配工具。程序先用
 
 [![LinkAlign · 核心图](../../assets/projects/O15.png)](https://raw.githubusercontent.com/Satissss/LinkAlign/c036f38e0930843de9f000bf69b0bf79df79733a/images/Overview1.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Satissss/LinkAlign) · 主主题 · [表与字段匹配](#schema-linking) · [数据库与表发现](#data-discovery)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Satissss/LinkAlign) · 主主题 · [数据库结构匹配](#schema-linking) · [数据发现与数据源定位](#data-discovery)
 
 ---
 
@@ -183,7 +188,7 @@ LinkAlign 为多库 Text-to-SQL 提供选库和字段匹配工具。程序先用
 
 BIRD-Ent 从 BIRD 扩展出包含大量候选表的数据库环境，把解题所需的外部知识拆入文档。系统需要同时找到相关表和业务规则，再生成 SQL。
 
-[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · 主主题 · [表与字段匹配](#schema-linking) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · 主主题 · [数据库结构匹配](#schema-linking) · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -195,7 +200,7 @@ BIRD-Ent 从 BIRD 扩展出包含大量候选表的数据库环境，把解题�
 
 Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩写和冗余表列，考查模型在相似结构中定位字段并生成 SQL 的能力。
 
-[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · 主主题 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) · 主主题 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -211,7 +216,23 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 > **读图**　图 2 从下往上读。底部对表列排序，顶部先生成红色的 SQL 骨架，再补齐蓝色的查询细节。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2302.05965) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/RESDSQL) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2302.05965) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/RESDSQL) · 关联 · [数据库结构匹配](#schema-linking)
+
+---
+
+<a id="item-p26"></a>
+
+**[Structure-Guided Large Language Models for Text-to-SQL Generation](../papers.md#p26)**
+
+**ICML 2025** · Paper
+
+SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系表示为图，再对齐问题中的概念与库表。系统按 SQL 语法把复杂查询拆成子任务，将相关结构和子任务写入提示，指导语言模型生成完整查询。
+
+[![Structure-Guided Large Language Models for Text-to-SQL Generation · 图 1](../../assets/papers/P26_fig1.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhang25k/zhang25k.pdf#page=3)
+
+> **读图**　图 1 左侧的两张图分别描述问题和库表。对齐后的节点关系进入右侧的子任务提示，用来确定每步涉及的字段。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/zhang25k.html) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -227,7 +248,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 > **读图**　图 2 中，生成智能体与数据库的多轮交互形成多条轨迹。验证智能体比较完整轨迹，再从得分最高的一条取出 SQL。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/yang26dh.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/YangHaolin0526/MARS-SQL) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -243,7 +264,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 > **读图**　图 2 中的 race 有多种解释。三个分支分别展示暂停作答、请用户核实表名，以及让用户从候选项中给出线索。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709719) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -259,7 +280,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 > **读图**　图 1 上方把多种 SQL 写法送入两两比较，下方标明各环节的训练样本来源。两部分对照可看出比较器怎样获得监督信号。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3801059.3801074) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/OpenSQL) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3801059.3801074) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/OpenSQL) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -275,7 +296,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 3 左侧把历史轨迹拆段保存，右侧先检索同库经验，再进行本轮表列匹配。复用的操作仍需在当前问题下执行和验证。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2601.15709) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2601.15709) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -291,7 +312,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 1 左侧关注推理时怎样组合问题、库表和示例，右侧关注怎样准备训练数据并评估微调后的模型。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3737873) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -307,7 +328,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 1 的港口例子中，首轮投票未能选出答案。系统随后检查列值，修正候选并重新投票，额外探查由平票触发。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -323,7 +344,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 2 中，Selector 控制输入规模，Decomposer 组合子查询，Refiner 再利用数据库反馈改写生成结果。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.coling-main.36/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/wbbeyourself/MAC-SQL) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -339,7 +360,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 关联 · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -355,21 +376,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 > **读图**　图 2 上半部用逻辑计划指导表列探查，下半部根据具体操作检索编写提示，再用试查证据核对最终 SQL。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [表与字段匹配](#schema-linking) · [实体与取值匹配](#value-linking)
-
----
-
-<a id="item-i24"></a>
-
-**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)**
-
-报告 · Uber
-
-随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
-
-[![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
-
-[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 关联 · [表与字段匹配](#schema-linking) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818075) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [数据库结构匹配](#schema-linking) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -383,7 +390,7 @@ XiYan-SQL 先检索与问题相关的列和值，用 M-Schema 表示筛选后的
 
 [![XiYan-SQL · 核心图](../../assets/projects/O03.png)](https://raw.githubusercontent.com/XGenerationLab/XiYan-SQL/603dedac706d57ece47bc30d02f90744a537b6a0/XiYan-SQL%E4%B8%AD%E6%96%87%E7%89%88.pdf#page=3)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/XGenerationLab/XiYan-SQL) · 关联 · [表与字段匹配](#schema-linking) · [实体与取值匹配](#value-linking)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/XGenerationLab/XiYan-SQL) · 关联 · [数据库结构匹配](#schema-linking) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -395,12 +402,14 @@ XiYan-SQL 先检索与问题相关的列和值，用 M-Schema 表示筛选后的
 
 APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验对字段用途和取值格式的假设。模型先把问题拆成不依赖具体表名的计算步骤，再按表并行探查，汇总证据选出所需字段。生成阶段，程序按计划中的关键词匹配 SQL 编写提示，智能体根据查询结果和报错决定继续探查、修改候选或确认答案。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Tencent/APEX-SQL-Project) · 关联 · [数据库结构匹配](#schema-linking)
 
 **同页相关资料**
 
+- [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases](#item-p21) · ACL System Demonstrations 2025
 - [Conversational Analytics in Looker overview](#item-i04) · Google Cloud
+- [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [Dataherald](#item-o04)
 - [SQLBot](#item-o23)
 
@@ -408,7 +417,9 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 <a id="value-linking"></a>
 
-## 实体与取值匹配
+## 实体与取值匹配 · Entity & Value Linking
+
+用户提到的实体、别名或类别在数据中用什么值或编码表示？
 
 <a id="item-p19"></a>
 
@@ -438,7 +449,7 @@ FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、�
 
 > **读图**　图 1 的两路检索分别查相似查询与参考表，随后汇合到 SQL 生成。执行报错才会沿虚线回到修订环节。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · 主主题 · [实体与取值匹配](#value-linking) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · 主主题 · [实体与取值匹配](#value-linking) · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -466,7 +477,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 > **读图**　图 2 将提问与编写 SQL 分给不同的标注者。两组人都要先通过各自的培训考核，才进入正式标注。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 关联 · [实体与取值匹配](#value-linking) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 关联 · [实体与取值匹配](#value-linking) · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -528,7 +539,9 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 <a id="context-engineering"></a>
 
-## 文档、示例与上下文检索
+## 上下文工程与知识检索 · Context Engineering & Knowledge Retrieval
+
+如何筛选和组织元数据、业务文档与历史查询，给模型提供必要的上下文？
 
 <a id="item-p17"></a>
 
@@ -542,7 +555,7 @@ DCG-SQL 用当前问题和数据库的表列关系来挑选提示示例。模型
 
 > **读图**　图 1 先删去无关表列，再把词语与保留字段之间的联系编码成图。检索器用这张图找示例，生成器据此写查询。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/jjklle/DCG-SQL) · 主主题 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.748/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/jjklle/DCG-SQL) · 主主题 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -558,7 +571,7 @@ ADEPT-SQL 面向企业数据库中的专业术语、复杂表结构和模型计�
 
 > **读图**　图 1 中，示例检索是否命中决定后续提示的内容。命中时带入历史问答，未命中时采用有针对性的零样本提示。
 
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-demo.27/) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-demo.27/) · 主主题 · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -574,7 +587,7 @@ LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知�
 
 > **读图**　图 2 中的修复路径取决于错误类型。发现不存在的表或列时，研究智能体会重新查询图谱，补充有效的结构信息。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2507.14372) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [知识图谱与本体](#ontology)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2507.14372) · 主主题 · [上下文工程与知识检索](#context-engineering) · [知识图谱与本体](#ontology)
 
 ---
 
@@ -590,23 +603,7 @@ LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知�
 
 > **读图**　图 1 从业务问题出发，将专家编写的 SQL 与证据、文档配对。后续翻译和交叉复核让中英文版本指向同一项业务要求。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03363) · 主主题 · [文档、示例与上下文检索](#context-engineering)
-
----
-
-<a id="item-p33"></a>
-
-**[When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](../papers.md#p33)**
-
-**EMNLP 2026** · Paper
-
-交互式查询中的业务阈值、字段含义和用户意图散落在不同来源，过早提交 SQL 会把有限的交互预算花在反复试错上。PASCAL 根据缺失信息的需求程度和获取成本，先提供数据库结构、检索知识库，再向用户确认剩余歧义。重复报错会触发换源或追问，后续问题可复用上一阶段的证据和成功查询。
-
-[![When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL · 图 2](../../assets/papers/P33_fig2.png)](https://aclanthology.org/2026.emnlp-main.465.pdf#page=4)
-
-> **读图**　图 2 中，控制器既决定下一步从哪里取证，也保留成功的查询。用户追问时，已有查询可成为新一轮的起点。
-
-[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · 主主题 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.03363) · 主主题 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -618,7 +615,7 @@ LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知�
 
 Snowflake Cortex Analyst 将用户问题和经核验的 SQL 成对保存在语义模型的 verified_queries 中。SQL 必须引用模型定义的逻辑表和列，以便沿用模型中的指标口径。维护者检查查询及结果，修正并重跑后再保存。遇到相似问题时，系统参考库中示例生成 SQL，调用方可从 API 响应的 confidence 字段追溯所用示例。
 
-[![](../../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 报告原文](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository) · 主主题 · [上下文工程与知识检索](#context-engineering) · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -630,7 +627,7 @@ Snowflake Cortex Analyst 将用户问题和经核验的 SQL 成对保存在语�
 
 Databricks 建议从少量表和常见业务问题入手配置 Genie Agent。用列描述和同义词帮助 Genie 选列，用知识库中的 SQL 表达式统一指标和筛选口径，再用完整查询示范复杂问法。对于销售分析缺少时间范围等情况，用文字规定何时追问。配置者检查生成的 SQL，将审核过的问题及不同问法用于回归测试。
 
-[![](../../assets/icons/file.svg) 报告原文](https://docs.databricks.com/aws/en/genie-agents/best-practices) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [业务指标与语义层](#semantic-layer) · [实体与取值匹配](#value-linking)
+[![](../../assets/icons/file.svg) 报告原文](https://docs.databricks.com/aws/en/genie-agents/best-practices) · 主主题 · [上下文工程与知识检索](#context-engineering) · [业务语义与语义层](#semantic-layer) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -642,7 +639,7 @@ Databricks 建议从少量表和常见业务问题入手配置 Genie Agent。用
 
 BigQuery 建议先把关联表连接成视图，减少智能体猜错连接条件的机会。配置业务上下文时，优先提供已验证查询，让匹配的问题直接执行预设 SQL，再用术语表把业务概念对应到具体列，用自然语言指令规定财务日历等通用规则。若多个团队对同一指标的定义有分歧，可拆分智能体，避免指令冲突。
 
-[![](../../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/bigquery/docs/conversational-analytics) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/bigquery/docs/conversational-analytics) · 主主题 · [上下文工程与知识检索](#context-engineering) · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -654,7 +651,7 @@ BigQuery 建议先把关联表连接成视图，减少智能体猜错连接条�
 
 Oracle Select AI 指南区分了两类多表查询问题。模型看不到表间关系时，可在 AI 配置中开启主外键元数据。若模型仍反复选错连接条件，可从 V$SQL 找出常用连接，按业务规则写入视图，并把常用指标公式定义为视图列。大型数据库还可按问题检索相关对象，给用户提问和模型回复留出上下文空间。
 
-[![](../../assets/icons/file.svg) 报告原文](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/best-practices-for-select-ai-sql-generation.html) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 报告原文](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/best-practices-for-select-ai-sql-generation.html) · 主主题 · [上下文工程与知识检索](#context-engineering) · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -666,7 +663,7 @@ Oracle Select AI 指南区分了两类多表查询问题。模型看不到表间
 
 为减少 SQL 能执行却用错收入口径或查到过期数据的情况，DataHub Analytics Agent 在生成 SQL 前通过 MCP 和 Agent Context Kit 查询企业目录，按术语表解释指标，优先选取文档齐全、负责人活跃的表，并在数据过期时提示用户。对话中遇到未定义的术语或缺失的表说明时，智能体向目录提交草案，供数据团队审核。
 
-[![](../../assets/icons/file.svg) 报告原文](https://datahub.com/blog/datahub-analytics-agent/) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [数据库与表发现](#data-discovery)
+[![](../../assets/icons/file.svg) 报告原文](https://datahub.com/blog/datahub-analytics-agent/) · 主主题 · [上下文工程与知识检索](#context-engineering) · [数据发现与数据源定位](#data-discovery)
 
 ---
 
@@ -678,7 +675,21 @@ Oracle Select AI 指南区分了两类多表查询问题。模型看不到表间
 
 nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 张表起步，整理表结构、样本行、dbt 模型、关联规则和指标口径。团队把真实问题和参考 SQL 配成测试用例，每次改动上下文后重跑，比较各类问题的准确率、耗时和成本。若移除规则文件后表现更好，就清理或重写规则。上线后再把失败对话补入测试集。
 
-[![](../../assets/icons/file.svg) 报告原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/) · 主主题 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 报告原文](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/) · 主主题 · [上下文工程与知识检索](#context-engineering)
+
+---
+
+<a id="item-i24"></a>
+
+**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)**
+
+报告 · Uber
+
+随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
+
+[![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 主主题 · [上下文工程与知识检索](#context-engineering) · [数据发现与数据源定位](#data-discovery) · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -692,7 +703,7 @@ DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执�
 
 [![DataHub Analytics Agent · 核心图](../../assets/projects/O21.png)](https://raw.githubusercontent.com/datahub-project/analytics-agent/90e34d49742852cd70b8ec506ba0ffaa1fe1bf90/docs/analytics-agent.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/datahub-project/analytics-agent) · 主主题 · [文档、示例与上下文检索](#context-engineering) · [数据库与表发现](#data-discovery)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/datahub-project/analytics-agent) · 主主题 · [上下文工程与知识检索](#context-engineering) · [数据发现与数据源定位](#data-discovery)
 
 ---
 
@@ -706,7 +717,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 [![EntSQL · 核心图](../../assets/papers/P23_fig1.png)](https://arxiv.org/pdf/2606.03363#page=3)
 
-[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL) · 主主题 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL) · 主主题 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -722,7 +733,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 > **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
 
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -738,7 +749,23 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 > **读图**　图 1 把方言文档和项目代码放在查询环境里。模型可在执行过程中继续查阅这些材料，修正下一条语句。
 
-[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · 关联 · [上下文工程与知识检索](#context-engineering)
+
+---
+
+<a id="item-p33"></a>
+
+**[When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](../papers.md#p33)**
+
+**EMNLP 2026** · Paper
+
+交互式查询中的业务阈值、字段含义和用户意图散落在不同来源，过早提交 SQL 会把有限的交互预算花在反复试错上。PASCAL 根据缺失信息的需求程度和获取成本，先提供数据库结构、检索知识库，再向用户确认剩余歧义。重复报错会触发换源或追问，后续问题可复用上一阶段的证据和成功查询。
+
+[![When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL · 图 2](../../assets/papers/P33_fig2.png)](https://aclanthology.org/2026.emnlp-main.465.pdf#page=4)
+
+> **读图**　图 2 中，控制器既决定下一步从哪里取证，也保留成功的查询。用户追问时，已有查询可成为新一轮的起点。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.465/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/authurlord/PASCAL_Release) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -754,7 +781,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 > **读图**　图 1 固定一次检索结果，再分别在原库和重映射副本上生成查询。两次表现的差异有助于判断模型是否依赖记住的标识符。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.11688) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -766,7 +793,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来源说明如何选源、限定查询范围和配置示例。SQL 服务按向量相似度检索问句与 SQL 示例，辅助生成 T-SQL。Power BI 语义模型的预览配置则允许在问题匹配时直接运行预写的 DAX。使用本体时，智能体依据实体绑定定位底层来源，由该来源按提问者权限执行查询。
 
-[![](../../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources) · 关联 · [文档、示例与上下文检索](#context-engineering) · [知识图谱与本体](#ontology)
+[![](../../assets/icons/file.svg) 报告原文](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-add-datasources) · 关联 · [上下文工程与知识检索](#context-engineering) · [知识图谱与本体](#ontology)
 
 ---
 
@@ -780,7 +807,7 @@ Microsoft Fabric Data Agent 最多可组合五个数据源。指南按六类来�
 
 [![Inside OpenAI’s in-house data agent · 核心图](../../assets/reports/I11.png)](https://images.ctfassets.net/kftzwdyauwt9/1ZQ17A7DpqoQwM5FY5mPQb/db3ec91b07b5c4760d212fb918df53f7/oai_in-house_data_agent_How_it_works_desktop-light.svg?w=1800&fm=png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/inside-our-in-house-data-agent/) · [中文原文](https://openai.com/zh-Hans-CN/index/inside-our-in-house-data-agent/) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -794,7 +821,7 @@ Slack 用户往往只看到一两个数字，难以察觉指标口径已变。An
 
 [![Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions · 核心图](../../assets/reports/I12.png)](https://assets.claude.com/6b2efdbb4fb54c3220f5c57ab7db76ec0e2fdf38.png)
 
-[![](../../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/file.svg) 报告原文](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -808,7 +835,7 @@ DoorDash 的数据源分散，同一指标在不同业务线可能有不同口�
 
 [![Inside Vera, DoorDash’s Data Agent · 核心图](../../assets/reports/I15.png)](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)
 
-[![](../../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · 关联 · [文档、示例与上下文检索](#context-engineering) · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 报告原文](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/) · 关联 · [上下文工程与知识检索](#context-engineering) · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -822,7 +849,7 @@ Dataherald 提供面向关系数据库的自然语言转 SQL 接口。引擎按�
 
 [![Dataherald · 核心图](../../assets/projects/O04.png)](https://raw.githubusercontent.com/Dataherald/dataherald/f8946182e6db55522b88cd5a831c788339b8fc42/services/engine/docs/architecture.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Dataherald/dataherald) · 关联 · [文档、示例与上下文检索](#context-engineering) · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Dataherald/dataherald) · 关联 · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
 
 ---
 
@@ -836,7 +863,7 @@ Vanna 2.0 让应用沿用已有登录身份提供自然语言查数。工具注�
 
 [![Vanna（原仓库已归档） · 核心图](../../assets/projects/O05.png)](https://raw.githubusercontent.com/vanna-ai/vanna/365d0617c1a4567ffee1b19b40c27feb4206bfcf/img/architecture.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/vanna-ai/vanna) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -850,7 +877,7 @@ nao 让数据团队把数仓元数据、dbt 项目和业务规则整理成分析
 
 [![nao · 核心图](../../assets/projects/O20.png)](https://raw.githubusercontent.com/getnao/nao/212d8d477bb36e0785f961c9aea0debe3dadbb83/.github/images/nao_UI.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/getnao/nao) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -864,7 +891,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 [![SQLBot · 核心图](../../assets/projects/O23.png)](https://github.com/user-attachments/assets/8bc40db1-2602-4b68-9802-b9be36281967)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/dataease/SQLBot) · 关联 · [文档、示例与上下文检索](#context-engineering) · [表与字段匹配](#schema-linking)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/dataease/SQLBot) · 关联 · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
 
 **同页相关资料**
 
@@ -872,7 +899,6 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge](#item-p24) · Findings of EMNLP 2026
 - [CHESS: Contextual Harnessing for Efficient SQL Synthesis](#item-p55) · arXiv 2024
-- [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [WrenAI](#item-o02)
 - [Datus Agent](#item-o19)
 - [BIRD-Ent](#item-b09)
@@ -881,7 +907,9 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 <a id="semantic-layer"></a>
 
-## 业务指标与语义层
+## 业务语义与语义层 · Business Semantics & Semantic Layers
+
+如何统一定义指标、维度、关联关系与计算口径？
 
 <a id="item-i04"></a>
 
@@ -891,7 +919,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 Looker 对话分析让 Gemini 根据 LookML 字段定义和智能体指令，把业务用语映射到维度与度量。遇到“NY”这类可能指城市或州的取值，智能体可抽样检查字段或向用户追问。智能体选定字段、筛选条件、排序和返回条数后，Looker 按模型中的关联、聚合和权限规则生成并执行查询，再由 Gemini 解读结果。
 
-[![](../../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/looker/docs/conversational-analytics-overview) · 主主题 · [业务指标与语义层](#semantic-layer) · [表与字段匹配](#schema-linking) · [实体与取值匹配](#value-linking)
+[![](../../assets/icons/file.svg) 报告原文](https://docs.cloud.google.com/looker/docs/conversational-analytics-overview) · 主主题 · [业务语义与语义层](#semantic-layer) · [数据库结构匹配](#schema-linking) · [实体与取值匹配](#value-linking)
 
 ---
 
@@ -905,7 +933,7 @@ WrenAI 为已有智能体提供可共享的业务语义和查询引擎。团队�
 
 [![WrenAI · 核心图](../../assets/projects/O02.png)](https://raw.githubusercontent.com/Canner/WrenAI/2d0a3b0eca3ee5c4a1e75a21ebf5cb6575496112/misc/wren-ai-architecture.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Canner/WrenAI) · 主主题 · [业务指标与语义层](#semantic-layer) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Canner/WrenAI) · 主主题 · [业务语义与语义层](#semantic-layer) · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -919,7 +947,7 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 [![Cube · 核心图](../../assets/projects/O12.png)](https://raw.githubusercontent.com/cube-js/cube/f792d845370a8d629d4065db44fc01d59e5433ef/.github/assets/cube-core-schema.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 主主题 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/cube-js/cube) · 主主题 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -931,7 +959,7 @@ Cube Core 将指标、维度、表间关联和访问规则写入共享语义模�
 
 Semantic Model Generator 从 Snowflake 表和视图生成供 Cortex Analyst 使用的 YAML 语义模型草稿。程序按列类型划分维度、时间维度和度量，缺少注释时调用 Cortex 起草说明。用户再补充利润公式等业务定义。该版 README 注明，Snowsight 原生语义视图生成器已取代这款 Streamlit 应用。
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Snowflake-Labs/semantic-model-generator) · 主主题 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Snowflake-Labs/semantic-model-generator) · 主主题 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -947,7 +975,23 @@ QUVI 面向物理表众多、字段含义不透明且 SQL 方言不同的企业�
 
 > **读图**　图 1 将语义层编译、查询路由和结果提交分开。编译器提供 SQL 片段，智能体还需补全最终查询，执行后再提交结果。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.31041) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2606.31041) · 关联 · [业务语义与语义层](#semantic-layer)
+
+---
+
+<a id="item-p59"></a>
+
+**[Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](../papers.md#p59)**
+
+**arXiv 2026** · Paper
+
+字节跳动以版本化领域知识定义证据、计划和结果三类契约，分别检查诊断依据是否充分、分析计划是否合法以及任务是否真正完成。系统按检查结果补取证据或修订计划，必要时由人授权操作；分析任务中，模型使用 Pacta 领域语言表达计划，编译器依据受信任的指标、维度和统计粒度定义确定性生成 SQL，最终以结果条件判断任务是否完成。
+
+[![Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes · 图 1](../../assets/papers/P59_fig1.png)](https://arxiv.org/pdf/2612.10222#page=5)
+
+> **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
+
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 关联 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -963,7 +1007,7 @@ QUVI 面向物理表众多、字段含义不透明且 SQL 方言不同的企业�
 
 > **读图**　图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 关联 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -979,7 +1023,7 @@ QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge �
 
 > **读图**　图 1 中，DataBridge 提供证据，Skill-Hub 提供分析方法。Host 负责调度两者，并在流程中断后恢复执行。
 
-[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.11019) · 关联 · [业务指标与语义层](#semantic-layer) · [知识图谱与本体](#ontology)
+[![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.11019) · 关联 · [业务语义与语义层](#semantic-layer) · [知识图谱与本体](#ontology)
 
 ---
 
@@ -991,7 +1035,7 @@ QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge �
 
 Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge Catalog 把不同平台的指标公式、关联路径和底表组织成上下文图，供智能体查询时复用。团队可将已发布的 BigQuery 智能体配置导出到 Git，用 Cloud Build 跨环境部署。汇总还介绍了用合成数据和参考答案测试智能体、按语义评估 SQL 的方法。
 
-[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 报告原文](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud) · 关联 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -1003,7 +1047,7 @@ Google Cloud 按周汇总数据产品更新。围绕对话式分析，Knowledge 
 
 ChatGPT Work 的 Data agent 让业务人员在对话中追查指标变化。它结合获准连接的数据源和企业文档，借助 dbt、已有 BI 看板等提供的指标定义和数据关系解释结果，查询沿用连接账户的表、行、列权限。用户可追问并查看证据，把分析转成团队能编辑、刷新和共享的交互式看板。
 
-[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/file.svg) 报告原文](https://openai.com/index/put-data-to-work/) · 关联 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -1017,7 +1061,7 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 [![DB-GPT · 核心图](../../assets/projects/O01.png)](https://raw.githubusercontent.com/eosphoros-ai/DB-GPT/6b2577eb06beeb22dfbb1b236acb8fa55885b83d/assets/readme-en/workflow.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/eosphoros-ai/DB-GPT) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/eosphoros-ai/DB-GPT) · 关联 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -1031,7 +1075,7 @@ MetricFlow 是配合 dbt 项目使用的指标查询编译库。调用方指定�
 
 [![MetricFlow · 核心图](../../assets/projects/O11.png)](https://raw.githubusercontent.com/dbt-labs/metricflow/4dd212bdeac462b70c968410666d0f3ffc815ce8/assets/example_plan.svg)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/dbt-labs/metricflow) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/dbt-labs/metricflow) · 关联 · [业务语义与语义层](#semantic-layer)
 
 ---
 
@@ -1045,7 +1089,7 @@ Datus Agent 把表结构、参考 SQL、指标定义和业务规则组织成可�
 
 [![Datus Agent · 核心图](../../assets/projects/O19.png)](https://raw.githubusercontent.com/Datus-ai/Datus-agent/b3cfce5dff4d9f97872262e6c2b6b142c80680ad/docs/assets/datus_architecture.svg)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [业务指标与语义层](#semantic-layer) · [文档、示例与上下文检索](#context-engineering)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/Datus-ai/Datus-agent) · 关联 · [业务语义与语义层](#semantic-layer) · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -1059,7 +1103,7 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 [![Lightdash · 核心图](../../assets/projects/O24.png)](https://raw.githubusercontent.com/lightdash/lightdash/9aa6abcb2972cc00f21cc0bd9209a80723a0b5a1/static/screenshots/lightdash_preview.png)
 
-[![](../../assets/icons/github.svg) 项目仓库](https://github.com/lightdash/lightdash) · 关联 · [业务指标与语义层](#semantic-layer)
+[![](../../assets/icons/github.svg) 项目仓库](https://github.com/lightdash/lightdash) · 关联 · [业务语义与语义层](#semantic-layer)
 
 **同页相关资料**
 
@@ -1073,7 +1117,9 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 <a id="ontology"></a>
 
-## 知识图谱与本体
+## 知识图谱与本体 · Knowledge Graphs & Ontologies
+
+如何表达业务实体及其关系，并映射到底层数据？
 
 <a id="item-i06"></a>
 

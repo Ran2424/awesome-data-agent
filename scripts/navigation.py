@@ -8,7 +8,7 @@ taxonomy = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 TOPICS = taxonomy["topics"]
 TASKS = taxonomy["tasks"]
 SHORT_TOPICS = {"understanding": "数据理解", "query-generation": "查询生成",
-                "agentic-analytics": "执行与分析", "reliability": "可信性与评测"}
+                "agentic-analytics": "执行与分析", "reliability": "可信、安全与评测"}
 TAGS = {tag: key for key, topic in TOPICS.items() for tag in topic["tags"]}
 if len(TAGS) != sum(len(t["tags"]) for t in TOPICS.values()):
     raise ValueError("每个导航标签只能属于一个主题")
@@ -270,12 +270,13 @@ def navigation(records, docs, local=None):
                         f"[返回目录]({back}) · 主主题 {main} 条 · 关联 {extra} 条", "",
                         topic["question"], "", topic["boundary"], ""]
                 page += ["候选初分，未正式收录。workbook 表示原表简介，prior_notes 表示前期笔记。", ""]
-            page += [" · ".join(f"[{topic['tags'][tag]} ({len(group) + len(refs[tag])})](#{tag})"
+            page += [" · ".join(f"[{topic['tags'][tag]['name']} ({len(group) + len(refs[tag])})](#{tag})"
                               for tag, group in groups.items() if group or refs[tag]) or "暂无条目。", ""]
             for tag, group in groups.items():
                 if not group and not refs[tag]:
                     continue
-                page += [f'<a id="{tag}"></a>', "", f"## {topic['tags'][tag]}", ""]
+                info = topic["tags"][tag]
+                page += [f'<a id="{tag}"></a>', "", f"## {info['name']} · {info['en']}", "", info["question"], ""]
                 if refs[tag] and not public:
                     page += ["同页参见　" + " · ".join(f"[{r['id']}](#item-{r['id'].lower()})" for r in refs[tag]), ""]
                 for index, (secondary, r) in enumerate(sorted(group, key=lambda pair: pair[0])):
@@ -285,9 +286,9 @@ def navigation(records, docs, local=None):
                         page += ["---", ""]
                     page += [f'<a id="item-{r["id"].lower()}"></a>', ""]
                     if public:
-                        names = " · ".join(f"[{topic['tags'][t]}](#{t})" for t in tags)
+                        names = " · ".join(f"[{topic['tags'][t]['name']}](#{t})" for t in tags)
                     else:
-                        names = "、".join(topic["tags"][t] for t in tags)
+                        names = "、".join(topic["tags"][t]["name"] for t in tags)
                     page += card(r, role + " · " + names)
                 if public:
                     if refs[tag]:

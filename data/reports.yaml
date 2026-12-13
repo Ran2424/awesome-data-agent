@@ -80,11 +80,13 @@
       primary: understanding
       secondary:
       - query-generation
+      - agentic-analytics
     tags:
     - semantic-layer
     - schema-linking
     - value-linking
     - query-compilation
+    - interaction
     system: Looker
     tasks:
     - querying
@@ -106,12 +108,14 @@
       secondary:
       - understanding
       - query-generation
+      - reliability
     tags:
     - exploration
     - multi-source
     - context-engineering
     - ontology
     - text-to-sql
+    - governance
     system: Microsoft Fabric
     tasks:
     - querying
@@ -233,6 +237,7 @@
     - debugging
     - memory
     - evaluation
+    - governance
     system: OpenAI Data Agent
     tasks:
     - querying
@@ -466,10 +471,12 @@
       primary: understanding
       secondary:
       - query-generation
+      - agentic-analytics
     tags:
     - context-engineering
     - text-to-sql
     - data-discovery
+    - memory
     system: DataHub Analytics Agent
     tasks:
     - querying
@@ -516,15 +523,17 @@
   checked_at: '2026-12-12'
   browse:
     topics:
-      primary: query-generation
+      primary: understanding
       secondary:
-      - understanding
+      - query-generation
       - agentic-analytics
       - reliability
     tags:
-    - text-to-sql
-    - schema-linking
     - context-engineering
+    - data-discovery
+    - schema-linking
+    - text-to-sql
+    - orchestration
     - interaction
     - evaluation
     system: Uber QueryGPT

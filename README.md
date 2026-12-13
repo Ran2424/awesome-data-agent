@@ -22,39 +22,38 @@ flowchart TB
     direction LR
     M("Data management<br/>Monitor databases") ~~~ P("Data preparation<br/>Clean and transform data")
   end
-  subgraph agent["Querying and analysis"]
+  subgraph agent["04 Trust, Security & Eval."]
     direction LR
     A("01 Grounding<br/>Identify tables and metrics")
     B("02 Query generation<br/>Build executable queries")
     C("03 Agentic execution<br/>Run tools and analyze data")
-    A --> B --> C
+    A <--> B <--> C
   end
-  D("04 Evaluation<br/>Verify results, trace errors")
-  data --> agent --> D
-  D -. Revise the plan .-> agent
+  data --> agent
   style data fill:#f6f8fa,stroke:#b6c4d1,color:#34455b
-  style agent fill:#eff6ff,stroke:#81aae3,color:#173d73
+  style agent fill:#e2f7f0,stroke:#309882,color:#075e52
   classDef source fill:#fff,stroke:#91a4b7,color:#253850
   classDef step fill:#fff,stroke:#5284ce,color:#163f78
   class M,P source
   class A,B,C step
-  style D fill:#e2f7f0,stroke:#309882,color:#075e52
   linkStyle 1,2 stroke:#5284ce,stroke-width:1.5px
 ```
+
+Access checks, verification and monitoring span all three activities. Results can prompt an agent to revisit its choice of tables or revise a query.
 
 ### Research Topics
 
 01　**[<img src="assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> Data Understanding & Grounding](#understanding)**<br>
-　　Which tables and columns match the question, and how does the business define each metric?
+　　Which sources, tables and fields answer the question, and how does the business define their values and metrics?
 
 02　**[<img src="assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> Query Generation & Reasoning](#query-generation)**<br>
-　　How can a system turn a question into SQL, a semantic query or an API request?
+　　How can a system turn a request into SQL, a semantic query or a computation that answers it correctly?
 
 03　**[<img src="assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> Agentic Execution & Analytics](#agentic-analytics)**<br>
-　　How can an agent break down a task, use tools and adapt its plan as results come in?
+　　How can an agent plan a task, use tools, explore data and adapt its analysis as results come in?
 
-04　**[<img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> Reliability & Evaluation](#reliability)**<br>
-　　How can we test for double counting, missing data and unauthorized access?
+04　**[<img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> Trustworthiness, Security & Evaluation](#reliability)**<br>
+　　How can we verify results, protect data access and operations, and evaluate agent performance?
 
 ### Related Areas
 
@@ -70,11 +69,19 @@ flowchart TB
 
 ## <img src="assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> Data Understanding & Grounding
 
-### Finding data
+<a id="tag-data-discovery"></a>
+
+### Data Discovery & Source Retrieval
+
+Which databases, tables, files or APIs contain the data? [All 8 resources](docs/topics/understanding.md#data-discovery)
 
 - [LlamaIndex](docs/projects.md#o09) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Finds relevant tables and uses entities from SQL results to search documents. <sub>[GitHub](https://github.com/run-llama/llama_index)</sub>
 
-### Matching tables and columns
+<a id="tag-schema-linking"></a>
+
+### Schema Linking
+
+Which tables, columns and join paths correspond to the concepts in the question? [All 28 resources](docs/topics/understanding.md#schema-linking)
 
 - [Schema GNN](docs/papers.md#p04) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Encodes tables, columns and key relationships with a graph neural network to generate SQL for unseen databases. <sub>[ACL&nbsp;2019](https://aclanthology.org/P19-1448/)</sub>
 - [RAT-SQL](docs/papers.md#p05) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Links question words to columns and values while encoding key relationships. <sub>[ACL&nbsp;2020](https://aclanthology.org/2020.acl-main.677/)</sub>
@@ -83,27 +90,39 @@ flowchart TB
 - [DRAG](docs/papers.md#p24) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Introduces BIRD-Ent and Spider-Ent and retrieves schema and scattered business knowledge separately before SQL generation. <sub>[Findings of EMNLP&nbsp;2026](https://aclanthology.org/2026.findings-emnlp.1971/) · [BIRD-Ent](docs/benchmarks.md#b09) · [Spider-Ent](docs/benchmarks.md#b10)</sub>
 - [CHESS](docs/papers.md#p55) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Coordinates four specialized agents for value and metadata retrieval, schema pruning, candidate generation and natural-language unit testing. <sub>[arXiv&nbsp;2024](https://arxiv.org/abs/2405.16755)</sub>
 
-### Matching stored values
+<a id="tag-value-linking"></a>
+
+### Entity & Value Linking
+
+Which stored values or identifiers represent the names, aliases and categories in the question? [All 14 resources](docs/topics/understanding.md#value-linking)
 
 - [VLD-Bench](docs/papers.md#p19) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Compares value-linking methods and tests whether they match stored values across 18 types of linguistic discrepancies in VLD-Bench. <sub>[PACMMOD (SIGMOD)&nbsp;2026](https://doi.org/10.1145/3802029) · [Benchmark](docs/benchmarks.md#b11)</sub>
 - [FLINT](docs/papers.md#p20) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Resolves opaque financial IDs and complex joins through reference-table lookup, query-template retrieval and foreign-key traversal. <sub>[EMNLP Industry&nbsp;2026](https://aclanthology.org/2026.emnlp-industry.42/)</sub>
 
-### Retrieving rules and examples
+<a id="tag-context-engineering"></a>
+
+### Context Engineering & Knowledge Retrieval
+
+How can an agent select and organize metadata, documentation and past queries for its current task? [All 32 resources](docs/topics/understanding.md#context-engineering)
 
 - [DCG-SQL](docs/papers.md#p17) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Retrieves examples whose questions connect to tables and columns in similar ways. <sub>[ACL&nbsp;2025](https://aclanthology.org/2025.acl-long.748/)</sub>
 - [ADEPT-SQL](docs/papers.md#p21) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines domain terminology expansion, schema alignment and historical query retrieval to ground SQL generation by smaller open-source models. <sub>[ACL System Demonstrations&nbsp;2025](https://aclanthology.org/2025.acl-demo.27/)</sub>
 - [LinkedIn Text-to-SQL](docs/papers.md#p22) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Builds a knowledge graph from enterprise metadata, query logs, documents and code to support context retrieval, SQL generation and repair. <sub>[AAE Workshop @ KDD&nbsp;2025](https://arxiv.org/abs/2507.14372)</sub>
 - [EntSQL](docs/papers.md#p23) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates whether models can ground SQL generation in metric definitions and reporting rules found in long proprietary business documents. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2606.03363) · [Benchmark](docs/benchmarks.md#b12)</sub>
-- [PASCAL](docs/papers.md#p33) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Weighs the cost of inspecting tables, reading documents and asking for clarification. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.465/)</sub>
 - [Cortex Analyst Verified Queries](docs/reports.md#i01) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Stores reviewed question–SQL pairs and identifies which example informed a new answer. <sub>[Snowflake](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository)</sub>
 - [Genie Agent](docs/reports.md#i02) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Configures synonyms, metric expressions and regression cases for recurring business questions. <sub>[Databricks](https://docs.databricks.com/aws/en/genie-agents/best-practices)</sub>
 - [BigQuery Conversational Analytics](docs/reports.md#i03) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Combines prejoined views, glossaries and verified queries to keep metric definitions consistent. <sub>[Google Cloud](https://docs.cloud.google.com/bigquery/docs/conversational-analytics)</sub>
 - [Select AI](docs/reports.md#i08) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Exposes key metadata and encodes recurring joins and formulas in database views. <sub>[Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/best-practices-for-select-ai-sql-generation.html)</sub>
 - [DataHub Analytics Agent](docs/reports.md#i22) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Checks business definitions, ownership and data freshness before generating SQL. <sub>[DataHub](https://datahub.com/blog/datahub-analytics-agent/)</sub>
 - [Open Source Analytics Agents](docs/reports.md#i23) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Starts with one frequent question and tests rule changes against reference SQL. <sub>[nao](https://getnao.io/blog/build-open-source-analytics-agent-text-to-sql/)</sub>
+- [QueryGPT](docs/reports.md#i24) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Narrows retrieval by business intent and asks users to confirm tables before writing SQL. <sub>[Uber](https://www.uber.com/us/en/blog/query-gpt/)</sub>
 - [DataHub Analytics Agent](docs/projects.md#o21) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Proposes catalog updates from corrections made during an analytics conversation. <sub>[GitHub](https://github.com/datahub-project/analytics-agent)</sub>
 
-### Defining business metrics
+<a id="tag-semantic-layer"></a>
+
+### Business Semantics & Semantic Layers
+
+How can teams define metrics, dimensions, relationships and calculations consistently? [All 19 resources](docs/topics/understanding.md#semantic-layer)
 
 - [Looker Conversational Analytics](docs/reports.md#i04) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Maps business terms to LookML dimensions and measures and clarifies ambiguous values. <sub>[Google Cloud](https://docs.cloud.google.com/looker/docs/conversational-analytics-overview)</sub>
 - [Google Data Cloud](docs/reports.md#i20) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Connects metrics to source tables and join paths and tracks agent configurations across environments. <sub>[Google Cloud](https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud)</sub>
@@ -111,7 +130,11 @@ flowchart TB
 - [Cube](docs/projects.md#o12) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Shares metrics, joins and access rules across BI tools and agents. <sub>[GitHub](https://github.com/cube-js/cube)</sub>
 - [Semantic Model Generator](docs/projects.md#o35) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Drafts semantic models from Snowflake tables and views, a task now handled by Snowsight. <sub>[GitHub](https://github.com/Snowflake-Labs/semantic-model-generator)</sub>
 
-### Connecting business entities
+<a id="tag-ontology"></a>
+
+### Knowledge Graphs & Ontologies
+
+How can a system represent business entities and their relationships and map them to data? [All 6 resources](docs/topics/understanding.md#ontology)
 
 - [Fabric Ontology](docs/reports.md#i06) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Resolves business entities to data sources and traces incorrect mappings through run history. <sub>[Microsoft](https://learn.microsoft.com/fabric/data-science/data-agent-ontology-sources)</sub>
 - [AIP Analyst](docs/reports.md#i07) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Follows relationships between business objects and aggregates the resulting sets. <sub>[Palantir](https://www.palantir.com/docs/foundry/aip-analyst/capabilities)</sub>
@@ -122,32 +145,47 @@ flowchart TB
 
 ## <img src="assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> Query Generation & Reasoning
 
-### Text-to-SQL
+<a id="tag-text-to-sql"></a>
+
+### SQL Generation & Constrained Decoding
+
+How can a model generate SQL from a question and constrain syntax and column references as it decodes? [All 54 resources](docs/topics/query-generation.md#text-to-sql)
 
 - [Seq2SQL](docs/papers.md#p01) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Predicts the aggregation, target column and filters separately, using SQL execution feedback to learn filter generation. <sub>[arXiv&nbsp;2017](https://arxiv.org/abs/1709.00103) · [WikiSQL](docs/benchmarks.md#b01)</sub>
 - [PICARD](docs/papers.md#p06) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Rejects invalid SQL tokens during generation by parsing each partial query. <sub>[EMNLP&nbsp;2021](https://aclanthology.org/2021.emnlp-main.779/)</sub>
 - [RESDSQL](docs/papers.md#p07) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Ranks schema elements and drafts a query skeleton before filling in SQL. <sub>[AAAI&nbsp;2023](https://arxiv.org/abs/2302.05965)</sub>
 - [BIRD](docs/papers.md#p08) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Measures accuracy and runtime on large databases with messy values and domain-specific rules. <sub>[NeurIPS&nbsp;2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [Benchmark](docs/benchmarks.md#b04)</sub>
 - [DAIL-SQL](docs/papers.md#p10) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Chooses examples by question similarity and SQL structure to keep prompts short. <sub>[PVLDB&nbsp;2024](https://doi.org/10.14778/3641204.3641221)</sub>
-- [QueryGPT](docs/reports.md#i24) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Narrows retrieval by business intent and asks users to confirm tables before writing SQL. <sub>[Uber](https://www.uber.com/us/en/blog/query-gpt/)</sub>
 - [Dataherald](docs/projects.md#o04) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Retrieves table descriptions and sample queries, then revises SQL after trial runs. <sub>[GitHub](https://github.com/Dataherald/dataherald)</sub>
 - [Vanna (archived)](docs/projects.md#o05) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Checks tool access by user group and exposes result previews and CSV files for plotting. <sub>[GitHub](https://github.com/vanna-ai/vanna)</sub>
 - [SQLBot](docs/projects.md#o23) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Resolves follow-up questions and matches business terms to tables and example queries. <sub>[GitHub](https://github.com/dataease/SQLBot)</sub>
 
-### Answering questions over tables
+<a id="tag-table-reasoning"></a>
+
+### Table Understanding & Reasoning
+
+How can a model interpret table structure and reason across rows and columns? [All 4 resources](docs/topics/query-generation.md#table-reasoning)
 
 - [StructGPT](docs/papers.md#p09) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Reads selected parts of graphs, tables or databases to decide what evidence to fetch next. <sub>[EMNLP&nbsp;2023](https://aclanthology.org/2023.emnlp-main.574/)</sub>
 - [TAG](docs/papers.md#p12) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines database operations with language reasoning to answer questions over text and structured fields. <sub>[arXiv&nbsp;2024](https://arxiv.org/abs/2408.14717)</sub>
 - [ReAcTable](docs/papers.md#p46) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Chooses SQL or Python based on intermediate tables, transforming data iteratively to answer table questions. <sub>[PVLDB&nbsp;2024](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf)</sub>
 
-### Complex queries
+<a id="tag-complex-sql"></a>
+
+### Complex Query Decomposition & Construction
+
+How can joins, nested queries and aggregations be decomposed and assembled into one query? [All 15 resources](docs/topics/query-generation.md#complex-sql)
 
 - [Spider](docs/papers.md#p02) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests joins and nested queries on databases held out from training. <sub>[EMNLP&nbsp;2018](https://aclanthology.org/D18-1425/) · [Benchmark](docs/benchmarks.md#b02)</sub>
 - [Spider 2.0](docs/papers.md#p13) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests enterprise SQL workflows that require project code, dialect documentation and repeated queries. <sub>[ICLR&nbsp;2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) · [Benchmark](docs/benchmarks.md#b06)</sub>
 - [SGU-SQL](docs/papers.md#p26) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Aligns question and schema graphs to break complex SQL into smaller tasks. <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/zhang25k.html)</sub>
 - [DevRev NL2SQL](docs/papers.md#p75) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Introduces a nested enterprise-schema benchmark and a cost-aware single-generation agent using on-demand metadata, join and grain checks, and error repair. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2609.04641) · [Benchmark](docs/benchmarks.md#b20)</sub>
 
-### Rewriting and compiling queries
+<a id="tag-query-compilation"></a>
+
+### Query Representation, Rewriting & Compilation
+
+How can an engine translate an intermediate representation, semantic operator or SQL dialect into an executable query? [All 15 resources](docs/topics/query-generation.md#query-compilation)
 
 - [QBridge](docs/papers.md#p27) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Rewrites questions into a SQL-aligned Gold Query representation and refines queries using execution and semantic feedback. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.402/)</sub>
 - [LOTUS](docs/papers.md#p45) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Adds natural-language criteria to semantic operators such as filters, joins and aggregations, optimizing cost under operator-level statistical accuracy guarantees. <sub>[PVLDB&nbsp;2025](https://www.vldb.org/pvldb/vol18/p4171-patel.pdf)</sub>
@@ -155,7 +193,11 @@ flowchart TB
 - [PARROT](docs/papers.md#p72) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Checks that translated SQL runs on the target system and preserves results. <sub>[arXiv&nbsp;2025](https://arxiv.org/abs/2509.23338) · [Benchmark](docs/benchmarks.md#b23)</sub>
 - [MetricFlow](docs/projects.md#o11) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Plans joins and aggregations from requested metrics, dimensions and date ranges. <sub>[GitHub](https://github.com/dbt-labs/metricflow)</sub>
 
-### Training models and generating data
+<a id="tag-model-training"></a>
+
+### Model Training & Data Construction
+
+How can examples, preferences and execution feedback be used to train query models? [All 25 resources](docs/topics/query-generation.md#model-training)
 
 - [OmniSQL](docs/papers.md#p38) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Synthesizes 2.5 million database, question, SQL and reasoning examples to train open-source OmniSQL models. <sub>[PVLDB&nbsp;2025](https://doi.org/10.14778/3749646.3749723)</sub>
 - [OpenSQL](docs/papers.md#p39) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Expands limited question–SQL pairs into intermediate supervision for schema linking, query reasoning and candidate selection. <sub>[PVLDB&nbsp;2026](https://doi.org/10.14778/3801059.3801074)</sub>
@@ -166,7 +208,11 @@ flowchart TB
 - [TSSDA](docs/papers.md#p81) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Autonomously generates diverse time-series question–SQL pairs under syntactic and semantic constraints to build the TERN benchmark. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.02132) · [TERN](docs/benchmarks.md#b17)</sub>
 - [SQLCoder](docs/projects.md#o06) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Generates SQL from a question and database schema using Defog’s specialized models. <sub>[GitHub](https://github.com/defog-ai/sqlcoder)</sub>
 
-### Choosing a query
+<a id="tag-candidate-search"></a>
+
+### Query Search & Candidate Selection
+
+How can a system explore alternative queries and select one using scores or execution results? [All 13 resources](docs/topics/query-generation.md#candidate-search)
 
 - [Alpha-SQL](docs/papers.md#p25) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses Monte Carlo tree search to explore SQL construction paths and scores candidates using execution results without fine-tuning. <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/li25dt.html)</sub>
 - [JudgeSQL](docs/papers.md#p50) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Groups SQL candidates by execution result and combines pairwise judge preferences with group size in a weighted tournament. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.1880/)</sub>
@@ -178,7 +224,25 @@ flowchart TB
 
 ## <img src="assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> Agentic Execution & Analytics
 
-### Exploring databases with tools
+<a id="tag-orchestration"></a>
+
+### Task Planning & Agent Orchestration
+
+How does an agent break down a goal, delegate work and choose its next action? [All 26 resources](docs/topics/agentic-analytics.md#orchestration)
+
+- [MARS-SQL](docs/papers.md#p31) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Separates schema grounding, generation and validation into three agents, training the generation agent with multi-turn reinforcement learning and execution feedback. <sub>[ICML&nbsp;2026](https://proceedings.mlr.press/v306/yang26dh.html) · [Code](docs/projects.md#o16)</sub>
+- [SquRL](docs/papers.md#p32) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses reinforcement learning to construct Text-to-SQL workflows dynamically for each question instead of relying on one fixed pipeline. <sub>[ICML&nbsp;2026](https://proceedings.mlr.press/v306/wang26eg.html)</sub>
+- [PASCAL](docs/papers.md#p33) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Weighs the cost of inspecting tables, reading documents and asking for clarification. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.465/)</sub>
+- [MAC-SQL](docs/papers.md#p56) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Splits complex questions into subqueries and revises the assembled SQL using SQLite feedback. <sub>[COLING&nbsp;2025](https://aclanthology.org/2025.coling-main.36/)</sub>
+- [Rethinking Decomposition](docs/papers.md#p64) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Compares direct generation and decomposition under controlled conditions and finds no statistically significant accuracy gain from decomposition in the pilot study. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.38183)</sub>
+- [Building Effective Agents](docs/reports.md#i26) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Explains when to let an agent choose the next step and when to use a fixed workflow. <sub>[Anthropic](https://www.anthropic.com/engineering/building-effective-agents)</sub>
+- [SquRL](docs/projects.md#o27) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Trains a small model to assemble SQL workflows from parsing, generation and optimization components. <sub>[GitHub](https://github.com/Satissss/SquRL)</sub>
+
+<a id="tag-exploration"></a>
+
+### Tool Use & Data Exploration
+
+How can exploratory queries, code and API calls reveal the structure and contents of data? [All 31 resources](docs/topics/agentic-analytics.md#exploration)
 
 - [SDE-SQL](docs/papers.md#p28) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses self-driven SQL probes to learn database contents and refine queries without in-context question–SQL demonstrations. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.116/)</sub>
 - [SQL-TRAIL](docs/papers.md#p29) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses multi-turn reinforcement learning to train database exploration and feedback-driven repair, adapting the turn budget to question difficulty. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.1677/)</sub>
@@ -190,16 +254,11 @@ flowchart TB
 - [LangChain SQLDatabaseToolkit](docs/projects.md#o10) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Provides tools to list tables, inspect schemas, check SQL and run queries. <sub>[GitHub](https://github.com/langchain-ai/langchain)</sub>
 - [MCP Toolbox for Databases](docs/projects.md#o25) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Exposes shared database connections and parameterized queries as tools for agents. <sub>[GitHub](https://github.com/googleapis/mcp-toolbox)</sub>
 
-### Planning and coordinating agents
+<a id="tag-interaction"></a>
 
-- [MARS-SQL](docs/papers.md#p31) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Separates schema grounding, generation and validation into three agents, training the generation agent with multi-turn reinforcement learning and execution feedback. <sub>[ICML&nbsp;2026](https://proceedings.mlr.press/v306/yang26dh.html) · [Code](docs/projects.md#o16)</sub>
-- [SquRL](docs/papers.md#p32) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses reinforcement learning to construct Text-to-SQL workflows dynamically for each question instead of relying on one fixed pipeline. <sub>[ICML&nbsp;2026](https://proceedings.mlr.press/v306/wang26eg.html)</sub>
-- [MAC-SQL](docs/papers.md#p56) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Splits complex questions into subqueries and revises the assembled SQL using SQLite feedback. <sub>[COLING&nbsp;2025](https://aclanthology.org/2025.coling-main.36/)</sub>
-- [Rethinking Decomposition](docs/papers.md#p64) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Compares direct generation and decomposition under controlled conditions and finds no statistically significant accuracy gain from decomposition in the pilot study. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.38183)</sub>
-- [Building Effective Agents](docs/reports.md#i26) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Explains when to let an agent choose the next step and when to use a fixed workflow. <sub>[Anthropic](https://www.anthropic.com/engineering/building-effective-agents)</sub>
-- [SquRL](docs/projects.md#o27) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Trains a small model to assemble SQL workflows from parsing, generation and optimization components. <sub>[GitHub](https://github.com/Satissss/SquRL)</sub>
+### Multi-turn Interaction & Clarification
 
-### Clarifying requests
+When should an agent ask for clarification, and how should it use corrections in later turns? [All 17 resources](docs/topics/agentic-analytics.md#interaction)
 
 - [CoSQL](docs/papers.md#p03) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates intent recognition, SQL generation and result explanation in multi-turn dialogues where SQL experts clarify user requests. <sub>[EMNLP-IJCNLP&nbsp;2019](https://aclanthology.org/D19-1204/) · [Benchmark](docs/benchmarks.md#b03)</sub>
 - [BIRD-INTERACT](docs/papers.md#p14) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates exploration, clarification and CRUD tasks in an interactive database environment with a knowledge base and simulated users. <sub>[ICLR&nbsp;2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) · [Benchmark](docs/benchmarks.md#b07)</sub>
@@ -207,13 +266,21 @@ flowchart TB
 - [ABISS](docs/papers.md#p82) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses dynamic simulated users to evaluate whether agents recognize ambiguity or unanswerability and choose to clarify, generate SQL or explain why they cannot answer. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2607.23340) · [Benchmark](docs/benchmarks.md#b16)</sub>
 - [BIRD-INTERACT](docs/projects.md#o14) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Supports scripted dialogue and autonomous exploration with persistent database changes. <sub>[GitHub](https://github.com/bird-bench/BIRD-Interact)</sub>
 
-### Reusing past experience
+<a id="tag-memory"></a>
+
+### Memory, Skills & Continual Learning
+
+How can an agent retain and reuse successful strategies, tool calls and user corrections? [All 12 resources](docs/topics/agentic-analytics.md#memory)
 
 - [MERIT](docs/papers.md#p41) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Learns two memory retrieval policies with reinforcement learning: one for task-level strategies and another for turn-level experience. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.1986/) · [Code](docs/projects.md#o29)</sub>
 - [AgentSM](docs/papers.md#p42) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Encodes prior exploration, execution and verification traces as reusable structured programs to reduce repeated database interactions. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2601.15709)</sub>
 - [FDABench2](docs/papers.md#p58) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates procedural reuse, data-space understanding and adaptation to data or business-definition changes across sustained workloads. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.16865) · [Benchmark](docs/benchmarks.md#b13)</sub>
 
-### Business analysis and visualization
+<a id="tag-analytics"></a>
+
+### Business Analytics & Visualization
+
+How can an agent calculate metrics, explain changes and present findings in charts or reports? [All 35 resources](docs/topics/agentic-analytics.md#analytics)
 
 - [InfiAgent-DABench](docs/papers.md#p11) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates end-to-end CSV analysis in an executable environment, using standardized answer formats for automatic scoring. <sub>[ICML&nbsp;2024](https://proceedings.mlr.press/v235/hu24s.html) · [Benchmark](docs/benchmarks.md#b05)</sub>
 - [DataLab](docs/papers.md#p51) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Unifies data preparation, querying and visualization in an editable notebook, with enterprise knowledge and inter-agent information sharing. <sub>[ICDE&nbsp;2025](https://doi.org/10.1109/ICDE65448.2025.00326)</sub>
@@ -232,7 +299,11 @@ flowchart TB
 - [Data Formulator](docs/projects.md#o34) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Branches from earlier analysis steps to compare transformations and charts side by side. <sub>[GitHub](https://github.com/microsoft/data-formulator)</sub>
 - [DABstep](docs/benchmarks.md#b25) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Tests whether agents can calculate fees and fraud rates from synthetic payment records, pricing rules and manuals. <sub>[Source](https://huggingface.co/blog/dabstep)</sub>
 
-### Combining data sources
+<a id="tag-multi-source"></a>
+
+### Multi-source & Hybrid Data Analytics
+
+How can an agent reconcile entities and evidence across databases, documents and other sources? [All 16 resources](docs/topics/agentic-analytics.md#multi-source)
 
 - [Data Agent Benchmark](docs/papers.md#p15) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates whether agents can integrate fragmented, inconsistent data across heterogeneous databases and text to produce complete answers. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.1872/) · [Code](docs/projects.md#o30) · [Data Agent Benchmark (DAB)](docs/benchmarks.md#b08)</sub>
 - [UniDataBench](docs/papers.md#p78) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates multi-source insight discovery using data synthesized from industry reports, and introduces ReActInsight for linkage discovery, goal decomposition and code repair. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.1556/) · [Benchmark](docs/benchmarks.md#b21)</sub>
@@ -240,7 +311,11 @@ flowchart TB
 - [MindsHub](docs/projects.md#o08) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Pushes operations to source databases and joins intermediate results locally. <sub>[GitHub](https://github.com/mindsdb/mindshub)</sub>
 - [DataFoundry](docs/projects.md#o18) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Branches an analysis at checkpoints and supports follow-ups on selected result cells. <sub>[GitHub](https://github.com/datagallery-ai/DataAgent)</sub>
 
-### Data science and modeling
+<a id="tag-data-science"></a>
+
+### Automated Data Science & Modeling
+
+How can agents automate statistical analysis, feature engineering, model training and experiments? [All 11 resources](docs/topics/agentic-analytics.md#data-science)
 
 - [DA-Code](docs/papers.md#p85) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates data wrangling, visualization and modeling through the artifacts agents produce. <sub>[EMNLP&nbsp;2024](https://aclanthology.org/2024.emnlp-main.748/) · [Benchmark](docs/benchmarks.md#b24)</sub>
 - [DSAgentBench](docs/papers.md#p86) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests end-to-end data science through desktop editors, notebooks, browsers and terminals. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.107/) · [Benchmark](docs/benchmarks.md#b26)</sub>
@@ -251,32 +326,58 @@ flowchart TB
 
 <a id="reliability"></a>
 
-## <img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> Reliability & Evaluation
+## <img src="assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> Trustworthiness, Security & Evaluation
 
-### Verifying results
+<a id="tag-verification"></a>
+
+### Query & Result Verification
+
+Does the query satisfy the request, and does the data support the answer? [All 23 resources](docs/topics/reliability.md#verification)
 
 - [PV-SQL](docs/papers.md#p34) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Probes the database to clarify columns and values, then iteratively checks and refines SQL against a rule-derived checklist. <sub>[Findings of ACL&nbsp;2026](https://aclanthology.org/2026.findings-acl.1286/)</sub>
 - [GBV-SQL](docs/papers.md#p35) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Translates SQL back into words to check that it answers the original question. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.837/)</sub>
 - [ByteDance Data Agent](docs/papers.md#p59) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses evidence, plan and outcome contracts for big-data diagnosis and analytics, with Pacta and deterministic compilation for semantically constrained SQL. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.10222)</sub>
 
-### Deciding when to abstain
+<a id="tag-uncertainty"></a>
+
+### Confidence Estimation & Uncertainty Handling
+
+How can an agent assess uncertainty and decide whether to gather evidence, clarify or abstain? [All 8 resources](docs/topics/reliability.md#uncertainty)
 
 - [RTS](docs/papers.md#p36) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Detects uncertain schema-linking decisions to determine when to abstain or ask the user for confirmation. <sub>[PACMMOD (SIGMOD)&nbsp;2025](https://doi.org/10.1145/3709719)</sub>
 - [FINCH 2.0](docs/papers.md#p60) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests when to query, clarify or abstain in financial conversations. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.14463) · [Benchmark](docs/benchmarks.md#b14)</sub>
 - [SQLConsensus](docs/papers.md#p62) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines agreement on results and clause structure to prioritize queries for review. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.05176)</sub>
 - [RefGRPO](docs/papers.md#p68) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Rewards agents for recognizing both correct answers and their own mistakes. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2606.14211)</sub>
 
-### Diagnosing and fixing errors
+<a id="tag-debugging"></a>
+
+### Error Diagnosis & Repair
+
+How can an agent trace faulty joins, missing conditions or execution failures and check a repair? [All 18 resources](docs/topics/reliability.md#debugging)
 
 - [DiagSQL](docs/papers.md#p66) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Trains a SQL diagnostic validator with segmented rewards and error co-occurrence signals to provide targeted feedback and reduce reinforcement of incorrect reasoning. <sub>[NeurIPS&nbsp;2026](https://neurips.cc/virtual/2026/poster/155455) · [Code](docs/projects.md#o36)</sub>
 - [SQLens](docs/papers.md#p70) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines database and LLM error signals to detect semantically incorrect SQL clauses and guide iterative correction. <sub>[NeurIPS&nbsp;2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html)</sub>
 - [SWE-SQL](docs/papers.md#p71) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Introduces BIRD-CRITIC for test-based repair of real SQL issues and a training environment for SQL debugging agents. <sub>[NeurIPS&nbsp;2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/8bfbf4ec87e1e331f0b1adc483b53b6b-Abstract-Conference.html) · [BIRD-CRITIC](docs/benchmarks.md#b22)</sub>
 
-### Permissions and business rules
+<a id="tag-governance"></a>
+
+### Security, Privacy & Data Governance
+
+How can teams control access to data and tools, protect sensitive information and audit agent actions? [All 15 resources](docs/topics/reliability.md#governance)
 
 - [Warehouse Data Access](docs/reports.md#i25) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Evaluates preview requests against the requester’s purpose and the data owner’s procedures. <sub>[Meta](https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/)</sub>
 
-### Evaluation and monitoring
+<a id="tag-efficiency"></a>
+
+### Cost & Execution Efficiency
+
+How can teams measure and reduce latency, model costs and database resource use? [All 15 resources](docs/topics/reliability.md#efficiency)
+
+<a id="tag-evaluation"></a>
+
+### System Evaluation & Observability
+
+How can teams design tests and metrics, monitor performance and trace failures in production? [All 45 resources](docs/topics/reliability.md#evaluation)
 
 - [ROSE](docs/papers.md#p37) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Judges SQL against user intent, then uses the reference query to challenge the judgment and flag ambiguity or reference errors. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.257/)</sub>
 - [GEX](docs/papers.md#p61) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Introduces grounded execution match (GEX) to identify apparently correct SQL that relies on unretrieved tables or familiar identifier values. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.11688)</sub>
