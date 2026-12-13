@@ -262,13 +262,13 @@
   checked_at: '2026-12-12'
   browse:
     topics:
-      primary: query-generation
+      primary: understanding
       secondary:
-      - understanding
+      - query-generation
       - reliability
     tags:
-    - text-to-sql
     - context-engineering
+    - text-to-sql
     - model-training
     - efficiency
     tasks:
@@ -1923,8 +1923,8 @@
       primary: reliability
       secondary: []
     tags:
-    - evaluation
     - governance
+    - evaluation
     - efficiency
     tasks:
     - querying

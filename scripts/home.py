@@ -1,7 +1,7 @@
 """Build both README lists from the public topic taxonomy and catalog links."""
 from collections import defaultdict
 
-from navigation import TOPICS, topic_label
+from navigation import TAGS, TOPICS, topic_label
 
 LIBRARY = {"paper": ("论文", "Papers"), "report": ("报告与文档", "Reports & Docs"),
            "project": ("开源项目", "Open Source"), "benchmark": ("数据集与评测基准", "Datasets & Benchmarks"),
@@ -18,7 +18,7 @@ def detail(r, label):
     return f"[{label}](docs/{r['type']}s.md#{r['id'].lower()})"
 
 
-def item(r, related, zh):
+def item(r, zh):
     title = name(r, zh)
     icon = ""
     if r["type"] in TYPE_ICONS:
@@ -32,13 +32,37 @@ def item(r, related, zh):
                                               pub.get("year") or r.get("first_public")) if v)
     if not citation:
         citation = "GitHub" if r["source"].startswith("https://github.com/") else ("原文" if zh else "Source")
-    links = [f"[{citation}]({r['source']})"]
-    for target in related:
-        label = ("代码" if zh else "Code") if target["type"] == "project" else target["title"]
-        if label == title:
-            label = "评测" if zh else "Benchmark"
-        links.append(detail(target, label))
-    return f"- {detail(r, title)}{icon} — {summary} <sub>{' · '.join(links)}</sub>"
+    return f"- {detail(r, title)}{icon} — {summary} <sub>[{citation}]({r['source']})</sub>"
+
+
+def home_groups(entries, zh):
+    """Display each resource once, keeping official code and benchmarks with their paper."""
+    children = defaultdict(list)
+    attached = set()
+    for r in entries.values():
+        if r["type"] != "paper":
+            continue
+        for rel in r.get("relations", []):
+            target = rel["target"]
+            if rel["type"] in {"has_official_implementation", "introduces_benchmark"} and target not in attached:
+                children[r["id"]].append(entries[target])
+                attached.add(target)
+
+    groups = defaultdict(list)
+    for rid, r in entries.items():
+        if rid in attached:
+            continue
+        b = r.get("browse", {})
+        if b.get("guide"):
+            tag = "learning" if r["type"] == "resource" else "guides"
+        elif b.get("tags"):
+            topic = b["topics"].get("primary") or b["topics"]["secondary"][0]
+            tag = next(t for t in b["tags"] if TAGS[t] == topic)
+        else:
+            tag = "search"
+        groups[tag].append(item(r, zh))
+        groups[tag].extend("  " + item(child, zh) for child in children[rid])
+    return groups
 
 
 def overview(zh):
@@ -114,50 +138,48 @@ def homepage(entries, zh):
     lines += ["### 扩展领域" if zh else "### Related Areas", "", " · ".join(areas), "",
               '<a id="library"></a>', "", "### 资料索引" if zh else "### Resource Library", "",
               " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), ""]
+    lines += [(f"首页共 {len(entries)} 条资料，每条只列一次。配套代码和评测列在论文下方，点击技术标签可查看跨方向的相关工作。" if zh else
+               f"Each of the {len(entries)} resources appears once. Code and benchmarks sit under the papers that "
+               "introduce them. Follow a technical tag to find related work across sections."), ""]
 
-    related = defaultdict(list)
-    groups = defaultdict(list)
-    guides, learning, search = [], [], []
-    for r in entries.values():
-        if r["type"] == "paper":
-            for rel in r.get("relations", []):
-                if rel["type"] in {"has_official_implementation", "introduces_benchmark"}:
-                    related[r["id"]].append(entries[rel["target"]])
-        browse = r.get("browse", {})
-        for tag in browse.get("tags", []):
-            groups[tag].append(r)
-        if browse.get("guide"):
-            if r["type"] == "resource":
-                learning.append(r)
-            else:
-                guides.append(r)
-        elif not browse.get("tags"):
-            search.append(r)
-
+    groups = home_groups(entries, zh)
     back = "[↑ 返回目录](#top)" if zh else "[↑ Back to contents](#top)"
+    label = "name" if zh else "en"
     for key, topic in TOPICS.items():
         lines += [f'<a id="{key}"></a>', "", f"## {labels[key]}", ""]
-        for tag, info in topic["tags"].items():
-            count = len(groups[tag])
-            if not count:
-                continue
-            if len(topic["tags"]) > 1:
-                title = info["name" if zh else "en"]
+        tags = topic["tags"]
+        if topic.get("area") == "related":
+            lines += [row for tag in tags for row in groups[tag]] + [""]
+        else:
+            sections = topic["sections"]
+            members = [tag for section in sections for tag in section["tags"]]
+            if sorted(members) != sorted(tags):
+                raise ValueError(f"{key} 的每个技术标签必须对应一个首页方向")
+            sections = [{**tags[s["tags"][0]], **s} for s in sections if any(groups[t] for t in s["tags"])]
+            lines += [" · ".join(f"[{s[label]}](#tag-{s['tags'][0]})" for s in sections), ""]
+            for info in sections:
+                keys = info["tags"]
+                rows = [row for tag in keys for row in groups[tag]]
                 question = info["question" if zh else "question_en"]
-                link = "主题详情" if zh else "Topic details"
-                lines += [f'<a id="tag-{tag}"></a>', "", f"### {title} · {count}", "",
-                          f"{question} [{link}](docs/topics/{key}.md#{tag})", ""]
-            lines += [item(r, related[r["id"]], zh) for r in groups[tag]] + [""]
+                lines += [f'<a id="tag-{t}"></a>' for t in keys]
+                lines += ["", f"### {info[label]} · {len(rows)}", ""]
+                if len(keys) == 1:
+                    link = "同标签资料" if zh else "Related work"
+                    lines += [f"{question} [{link}](docs/topics/{key}.md#{keys[0]})", ""]
+                else:
+                    links = " · ".join(f"[{tags[t][label]}](docs/topics/{key}.md#{t})" for t in keys)
+                    lines += [question, "", ("技术标签　" if zh else "Technical tags · ") + links, ""]
+                lines += rows + [""]
         index = "查看全部相关资料" if zh else "Full topic index"
         lines += [f"[{index}](docs/topics/{key}.md) · {back}", ""]
     lines += ['<a id="guides"></a>', "", "## 综述与教程" if zh else "## Surveys & Tutorials", ""]
-    lines += [item(r, related[r["id"]], zh) for r in guides]
-    if learning:
+    lines += groups["guides"]
+    if groups["learning"]:
         lines += ["", "### 其他学习资料" if zh else "### Other Learning Resources", ""]
-        lines += [item(r, [], zh) for r in learning]
-    if search:
+        lines += groups["learning"]
+    if groups["search"]:
         lines += ["", "### 学术检索与通用资源" if zh else "### Academic Search & General Resources", ""]
-        lines += [item(r, related[r["id"]], zh) for r in search]
+        lines += groups["search"]
     lines += ["", f"{back} · {switch} · " + ("[参与维护](CONTRIBUTING.md)" if zh else
               "[Contribute](https://github.com/Ran2424/awesome-data-agent/issues/new/choose)")]
     return lines

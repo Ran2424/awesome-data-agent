@@ -529,8 +529,8 @@
       - agentic-analytics
       - reliability
     tags:
-    - context-engineering
     - data-discovery
+    - context-engineering
     - schema-linking
     - text-to-sql
     - orchestration

@@ -2,7 +2,7 @@
 
 # <img src="../../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成与结构化推理 · Query Generation & Reasoning
 
-[返回目录](../../README.md) · 共 95 条 · 主主题 44 条 · 关联 51 条
+[返回目录](../../README.md) · 共 95 条 · 主主题 43 条 · 关联 52 条
 
 > **如何把自然语言需求转化为正确、可执行的 SQL、语义查询或计算逻辑？**
 >
@@ -77,22 +77,6 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 > **读图**　图 2 将提问与编写 SQL 分给不同的标注者。两组人都要先通过各自的培训考核，才进入正式标注。
 
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/83fc8fab1710363050bbd1d4b8cc0021-Abstract-Datasets_and_Benchmarks.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird) · 主主题 · [SQL 生成与约束解码](#text-to-sql)
-
----
-
-<a id="item-p10"></a>
-
-**[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](../papers.md#p10)**
-
-**PVLDB 2024** · Paper
-
-作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
-
-[![Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation · 图 7](../../assets/papers/P10_fig7.png)](https://arxiv.org/pdf/2308.15363#page=12)
-
-> **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
-
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 主主题 · [SQL 生成与约束解码](#text-to-sql) · [模型训练与数据构建](#model-training)
 
 ---
 
@@ -291,6 +275,22 @@ RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过�
 > **读图**　图 4 的树展开到 WHERE 时，解码器用下方的问题与字段表示给各列打分，决定条件落在哪一列。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2020.acl-main.677/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Microsoft/rat-sql) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p10"></a>
+
+**[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](../papers.md#p10)**
+
+**PVLDB 2024** · Paper
+
+作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
+
+[![Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation · 图 7](../../assets/papers/P10_fig7.png)](https://arxiv.org/pdf/2308.15363#page=12)
+
+> **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [SQL 生成与约束解码](#text-to-sql) · [模型训练与数据构建](#model-training)
 
 ---
 

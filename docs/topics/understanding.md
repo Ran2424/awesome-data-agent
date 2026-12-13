@@ -2,7 +2,7 @@
 
 # <img src="../../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐 · Data Understanding & Grounding
 
-[返回目录](../../README.md) · 共 74 条 · 主主题 32 条 · 关联 42 条
+[返回目录](../../README.md) · 共 74 条 · 主主题 33 条 · 关联 41 条
 
 > **如何找到相关数据源、表和字段，并结合业务知识确认取值与指标口径？**
 >
@@ -15,6 +15,20 @@
 ## 数据发现与数据源定位 · Data Discovery & Source Retrieval
 
 哪些数据库、表、文件或 API 包含所需数据？
+
+<a id="item-i24"></a>
+
+**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)**
+
+报告 · Uber
+
+随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
+
+[![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
+
+[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 主主题 · [数据发现与数据源定位](#data-discovery) · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
+
+---
 
 <a id="item-o09"></a>
 
@@ -58,7 +72,6 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 - [LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL](#item-p16) · EMNLP 2025
 - [Introducing DataHub Analytics Agent](#item-i22) · DataHub
-- [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [LinkAlign](#item-o15)
 - [DataHub Analytics Agent](#item-o21)
 
@@ -543,6 +556,22 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 如何筛选和组织元数据、业务文档与历史查询，给模型提供必要的上下文？
 
+<a id="item-p10"></a>
+
+**[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](../papers.md#p10)**
+
+**PVLDB 2024** · Paper
+
+作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
+
+[![Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation · 图 7](../../assets/papers/P10_fig7.png)](https://arxiv.org/pdf/2308.15363#page=12)
+
+> **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 主主题 · [上下文工程与知识检索](#context-engineering)
+
+---
+
 <a id="item-p17"></a>
 
 **[DCG-SQL: Enhancing In-Context Learning for Text-to-SQL with Deep Contextual Schema Link Graph](../papers.md#p17)**
@@ -679,20 +708,6 @@ nao 的自建分析智能体指南建议从一个高频业务问题和 5 至 10 
 
 ---
 
-<a id="item-i24"></a>
-
-**[QueryGPT – Natural Language to SQL Using Generative AI](../reports.md#i24)**
-
-报告 · Uber
-
-随着 QueryGPT 收录的表和 SQL 示例增多，Uber 发现，直接用用户问题检索相似表结构和示例时，生成的 SQL 准确率下降。团队改为先按业务意图缩小检索范围，再让用户确认候选表，最后裁去宽表中的无关字段。评测时，团队还用人工核定的意图和表替换系统的选择，检查在输入正确的条件下，生成器仍会犯哪些错。
-
-[![QueryGPT – Natural Language to SQL Using Generative AI · 核心图](../../assets/reports/I24.png)](https://tb-static.uber.com/prod/udam-assets/5ea07979-5144-470c-917e-21e634154bdd.png)
-
-[![](../../assets/icons/file.svg) 报告原文](https://www.uber.com/us/en/blog/query-gpt/) · 主主题 · [上下文工程与知识检索](#context-engineering) · [数据发现与数据源定位](#data-discovery) · [数据库结构匹配](#schema-linking)
-
----
-
 <a id="item-o21"></a>
 
 **[DataHub Analytics Agent](../projects.md#o21)**
@@ -718,22 +733,6 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 [![EntSQL · 核心图](../../assets/papers/P23_fig1.png)](https://arxiv.org/pdf/2606.03363#page=3)
 
 [![](../../assets/icons/file.svg) 评测来源](https://huggingface.co/datasets/XuWave/Rethinking_Enterprise_Text_to_SQL) · 主主题 · [上下文工程与知识检索](#context-engineering)
-
----
-
-<a id="item-p10"></a>
-
-**[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](../papers.md#p10)**
-
-**PVLDB 2024** · Paper
-
-作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
-
-[![Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation · 图 7](../../assets/papers/P10_fig7.png)](https://arxiv.org/pdf/2308.15363#page=12)
-
-> **读图**　图 7 的横轴是平均提示长度，纵轴是执行准确率。同一面板内，越靠左上方的配置用越短的提示取得越高的准确率。
-
-[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3641204.3641221) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -899,6 +898,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge](#item-p24) · Findings of EMNLP 2026
 - [CHESS: Contextual Harnessing for Efficient SQL Synthesis](#item-p55) · arXiv 2024
+- [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [WrenAI](#item-o02)
 - [Datus Agent](#item-o19)
 - [BIRD-Ent](#item-b09)

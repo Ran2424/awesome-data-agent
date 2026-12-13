@@ -576,6 +576,22 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 如何限制数据和工具访问、保护敏感信息，并审计智能体的操作？
 
+<a id="item-p69"></a>
+
+**[Be CARE-ful with Text-to-SQL Benchmarks](../papers.md#p69)**
+
+**NeurIPS 2026** · Paper
+
+数据库智能体即使返回了正确结果，也可能忽略并发修改、超越权限、破坏业务规则或占用过多资源。CAREFUL 在可复现的数据库环境中设置这四类任务，记录用户、智能体与数据库之间的完整交互。评测器检查操作结果、数据库状态、运行时间和后续核验回答，分别报告全部要求都满足的任务比例和可获部分分数的综合得分。
+
+[![Be CARE-ful with Text-to-SQL Benchmarks · 图 1](../../assets/papers/P69_fig1.png)](https://neurips.cc/virtual/2026/poster/139633)
+
+> **读图**　图 1 上半部对照已有评测的覆盖范围。下半部沿整段交互检查约束，再分别统计完全通过的任务和只满足部分要求的任务。
+
+[![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · 主主题 · [安全、隐私与数据治理](#governance) · [系统评测与可观测性](#evaluation) · [成本与执行效率](#efficiency)
+
+---
+
 <a id="item-i25"></a>
 
 **[Creating AI agent solutions for warehouse data access and security](../reports.md#i25)**
@@ -700,7 +716,6 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 
 - [Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes](#item-p59) · arXiv 2026
 - [FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](#item-p60) · arXiv 2026
-- [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026
 - [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI
 - [New AI agent observability and governance across BigQuery and Looker](#item-i18) · Google Cloud
 - [FINCH 2.0](#item-b14)
@@ -898,22 +913,6 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 > **读图**　图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 主主题 · [系统评测与可观测性](#evaluation)
-
----
-
-<a id="item-p69"></a>
-
-**[Be CARE-ful with Text-to-SQL Benchmarks](../papers.md#p69)**
-
-**NeurIPS 2026** · Paper
-
-数据库智能体即使返回了正确结果，也可能忽略并发修改、超越权限、破坏业务规则或占用过多资源。CAREFUL 在可复现的数据库环境中设置这四类任务，记录用户、智能体与数据库之间的完整交互。评测器检查操作结果、数据库状态、运行时间和后续核验回答，分别报告全部要求都满足的任务比例和可获部分分数的综合得分。
-
-[![Be CARE-ful with Text-to-SQL Benchmarks · 图 1](../../assets/papers/P69_fig1.png)](https://neurips.cc/virtual/2026/poster/139633)
-
-> **读图**　图 1 上半部对照已有评测的覆盖范围。下半部沿整段交互检查约束，再分别统计完全通过的任务和只满足部分要求的任务。
-
-[![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · 主主题 · [系统评测与可观测性](#evaluation) · [安全、隐私与数据治理](#governance) · [成本与执行效率](#efficiency)
 
 ---
 
@@ -1322,6 +1321,7 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 - [Text-to-SQL in the Era of Large Language Models: A Survey of Reasoning-Centric and Efficiency-Centric Approaches](#item-p48) · Electronics 2026
 - [Holmes-SQL: Benchmarking LLM Agents on Evidence-Aware Investigative Reasoning over Structured Databases](#item-p49) · EMNLP 2026
 - [FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](#item-p60) · arXiv 2026
+- [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026
 - [SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](#item-p71) · NeurIPS 2025
 - [PARROT: A Benchmark for Evaluating LLMs in Cross-System SQL Translation](#item-p72) · arXiv 2025
 - [ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](#item-p82) · arXiv 2026

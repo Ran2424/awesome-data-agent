@@ -5,6 +5,8 @@ tasks:
   querying: 数据查询
   analysis: 数据分析
 
+# sections 只控制首页二级导航，tags 保留主题页的技术索引。
+# 单标签方向默认沿用标签的中英文标题与问题。
 topics:
   understanding:
     name: 数据理解与知识对齐
@@ -12,6 +14,18 @@ topics:
     question: 如何找到相关数据源、表和字段，并结合业务知识确认取值与指标口径？
     question_en: Which sources, tables and fields answer the question, and how does the business define their values and metrics?
     boundary: 数据发现定位来源，结构匹配确定表、字段与连接路径，取值匹配确认具体编码。指标定义属于业务语义，将定义转成可执行查询属于查询编译。
+    sections:
+      - tags: [data-discovery, schema-linking, value-linking]
+        name: 数据定位与匹配
+        en: Data Discovery & Linking
+        question: 如何从多个数据源中选出相关表，把问题中的概念和实体对应到字段与实际取值？
+        question_en: Which sources and tables are relevant, and how do concepts and entities map to columns and stored values?
+      - tags: [context-engineering]
+      - tags: [semantic-layer, ontology]
+        name: 业务语义建模
+        en: Business Semantic Modeling
+        question: 如何定义业务实体、指标和关联规则，让不同工具按同一口径计算？
+        question_en: How can tools share definitions of entities, metrics and relationships to produce consistent results?
     tags:
       data-discovery:
         name: 数据发现与数据源定位
@@ -49,6 +63,17 @@ topics:
     question: 如何把自然语言需求转化为正确、可执行的 SQL、语义查询或计算逻辑？
     question_en: How can a system turn a request into SQL, a semantic query or a computation that answers it correctly?
     boundary: 基础生成关注如何写出 SQL，复杂查询关注如何拆分和组合计算，候选搜索关注如何在多个方案中选择。训练数据和优化方法按训练目标归类。
+    sections:
+      - tags: [text-to-sql, complex-sql, candidate-search]
+        name: SQL 生成与复杂查询推理
+        en: SQL Generation & Complex Query Reasoning
+        question: 如何将问题拆成查询步骤，生成符合约束的 SQL，并从多个候选中选出正确的查询？
+        question_en: How can a model decompose a request, generate valid SQL and select the right query among alternatives?
+      - tags: [table-reasoning]
+      - tags: [query-compilation]
+        name: 查询表示与编译
+        en: Query Representation & Compilation
+      - tags: [model-training]
     tags:
       text-to-sql:
         name: SQL 生成与约束解码
@@ -86,6 +111,22 @@ topics:
     question: 智能体如何规划任务、调用工具、探索数据，并根据中间结果调整分析步骤？
     question_en: How can an agent plan a task, use tools, explore data and adapt its analysis as results come in?
     boundary: 前四个方向解释智能体如何规划、探索、交互与复用经验，后三个方向按业务分析、多源分析与建模组织。实际执行中各环节可以反复交替。
+    sections:
+      - tags: [orchestration]
+      - tags: [exploration, interaction]
+        name: 工具调用与交互探索
+        en: Tool Use & Interactive Exploration
+        question: 缺少信息时，智能体如何通过试探查询、工具调用或向用户追问来澄清需求？
+        question_en: When information is missing, how can agents probe the data, call tools or ask users for clarification?
+      - tags: [memory]
+      - tags: [analytics, multi-source]
+        name: 数据分析与智能 BI
+        en: Data Analytics & Agentic BI
+        question: 如何结合数据库、文件与业务文档计算指标、解释变化，并生成图表或报告？
+        question_en: How can agents combine databases, files and documents to calculate metrics, explain changes and produce charts or reports?
+      - tags: [data-science]
+        name: 自动化数据科学
+        en: Automated Data Science
     tags:
       orchestration:
         name: 任务规划与智能体编排
@@ -128,6 +169,21 @@ topics:
     question: 如何核验查询与分析结果，保障数据访问和操作安全，并评测智能体的表现？
     question_en: How can we verify results, protect data access and operations, and evaluate agent performance?
     boundary: 安全与治理贯穿检索、生成和执行。验证检查单次结果，诊断定位并修复错误，系统评测与可观测性关注成组测试和运行表现。
+    sections:
+      - tags: [verification, debugging]
+        name: 结果验证与错误修复
+        en: Verification & Error Repair
+        question: 如何判断结果是否回答了原问题，定位错误并验证修复是否有效？
+        question_en: Does the result answer the original question, and how can an agent locate an error and verify its fix?
+      - tags: [uncertainty]
+        name: 不确定性与风险控制
+        en: Uncertainty & Risk Control
+      - tags: [governance]
+      - tags: [evaluation, efficiency]
+        name: 系统评测与运行优化
+        en: System Evaluation & Runtime Optimization
+        question: 如何设计评测、监测运行表现，并衡量准确率、延迟和成本之间的取舍？
+        question_en: How can teams design evaluations, monitor deployed systems and measure trade-offs between accuracy, latency and cost?
     tags:
       verification:
         name: 查询与结果验证
