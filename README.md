@@ -44,7 +44,7 @@ Access checks, verification and monitoring span all three activities. Results ca
 
 [Papers](docs/papers.md) · [Reports & Docs](docs/reports.md) · [Open Source](docs/projects.md) · [Datasets & Benchmarks](docs/benchmarks.md) · [Learning & Search](docs/resources.md)
 
-Each of the 187 resources appears once. Code and benchmarks sit under the papers that introduce them. Follow a technical tag to find related work across sections.
+Each of the 207 resources appears once. Code and benchmarks sit under the papers that introduce them. Follow a technical tag to find related work across sections.
 
 <a id="understanding"></a>
 
@@ -56,7 +56,7 @@ Each of the 187 resources appears once. Code and benchmarks sit under the papers
 <a id="tag-schema-linking"></a>
 <a id="tag-value-linking"></a>
 
-### Data Discovery & Linking · 14
+### Data Discovery & Linking · 15
 
 Which sources and tables are relevant, and how do concepts and entities map to columns and stored values?
 
@@ -76,6 +76,7 @@ Technical tags · [Data Discovery & Source Retrieval](docs/topics/understanding.
 - [VLD-Bench](docs/papers.md#p19) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Compares value-linking methods and tests whether they match stored values across 18 types of linguistic discrepancies in VLD-Bench. <sub>[PACMMOD (SIGMOD)&nbsp;2026](https://doi.org/10.1145/3802029)</sub>
   - [VLD-Bench](docs/benchmarks.md#b11) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Tests how systems match misspellings and paraphrases in questions to stored database values. <sub>[GitHub](https://github.com/athenarc/experimental-analysis-of-value-linking)</sub>
 - [FLINT](docs/papers.md#p20) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Resolves opaque financial IDs and complex joins through reference-table lookup, query-template retrieval and foreign-key traversal. <sub>[EMNLP Industry&nbsp;2026](https://aclanthology.org/2026.emnlp-industry.42/)</sub>
+- [DIVER](docs/papers.md#p87) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Probes the database clause by clause to identify columns and stored values without expert hints. <sub>[SIGMOD&nbsp;2026](https://doi.org/10.1145/3786640)</sub>
 
 <a id="tag-context-engineering"></a>
 
@@ -126,7 +127,7 @@ Technical tags · [Business Semantics & Semantic Layers](docs/topics/understandi
 <a id="tag-complex-sql"></a>
 <a id="tag-candidate-search"></a>
 
-### SQL Generation & Complex Query Reasoning · 19
+### SQL Generation & Complex Query Reasoning · 22
 
 How can a model decompose a request, generate valid SQL and select the right query among alternatives?
 
@@ -148,23 +149,28 @@ Technical tags · [SQL Generation & Constrained Decoding](docs/topics/query-gene
 - [SGU-SQL](docs/papers.md#p26) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Aligns question and schema graphs to break complex SQL into smaller tasks. <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/zhang25k.html)</sub>
 - [DevRev NL2SQL](docs/papers.md#p75) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Introduces a nested enterprise-schema benchmark and a cost-aware single-generation agent using on-demand metadata, join and grain checks, and error repair. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2609.04641)</sub>
   - [DevRev NL2SQL](docs/benchmarks.md#b20) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Tests nested SQL generation on questions requiring array expansion and multi-hop joins. <sub>[Source](https://arxiv.org/abs/2609.04641)</sub>
+- [DIN-SQL](docs/papers.md#p93) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Chooses demonstrations and decomposition steps by query complexity before asking the model to correct its SQL. <sub>[NeurIPS&nbsp;2023](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html)</sub>
 - [Alpha-SQL](docs/papers.md#p25) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses Monte Carlo tree search to explore SQL construction paths and scores candidates using execution results without fine-tuning. <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/li25dt.html)</sub>
 - [JudgeSQL](docs/papers.md#p50) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Groups SQL candidates by execution result and combines pairwise judge preferences with group size in a weighted tournament. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.1880/)</sub>
+- [CHASE-SQL](docs/papers.md#p88) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Generates SQL through three reasoning strategies, repairs execution errors and compares candidates in pairs. <sub>[ICLR&nbsp;2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html)</sub>
+- [DPC](docs/papers.md#p89) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests competing SQL queries on a small synthetic database and checks their outputs against a Python solution. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.313/)</sub>
 - [XiYan-SQL](docs/projects.md#o03) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Generates SQL through multiple paths and ranks candidates after execution-based repairs. <sub>[GitHub](https://github.com/XGenerationLab/XiYan-SQL)</sub>
 
 <a id="tag-table-reasoning"></a>
 
-### Table Understanding & Reasoning · 3
+### Table Understanding & Reasoning · 5
 
 How can a model interpret table structure and reason across rows and columns? [Related work](docs/topics/query-generation.md#table-reasoning)
 
 - [StructGPT](docs/papers.md#p09) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Reads selected parts of graphs, tables or databases to decide what evidence to fetch next. <sub>[EMNLP&nbsp;2023](https://aclanthology.org/2023.emnlp-main.574/)</sub>
 - [TAG](docs/papers.md#p12) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines database operations with language reasoning to answer questions over text and structured fields. <sub>[arXiv&nbsp;2024](https://arxiv.org/abs/2408.14717)</sub>
 - [ReAcTable](docs/papers.md#p46) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Chooses SQL or Python based on intermediate tables, transforming data iteratively to answer table questions. <sub>[PVLDB&nbsp;2024](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf)</sub>
+- [ST-Raptor](docs/papers.md#p92) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Represents complex table layouts as trees and checks answers against the cells used to derive them. <sub>[SIGMOD&nbsp;2026](https://doi.org/10.1145/3769829)</sub>
+- [Chain-of-Table](docs/papers.md#p98) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses the table produced at each step to decide which operation to apply next. <sub>[ICLR&nbsp;2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html)</sub>
 
 <a id="tag-query-compilation"></a>
 
-### Query Representation & Compilation · 6
+### Query Representation & Compilation · 7
 
 How can an engine translate an intermediate representation, semantic operator or SQL dialect into an executable query? [Related work](docs/topics/query-generation.md#query-compilation)
 
@@ -173,11 +179,12 @@ How can an engine translate an intermediate representation, semantic operator or
 - [QUVI](docs/papers.md#p53) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Lets an agent express intent as semantic model queries (SMQs), compiles them deterministically into dialect-specific SQL, and supports further composition and execution. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2606.31041)</sub>
 - [PARROT](docs/papers.md#p72) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Checks that translated SQL runs on the target system and preserves results. <sub>[arXiv&nbsp;2025](https://arxiv.org/abs/2509.23338)</sub>
   - [PARROT](docs/benchmarks.md#b23) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Checks both execution and result agreement when translating SQL between dialects. <sub>[GitHub](https://github.com/OpenDataBox/PARROT)</sub>
+- [Palimpzest](docs/papers.md#p100) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Compiles declarative queries over text and images into execution plans chosen for cost, runtime and quality. <sub>[CIDR&nbsp;2025](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf)</sub>
 - [MetricFlow](docs/projects.md#o11) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Plans joins and aggregations from requested metrics, dimensions and date ranges. <sub>[GitHub](https://github.com/dbt-labs/metricflow)</sub>
 
 <a id="tag-model-training"></a>
 
-### Model Training & Data Construction · 9
+### Model Training & Data Construction · 12
 
 How can examples, preferences and execution feedback be used to train query models? [Related work](docs/topics/query-generation.md#model-training)
 
@@ -189,6 +196,9 @@ How can examples, preferences and execution feedback be used to train query mode
 - [MSI-SQL](docs/papers.md#p73) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Iteratively generates and verifies training examples, anchors reasoning with masked SQL completion, and selects queries through mask-augmented consistency. <sub>[Findings of EMNLP&nbsp;2026](https://aclanthology.org/2026.findings-emnlp.2390/)</sub>
 - [TSSDA](docs/papers.md#p81) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Autonomously generates diverse time-series question–SQL pairs under syntactic and semantic constraints to build the TERN benchmark. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.02132)</sub>
   - [TERN](docs/benchmarks.md#b17) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Checks whether generated queries run and return the expected results on industrial time-series databases. <sub>[GitHub](https://github.com/chris265100/TSSDA)</sub>
+- [YORO](docs/papers.md#p95) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Trains database-specific models on synthetic examples so inference can omit the database schema. <sub>[NAACL&nbsp;2025](https://aclanthology.org/2025.naacl-long.94/)</sub>
+- [CodeS](docs/papers.md#p96) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Continues pretraining on SQL and adapts to new domains by generating examples from both questions and query templates. <sub>[SIGMOD&nbsp;2024](https://doi.org/10.1145/3654930)</sub>
+- [SQL-R1](docs/papers.md#p97) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Trains SQL generators with rewards for executable queries and correct database results. <sub>[NeurIPS&nbsp;2025](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf)</sub>
 - [SQLCoder](docs/projects.md#o06) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Generates SQL from a question and database schema using Defog’s specialized models. <sub>[GitHub](https://github.com/defog-ai/sqlcoder)</sub>
 
 [Full topic index](docs/topics/query-generation.md) · [↑ Back to contents](#top)
@@ -217,7 +227,7 @@ How does an agent break down a goal, delegate work and choose its next action? [
 <a id="tag-exploration"></a>
 <a id="tag-interaction"></a>
 
-### Tool Use & Interactive Exploration · 18
+### Tool Use & Interactive Exploration · 19
 
 When information is missing, how can agents probe the data, call tools or ask users for clarification?
 
@@ -240,11 +250,12 @@ Technical tags · [Tool Use & Data Exploration](docs/topics/agentic-analytics.md
 - [MTSQL-R1](docs/papers.md#p30) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Trains agents to iteratively generate, execute and refine SQL while using persistent dialogue memory to verify cross-turn coherence. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.1563/)</sub>
 - [ABISS](docs/papers.md#p82) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses dynamic simulated users to evaluate whether agents recognize ambiguity or unanswerability and choose to clarify, generate SQL or explain why they cannot answer. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2607.23340)</sub>
   - [ABISS](docs/benchmarks.md#b16) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Allows clarification and checks both SQL results and explanations for unanswerable questions. <sub>[GitHub](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction)</sub>
+- [CoTA](docs/papers.md#p91) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests whether agents can carry out multi-turn table analysis with actions and private libraries. <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/li25aj.html)</sub>
 - [BIRD-INTERACT](docs/projects.md#o14) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Supports scripted dialogue and autonomous exploration with persistent database changes. <sub>[GitHub](https://github.com/bird-bench/BIRD-Interact)</sub>
 
 <a id="tag-memory"></a>
 
-### Memory, Skills & Continual Learning · 5
+### Memory, Skills & Continual Learning · 6
 
 How can an agent retain and reuse successful strategies, tool calls and user corrections? [Related work](docs/topics/agentic-analytics.md#memory)
 
@@ -253,6 +264,7 @@ How can an agent retain and reuse successful strategies, tool calls and user cor
 - [AgentSM](docs/papers.md#p42) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Encodes prior exploration, execution and verification traces as reusable structured programs to reduce repeated database interactions. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2601.15709)</sub>
 - [FDABench2](docs/papers.md#p58) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates procedural reuse, data-space understanding and adaptation to data or business-definition changes across sustained workloads. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.16865)</sub>
   - [FDABench2](docs/benchmarks.md#b13) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Tests whether agents reuse analytical procedures and adapt to changing rules across requests. <sub>[GitHub](https://github.com/fdabench/FDABench2)</sub>
+- [Memo-SQL](docs/papers.md#p106) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Retrieves past SQL errors and fixes by matching both the question and query structure to refine new candidates. <sub>[Findings of ACL&nbsp;2026](https://aclanthology.org/2026.findings-acl.253/)</sub>
 
 <a id="tag-analytics"></a>
 <a id="tag-multi-source"></a>
@@ -294,7 +306,7 @@ Technical tags · [Business Analytics & Visualization](docs/topics/agentic-analy
 
 <a id="tag-data-science"></a>
 
-### Automated Data Science · 6
+### Automated Data Science · 9
 
 How can agents automate statistical analysis, feature engineering, model training and experiments? [Related work](docs/topics/agentic-analytics.md#data-science)
 
@@ -302,6 +314,9 @@ How can agents automate statistical analysis, feature engineering, model trainin
   - [DA-Code](docs/benchmarks.md#b24) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Grades tables, plots and predictions from sandboxed data preparation, exploration and modeling tasks. <sub>[GitHub](https://github.com/yiyihum/da-code)</sub>
 - [DSAgentBench](docs/papers.md#p86) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests end-to-end data science through desktop editors, notebooks, browsers and terminals. <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.107/)</sub>
   - [DSAgentBench](docs/benchmarks.md#b26) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="Benchmark" title="Benchmark"> — Scores files, numerical results and model performance from data science tasks on an Ubuntu desktop. <sub>[GitHub](https://github.com/vis-nlp/DSAgentBench)</sub>
+- [DS-Agent](docs/papers.md#p101) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Revises experiments using Kaggle cases and execution feedback, then adapts successful solutions to new tasks. <sub>[ICML&nbsp;2024](https://proceedings.mlr.press/v235/guo24b.html)</sub>
+- [AutoML-Agent](docs/papers.md#p102) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Splits a modeling request across data, model and coding agents and checks the resulting pipeline against user constraints. <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/trirat25a.html)</sub>
+- [DSBench](docs/papers.md#p103) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Evaluates data agents on ModelOff analysis questions and end-to-end Kaggle modeling competitions. <sub>[ICLR&nbsp;2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html)</sub>
 - [Data Agent Kit](docs/reports.md#i17) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Turns a fraud analysis notebook into a daily pipeline for reviewing transactions. <sub>[Google Cloud](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit)</sub>
 - [DeepAnalyze](docs/projects.md#o22) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Runs iterative Python analyses across CSV and Excel files, from preparation to modeling. <sub>[GitHub](https://github.com/ruc-datalab/DeepAnalyze)</sub>
 
@@ -316,7 +331,7 @@ How can agents automate statistical analysis, feature engineering, model trainin
 <a id="tag-verification"></a>
 <a id="tag-debugging"></a>
 
-### Verification & Error Repair · 8
+### Verification & Error Repair · 9
 
 Does the result answer the original question, and how can an agent locate an error and verify its fix?
 
@@ -325,6 +340,7 @@ Technical tags · [Query & Result Verification](docs/topics/reliability.md#verif
 - [PV-SQL](docs/papers.md#p34) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Probes the database to clarify columns and values, then iteratively checks and refines SQL against a rule-derived checklist. <sub>[Findings of ACL&nbsp;2026](https://aclanthology.org/2026.findings-acl.1286/)</sub>
 - [GBV-SQL](docs/papers.md#p35) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Translates SQL back into words to check that it answers the original question. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.837/)</sub>
 - [ByteDance Data Agent](docs/papers.md#p59) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses evidence, plan and outcome contracts for big-data diagnosis and analytics, with Pacta and deterministic compilation for semantically constrained SQL. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.10222)</sub>
+- [DeepEye-SQL](docs/papers.md#p94) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Checks competing SQL drafts for errors and uses execution results and confidence to select a query. <sub>[SIGMOD&nbsp;2026](https://doi.org/10.1145/3802035)</sub>
 - [DiagSQL](docs/papers.md#p66) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Trains a SQL diagnostic validator with segmented rewards and error co-occurrence signals to provide targeted feedback and reduce reinforcement of incorrect reasoning. <sub>[NeurIPS&nbsp;2026](https://neurips.cc/virtual/2026/poster/155455)</sub>
   - [DiagSQL](docs/projects.md#o36) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Diagnoses SQL semantic errors from schemas and execution feedback and explains what to revise. <sub>[GitHub](https://github.com/MrBlankness/DiagSQL)</sub>
 - [SQLens](docs/papers.md#p70) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines database and LLM error signals to detect semantically incorrect SQL clauses and guide iterative correction. <sub>[NeurIPS&nbsp;2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html)</sub>
@@ -356,7 +372,7 @@ How can teams control access to data and tools, protect sensitive information an
 <a id="tag-evaluation"></a>
 <a id="tag-efficiency"></a>
 
-### System Evaluation & Runtime Optimization · 8
+### System Evaluation & Runtime Optimization · 9
 
 How can teams design evaluations, monitor deployed systems and measure trade-offs between accuracy, latency and cost?
 
@@ -365,6 +381,7 @@ Technical tags · [System Evaluation & Observability](docs/topics/reliability.md
 - [ROSE](docs/papers.md#p37) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Judges SQL against user intent, then uses the reference query to challenge the judgment and flag ambiguity or reference errors. <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.257/)</sub>
 - [GEX](docs/papers.md#p61) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Introduces grounded execution match (GEX) to identify apparently correct SQL that relies on unretrieved tables or familiar identifier values. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.11688)</sub>
 - [SQL Tool Ablation](docs/papers.md#p63) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Uses a read-only substitute that preserves schema information without translation to separate a tool's operational and informational contributions. <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.41327)</sub>
+- [Text-to-SQL Annotation Errors](docs/papers.md#p90) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Audits annotations in BIRD and Spider 2.0-Snow and measures how corrections change rankings on a BIRD subset. <sub>[PVLDB&nbsp;2026](https://doi.org/10.14778/3796195.3796206)</sub>
 - [Cortex Analyst Evaluations](docs/reports.md#i09) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Withholds test queries from examples and reruns them after semantic view changes. <sub>[Snowflake](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations)</sub>
 - [Agentic Analytics Benchmark](docs/reports.md#i16) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Compares answer quality, turns, latency and cost in a synthetic warehouse. <sub>[ClickHouse](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist)</sub>
 - [BigQuery & Looker](docs/reports.md#i18) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="Report" title="Report"> — Separates operational traces from conversation logs and limits estimated scan volume. <sub>[Google Cloud](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker)</sub>
@@ -380,6 +397,8 @@ Technical tags · [System Evaluation & Observability](docs/topics/reliability.md
 - [DocETL](docs/papers.md#p43) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Automatically rewrites document-processing pipelines and evaluates candidate plans on samples using task-specific validation criteria. <sub>[PVLDB&nbsp;2025](https://doi.org/10.14778/3746405.3746426)</sub>
   - [DocETL](docs/projects.md#o13) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Defines document transformations with prompts and output schemas and compares alternatives by quality and cost. <sub>[GitHub](https://github.com/ucbepic/docetl)</sub>
 - [AutoPrep](docs/papers.md#p44) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Derives and normalizes columns based on the question a table must answer. <sub>[PVLDB&nbsp;2025](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf)</sub>
+- [SpreadsheetBench](docs/papers.md#p99) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Tests spreadsheet programs on multiple workbooks per instruction to check whether they handle changes in cell values. <sub>[NeurIPS Datasets and Benchmarks&nbsp;2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html)</sub>
+- [MegaTran](docs/papers.md#p104) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Infers transformation rules from sparse examples, then tests generated code and retrieves documentation when needed. <sub>[PVLDB&nbsp;2025](https://doi.org/10.14778/3742728.3742734)</sub>
 - [Data Agent Kit](docs/projects.md#o33) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="Project" title="Project"> — Generates dbt transformations, BigQuery SQL and modeling notebooks with stepwise checks. <sub>[GitHub](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin)</sub>
 
 [Full topic index](docs/topics/preparation.md) · [↑ Back to contents](#top)
@@ -389,6 +408,7 @@ Technical tags · [System Evaluation & Observability](docs/topics/reliability.md
 ## Data Management
 
 - [D-Bot](docs/papers.md#p57) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Extracts diagnostic knowledge, retrieves relevant tools and uses tree search and agent collaboration to identify root causes and propose remedies. <sub>[PVLDB&nbsp;2024](https://doi.org/10.14778/3675034.3675043)</sub>
+- [Andromeda](docs/papers.md#p105) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="Paper" title="Paper"> — Combines live database metrics with past troubleshooting questions and manuals to recommend configuration changes. <sub>[SIGMOD&nbsp;2025](https://doi.org/10.1145/3709663)</sub>
 
 [Full topic index](docs/topics/management.md) · [↑ Back to contents](#top)
 

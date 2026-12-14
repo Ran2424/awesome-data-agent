@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成与结构化推理 · Query Generation & Reasoning
 
-[返回目录](../../README.md) · 共 95 条 · 主主题 43 条 · 关联 52 条
+[返回目录](../../README.md) · 共 107 条 · 主主题 52 条 · 关联 55 条
 
 > **如何把自然语言需求转化为正确、可执行的 SQL、语义查询或计算逻辑？**
 >
 > 基础生成关注如何写出 SQL，复杂查询关注如何拆分和组合计算，候选搜索关注如何在多个方案中选择。训练数据和优化方法按训练目标归类。
 
-[SQL 生成与约束解码 (54)](#text-to-sql) · [表格理解与推理 (4)](#table-reasoning) · [复杂查询分解与构造 (15)](#complex-sql) · [查询表示、改写与编译 (15)](#query-compilation) · [模型训练与数据构建 (25)](#model-training) · [查询搜索与候选选择 (13)](#candidate-search)
+[SQL 生成与约束解码 (58)](#text-to-sql) · [表格理解与推理 (7)](#table-reasoning) · [复杂查询分解与构造 (18)](#complex-sql) · [查询表示、改写与编译 (16)](#query-compilation) · [模型训练与数据构建 (28)](#model-training) · [查询搜索与候选选择 (16)](#candidate-search)
 
 <a id="text-to-sql"></a>
 
@@ -626,6 +626,10 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 - [StructGPT: A General Framework for Large Language Model to Reason over Structured Data](#item-p09) · EMNLP 2023
 - [MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL](#item-p56) · COLING 2025
 - [TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark](#item-p81) · arXiv 2026
+- [DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](#item-p93) · NeurIPS 2023
+- [You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL](#item-p95) · NAACL 2025
+- [CodeS: Towards Building Open-source Language Models for Text-to-SQL](#item-p96) · SIGMOD 2024
+- [SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning](#item-p97) · NeurIPS 2025
 - [WrenAI](#item-o02)
 - [XiYan-SQL](#item-o03)
 - [SQLCoder](#item-o06)
@@ -690,6 +694,38 @@ TAG 研究同时需要数据库计算和语言理解的问题，例如汇总票�
 
 ---
 
+<a id="item-p92"></a>
+
+**[ST-Raptor: LLM-Powered Semi-Structured Table Question Answering](../papers.md#p92)**
+
+**SIGMOD 2026** · Paper
+
+面对多层表头或跨行跨列的表格，直接转成关系表可能丢失单元格的上下文。ST-Raptor 把表头与数据之间的层级关系编码成树，将问题拆成可执行的树操作，再从相关单元格生成答案。验证器检查执行过程，并尝试从答案反向重建问题，判断结果是否可靠。
+
+[![ST-Raptor: LLM-Powered Semi-Structured Table Question Answering · 图 3](../../assets/papers/P92_fig3.png)](https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/SIGMOD26-TQA.pdf#page=9)
+
+> **读图**　图 3　上半部分将表格布局转成树。下半部分把子问题转成操作序列，检索子表并汇总答案，右侧验证器再检查操作和结果。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3769829) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/weAIDB/ST-Raptor) · 主主题 · [表格理解与推理](#table-reasoning)
+
+---
+
+<a id="item-p98"></a>
+
+**[Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding](../papers.md#p98)**
+
+**ICLR 2024** · Paper
+
+Chain-of-Table 用一张随推理过程变化的表来保存中间结果。模型先根据问题、当前表格和操作历史选择函数，再生成参数并执行筛选、分组或排序。下一轮直接读取处理后的表，直到能回答问题或核实陈述。论文在 WikiTQ 和 TabFact 上分别评测这两项能力。
+
+[![Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding · 图 2](../../assets/papers/P98_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2024/file/f53fd88a4340063ecd258c0ae9948b40-Paper-Conference.pdf#page=5)
+
+> **读图**　图 2　左侧根据表格和操作历史选择下一步函数，右侧为选定的函数填入参数。执行结果成为下一轮的输入。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html) · 主主题 · [表格理解与推理](#table-reasoning)
+
+---
+
 <a id="item-p44"></a>
 
 **[AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework](../papers.md#p44)**
@@ -703,6 +739,22 @@ TAG 研究同时需要数据库计算和语言理解的问题，例如汇总票�
 > **读图**　图 4 的奖牌统计需要按国家和月份分组。流程先从姓名旁提取国家代码，并统一日期和计数格式，再把表交给分析器。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 关联 · [表格理解与推理](#table-reasoning)
+
+---
+
+<a id="item-p99"></a>
+
+**[SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](../papers.md#p99)**
+
+**NeurIPS Datasets and Benchmarks 2024** · Paper
+
+SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
+
+[![SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation · 图 2](../../assets/papers/P99_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2024/file/ac840df270ac537dd74530a15c332684-Paper-Datasets_and_Benchmarks_Track.pdf#page=4)
+
+> **读图**　图 2　从论坛问题和原始附件出发，标注者整理输入、目标区域和参考答案，再改变数据，逐份执行并核对同一个解法。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/SpreadsheetBench) · 关联 · [表格理解与推理](#table-reasoning)
 
 [↑ 返回主题导航](#top)
 
@@ -773,6 +825,22 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 > **读图**　图 1 先区分离线目录整理和在线生成。沿在线流程的反馈箭头，可以看出哪些错误需要重新读取更多字段信息。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2609.04641) · 主主题 · [复杂查询分解与构造](#complex-sql)
+
+---
+
+<a id="item-p93"></a>
+
+**[DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](../papers.md#p93)**
+
+**NeurIPS 2023** · Paper
+
+DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
+
+[![DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction · 图 2](../../assets/papers/P93_fig2.png)](https://papers.neurips.cc/paper_files/paper/2023/file/72223cc66f63ca1aa59edaec1b3670e6-Paper-Conference.pdf#page=4)
+
+> **读图**　图 2　字段匹配的结果进入分类与分解模块。三条生成路径对应三类查询，最后汇合到同一个纠错步骤。
+
+[![](../../assets/icons/file.svg) 论文原文](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/MohammadrezaPourreza/Few-shot-NL2SQL-with-prompting) · 主主题 · [复杂查询分解与构造](#complex-sql) · [SQL 生成与约束解码](#text-to-sql)
 
 ---
 
@@ -878,6 +946,22 @@ FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、�
 
 ---
 
+<a id="item-p106"></a>
+
+**[Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL](../papers.md#p106)**
+
+**Findings of ACL 2026** · Paper
+
+Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步执行子查询并检查结果。合成完整 SQL 后，系统用问题和查询骨架检索过去的错误、正确写法及修复建议，据此修改候选，再按不同解法的一致性选择结果。整个过程无需微调模型。
+
+[![Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL · 图 2](../../assets/papers/P106_fig2.png)](https://aclanthology.org/2026.findings-acl.253.pdf#page=3)
+
+> **读图**　图 2　左侧展示三种分解路径，中间通过执行反馈修订子查询，右侧先组合完整查询，再用历史修复案例逐条校正。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.253/) · 关联 · [复杂查询分解与构造](#complex-sql)
+
+---
+
 <a id="item-b09"></a>
 
 **[BIRD-Ent](../benchmarks.md#b09)**
@@ -903,6 +987,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 **同页相关资料**
 
 - [A Semantic-Layer-Mediated Agent for Natural Language to SQL over Heterogeneous Enterprise Databases](#item-p53) · arXiv 2026
+- [CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL](#item-p88) · ICLR 2025
 - [TERN](#item-b17)
 
 [↑ 返回主题导航](#top)
@@ -974,6 +1059,22 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 > **读图**　图 2 从公开查询和企业任务出发，经脱敏和标注得到方言对。语法核查与结果核查分别处理能否运行和含义是否一致。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2509.23338) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/OpenDataBox/PARROT) · 主主题 · [查询表示、改写与编译](#query-compilation)
+
+---
+
+<a id="item-p100"></a>
+
+**[Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing](../papers.md#p100)**
+
+**CIDR 2025** · Paper
+
+Palimpzest 让开发者声明要从文本和图像中提取哪些字段、按什么条件过滤。系统把查询编译为逻辑计划，再为各个算子尝试不同模型、提示或生成的代码。它在样本上试跑候选方案，根据实测费用、耗时和质量估计选择执行计划。论文用房源检索展示不同约束下的选择。
+
+[![Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing · 图 1](../../assets/papers/P100_fig1.png)](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf#page=2)
+
+> **读图**　图 1　声明式程序经过编译和计划生成后，系统抽样运行候选计划，结合用户约束选出方案并返回关系表。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/palimpzest) · 主主题 · [查询表示、改写与编译](#query-compilation)
 
 ---
 
@@ -1228,6 +1329,54 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 ---
 
+<a id="item-p95"></a>
+
+**[You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL](../papers.md#p95)**
+
+**NAACL 2025** · Paper
+
+YORO 把理解目标数据库的工作移到训练阶段。它根据表结构和实际取值合成问句与 SQL，训练面向特定数据库的模型。推理时只提供数据库标识和问题，模型从参数中调用学到的表列知识。作者在 Spider、KaggleDBQA 和 BIRD 上比较了这种做法与每次输入表结构的差异。
+
+[![You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL · 图 2](../../assets/papers/P95_fig2.png)](https://aclanthology.org/2025.naacl-long.94.pdf#page=3)
+
+> **读图**　图 2　左侧用合成数据训练数据库专家，回答时只需传入库标识与问题。右侧对照流程在每次提问时都检索取值并序列化表结构。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.naacl-long.94/) · 主主题 · [模型训练与数据构建](#model-training) · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p96"></a>
+
+**[CodeS: Towards Building Open-source Language Models for Text-to-SQL](../papers.md#p96)**
+
+**SIGMOD 2024** · Paper
+
+CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把与问题相关的表、字段和数据库取值组织成提示。进入新领域时，既可以从业务问题生成 SQL，也可以用查询模板反推问题。论文分别评估监督微调和少样本提示两种用法，并测试模型对数据库结构与问法变化的适应性。
+
+[![CodeS: Towards Building Open-source Language Models for Text-to-SQL · 图 3](../../assets/papers/P96_fig3.png)](https://arxiv.org/pdf/2402.16347#page=5)
+
+> **读图**　图 3　预训练与数据库提示共同服务于微调和少样本推理。右上角展示了如何从自然语言问题或 SQL 模板扩充新领域样本。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3654930) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/codes) · 主主题 · [模型训练与数据构建](#model-training) · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p97"></a>
+
+**[SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning](../papers.md#p97)**
+
+**NeurIPS 2025** · Paper
+
+多表连接和嵌套查询往往有多种写法。SQL-R1 为同一问题采样多条推理路径，把输出格式、能否执行、结果是否正确和推理长度合成奖励，用组内相对得分更新模型。作者比较了冷启动和合成数据的影响，并在 Spider、BIRD 及改写问题上测试生成的 SQL。
+
+[![SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning · 图 1](../../assets/papers/P97_fig1.png)](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　上方展示监督微调如何学习示例，另一条路径把候选查询送入数据库，执行反馈参与下一轮训练。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/IDEA-FinAI/SQL-R1) · 主主题 · [模型训练与数据构建](#model-training) · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
 <a id="item-o06"></a>
 
 **[SQLCoder](../projects.md#o06)**
@@ -1440,6 +1589,38 @@ Alpha-SQL 用蒙特卡洛树搜索构造 SQL。语言模型在每个中间状态
 
 ---
 
+<a id="item-p88"></a>
+
+**[CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL](../papers.md#p88)**
+
+**ICLR 2025** · Paper
+
+CHASE-SQL 先从数据库检索与问题相关的取值，再分别按子问题分解、查询执行计划和按题合成的示例生成候选 SQL。修复模块根据执行反馈改写候选，训练过的选择模型逐对判断哪条更符合问题，再汇总比较结果。作者在 BIRD 开发集上对照了这种选择方式与按执行结果投票的差异。
+
+[![CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL · 图 1](../../assets/papers/P88_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/974ff7b5bf08dbf9400b5d599a39c77f-Paper-Conference.pdf#page=3)
+
+> **读图**　图 1　三条生成路径共用检索到的取值。修复模块处理候选的执行问题，选择器比较修订后的 SQL，给出最终查询。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html) · 主主题 · [查询搜索与候选选择](#candidate-search) · [复杂查询分解与构造](#complex-sql)
+
+---
+
+<a id="item-p89"></a>
+
+**[DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency](../papers.md#p89)**
+
+**ACL 2026** · Paper
+
+DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一对候选。智能体裁剪表结构并生成能暴露两条查询逻辑差异的测试数据，再独立编写 Python 代码解题。系统在同一小库上比较 SQL 和 Python 的输出，据此选择候选。作者在 BIRD 和 Spider 上比较了它与投票等选择方法。
+
+[![DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency · 图 2](../../assets/papers/P89_fig2.png)](https://aclanthology.org/2026.acl-long.313.pdf#page=4)
+
+> **读图**　图 2　先从执行结果不同的候选组中选出代表，再构造区分两者的小库。SQL 与 Python 分别运行，输出经归一化和匹配后用于评分。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.313/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DPC) · 主主题 · [查询搜索与候选选择](#candidate-search)
+
+---
+
 <a id="item-o03"></a>
 
 **[XiYan-SQL](../projects.md#o03)**
@@ -1467,6 +1648,22 @@ XiYan-SQL 先检索与问题相关的列和值，用 M-Schema 表示筛选后的
 > **读图**　图 1 的港口例子中，首轮投票未能选出答案。系统随后检查列值，修正候选并重新投票，额外探查由平票触发。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2502.00675) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Snowflake-Labs/ReFoRCE) · 关联 · [查询搜索与候选选择](#candidate-search)
+
+---
+
+<a id="item-p94"></a>
+
+**[DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](../papers.md#p94)**
+
+**SIGMOD 2026** · Paper
+
+DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
+
+[![DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework · 图 3](../../assets/papers/P94_fig3.png)](https://arxiv.org/pdf/2510.17586#page=5)
+
+> **读图**　图 3　四个区域依次展示语义匹配、多路生成、工具检查和选择。检查失败的查询进入修订循环，执行结果的分组影响最终裁决。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802035) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DeepEye-SQL) · 关联 · [查询搜索与候选选择](#candidate-search)
 
 **同页相关资料**
 

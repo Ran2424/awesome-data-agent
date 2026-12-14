@@ -2,13 +2,13 @@
 
 # 数据准备 · Data Preparation
 
-[返回目录](../../README.md) · 共 10 条 · 主主题 3 条 · 关联 7 条
+[返回目录](../../README.md) · 共 12 条 · 主主题 5 条 · 关联 7 条
 
 > **如何将原始资料转换为可用数据？**
 >
 > 处理、清洗或集成数据。为一次查询选择字段归入数据理解。
 
-[清洗、抽取、集成与转换 (10)](#transformation)
+[清洗、抽取、集成与转换 (12)](#transformation)
 
 <a id="transformation"></a>
 
@@ -45,6 +45,38 @@
 > **读图**　图 4 的奖牌统计需要按国家和月份分组。流程先从姓名旁提取国家代码，并统一日期和计数格式，再把表交给分析器。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/AutoPrep) · 主主题 · [清洗、抽取、集成与转换](#transformation)
+
+---
+
+<a id="item-p99"></a>
+
+**[SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](../papers.md#p99)**
+
+**NeurIPS Datasets and Benchmarks 2024** · Paper
+
+SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
+
+[![SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation · 图 2](../../assets/papers/P99_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2024/file/ac840df270ac537dd74530a15c332684-Paper-Datasets_and_Benchmarks_Track.pdf#page=4)
+
+> **读图**　图 2　从论坛问题和原始附件出发，标注者整理输入、目标区域和参考答案，再改变数据，逐份执行并核对同一个解法。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/SpreadsheetBench) · 主主题 · [清洗、抽取、集成与转换](#transformation)
+
+---
+
+<a id="item-p104"></a>
+
+**[Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](../papers.md#p104)**
+
+**PVLDB 2025** · Paper
+
+MegaTran 处理用户只给出少量输入输出示例、转换规则不完整的场景。轻量模型先识别转换类型，补充任务说明，再由更大的模型生成代码。执行器用示例检查代码，出错时反馈修复建议，必要时检索相关库的文档。论文比较了不同数据转换任务的正确率和模型调用成本。
+
+[![Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation · 图 4](../../assets/papers/P104_fig4.png)](https://www.vldb.org/pvldb/vol18/p2371-tang.pdf#page=5)
+
+> **读图**　图 4　图中展开了代码生成阶段。生成的程序先接受测试，未通过时可根据错误反馈修改代码，或把相关文档补入提示后重试。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3742728.3742734) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/megatran) · 主主题 · [清洗、抽取、集成与转换](#transformation)
 
 ---
 

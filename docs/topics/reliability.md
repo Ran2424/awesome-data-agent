@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性、安全性与评测 · Trustworthiness, Security & Evaluation
 
-[返回目录](../../README.md) · 共 83 条 · 主主题 24 条 · 关联 59 条
+[返回目录](../../README.md) · 共 97 条 · 主主题 26 条 · 关联 71 条
 
 > **如何核验查询与分析结果，保障数据访问和操作安全，并评测智能体的表现？**
 >
 > 安全与治理贯穿检索、生成和执行。验证检查单次结果，诊断定位并修复错误，系统评测与可观测性关注成组测试和运行表现。
 
-[查询与结果验证 (23)](#verification) · [置信度估计与不确定性处理 (8)](#uncertainty) · [错误诊断与修复 (18)](#debugging) · [安全、隐私与数据治理 (15)](#governance) · [成本与执行效率 (15)](#efficiency) · [系统评测与可观测性 (45)](#evaluation)
+[查询与结果验证 (28)](#verification) · [置信度估计与不确定性处理 (9)](#uncertainty) · [错误诊断与修复 (23)](#debugging) · [安全、隐私与数据治理 (15)](#governance) · [成本与执行效率 (18)](#efficiency) · [系统评测与可观测性 (49)](#evaluation)
 
 <a id="verification"></a>
 
@@ -61,6 +61,22 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 > **读图**　图 1 中的检查状态决定下一步是补充证据、修改计划还是结束。虚线回路标出了允许重试的位置。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2612.10222) · 主主题 · [查询与结果验证](#verification) · [安全、隐私与数据治理](#governance)
+
+---
+
+<a id="item-p94"></a>
+
+**[DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](../papers.md#p94)**
+
+**SIGMOD 2026** · Paper
+
+DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
+
+[![DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework · 图 3](../../assets/papers/P94_fig3.png)](https://arxiv.org/pdf/2510.17586#page=5)
+
+> **读图**　图 3　四个区域依次展示语义匹配、多路生成、工具检查和选择。检查失败的查询进入修订循环，执行结果的分组影响最终裁决。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802035) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DeepEye-SQL) · 主主题 · [查询与结果验证](#verification) · [错误诊断与修复](#debugging) · [置信度估计与不确定性处理](#uncertainty)
 
 ---
 
@@ -176,6 +192,54 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 ---
 
+<a id="item-p89"></a>
+
+**[DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency](../papers.md#p89)**
+
+**ACL 2026** · Paper
+
+DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一对候选。智能体裁剪表结构并生成能暴露两条查询逻辑差异的测试数据，再独立编写 Python 代码解题。系统在同一小库上比较 SQL 和 Python 的输出，据此选择候选。作者在 BIRD 和 Spider 上比较了它与投票等选择方法。
+
+[![DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency · 图 2](../../assets/papers/P89_fig2.png)](https://aclanthology.org/2026.acl-long.313.pdf#page=4)
+
+> **读图**　图 2　先从执行结果不同的候选组中选出代表，再构造区分两者的小库。SQL 与 Python 分别运行，输出经归一化和匹配后用于评分。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.313/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DPC) · 关联 · [查询与结果验证](#verification)
+
+---
+
+<a id="item-p92"></a>
+
+**[ST-Raptor: LLM-Powered Semi-Structured Table Question Answering](../papers.md#p92)**
+
+**SIGMOD 2026** · Paper
+
+面对多层表头或跨行跨列的表格，直接转成关系表可能丢失单元格的上下文。ST-Raptor 把表头与数据之间的层级关系编码成树，将问题拆成可执行的树操作，再从相关单元格生成答案。验证器检查执行过程，并尝试从答案反向重建问题，判断结果是否可靠。
+
+[![ST-Raptor: LLM-Powered Semi-Structured Table Question Answering · 图 3](../../assets/papers/P92_fig3.png)](https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/SIGMOD26-TQA.pdf#page=9)
+
+> **读图**　图 3　上半部分将表格布局转成树。下半部分把子问题转成操作序列，检索子表并汇总答案，右侧验证器再检查操作和结果。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3769829) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/weAIDB/ST-Raptor) · 关联 · [查询与结果验证](#verification)
+
+---
+
+<a id="item-p102"></a>
+
+**[AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](../papers.md#p102)**
+
+**ICML 2025** · Paper
+
+AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外部资料并拟定多套方案。数据和模型智能体先模拟数据处理和模型选择，再由操作智能体生成、运行和调试代码。论文分别检验代码能否执行、模型表现如何，以及附加约束如何影响两者。
+
+[![AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML · 图 2](../../assets/papers/P102_fig2.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/trirat25a/trirat25a.pdf#page=4)
+
+> **读图**　图 2　从需求校验、检索规划到数据处理和模型搜索，多个智能体分工形成实现方案。右侧的验证步骤会把不合要求的结果退回修订。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/trirat25a.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/deepauto-ai/automl-agent) · 关联 · [查询与结果验证](#verification)
+
+---
+
 <a id="item-o10"></a>
 
 **[LangChain · SQLDatabaseToolkit](../projects.md#o10)**
@@ -220,6 +284,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 - [CAPER: Clause-Aligned Process Supervision for Text-to-SQL](#item-p65) · arXiv 2026
 - [DiagSQL: A Diagnostic Validator for Text-to-SQL with Reward Allocation and Co-occurrence Shaping](#item-p66) · NeurIPS 2026
 - [SQLens: An End-to-End Framework for Error Detection and Correction in Text-to-SQL](#item-p70) · NeurIPS 2025
+- [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](#item-p90) · PVLDB 2026
 - [Cortex Analyst evaluations](#item-i09) · Snowflake
 - [Frontier and Center: Why your data agents need a “wind tunnel”](#item-i19) · Google Cloud
 - [Data Agent MNIST](#item-o32)
@@ -341,6 +406,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 **同页相关资料**
 
+- [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026
 - [Frontier and Center: Why your data agents need a “wind tunnel”](#item-i19) · Google Cloud
 
 [↑ 返回主题导航](#top)
@@ -521,6 +587,70 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 ---
 
+<a id="item-p88"></a>
+
+**[CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL](../papers.md#p88)**
+
+**ICLR 2025** · Paper
+
+CHASE-SQL 先从数据库检索与问题相关的取值，再分别按子问题分解、查询执行计划和按题合成的示例生成候选 SQL。修复模块根据执行反馈改写候选，训练过的选择模型逐对判断哪条更符合问题，再汇总比较结果。作者在 BIRD 开发集上对照了这种选择方式与按执行结果投票的差异。
+
+[![CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL · 图 1](../../assets/papers/P88_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/974ff7b5bf08dbf9400b5d599a39c77f-Paper-Conference.pdf#page=3)
+
+> **读图**　图 1　三条生成路径共用检索到的取值。修复模块处理候选的执行问题，选择器比较修订后的 SQL，给出最终查询。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html) · 关联 · [错误诊断与修复](#debugging)
+
+---
+
+<a id="item-p93"></a>
+
+**[DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](../papers.md#p93)**
+
+**NeurIPS 2023** · Paper
+
+DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
+
+[![DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction · 图 2](../../assets/papers/P93_fig2.png)](https://papers.neurips.cc/paper_files/paper/2023/file/72223cc66f63ca1aa59edaec1b3670e6-Paper-Conference.pdf#page=4)
+
+> **读图**　图 2　字段匹配的结果进入分类与分解模块。三条生成路径对应三类查询，最后汇合到同一个纠错步骤。
+
+[![](../../assets/icons/file.svg) 论文原文](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/MohammadrezaPourreza/Few-shot-NL2SQL-with-prompting) · 关联 · [错误诊断与修复](#debugging)
+
+---
+
+<a id="item-p104"></a>
+
+**[Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](../papers.md#p104)**
+
+**PVLDB 2025** · Paper
+
+MegaTran 处理用户只给出少量输入输出示例、转换规则不完整的场景。轻量模型先识别转换类型，补充任务说明，再由更大的模型生成代码。执行器用示例检查代码，出错时反馈修复建议，必要时检索相关库的文档。论文比较了不同数据转换任务的正确率和模型调用成本。
+
+[![Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation · 图 4](../../assets/papers/P104_fig4.png)](https://www.vldb.org/pvldb/vol18/p2371-tang.pdf#page=5)
+
+> **读图**　图 4　图中展开了代码生成阶段。生成的程序先接受测试，未通过时可根据错误反馈修改代码，或把相关文档补入提示后重试。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3742728.3742734) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/megatran) · 关联 · [错误诊断与修复](#debugging) · [成本与执行效率](#efficiency)
+
+---
+
+<a id="item-p106"></a>
+
+**[Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL](../papers.md#p106)**
+
+**Findings of ACL 2026** · Paper
+
+Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步执行子查询并检查结果。合成完整 SQL 后，系统用问题和查询骨架检索过去的错误、正确写法及修复建议，据此修改候选，再按不同解法的一致性选择结果。整个过程无需微调模型。
+
+[![Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL · 图 2](../../assets/papers/P106_fig2.png)](https://aclanthology.org/2026.findings-acl.253.pdf#page=3)
+
+> **读图**　图 2　左侧展示三种分解路径，中间通过执行反馈修订子查询，右侧先组合完整查询，再用历史修复案例逐条校正。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.253/) · 关联 · [错误诊断与修复](#debugging)
+
+---
+
 <a id="item-i06"></a>
 
 **[Use Ontology as context in Fabric data agent](../reports.md#i06)**
@@ -567,6 +697,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 - [PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents](#item-p34) · Findings of ACL 2026
 - [GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](#item-p35) · ACL 2026
 - [A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark](#item-p75) · arXiv 2026
+- [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026
 
 [↑ 返回主题导航](#top)
 
@@ -824,6 +955,38 @@ LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受�
 
 ---
 
+<a id="item-p95"></a>
+
+**[You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL](../papers.md#p95)**
+
+**NAACL 2025** · Paper
+
+YORO 把理解目标数据库的工作移到训练阶段。它根据表结构和实际取值合成问句与 SQL，训练面向特定数据库的模型。推理时只提供数据库标识和问题，模型从参数中调用学到的表列知识。作者在 Spider、KaggleDBQA 和 BIRD 上比较了这种做法与每次输入表结构的差异。
+
+[![You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL · 图 2](../../assets/papers/P95_fig2.png)](https://aclanthology.org/2025.naacl-long.94.pdf#page=3)
+
+> **读图**　图 2　左侧用合成数据训练数据库专家，回答时只需传入库标识与问题。右侧对照流程在每次提问时都检索取值并序列化表结构。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.naacl-long.94/) · 关联 · [成本与执行效率](#efficiency)
+
+---
+
+<a id="item-p100"></a>
+
+**[Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing](../papers.md#p100)**
+
+**CIDR 2025** · Paper
+
+Palimpzest 让开发者声明要从文本和图像中提取哪些字段、按什么条件过滤。系统把查询编译为逻辑计划，再为各个算子尝试不同模型、提示或生成的代码。它在样本上试跑候选方案，根据实测费用、耗时和质量估计选择执行计划。论文用房源检索展示不同约束下的选择。
+
+[![Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing · 图 1](../../assets/papers/P100_fig1.png)](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf#page=2)
+
+> **读图**　图 1　声明式程序经过编译和计划生成后，系统抽样运行候选计划，结合用户约束选出方案并返回关系表。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/palimpzest) · 关联 · [成本与执行效率](#efficiency)
+
+---
+
 <a id="item-o13"></a>
 
 **[DocETL](../projects.md#o13)**
@@ -855,6 +1018,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 - [Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL](#item-p64) · arXiv 2026
 - [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026
 - [PExA: Parallel Exploration Agent for Complex Text-to-SQL](#item-p77) · ACL 2026
+- [Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](#item-p104) · PVLDB 2025
 - [The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents](#item-i16) · ClickHouse
 - [New AI agent observability and governance across BigQuery and Looker](#item-i18) · Google Cloud
 - [Cube](#item-o12)
@@ -913,6 +1077,22 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 > **读图**　图 2 加入只返回映射的对照组。将它分别与完整工具和移除工具的情形比较，可以分辨字段信息与翻译功能各自的作用。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.41327) · 主主题 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p90"></a>
+
+**[Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](../papers.md#p90)**
+
+**PVLDB 2026** · Paper
+
+作者请 SQL 专家复核 BIRD Mini-Dev 和 Spider 2.0-Snow 的问题、数据库与参考查询，并在 BIRD 开发集的一个子集上修订标注。对同一批智能体重新评分后，部分系统的相对排名发生变化。论文还提出 SAR-Agent，让智能体执行核验查询、生成诊断报告，再由人工判断和修订有争议的样例。
+
+[![Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards · 图 4](../../assets/papers/P90_fig4.png)](https://www.vldb.org/pvldb/vol19/p931-jin.pdf#page=4)
+
+> **读图**　图 4　SAR-Agent 以查询结果支持诊断。专家复查争议样例，标注员修订后重新提交检查，直到得到确认。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3796195.3796206) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/uiuc-kang-lab/text_to_sql_benchmarks) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification)
 
 ---
 
@@ -1157,6 +1337,54 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 > **读图**　图 4 从任务配置初始化虚拟机。智能体通过界面操作软件，最后由脚本检查产物，因此不同操作路径可以得到相同评分。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p91"></a>
+
+**[Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](../papers.md#p91)**
+
+**ICML 2025** · Paper
+
+CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续对话，再标注每轮应完成的操作与答案。评测区分常规分析、执行操作、使用私有库及两者结合的场景，分别检查代码题和选择题。作者比较了直接作答、调用工具和利用对话反思的分析方式，考察模型如何将先前信息用于后续问题。
+
+[![Are Large Language Models Ready for Multi-Turn Tabular Data Analysis? · 图 2](../../assets/papers/P91_fig2.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25aj/li25aj.pdf#page=4)
+
+> **读图**　图 2　从表格资源出发，模拟环境为不同角色设置目标和场景，记录多轮交互，再从日志中整理出可评分的问题与答案。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/li25aj.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/tapilot-crossing/tapilot_code) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p99"></a>
+
+**[SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](../papers.md#p99)**
+
+**NeurIPS Datasets and Benchmarks 2024** · Paper
+
+SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
+
+[![SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation · 图 2](../../assets/papers/P99_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2024/file/ac840df270ac537dd74530a15c332684-Paper-Datasets_and_Benchmarks_Track.pdf#page=4)
+
+> **读图**　图 2　从论坛问题和原始附件出发，标注者整理输入、目标区域和参考答案，再改变数据，逐份执行并核对同一个解法。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/SpreadsheetBench) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p103"></a>
+
+**[DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](../papers.md#p103)**
+
+**ICLR 2025** · Paper
+
+DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要求结合题面、图片和电子表格找到答案，建模任务要求从竞赛文件训练模型并提交预测。作者分别按答案正确率和相对于基线及竞赛最佳成绩的表现评价两类任务，保留了跨文件推理和长上下文要求。
+
+[![DSBench: How Far Are Data Science Agents from Becoming Data Science Experts? · 图 1](../../assets/papers/P103_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/50e9ad960ae78b741a6b4fea533f2eaf-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　以选民人数统计为例，智能体要从题面表格查出选区编号，再用代码筛选另一份工作簿中的记录，将计数结果与答案比对。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/LiqiangJing/DSBench) · 关联 · [系统评测与可观测性](#evaluation)
 
 ---
 

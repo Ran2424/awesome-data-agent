@@ -1,8 +1,8 @@
-# 学术论文 · 86
+# 学术论文 · 106
 
 [首页](../README.md) · [系统案例](systems.md)
 
-[2026 (50)](#group-p14) · [2025 (20)](#group-p13) · [2024 (7)](#group-p10) · [2023 (3)](#group-p07) · [2021 (1)](#group-p06) · [2020 (1)](#group-p05) · [2019 (2)](#group-p03) · [2018 (1)](#group-p02) · [2017 (1)](#group-p01)
+[2026 (56)](#group-p14) · [2025 (29)](#group-p13) · [2024 (11)](#group-p10) · [2023 (4)](#group-p07) · [2021 (1)](#group-p06) · [2020 (1)](#group-p05) · [2019 (2)](#group-p03) · [2018 (1)](#group-p02) · [2017 (1)](#group-p01)
 
 <a id="group-p14"></a>
 
@@ -850,6 +850,102 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 
 ---
 
+<a id="p87"></a>
+
+**[DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](https://doi.org/10.1145/3786640)**
+
+SIGMOD 2026 · Paper
+
+用户说的业务术语可能与数据库中的字段名或编码不同。DIVER 把问题拆成子句，逐轮调用工具查询表结构和实际取值，把推测与查到的事实分开记录。它将核实后的字段、取值和计算规则整理成长短两种提示，供下游模型生成 SQL。作者在 BIRD 等数据集上比较了不同提示和模型的执行准确率。
+
+[![DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning · 图 5](../assets/papers/P87_fig5.png)](https://arxiv.org/pdf/2602.12064#page=4)
+
+> **读图**　图 5　问题先拆成子句，查找助手依据工具反馈决定下一次探查。证据助手汇总已核实的事实，生成适配下游模型的提示。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3786640) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
+
+---
+
+<a id="p89"></a>
+
+**[DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency](https://aclanthology.org/2026.acl-long.313/)**
+
+ACL 2026 · Paper
+
+DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一对候选。智能体裁剪表结构并生成能暴露两条查询逻辑差异的测试数据，再独立编写 Python 代码解题。系统在同一小库上比较 SQL 和 Python 的输出，据此选择候选。作者在 BIRD 和 Spider 上比较了它与投票等选择方法。
+
+[![DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency · 图 2](../assets/papers/P89_fig2.png)](https://aclanthology.org/2026.acl-long.313.pdf#page=4)
+
+> **读图**　图 2　先从执行结果不同的候选组中选出代表，再构造区分两者的小库。SQL 与 Python 分别运行，输出经归一化和匹配后用于评分。
+
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.313/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DPC) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p90"></a>
+
+**[Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](https://doi.org/10.14778/3796195.3796206)**
+
+PVLDB 2026 · Paper
+
+作者请 SQL 专家复核 BIRD Mini-Dev 和 Spider 2.0-Snow 的问题、数据库与参考查询，并在 BIRD 开发集的一个子集上修订标注。对同一批智能体重新评分后，部分系统的相对排名发生变化。论文还提出 SAR-Agent，让智能体执行核验查询、生成诊断报告，再由人工判断和修订有争议的样例。
+
+[![Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards · 图 4](../assets/papers/P90_fig4.png)](https://www.vldb.org/pvldb/vol19/p931-jin.pdf#page=4)
+
+> **读图**　图 4　SAR-Agent 以查询结果支持诊断。专家复查争议样例，标注员修订后重新提交检查，直到得到确认。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3796195.3796206) · [![](../assets/icons/github.svg) 官方代码](https://github.com/uiuc-kang-lab/text_to_sql_benchmarks) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p92"></a>
+
+**[ST-Raptor: LLM-Powered Semi-Structured Table Question Answering](https://doi.org/10.1145/3769829)**
+
+SIGMOD 2026 · Paper
+
+面对多层表头或跨行跨列的表格，直接转成关系表可能丢失单元格的上下文。ST-Raptor 把表头与数据之间的层级关系编码成树，将问题拆成可执行的树操作，再从相关单元格生成答案。验证器检查执行过程，并尝试从答案反向重建问题，判断结果是否可靠。
+
+[![ST-Raptor: LLM-Powered Semi-Structured Table Question Answering · 图 3](../assets/papers/P92_fig3.png)](https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/SIGMOD26-TQA.pdf#page=9)
+
+> **读图**　图 3　上半部分将表格布局转成树。下半部分把子问题转成操作序列，检索子表并汇总答案，右侧验证器再检查操作和结果。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3769829) · [![](../assets/icons/github.svg) 官方代码](https://github.com/weAIDB/ST-Raptor) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p94"></a>
+
+**[DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](https://doi.org/10.1145/3802035)**
+
+SIGMOD 2026 · Paper
+
+DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
+
+[![DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework · 图 3](../assets/papers/P94_fig3.png)](https://arxiv.org/pdf/2510.17586#page=5)
+
+> **读图**　图 3　四个区域依次展示语义匹配、多路生成、工具检查和选择。检查失败的查询进入修订循环，执行结果的分组影响最终裁决。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802035) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DeepEye-SQL) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
+
+---
+
+<a id="p106"></a>
+
+**[Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL](https://aclanthology.org/2026.findings-acl.253/)**
+
+Findings of ACL 2026 · Paper
+
+Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步执行子查询并检查结果。合成完整 SQL 后，系统用问题和查询骨架检索过去的错误、正确写法及修复建议，据此修改候选，再按不同解法的一致性选择结果。整个过程无需微调模型。
+
+[![Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL · 图 2](../assets/papers/P106_fig2.png)](https://aclanthology.org/2026.findings-acl.253.pdf#page=3)
+
+> **读图**　图 2　左侧展示三种分解路径，中间通过执行反馈修订子查询，右侧先组合完整查询，再用历史修复案例逐条校正。
+
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.253/) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+
+---
+
 <a id="group-p13"></a>
 
 ## 2025
@@ -1184,6 +1280,150 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 ---
 
+<a id="p88"></a>
+
+**[CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html)**
+
+ICLR 2025 · Paper
+
+CHASE-SQL 先从数据库检索与问题相关的取值，再分别按子问题分解、查询执行计划和按题合成的示例生成候选 SQL。修复模块根据执行反馈改写候选，训练过的选择模型逐对判断哪条更符合问题，再汇总比较结果。作者在 BIRD 开发集上对照了这种选择方式与按执行结果投票的差异。
+
+[![CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL · 图 1](../assets/papers/P88_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/974ff7b5bf08dbf9400b5d599a39c77f-Paper-Conference.pdf#page=3)
+
+> **读图**　图 1　三条生成路径共用检索到的取值。修复模块处理候选的执行问题，选择器比较修订后的 SQL，给出最终查询。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p91"></a>
+
+**[Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](https://proceedings.mlr.press/v267/li25aj.html)**
+
+ICML 2025 · Paper
+
+CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续对话，再标注每轮应完成的操作与答案。评测区分常规分析、执行操作、使用私有库及两者结合的场景，分别检查代码题和选择题。作者比较了直接作答、调用工具和利用对话反思的分析方式，考察模型如何将先前信息用于后续问题。
+
+[![Are Large Language Models Ready for Multi-Turn Tabular Data Analysis? · 图 2](../assets/papers/P91_fig2.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25aj/li25aj.pdf#page=4)
+
+> **读图**　图 2　从表格资源出发，模拟环境为不同角色设置目标和场景，记录多轮交互，再从日志中整理出可评分的问题与答案。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/li25aj.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/tapilot-crossing/tapilot_code) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p95"></a>
+
+**[You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL](https://aclanthology.org/2025.naacl-long.94/)**
+
+NAACL 2025 · Paper
+
+YORO 把理解目标数据库的工作移到训练阶段。它根据表结构和实际取值合成问句与 SQL，训练面向特定数据库的模型。推理时只提供数据库标识和问题，模型从参数中调用学到的表列知识。作者在 Spider、KaggleDBQA 和 BIRD 上比较了这种做法与每次输入表结构的差异。
+
+[![You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL · 图 2](../assets/papers/P95_fig2.png)](https://aclanthology.org/2025.naacl-long.94.pdf#page=3)
+
+> **读图**　图 2　左侧用合成数据训练数据库专家，回答时只需传入库标识与问题。右侧对照流程在每次提问时都检索取值并序列化表结构。
+
+[![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.naacl-long.94/) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p97"></a>
+
+**[SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf)**
+
+NeurIPS 2025 · Paper
+
+多表连接和嵌套查询往往有多种写法。SQL-R1 为同一问题采样多条推理路径，把输出格式、能否执行、结果是否正确和推理长度合成奖励，用组内相对得分更新模型。作者比较了冷启动和合成数据的影响，并在 Spider、BIRD 及改写问题上测试生成的 SQL。
+
+[![SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning · 图 1](../assets/papers/P97_fig1.png)](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　上方展示监督微调如何学习示例，另一条路径把候选查询送入数据库，执行反馈参与下一轮训练。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/IDEA-FinAI/SQL-R1) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+
+---
+
+<a id="p100"></a>
+
+**[Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf)**
+
+CIDR 2025 · Paper
+
+Palimpzest 让开发者声明要从文本和图像中提取哪些字段、按什么条件过滤。系统把查询编译为逻辑计划，再为各个算子尝试不同模型、提示或生成的代码。它在样本上试跑候选方案，根据实测费用、耗时和质量估计选择执行计划。论文用房源检索展示不同约束下的选择。
+
+[![Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing · 图 1](../assets/papers/P100_fig1.png)](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf#page=2)
+
+> **读图**　图 1　声明式程序经过编译和计划生成后，系统抽样运行候选计划，结合用户约束选出方案并返回关系表。
+
+[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/palimpzest) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p102"></a>
+
+**[AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](https://proceedings.mlr.press/v267/trirat25a.html)**
+
+ICML 2025 · Paper
+
+AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外部资料并拟定多套方案。数据和模型智能体先模拟数据处理和模型选择，再由操作智能体生成、运行和调试代码。论文分别检验代码能否执行、模型表现如何，以及附加约束如何影响两者。
+
+[![AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML · 图 2](../assets/papers/P102_fig2.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/trirat25a/trirat25a.pdf#page=4)
+
+> **读图**　图 2　从需求校验、检索规划到数据处理和模型搜索，多个智能体分工形成实现方案。右侧的验证步骤会把不合要求的结果退回修订。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/trirat25a.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/deepauto-ai/automl-agent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p103"></a>
+
+**[DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html)**
+
+ICLR 2025 · Paper
+
+DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要求结合题面、图片和电子表格找到答案，建模任务要求从竞赛文件训练模型并提交预测。作者分别按答案正确率和相对于基线及竞赛最佳成绩的表现评价两类任务，保留了跨文件推理和长上下文要求。
+
+[![DSBench: How Far Are Data Science Agents from Becoming Data Science Experts? · 图 1](../assets/papers/P103_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/50e9ad960ae78b741a6b4fea533f2eaf-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　以选民人数统计为例，智能体要从题面表格查出选区编号，再用代码筛选另一份工作簿中的记录，将计数结果与答案比对。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/LiqiangJing/DSBench) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p104"></a>
+
+**[Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](https://doi.org/10.14778/3742728.3742734)**
+
+PVLDB 2025 · Paper
+
+MegaTran 处理用户只给出少量输入输出示例、转换规则不完整的场景。轻量模型先识别转换类型，补充任务说明，再由更大的模型生成代码。执行器用示例检查代码，出错时反馈修复建议，必要时检索相关库的文档。论文比较了不同数据转换任务的正确率和模型调用成本。
+
+[![Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation · 图 4](../assets/papers/P104_fig4.png)](https://www.vldb.org/pvldb/vol18/p2371-tang.pdf#page=5)
+
+> **读图**　图 4　图中展开了代码生成阶段。生成的程序先接受测试，未通过时可根据错误反馈修改代码，或把相关文档补入提示后重试。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3742728.3742734) · [![](../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/megatran) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p105"></a>
+
+**[Automatic Database Configuration Debugging using Retrieval-Augmented Language Models](https://doi.org/10.1145/3709663)**
+
+SIGMOD 2025 · Paper
+
+Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和数据库手册，在线根据用户描述检索相关材料，结合目标数据库的异常运行指标，推断可能需要调整的参数及取值。作者分别考察推荐参数与参考答案的重合程度，以及应用配置后实际解决问题的比例。
+
+[![Automatic Database Configuration Debugging using Retrieval-Augmented Language Models · 图 3](../assets/papers/P105_fig3.png)](https://arxiv.org/pdf/2412.07548#page=4)
+
+> **读图**　图 3　下半部分将历史问答和手册编码入库。上半部分汇合文档检索和运行指标分析结果，由推理模块给出配置建议。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709663) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/Andromeda) · [数据管理](topics/management.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
+
+---
+
 <a id="group-p10"></a>
 
 ## 2024
@@ -1304,6 +1544,70 @@ DA-Code 把真实项目中的数据整理、探索性分析和机器学习任务
 
 ---
 
+<a id="p96"></a>
+
+**[CodeS: Towards Building Open-source Language Models for Text-to-SQL](https://doi.org/10.1145/3654930)**
+
+SIGMOD 2024 · Paper
+
+CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把与问题相关的表、字段和数据库取值组织成提示。进入新领域时，既可以从业务问题生成 SQL，也可以用查询模板反推问题。论文分别评估监督微调和少样本提示两种用法，并测试模型对数据库结构与问法变化的适应性。
+
+[![CodeS: Towards Building Open-source Language Models for Text-to-SQL · 图 3](../assets/papers/P96_fig3.png)](https://arxiv.org/pdf/2402.16347#page=5)
+
+> **读图**　图 3　预训练与数据库提示共同服务于微调和少样本推理。右上角展示了如何从自然语言问题或 SQL 模板扩充新领域样本。
+
+[![](../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3654930) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/codes) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
+
+---
+
+<a id="p98"></a>
+
+**[Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html)**
+
+ICLR 2024 · Paper
+
+Chain-of-Table 用一张随推理过程变化的表来保存中间结果。模型先根据问题、当前表格和操作历史选择函数，再生成参数并执行筛选、分组或排序。下一轮直接读取处理后的表，直到能回答问题或核实陈述。论文在 WikiTQ 和 TabFact 上分别评测这两项能力。
+
+[![Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding · 图 2](../assets/papers/P98_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2024/file/f53fd88a4340063ecd258c0ae9948b40-Paper-Conference.pdf#page=5)
+
+> **读图**　图 2　左侧根据表格和操作历史选择下一步函数，右侧为选定的函数填入参数。执行结果成为下一轮的输入。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
+
+---
+
+<a id="p99"></a>
+
+**[SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html)**
+
+NeurIPS Datasets and Benchmarks 2024 · Paper
+
+SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
+
+[![SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation · 图 2](../assets/papers/P99_fig2.png)](https://proceedings.neurips.cc/paper_files/paper/2024/file/ac840df270ac537dd74530a15c332684-Paper-Datasets_and_Benchmarks_Track.pdf#page=4)
+
+> **读图**　图 2　从论坛问题和原始附件出发，标注者整理输入、目标区域和参考答案，再改变数据，逐份执行并核对同一个解法。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/SpreadsheetBench) · [数据准备](topics/preparation.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
+
+---
+
+<a id="p101"></a>
+
+**[DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning](https://proceedings.mlr.press/v235/guo24b.html)**
+
+ICML 2024 · Paper
+
+面对一个新的建模任务，DS-Agent 在开发阶段从 Kaggle 经验中检索相近案例，制定实验计划、运行代码并根据验证结果修改方案。部署时，它检索开发阶段积累的成功解法，按新任务改写代码。作者分别评估反复试验后的模型表现和一次生成就能完成任务的比例。
+
+[![DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning · 图 3](../assets/papers/P101_fig3.png)](https://raw.githubusercontent.com/mlresearch/v235/main/assets/guo24b/guo24b.pdf#page=4)
+
+> **读图**　图 3　开发阶段围绕案例检索、代码执行和反馈修订展开。部署阶段从已经完成的实验中选择相似解法，直接改写为新任务的代码。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/guo24b.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/guosyjlu/DS-Agent) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
+
+---
+
 <a id="group-p07"></a>
 
 ## 2023
@@ -1355,6 +1659,22 @@ StructGPT 为知识图谱、数据表和关系数据库提供不同的读取接�
 > **读图**　图 1 底部的接口决定每次返回哪些数据。上方循环把返回值转成文本，让模型选择继续读取还是作答。
 
 [![](../assets/icons/file.svg) 论文原文](https://aclanthology.org/2023.emnlp-main.574/) · [![](../assets/icons/github.svg) 官方代码](https://github.com/RUCAIBox/StructGPT) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
+
+---
+
+<a id="p93"></a>
+
+**[DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html)**
+
+NeurIPS 2023 · Paper
+
+DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
+
+[![DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction · 图 2](../assets/papers/P93_fig2.png)](https://papers.neurips.cc/paper_files/paper/2023/file/72223cc66f63ca1aa59edaec1b3670e6-Paper-Conference.pdf#page=4)
+
+> **读图**　图 2　字段匹配的结果进入分类与分解模块。三条生成路径对应三类查询，最后汇合到同一个纠错步骤。
+
+[![](../assets/icons/file.svg) 论文原文](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/MohammadrezaPourreza/Few-shot-NL2SQL-with-prompting) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信、安全与评测](topics/reliability.md)
 
 ---
 

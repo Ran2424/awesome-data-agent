@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 自主执行与数据分析 · Agentic Execution & Analytics
 
-[返回目录](../../README.md) · 共 98 条 · 主主题 60 条 · 关联 38 条
+[返回目录](../../README.md) · 共 105 条 · 主主题 65 条 · 关联 40 条
 
 > **智能体如何规划任务、调用工具、探索数据，并根据中间结果调整分析步骤？**
 >
 > 前四个方向解释智能体如何规划、探索、交互与复用经验，后三个方向按业务分析、多源分析与建模组织。实际执行中各环节可以反复交替。
 
-[任务规划与智能体编排 (26)](#orchestration) · [工具调用与数据探索 (31)](#exploration) · [多轮交互与需求澄清 (17)](#interaction) · [记忆、技能与持续学习 (12)](#memory) · [业务数据分析与可视化 (35)](#analytics) · [多源与混合数据分析 (16)](#multi-source) · [自动化数据科学与建模 (11)](#data-science)
+[任务规划与智能体编排 (27)](#orchestration) · [工具调用与数据探索 (33)](#exploration) · [多轮交互与需求澄清 (18)](#interaction) · [记忆、技能与持续学习 (14)](#memory) · [业务数据分析与可视化 (37)](#analytics) · [多源与混合数据分析 (16)](#multi-source) · [自动化数据科学与建模 (14)](#data-science)
 
 <a id="orchestration"></a>
 
@@ -282,6 +282,7 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 - [Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](#item-p52) · arXiv 2026
 - [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
 - [PExA: Parallel Exploration Agent for Complex Text-to-SQL](#item-p77) · ACL 2026
+- [AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](#item-p102) · ICML 2025
 - [Agentic data science with the Data Agent Kit](#item-i17) · Google Cloud
 - [DB-GPT](#item-o01)
 - [MARS-SQL](#item-o16)
@@ -552,6 +553,38 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 ---
 
+<a id="item-p87"></a>
+
+**[DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](../papers.md#p87)**
+
+**SIGMOD 2026** · Paper
+
+用户说的业务术语可能与数据库中的字段名或编码不同。DIVER 把问题拆成子句，逐轮调用工具查询表结构和实际取值，把推测与查到的事实分开记录。它将核实后的字段、取值和计算规则整理成长短两种提示，供下游模型生成 SQL。作者在 BIRD 等数据集上比较了不同提示和模型的执行准确率。
+
+[![DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning · 图 5](../../assets/papers/P87_fig5.png)](https://arxiv.org/pdf/2602.12064#page=4)
+
+> **读图**　图 5　问题先拆成子句，查找助手依据工具反馈决定下一次探查。证据助手汇总已核实的事实，生成适配下游模型的提示。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3786640) · 关联 · [工具调用与数据探索](#exploration)
+
+---
+
+<a id="item-p98"></a>
+
+**[Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding](../papers.md#p98)**
+
+**ICLR 2024** · Paper
+
+Chain-of-Table 用一张随推理过程变化的表来保存中间结果。模型先根据问题、当前表格和操作历史选择函数，再生成参数并执行筛选、分组或排序。下一轮直接读取处理后的表，直到能回答问题或核实陈述。论文在 WikiTQ 和 TabFact 上分别评测这两项能力。
+
+[![Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding · 图 2](../../assets/papers/P98_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2024/file/f53fd88a4340063ecd258c0ae9948b40-Paper-Conference.pdf#page=5)
+
+> **读图**　图 2　左侧根据表格和操作历史选择下一步函数，右侧为选定的函数填入参数。执行结果成为下一轮的输入。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html) · 关联 · [工具调用与数据探索](#exploration)
+
+---
+
 <a id="item-i07"></a>
 
 **[AIP Analyst • Capabilities](../reports.md#i07)**
@@ -688,6 +721,22 @@ ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八�
 > **读图**　图 2 左侧构造并验证问题，右侧展示评测时的交互。隐藏意图由模拟用户掌握，系统要通过提问获得所需信息。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2607.23340) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) · 主主题 · [多轮交互与需求澄清](#interaction)
+
+---
+
+<a id="item-p91"></a>
+
+**[Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](../papers.md#p91)**
+
+**ICML 2025** · Paper
+
+CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续对话，再标注每轮应完成的操作与答案。评测区分常规分析、执行操作、使用私有库及两者结合的场景，分别检查代码题和选择题。作者比较了直接作答、调用工具和利用对话反思的分析方式，考察模型如何将先前信息用于后续问题。
+
+[![Are Large Language Models Ready for Multi-Turn Tabular Data Analysis? · 图 2](../../assets/papers/P91_fig2.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25aj/li25aj.pdf#page=4)
+
+> **读图**　图 2　从表格资源出发，模拟环境为不同角色设置目标和场景，记录多轮交互，再从日志中整理出可评分的问题与答案。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/li25aj.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/tapilot-crossing/tapilot_code) · 主主题 · [多轮交互与需求澄清](#interaction) · [业务数据分析与可视化](#analytics)
 
 ---
 
@@ -865,6 +914,22 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 ---
 
+<a id="item-p106"></a>
+
+**[Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL](../papers.md#p106)**
+
+**Findings of ACL 2026** · Paper
+
+Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步执行子查询并检查结果。合成完整 SQL 后，系统用问题和查询骨架检索过去的错误、正确写法及修复建议，据此修改候选，再按不同解法的一致性选择结果。整个过程无需微调模型。
+
+[![Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL · 图 2](../../assets/papers/P106_fig2.png)](https://aclanthology.org/2026.findings-acl.253.pdf#page=3)
+
+> **读图**　图 2　左侧展示三种分解路径，中间通过执行反馈修订子查询，右侧先组合完整查询，再用历史修复案例逐条校正。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.findings-acl.253/) · 主主题 · [记忆、技能与持续学习](#memory)
+
+---
+
 <a id="item-o29"></a>
 
 **[MERIT](../projects.md#o29)**
@@ -921,6 +986,7 @@ MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务
 
 - [MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](#item-p30) · ACL 2026
 - [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
+- [DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning](#item-p101) · ICML 2024
 - [AIP Analyst • Capabilities](#item-i07) · Palantir
 - [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI
 - [DataHub Analytics Agent](#item-o21)
@@ -1260,6 +1326,8 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 - [UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](#item-p78) · ACL 2026
 - [DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models](#item-p85) · EMNLP 2024
 - [DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](#item-p86) · EMNLP 2026
+- [Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](#item-p91) · ICML 2025
+- [DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](#item-p103) · ICLR 2025
 - [AIP Analyst • Capabilities](#item-i07) · Palantir
 - [Vanna（原仓库已归档）](#item-o05)
 - [DataFoundry / DataGallery DataAgent](#item-o18)
@@ -1475,6 +1543,54 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 > **读图**　图 4 从任务配置初始化虚拟机。智能体通过界面操作软件，最后由脚本检查产物，因此不同操作路径可以得到相同评分。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-main.107/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/vis-nlp/DSAgentBench) · 主主题 · [自动化数据科学与建模](#data-science) · [业务数据分析与可视化](#analytics)
+
+---
+
+<a id="item-p101"></a>
+
+**[DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning](../papers.md#p101)**
+
+**ICML 2024** · Paper
+
+面对一个新的建模任务，DS-Agent 在开发阶段从 Kaggle 经验中检索相近案例，制定实验计划、运行代码并根据验证结果修改方案。部署时，它检索开发阶段积累的成功解法，按新任务改写代码。作者分别评估反复试验后的模型表现和一次生成就能完成任务的比例。
+
+[![DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning · 图 3](../../assets/papers/P101_fig3.png)](https://raw.githubusercontent.com/mlresearch/v235/main/assets/guo24b/guo24b.pdf#page=4)
+
+> **读图**　图 3　开发阶段围绕案例检索、代码执行和反馈修订展开。部署阶段从已经完成的实验中选择相似解法，直接改写为新任务的代码。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v235/guo24b.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/guosyjlu/DS-Agent) · 主主题 · [自动化数据科学与建模](#data-science) · [记忆、技能与持续学习](#memory)
+
+---
+
+<a id="item-p102"></a>
+
+**[AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](../papers.md#p102)**
+
+**ICML 2025** · Paper
+
+AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外部资料并拟定多套方案。数据和模型智能体先模拟数据处理和模型选择，再由操作智能体生成、运行和调试代码。论文分别检验代码能否执行、模型表现如何，以及附加约束如何影响两者。
+
+[![AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML · 图 2](../../assets/papers/P102_fig2.png)](https://raw.githubusercontent.com/mlresearch/v267/main/assets/trirat25a/trirat25a.pdf#page=4)
+
+> **读图**　图 2　从需求校验、检索规划到数据处理和模型搜索，多个智能体分工形成实现方案。右侧的验证步骤会把不合要求的结果退回修订。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v267/trirat25a.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/deepauto-ai/automl-agent) · 主主题 · [自动化数据科学与建模](#data-science) · [任务规划与智能体编排](#orchestration)
+
+---
+
+<a id="item-p103"></a>
+
+**[DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](../papers.md#p103)**
+
+**ICLR 2025** · Paper
+
+DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要求结合题面、图片和电子表格找到答案，建模任务要求从竞赛文件训练模型并提交预测。作者分别按答案正确率和相对于基线及竞赛最佳成绩的表现评价两类任务，保留了跨文件推理和长上下文要求。
+
+[![DSBench: How Far Are Data Science Agents from Becoming Data Science Experts? · 图 1](../../assets/papers/P103_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/50e9ad960ae78b741a6b4fea533f2eaf-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　以选民人数统计为例，智能体要从题面表格查出选区编号，再用代码筛选另一份工作簿中的记录，将计数结果与答案比对。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/LiqiangJing/DSBench) · 主主题 · [自动化数据科学与建模](#data-science) · [业务数据分析与可视化](#analytics)
 
 ---
 

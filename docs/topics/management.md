@@ -2,13 +2,13 @@
 
 # 数据管理 · Data Management
 
-[返回目录](../../README.md) · 共 3 条 · 主主题 1 条 · 关联 2 条
+[返回目录](../../README.md) · 共 4 条 · 主主题 2 条 · 关联 2 条
 
 > **如何管理、诊断和优化数据库运行？**
 >
 > 关注数据库运行和维护。查找生成 SQL 的语义错误归入可信性与评测。
 
-[数据库诊断、优化与运维 (3)](#database-operations)
+[数据库诊断、优化与运维 (4)](#database-operations)
 
 <a id="database-operations"></a>
 
@@ -29,6 +29,22 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 > **读图**　图 3 左侧准备文档和工具，中间按告警选择诊断路径。右侧的多位专家在汇总报告前交叉核对各自找到的原因。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3675034.3675043) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TsinghuaDatabaseGroup/DB-GPT) · 主主题 · [数据库诊断、优化与运维](#database-operations)
+
+---
+
+<a id="item-p105"></a>
+
+**[Automatic Database Configuration Debugging using Retrieval-Augmented Language Models](../papers.md#p105)**
+
+**SIGMOD 2025** · Paper
+
+Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和数据库手册，在线根据用户描述检索相关材料，结合目标数据库的异常运行指标，推断可能需要调整的参数及取值。作者分别考察推荐参数与参考答案的重合程度，以及应用配置后实际解决问题的比例。
+
+[![Automatic Database Configuration Debugging using Retrieval-Augmented Language Models · 图 3](../../assets/papers/P105_fig3.png)](https://arxiv.org/pdf/2412.07548#page=4)
+
+> **读图**　图 3　下半部分将历史问答和手册编码入库。上半部分汇合文档检索和运行指标分析结果，由推理模块给出配置建议。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709663) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/Andromeda) · 主主题 · [数据库诊断、优化与运维](#database-operations)
 
 ---
 

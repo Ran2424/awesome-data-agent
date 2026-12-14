@@ -44,7 +44,7 @@
 
 [论文](docs/papers.md) · [报告与文档](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测基准](docs/benchmarks.md) · [学习与检索](docs/resources.md)
 
-首页共 187 条资料，每条只列一次。配套代码和评测列在论文下方，点击技术标签可查看跨方向的相关工作。
+首页共 207 条资料，每条只列一次。配套代码和评测列在论文下方，点击技术标签可查看跨方向的相关工作。
 
 <a id="understanding"></a>
 
@@ -56,7 +56,7 @@
 <a id="tag-schema-linking"></a>
 <a id="tag-value-linking"></a>
 
-### 数据定位与匹配 · 14
+### 数据定位与匹配 · 15
 
 如何从多个数据源中选出相关表，把问题中的概念和实体对应到字段与实际取值？
 
@@ -76,6 +76,7 @@
 - [VLD-Bench](docs/papers.md#p19) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 系统比较值链接方法，并用 VLD-Bench 的 18 类表达差异检验模型能否匹配数据库中的实际取值。 <sub>[PACMMOD (SIGMOD)&nbsp;2026](https://doi.org/10.1145/3802029)</sub>
   - [VLD-Bench](docs/benchmarks.md#b11) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 用拼写错误和改述等差异测试问句与数据库取值的匹配。 <sub>[GitHub](https://github.com/athenarc/experimental-analysis-of-value-linking)</sub>
 - [FLINT](docs/papers.md#p20) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 通过实体键值查找、相似 SQL 模板检索和外键链筛选，解决金融数据库中的不透明 ID 与复杂多表关联问题。 <sub>[EMNLP Industry&nbsp;2026](https://aclanthology.org/2026.emnlp-industry.42/)</sub>
+- [DIVER](docs/papers.md#p87) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 逐句探查数据库，找出问题中的实体对应的字段和实际取值。 <sub>[SIGMOD&nbsp;2026](https://doi.org/10.1145/3786640)</sub>
 
 <a id="tag-context-engineering"></a>
 
@@ -126,7 +127,7 @@
 <a id="tag-complex-sql"></a>
 <a id="tag-candidate-search"></a>
 
-### SQL 生成与复杂查询推理 · 19
+### SQL 生成与复杂查询推理 · 22
 
 如何将问题拆成查询步骤，生成符合约束的 SQL，并从多个候选中选出正确的查询？
 
@@ -148,23 +149,28 @@
 - [SGU-SQL](docs/papers.md#p26) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 对齐问题与库表结构，按 SQL 语法拆解复杂查询。 <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/zhang25k.html)</sub>
 - [DevRev NL2SQL](docs/papers.md#p75) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 构建嵌套企业 Schema 评测，并通过按需元数据检索、连接与聚合粒度检查及错误修复控制单候选 SQL 生成成本。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2609.04641)</sub>
   - [DevRev NL2SQL](docs/benchmarks.md#b20) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 用涉及数组展开与多跳关联的问题测试嵌套 SQL 生成。 <sub>[原文](https://arxiv.org/abs/2609.04641)</sub>
+- [DIN-SQL](docs/papers.md#p93) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 按查询难度和是否嵌套选择示例与分解策略，再让模型检查生成的 SQL。 <sub>[NeurIPS&nbsp;2023](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html)</sub>
 - [Alpha-SQL](docs/papers.md#p25) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 在不微调模型的条件下，用蒙特卡洛树搜索探索 SQL 构造路径，并根据候选执行结果评估查询。 <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/li25dt.html)</sub>
 - [JudgeSQL](docs/papers.md#p50) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 按执行结果将候选 SQL 分组，结合评判模型的两两比较与组内候选数量进行加权排序。 <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.1880/)</sub>
+- [CHASE-SQL](docs/papers.md#p88) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用三种策略生成候选 SQL，修正执行错误后再逐对比较。 <sub>[ICLR&nbsp;2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html)</sub>
+- [DPC](docs/papers.md#p89) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 构造能区分候选 SQL 的小型数据库，用独立的 Python 解法核对结果。 <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.313/)</sub>
 - [XiYan-SQL](docs/projects.md#o03) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 从不同路径生成 SQL，用执行反馈修订并选出候选。 <sub>[GitHub](https://github.com/XGenerationLab/XiYan-SQL)</sub>
 
 <a id="tag-table-reasoning"></a>
 
-### 表格理解与推理 · 3
+### 表格理解与推理 · 5
 
 如何读懂表格结构，结合多行多列的信息计算答案？ [同标签资料](docs/topics/query-generation.md#table-reasoning)
 
 - [StructGPT](docs/papers.md#p09) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 按需读取图谱、表格和数据库，逐步收集回答问题所需的证据。 <sub>[EMNLP&nbsp;2023](https://aclanthology.org/2023.emnlp-main.574/)</sub>
 - [TAG](docs/papers.md#p12) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 把数据库计算和文本理解结合起来，例如先按票房选片，再汇总影评。 <sub>[arXiv&nbsp;2024](https://arxiv.org/abs/2408.14717)</sub>
 - [ReAcTable](docs/papers.md#p46) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 根据中间表选择执行 SQL 或 Python，逐步变换数据并回答表格问题。 <sub>[PVLDB&nbsp;2024](https://www.vldb.org/pvldb/vol17/p1981-zhang.pdf)</sub>
+- [ST-Raptor](docs/papers.md#p92) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 将多层表头和单元格关系编码成树，沿树检索并核对答案。 <sub>[SIGMOD&nbsp;2026](https://doi.org/10.1145/3769829)</sub>
+- [Chain-of-Table](docs/papers.md#p98) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 让模型逐步改写表格，依据每一步得到的新表决定下一步操作。 <sub>[ICLR&nbsp;2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html)</sub>
 
 <a id="tag-query-compilation"></a>
 
-### 查询表示与编译 · 6
+### 查询表示与编译 · 7
 
 如何把中间表示、语义算子或一种 SQL 方言转换为目标引擎可执行的查询？ [同标签资料](docs/topics/query-generation.md#query-compilation)
 
@@ -173,11 +179,12 @@
 - [QUVI](docs/papers.md#p53) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 让智能体生成语义模型查询（SMQ），由确定性引擎编译为目标方言 SQL，再由智能体组合、检查和执行。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2606.31041)</sub>
 - [PARROT](docs/papers.md#p72) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 检查 SQL 跨方言迁移后能否执行并保持结果一致。 <sub>[arXiv&nbsp;2025](https://arxiv.org/abs/2509.23338)</sub>
   - [PARROT](docs/benchmarks.md#b23) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 分别检验跨方言翻译后的 SQL 能否执行，以及结果是否与源库一致。 <sub>[GitHub](https://github.com/OpenDataBox/PARROT)</sub>
+- [Palimpzest](docs/papers.md#p100) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 把文档和图片分析写成声明式查询，按预算、用时和质量要求选择执行计划。 <sub>[CIDR&nbsp;2025](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf)</sub>
 - [MetricFlow](docs/projects.md#o11) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 根据指标、维度和时间范围规划连接与聚合，生成 SQL。 <sub>[GitHub](https://github.com/dbt-labs/metricflow)</sub>
 
 <a id="tag-model-training"></a>
 
-### 模型训练与数据构建 · 9
+### 模型训练与数据构建 · 12
 
 如何构建训练样本并利用示范、偏好或执行反馈训练查询模型？ [同标签资料](docs/topics/query-generation.md#model-training)
 
@@ -189,6 +196,9 @@
 - [MSI-SQL](docs/papers.md#p73) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 反复生成并验证复杂查询的训练样本，以遮蔽 SQL 补全约束推理，再结合候选一致性选择最终查询。 <sub>[Findings of EMNLP&nbsp;2026](https://aclanthology.org/2026.findings-emnlp.2390/)</sub>
 - [TSSDA](docs/papers.md#p81) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 根据时序 SQL 的语法和语义约束自主生成多样化问句—SQL 数据，构建 TERN 评测基准。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.02132)</sub>
   - [TERN](docs/benchmarks.md#b17) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 在工业时序数据库上检验生成的查询能否执行并返回参考结果。 <sub>[GitHub](https://github.com/chris265100/TSSDA)</sub>
+- [YORO](docs/papers.md#p95) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用目标数据库合成训练样本，让模型在提问时无需再读整套表结构。 <sub>[NAACL&nbsp;2025](https://aclanthology.org/2025.naacl-long.94/)</sub>
+- [CodeS](docs/papers.md#p96) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用 SQL 语料继续预训练代码模型，并从问题和查询模板两个方向扩充领域样本。 <sub>[SIGMOD&nbsp;2024](https://doi.org/10.1145/3654930)</sub>
+- [SQL-R1](docs/papers.md#p97) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 将 SQL 的执行情况和答案正确性纳入奖励，训练模型探索不同查询写法。 <sub>[NeurIPS&nbsp;2025](https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf)</sub>
 - [SQLCoder](docs/projects.md#o06) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 将自然语言问题与库表结构转换成 SQL。 <sub>[GitHub](https://github.com/defog-ai/sqlcoder)</sub>
 
 [查看全部相关资料](docs/topics/query-generation.md) · [↑ 返回目录](#top)
@@ -217,7 +227,7 @@
 <a id="tag-exploration"></a>
 <a id="tag-interaction"></a>
 
-### 工具调用与交互探索 · 18
+### 工具调用与交互探索 · 19
 
 缺少信息时，智能体如何通过试探查询、工具调用或向用户追问来澄清需求？
 
@@ -240,11 +250,12 @@
 - [MTSQL-R1](docs/papers.md#p30) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 训练智能体反复生成、执行和修订 SQL，同时借助持久对话记忆核验跨轮意图与条件的一致性。 <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.1563/)</sub>
 - [ABISS](docs/papers.md#p82) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 通过动态模拟用户评测智能体能否识别歧义或不可回答的问题，选择追问、生成 SQL 或说明无法作答。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2607.23340)</sub>
   - [ABISS](docs/benchmarks.md#b16) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 允许智能体追问澄清，分别检验可回答问题的 SQL 结果和无法回答时的解释。 <sub>[GitHub](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction)</sub>
+- [CoTA](docs/papers.md#p91) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用模拟对话测试分析助手能否延续上文、操作表格并使用私有工具。 <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/li25aj.html)</sub>
 - [BIRD-INTERACT](docs/projects.md#o14) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 提供对话和自主探索两种模式，可在关联任务间保留数据库改动。 <sub>[GitHub](https://github.com/bird-bench/BIRD-Interact)</sub>
 
 <a id="tag-memory"></a>
 
-### 记忆、技能与持续学习 · 5
+### 记忆、技能与持续学习 · 6
 
 如何保存和复用已验证的经验、工具操作与用户纠正的信息？ [同标签资料](docs/topics/agentic-analytics.md#memory)
 
@@ -253,6 +264,7 @@
 - [AgentSM](docs/papers.md#p42) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 将历史探索、执行和验证轨迹整理为可复用的结构化程序，指导后续查询，减少重复试查。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2601.15709)</sub>
 - [FDABench2](docs/papers.md#p58) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 以连续分析任务评测智能体能否复用分析步骤、学习数据空间知识，并适应数据或业务口径变化。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.16865)</sub>
   - [FDABench2](docs/benchmarks.md#b13) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 用连续分析请求测试智能体能否复用已有步骤并适应业务规则变化。 <sub>[GitHub](https://github.com/fdabench/FDABench2)</sub>
+- [Memo-SQL](docs/papers.md#p106) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 把历史错误 SQL 与修复方法配对保存，按新问题和查询结构检索相似错误来纠错。 <sub>[Findings of ACL&nbsp;2026](https://aclanthology.org/2026.findings-acl.253/)</sub>
 
 <a id="tag-analytics"></a>
 <a id="tag-multi-source"></a>
@@ -294,7 +306,7 @@
 
 <a id="tag-data-science"></a>
 
-### 自动化数据科学 · 6
+### 自动化数据科学 · 9
 
 智能体如何完成统计分析、特征构建、模型训练和实验比较？ [同标签资料](docs/topics/agentic-analytics.md#data-science)
 
@@ -302,6 +314,9 @@
   - [DA-Code](docs/benchmarks.md#b24) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 在沙箱中测试数据整理、探索分析与建模，分别检查表格、图表和预测结果。 <sub>[GitHub](https://github.com/yiyihum/da-code)</sub>
 - [DSAgentBench](docs/papers.md#p86) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 让智能体操作桌面软件完成取数、建模和可视化。 <sub>[EMNLP&nbsp;2026](https://aclanthology.org/2026.emnlp-main.107/)</sub>
   - [DSAgentBench](docs/benchmarks.md#b26) <img src="assets/icons/check-circle.svg" width="14" height="14" align="absmiddle" alt="评测" title="评测"> — 让智能体操作 Ubuntu 桌面完成数据科学任务，按文件、数值或模型表现评分。 <sub>[GitHub](https://github.com/vis-nlp/DSAgentBench)</sub>
+- [DS-Agent](docs/papers.md#p101) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 开发时借鉴 Kaggle 案例并根据实验反馈改进模型，部署时复用已跑通的方案。 <sub>[ICML&nbsp;2024](https://proceedings.mlr.press/v235/guo24b.html)</sub>
+- [AutoML-Agent](docs/papers.md#p102) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 将建模需求拆给数据、模型和代码智能体，在生成与执行过程中分阶段核对约束。 <sub>[ICML&nbsp;2025](https://proceedings.mlr.press/v267/trirat25a.html)</sub>
+- [DSBench](docs/papers.md#p103) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用 ModelOff 的表格分析题和 Kaggle 的建模竞赛分别检验智能体的分析与建模能力。 <sub>[ICLR&nbsp;2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html)</sub>
 - [Data Agent Kit](docs/reports.md#i17) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="报告" title="报告"> — 将支付欺诈分析从一次性笔记本转成每日运行的复核流程。 <sub>[Google Cloud](https://cloud.google.com/blog/products/data-analytics/bringing-you-the-data-agent-kit)</sub>
 - [DeepAnalyze](docs/projects.md#o22) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 对多个 CSV 和 Excel 文件执行数据准备、建模和可视化。 <sub>[GitHub](https://github.com/ruc-datalab/DeepAnalyze)</sub>
 
@@ -316,7 +331,7 @@
 <a id="tag-verification"></a>
 <a id="tag-debugging"></a>
 
-### 结果验证与错误修复 · 8
+### 结果验证与错误修复 · 9
 
 如何判断结果是否回答了原问题，定位错误并验证修复是否有效？
 
@@ -325,6 +340,7 @@
 - [PV-SQL](docs/papers.md#p34) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 先执行 SQL 探针核实字段和取值，再用规则生成的约束清单逐项检查、修订查询。 <sub>[Findings of ACL&nbsp;2026](https://aclanthology.org/2026.findings-acl.1286/)</sub>
 - [GBV-SQL](docs/papers.md#p35) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 把生成的 SQL 译回自然语言，检查是否偏离原意。 <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.837/)</sub>
 - [ByteDance Data Agent](docs/papers.md#p59) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 以证据、计划、结果三类契约约束大数据诊断与分析，并用 Pacta 领域语言和确定性编译器生成受业务语义约束的 SQL。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.10222)</sub>
+- [DeepEye-SQL](docs/papers.md#p94) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用一组 SQL 检查器发现候选错误，再根据执行结果和置信度选出查询。 <sub>[SIGMOD&nbsp;2026](https://doi.org/10.1145/3802035)</sub>
 - [DiagSQL](docs/papers.md#p66) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 通过分段奖励和错误共现约束训练 SQL 诊断验证器，区分正确判断与错误理由，输出针对性纠错信息。 <sub>[NeurIPS&nbsp;2026](https://neurips.cc/virtual/2026/poster/155455)</sub>
   - [DiagSQL](docs/projects.md#o36) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 结合表结构和执行反馈诊断 SQL 语义错误，给出供改写使用的理由。 <sub>[GitHub](https://github.com/MrBlankness/DiagSQL)</sub>
 - [SQLens](docs/papers.md#p70) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 结合数据库和语言模型提供的错误信号，定位语法正确但语义有误的 SQL 子句，并指导逐步修正。 <sub>[NeurIPS&nbsp;2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/c57812dee8acade8c5e385260b2cde28-Abstract-Conference.html)</sub>
@@ -356,7 +372,7 @@
 <a id="tag-evaluation"></a>
 <a id="tag-efficiency"></a>
 
-### 系统评测与运行优化 · 8
+### 系统评测与运行优化 · 9
 
 如何设计评测、监测运行表现，并衡量准确率、延迟和成本之间的取舍？
 
@@ -365,6 +381,7 @@
 - [ROSE](docs/papers.md#p37) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 先依据用户意图判断 SQL 是否正确，再用参考查询反驳或复核判断，识别歧义与参考答案错误。 <sub>[ACL&nbsp;2026](https://aclanthology.org/2026.acl-long.257/)</sub>
 - [GEX](docs/papers.md#p61) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 提出 GEX 指标，通过检查检索证据及重映射后的执行结果，识别依赖隐藏库表或旧标识符的正确查询。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2612.11688)</sub>
 - [SQL Tool Ablation](docs/papers.md#p63) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用只读替代工具保留字段信息但移除 SQL 翻译功能，分离工具的执行贡献和信息获取贡献。 <sub>[arXiv&nbsp;2026](https://arxiv.org/abs/2611.41327)</sub>
+- [Text-to-SQL Annotation Errors](docs/papers.md#p90) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 复核 BIRD 和 Spider 2.0-Snow 的标注，检验修正参考答案后榜单如何变化。 <sub>[PVLDB&nbsp;2026](https://doi.org/10.14778/3796195.3796206)</sub>
 - [Cortex Analyst Evaluations](docs/reports.md#i09) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="报告" title="报告"> — 评测前移除待测试的示例，修改语义视图后复测同一批问题。 <sub>[Snowflake](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations)</sub>
 - [Agentic Analytics Benchmark](docs/reports.md#i16) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="报告" title="报告"> — 在合成数仓中比较查询质量、交互轮数、延迟和费用。 <sub>[ClickHouse](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist)</sub>
 - [BigQuery & Looker](docs/reports.md#i18) <img src="assets/icons/graph-bar-horizontal.svg" width="14" height="14" align="absmiddle" alt="报告" title="报告"> — 分开监测运行性能和审计对话，按预计扫描量限制查询。 <sub>[Google Cloud](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker)</sub>
@@ -380,6 +397,8 @@
 - [DocETL](docs/papers.md#p43) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 自动重写复杂文档处理流程，并用样本文档和任务专用检查标准选择更准确的拆分、分块及汇总方案。 <sub>[PVLDB&nbsp;2025](https://doi.org/10.14778/3746405.3746426)</sub>
   - [DocETL](docs/projects.md#o13) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 用提示词和输出字段定义文档处理流程，按质量与成本比较不同方案。 <sub>[GitHub](https://github.com/ucbepic/docetl)</sub>
 - [AutoPrep](docs/papers.md#p44) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 根据目标问题派生字段、统一格式，生成可直接分析的表。 <sub>[PVLDB&nbsp;2025](https://www.vldb.org/pvldb/vol18/p3504-fan.pdf)</sub>
+- [SpreadsheetBench](docs/papers.md#p99) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 用同一条 Excel 操作指令测试多份工作簿，检查生成的程序能否适应数据变化。 <sub>[NeurIPS Datasets and Benchmarks&nbsp;2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html)</sub>
+- [MegaTran](docs/papers.md#p104) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 先从少量示例推断转换规则，再生成代码并用测试结果指导修复和文档检索。 <sub>[PVLDB&nbsp;2025](https://doi.org/10.14778/3742728.3742734)</sub>
 - [Data Agent Kit](docs/projects.md#o33) <img src="assets/icons/code.svg" width="14" height="14" align="absmiddle" alt="项目" title="项目"> — 生成 dbt 转换、BigQuery 查询和可逐步检查的建模笔记本。 <sub>[GitHub](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin)</sub>
 
 [查看全部相关资料](docs/topics/preparation.md) · [↑ 返回目录](#top)
@@ -389,6 +408,7 @@
 ## 数据管理
 
 - [D-Bot](docs/papers.md#p57) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 从数据库诊断文档提取知识，检索相关工具，并通过树搜索和智能体协作定位告警根因、生成处理建议。 <sub>[PVLDB&nbsp;2024](https://doi.org/10.14778/3675034.3675043)</sub>
+- [Andromeda](docs/papers.md#p105) <img src="assets/icons/book.svg" width="14" height="14" align="absmiddle" alt="论文" title="论文"> — 结合数据库运行指标、历史问答和手册，定位配置问题并给出参数调整建议。 <sub>[SIGMOD&nbsp;2025](https://doi.org/10.1145/3709663)</sub>
 
 [查看全部相关资料](docs/topics/management.md) · [↑ 返回目录](#top)
 

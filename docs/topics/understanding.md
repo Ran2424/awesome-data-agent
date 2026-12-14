@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐 · Data Understanding & Grounding
 
-[返回目录](../../README.md) · 共 74 条 · 主主题 33 条 · 关联 41 条
+[返回目录](../../README.md) · 共 79 条 · 主主题 34 条 · 关联 45 条
 
 > **如何找到相关数据源、表和字段，并结合业务知识确认取值与指标口径？**
 >
 > 数据发现定位来源，结构匹配确定表、字段与连接路径，取值匹配确认具体编码。指标定义属于业务语义，将定义转成可执行查询属于查询编译。
 
-[数据发现与数据源定位 (8)](#data-discovery) · [数据库结构匹配 (28)](#schema-linking) · [实体与取值匹配 (14)](#value-linking) · [上下文工程与知识检索 (32)](#context-engineering) · [业务语义与语义层 (19)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
+[数据发现与数据源定位 (8)](#data-discovery) · [数据库结构匹配 (31)](#schema-linking) · [实体与取值匹配 (17)](#value-linking) · [上下文工程与知识检索 (34)](#context-engineering) · [业务语义与语义层 (19)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
 
 <a id="data-discovery"></a>
 
@@ -393,6 +393,38 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 ---
 
+<a id="item-p93"></a>
+
+**[DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](../papers.md#p93)**
+
+**NeurIPS 2023** · Paper
+
+DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
+
+[![DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction · 图 2](../../assets/papers/P93_fig2.png)](https://papers.neurips.cc/paper_files/paper/2023/file/72223cc66f63ca1aa59edaec1b3670e6-Paper-Conference.pdf#page=4)
+
+> **读图**　图 2　字段匹配的结果进入分类与分解模块。三条生成路径对应三类查询，最后汇合到同一个纠错步骤。
+
+[![](../../assets/icons/file.svg) 论文原文](https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/MohammadrezaPourreza/Few-shot-NL2SQL-with-prompting) · 关联 · [数据库结构匹配](#schema-linking)
+
+---
+
+<a id="item-p96"></a>
+
+**[CodeS: Towards Building Open-source Language Models for Text-to-SQL](../papers.md#p96)**
+
+**SIGMOD 2024** · Paper
+
+CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把与问题相关的表、字段和数据库取值组织成提示。进入新领域时，既可以从业务问题生成 SQL，也可以用查询模板反推问题。论文分别评估监督微调和少样本提示两种用法，并测试模型对数据库结构与问法变化的适应性。
+
+[![CodeS: Towards Building Open-source Language Models for Text-to-SQL · 图 3](../../assets/papers/P96_fig3.png)](https://arxiv.org/pdf/2402.16347#page=5)
+
+> **读图**　图 3　预训练与数据库提示共同服务于微调和少样本推理。右上角展示了如何从自然语言问题或 SQL 模板扩充新领域样本。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3654930) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/codes) · 关联 · [数据库结构匹配](#schema-linking) · [实体与取值匹配](#value-linking)
+
+---
+
 <a id="item-o03"></a>
 
 **[XiYan-SQL](../projects.md#o03)**
@@ -421,6 +453,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases](#item-p21) · ACL System Demonstrations 2025
+- [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026
 - [Conversational Analytics in Looker overview](#item-i04) · Google Cloud
 - [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [Dataherald](#item-o04)
@@ -463,6 +496,22 @@ FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、�
 > **读图**　图 1 的两路检索分别查相似查询与参考表，随后汇合到 SQL 生成。执行报错才会沿虚线回到修订环节。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.emnlp-industry.42/) · 主主题 · [实体与取值匹配](#value-linking) · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
+
+---
+
+<a id="item-p87"></a>
+
+**[DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](../papers.md#p87)**
+
+**SIGMOD 2026** · Paper
+
+用户说的业务术语可能与数据库中的字段名或编码不同。DIVER 把问题拆成子句，逐轮调用工具查询表结构和实际取值，把推测与查到的事实分开记录。它将核实后的字段、取值和计算规则整理成长短两种提示，供下游模型生成 SQL。作者在 BIRD 等数据集上比较了不同提示和模型的执行准确率。
+
+[![DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning · 图 5](../../assets/papers/P87_fig5.png)](https://arxiv.org/pdf/2602.12064#page=4)
+
+> **读图**　图 5　问题先拆成子句，查找助手依据工具反馈决定下一次探查。证据助手汇总已核实的事实，生成适配下游模型的提示。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3786640) · 主主题 · [实体与取值匹配](#value-linking) · [数据库结构匹配](#schema-linking) · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -526,6 +575,22 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 ---
 
+<a id="item-p94"></a>
+
+**[DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](../papers.md#p94)**
+
+**SIGMOD 2026** · Paper
+
+DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
+
+[![DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework · 图 3](../../assets/papers/P94_fig3.png)](https://arxiv.org/pdf/2510.17586#page=5)
+
+> **读图**　图 3　四个区域依次展示语义匹配、多路生成、工具检查和选择。检查失败的查询进入修订循环，执行结果的分组影响最终裁决。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802035) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DeepEye-SQL) · 关联 · [实体与取值匹配](#value-linking)
+
+---
+
 <a id="item-b04"></a>
 
 **[BIRD](../benchmarks.md#b04)**
@@ -543,6 +608,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 - [RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers](#item-p05) · ACL 2020
 - [CHESS: Contextual Harnessing for Efficient SQL Synthesis](#item-p55) · arXiv 2024
 - [APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](#item-p76) · KDD 2026
+- [CodeS: Towards Building Open-source Language Models for Text-to-SQL](#item-p96) · SIGMOD 2024
 - [Curate an effective Genie Agent](#item-i02) · Databricks
 - [Conversational Analytics in Looker overview](#item-i04) · Google Cloud
 - [XiYan-SQL](#item-o03)
@@ -784,6 +850,22 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 ---
 
+<a id="item-p105"></a>
+
+**[Automatic Database Configuration Debugging using Retrieval-Augmented Language Models](../papers.md#p105)**
+
+**SIGMOD 2025** · Paper
+
+Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和数据库手册，在线根据用户描述检索相关材料，结合目标数据库的异常运行指标，推断可能需要调整的参数及取值。作者分别考察推荐参数与参考答案的重合程度，以及应用配置后实际解决问题的比例。
+
+[![Automatic Database Configuration Debugging using Retrieval-Augmented Language Models · 图 3](../../assets/papers/P105_fig3.png)](https://arxiv.org/pdf/2412.07548#page=4)
+
+> **读图**　图 3　下半部分将历史问答和手册编码入库。上半部分汇合文档检索和运行指标分析结果，由推理模块给出配置建议。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709663) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/Andromeda) · 关联 · [上下文工程与知识检索](#context-engineering)
+
+---
+
 <a id="item-i05"></a>
 
 **[Add and configure data sources in Fabric data agent](../reports.md#i05)**
@@ -898,6 +980,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge](#item-p24) · Findings of EMNLP 2026
 - [CHESS: Contextual Harnessing for Efficient SQL Synthesis](#item-p55) · arXiv 2024
+- [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026
 - [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [WrenAI](#item-o02)
 - [Datus Agent](#item-o19)

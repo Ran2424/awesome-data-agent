@@ -2444,3 +2444,540 @@
   relations:
   - type: introduces_benchmark
     target: B26
+- id: P87
+  type: paper
+  title: 'DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning'
+  source: https://doi.org/10.1145/3786640
+  publication:
+    venue: SIGMOD
+    year: 2026
+  abstract: 用户说的业务术语可能与数据库中的字段名或编码不同。DIVER 把问题拆成子句，逐轮调用工具查询表结构和实际取值，把推测与查到的事实分开记录。它将核实后的字段、取值和计算规则整理成长短两种提示，供下游模型生成 SQL。作者在 BIRD 等数据集上比较了不同提示和模型的执行准确率。
+  short_title: DIVER
+  brief_zh: 逐句探查数据库，找出问题中的实体对应的字段和实际取值。
+  figure_note: 图 5　问题先拆成子句，查找助手依据工具反馈决定下一次探查。证据助手汇总已核实的事实，生成适配下游模型的提示。
+  summary_en: Probes the database clause by clause to identify columns and stored values without expert hints.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: understanding
+      secondary:
+      - agentic-analytics
+    tags:
+    - value-linking
+    - schema-linking
+    - exploration
+    - context-engineering
+    tasks:
+    - querying
+  figure_source: https://arxiv.org/pdf/2602.12064#page=4
+- id: P88
+  type: paper
+  title: 'CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL'
+  source: https://proceedings.iclr.cc/paper_files/paper/2025/hash/974ff7b5bf08dbf9400b5d599a39c77f-Abstract-Conference.html
+  publication:
+    venue: ICLR
+    year: 2025
+  abstract: CHASE-SQL 先从数据库检索与问题相关的取值，再分别按子问题分解、查询执行计划和按题合成的示例生成候选 SQL。修复模块根据执行反馈改写候选，训练过的选择模型逐对判断哪条更符合问题，再汇总比较结果。作者在 BIRD 开发集上对照了这种选择方式与按执行结果投票的差异。
+  short_title: CHASE-SQL
+  brief_zh: 用三种策略生成候选 SQL，修正执行错误后再逐对比较。
+  figure_note: 图 1　三条生成路径共用检索到的取值。修复模块处理候选的执行问题，选择器比较修订后的 SQL，给出最终查询。
+  summary_en: Generates SQL through three reasoning strategies, repairs execution errors and compares candidates in pairs.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - reliability
+    tags:
+    - candidate-search
+    - complex-sql
+    - debugging
+    tasks:
+    - querying
+  figure_source: https://proceedings.iclr.cc/paper_files/paper/2025/file/974ff7b5bf08dbf9400b5d599a39c77f-Paper-Conference.pdf#page=3
+- id: P89
+  type: paper
+  title: 'DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency'
+  source: https://aclanthology.org/2026.acl-long.313/
+  publication:
+    venue: ACL
+    year: 2026
+  code_url: https://github.com/HKUSTDial/DPC
+  abstract: DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一对候选。智能体裁剪表结构并生成能暴露两条查询逻辑差异的测试数据，再独立编写 Python 代码解题。系统在同一小库上比较 SQL 和 Python 的输出，据此选择候选。作者在 BIRD 和 Spider 上比较了它与投票等选择方法。
+  short_title: DPC
+  brief_zh: 构造能区分候选 SQL 的小型数据库，用独立的 Python 解法核对结果。
+  figure_note: 图 2　先从执行结果不同的候选组中选出代表，再构造区分两者的小库。SQL 与 Python 分别运行，输出经归一化和匹配后用于评分。
+  summary_en: Tests competing SQL queries on a small synthetic database and checks their outputs against a Python solution.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - reliability
+    tags:
+    - candidate-search
+    - verification
+    tasks:
+    - querying
+  figure_source: https://aclanthology.org/2026.acl-long.313.pdf#page=4
+- id: P90
+  type: paper
+  title: Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards
+  source: https://doi.org/10.14778/3796195.3796206
+  publication:
+    venue: PVLDB
+    year: 2026
+  code_url: https://github.com/uiuc-kang-lab/text_to_sql_benchmarks
+  abstract: 作者请 SQL 专家复核 BIRD Mini-Dev 和 Spider 2.0-Snow 的问题、数据库与参考查询，并在 BIRD 开发集的一个子集上修订标注。对同一批智能体重新评分后，部分系统的相对排名发生变化。论文还提出 SAR-Agent，让智能体执行核验查询、生成诊断报告，再由人工判断和修订有争议的样例。
+  short_title: Text-to-SQL Annotation Errors
+  brief_zh: 复核 BIRD 和 Spider 2.0-Snow 的标注，检验修正参考答案后榜单如何变化。
+  figure_note: 图 4　SAR-Agent 以查询结果支持诊断。专家复查争议样例，标注员修订后重新提交检查，直到得到确认。
+  summary_en: Audits annotations in BIRD and Spider 2.0-Snow and measures how corrections change rankings on a BIRD subset.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: reliability
+      secondary: []
+    tags:
+    - evaluation
+    - verification
+    tasks:
+    - querying
+  figure_source: https://www.vldb.org/pvldb/vol19/p931-jin.pdf#page=4
+- id: P91
+  type: paper
+  title: Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?
+  source: https://proceedings.mlr.press/v267/li25aj.html
+  publication:
+    venue: ICML
+    year: 2025
+  code_url: https://github.com/tapilot-crossing/tapilot_code
+  abstract: CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续对话，再标注每轮应完成的操作与答案。评测区分常规分析、执行操作、使用私有库及两者结合的场景，分别检查代码题和选择题。作者比较了直接作答、调用工具和利用对话反思的分析方式，考察模型如何将先前信息用于后续问题。
+  short_title: CoTA
+  brief_zh: 用模拟对话测试分析助手能否延续上文、操作表格并使用私有工具。
+  figure_note: 图 2　从表格资源出发，模拟环境为不同角色设置目标和场景，记录多轮交互，再从日志中整理出可评分的问题与答案。
+  summary_en: Tests whether agents can carry out multi-turn table analysis with actions and private libraries.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+    tags:
+    - interaction
+    - analytics
+    - evaluation
+    tasks:
+    - analysis
+  figure_source: https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25aj/li25aj.pdf#page=4
+- id: P92
+  type: paper
+  title: 'ST-Raptor: LLM-Powered Semi-Structured Table Question Answering'
+  source: https://doi.org/10.1145/3769829
+  publication:
+    venue: SIGMOD
+    year: 2026
+  code_url: https://github.com/weAIDB/ST-Raptor
+  abstract: 面对多层表头或跨行跨列的表格，直接转成关系表可能丢失单元格的上下文。ST-Raptor 把表头与数据之间的层级关系编码成树，将问题拆成可执行的树操作，再从相关单元格生成答案。验证器检查执行过程，并尝试从答案反向重建问题，判断结果是否可靠。
+  short_title: ST-Raptor
+  brief_zh: 将多层表头和单元格关系编码成树，沿树检索并核对答案。
+  figure_note: 图 3　上半部分将表格布局转成树。下半部分把子问题转成操作序列，检索子表并汇总答案，右侧验证器再检查操作和结果。
+  summary_en: Represents complex table layouts as trees and checks answers against the cells used to derive them.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - reliability
+    tags:
+    - table-reasoning
+    - verification
+    tasks:
+    - querying
+  figure_source: https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/SIGMOD26-TQA.pdf#page=9
+- id: P93
+  type: paper
+  title: 'DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction'
+  source: https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html
+  publication:
+    venue: NeurIPS
+    year: 2023
+  code_url: https://github.com/MohammadrezaPourreza/Few-shot-NL2SQL-with-prompting
+  abstract: DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
+  short_title: DIN-SQL
+  brief_zh: 按查询难度和是否嵌套选择示例与分解策略，再让模型检查生成的 SQL。
+  figure_note: 图 2　字段匹配的结果进入分类与分解模块。三条生成路径对应三类查询，最后汇合到同一个纠错步骤。
+  summary_en: Chooses demonstrations and decomposition steps by query complexity before asking the model to correct its SQL.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - understanding
+      - reliability
+    tags:
+    - complex-sql
+    - text-to-sql
+    - schema-linking
+    - debugging
+    tasks:
+    - querying
+  figure_source: https://papers.neurips.cc/paper_files/paper/2023/file/72223cc66f63ca1aa59edaec1b3670e6-Paper-Conference.pdf#page=4
+- id: P94
+  type: paper
+  title: 'DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework'
+  source: https://doi.org/10.1145/3802035
+  publication:
+    venue: SIGMOD
+    year: 2026
+  code_url: https://github.com/HKUSTDial/DeepEye-SQL
+  abstract: DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
+  short_title: DeepEye-SQL
+  brief_zh: 用一组 SQL 检查器发现候选错误，再根据执行结果和置信度选出查询。
+  figure_note: 图 3　四个区域依次展示语义匹配、多路生成、工具检查和选择。检查失败的查询进入修订循环，执行结果的分组影响最终裁决。
+  summary_en: Checks competing SQL drafts for errors and uses execution results and confidence to select a query.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: reliability
+      secondary:
+      - query-generation
+      - understanding
+    tags:
+    - verification
+    - debugging
+    - candidate-search
+    - value-linking
+    - uncertainty
+    tasks:
+    - querying
+  figure_source: https://arxiv.org/pdf/2510.17586#page=5
+- id: P95
+  type: paper
+  title: 'You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL'
+  source: https://aclanthology.org/2025.naacl-long.94/
+  publication:
+    venue: NAACL
+    year: 2025
+  abstract: YORO 把理解目标数据库的工作移到训练阶段。它根据表结构和实际取值合成问句与 SQL，训练面向特定数据库的模型。推理时只提供数据库标识和问题，模型从参数中调用学到的表列知识。作者在 Spider、KaggleDBQA 和 BIRD 上比较了这种做法与每次输入表结构的差异。
+  short_title: YORO
+  brief_zh: 用目标数据库合成训练样本，让模型在提问时无需再读整套表结构。
+  figure_note: 图 2　左侧用合成数据训练数据库专家，回答时只需传入库标识与问题。右侧对照流程在每次提问时都检索取值并序列化表结构。
+  summary_en: Trains database-specific models on synthetic examples so inference can omit the database schema.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - reliability
+    tags:
+    - model-training
+    - text-to-sql
+    - efficiency
+    tasks:
+    - querying
+  figure_source: https://aclanthology.org/2025.naacl-long.94.pdf#page=3
+- id: P96
+  type: paper
+  title: 'CodeS: Towards Building Open-source Language Models for Text-to-SQL'
+  source: https://doi.org/10.1145/3654930
+  publication:
+    venue: SIGMOD
+    year: 2024
+  code_url: https://github.com/RUCKBReasoning/codes
+  abstract: CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把与问题相关的表、字段和数据库取值组织成提示。进入新领域时，既可以从业务问题生成 SQL，也可以用查询模板反推问题。论文分别评估监督微调和少样本提示两种用法，并测试模型对数据库结构与问法变化的适应性。
+  short_title: CodeS
+  brief_zh: 用 SQL 语料继续预训练代码模型，并从问题和查询模板两个方向扩充领域样本。
+  figure_note: 图 3　预训练与数据库提示共同服务于微调和少样本推理。右上角展示了如何从自然语言问题或 SQL 模板扩充新领域样本。
+  summary_en: Continues pretraining on SQL and adapts to new domains by generating examples from both questions and query templates.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - understanding
+    tags:
+    - model-training
+    - text-to-sql
+    - schema-linking
+    - value-linking
+    tasks:
+    - querying
+  figure_source: https://arxiv.org/pdf/2402.16347#page=5
+- id: P97
+  type: paper
+  title: 'SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning'
+  source: https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf
+  publication:
+    venue: NeurIPS
+    year: 2025
+  code_url: https://github.com/IDEA-FinAI/SQL-R1
+  abstract: 多表连接和嵌套查询往往有多种写法。SQL-R1 为同一问题采样多条推理路径，把输出格式、能否执行、结果是否正确和推理长度合成奖励，用组内相对得分更新模型。作者比较了冷启动和合成数据的影响，并在 Spider、BIRD 及改写问题上测试生成的 SQL。
+  short_title: SQL-R1
+  brief_zh: 将 SQL 的执行情况和答案正确性纳入奖励，训练模型探索不同查询写法。
+  figure_note: 图 1　上方展示监督微调如何学习示例，另一条路径把候选查询送入数据库，执行反馈参与下一轮训练。
+  summary_en: Trains SQL generators with rewards for executable queries and correct database results.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary: []
+    tags:
+    - model-training
+    - text-to-sql
+    tasks:
+    - querying
+  figure_source: https://proceedings.neurips.cc/paper_files/paper/2025/file/ff00aae6ce2b5e519ca4cf769f0c4a47-Paper-Conference.pdf#page=2
+- id: P98
+  type: paper
+  title: 'Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding'
+  source: https://proceedings.iclr.cc/paper_files/paper/2024/hash/f53fd88a4340063ecd258c0ae9948b40-Abstract-Conference.html
+  publication:
+    venue: ICLR
+    year: 2024
+  abstract: Chain-of-Table 用一张随推理过程变化的表来保存中间结果。模型先根据问题、当前表格和操作历史选择函数，再生成参数并执行筛选、分组或排序。下一轮直接读取处理后的表，直到能回答问题或核实陈述。论文在 WikiTQ 和 TabFact 上分别评测这两项能力。
+  short_title: Chain-of-Table
+  brief_zh: 让模型逐步改写表格，依据每一步得到的新表决定下一步操作。
+  figure_note: 图 2　左侧根据表格和操作历史选择下一步函数，右侧为选定的函数填入参数。执行结果成为下一轮的输入。
+  summary_en: Uses the table produced at each step to decide which operation to apply next.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - agentic-analytics
+    tags:
+    - table-reasoning
+    - exploration
+    tasks:
+    - querying
+    - analysis
+  figure_source: https://proceedings.iclr.cc/paper_files/paper/2024/file/f53fd88a4340063ecd258c0ae9948b40-Paper-Conference.pdf#page=5
+- id: P99
+  type: paper
+  title: 'SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation'
+  source: https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html
+  publication:
+    venue: NeurIPS Datasets and Benchmarks
+    year: 2024
+  code_url: https://github.com/RUCKBReasoning/SpreadsheetBench
+  abstract: SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
+  short_title: SpreadsheetBench
+  brief_zh: 用同一条 Excel 操作指令测试多份工作簿，检查生成的程序能否适应数据变化。
+  figure_note: 图 2　从论坛问题和原始附件出发，标注者整理输入、目标区域和参考答案，再改变数据，逐份执行并核对同一个解法。
+  summary_en: Tests spreadsheet programs on multiple workbooks per instruction to check whether they handle changes in cell values.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: preparation
+      secondary:
+      - query-generation
+      - reliability
+    tags:
+    - transformation
+    - table-reasoning
+    - evaluation
+    tasks:
+    - analysis
+    - preparation
+  figure_source: https://proceedings.neurips.cc/paper_files/paper/2024/file/ac840df270ac537dd74530a15c332684-Paper-Datasets_and_Benchmarks_Track.pdf#page=4
+- id: P100
+  type: paper
+  title: 'Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing'
+  source: https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf
+  publication:
+    venue: CIDR
+    year: 2025
+  code_url: https://github.com/mitdbg/palimpzest
+  abstract: Palimpzest 让开发者声明要从文本和图像中提取哪些字段、按什么条件过滤。系统把查询编译为逻辑计划，再为各个算子尝试不同模型、提示或生成的代码。它在样本上试跑候选方案，根据实测费用、耗时和质量估计选择执行计划。论文用房源检索展示不同约束下的选择。
+  short_title: Palimpzest
+  brief_zh: 把文档和图片分析写成声明式查询，按预算、用时和质量要求选择执行计划。
+  figure_note: 图 1　声明式程序经过编译和计划生成后，系统抽样运行候选计划，结合用户约束选出方案并返回关系表。
+  summary_en: Compiles declarative queries over text and images into execution plans chosen for cost, runtime and quality.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: query-generation
+      secondary:
+      - reliability
+    tags:
+    - query-compilation
+    - efficiency
+    tasks:
+    - analysis
+    - querying
+  figure_source: https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf#page=2
+- id: P101
+  type: paper
+  title: 'DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning'
+  source: https://proceedings.mlr.press/v235/guo24b.html
+  publication:
+    venue: ICML
+    year: 2024
+  code_url: https://github.com/guosyjlu/DS-Agent
+  abstract: 面对一个新的建模任务，DS-Agent 在开发阶段从 Kaggle 经验中检索相近案例，制定实验计划、运行代码并根据验证结果修改方案。部署时，它检索开发阶段积累的成功解法，按新任务改写代码。作者分别评估反复试验后的模型表现和一次生成就能完成任务的比例。
+  short_title: DS-Agent
+  brief_zh: 开发时借鉴 Kaggle 案例并根据实验反馈改进模型，部署时复用已跑通的方案。
+  figure_note: 图 3　开发阶段围绕案例检索、代码执行和反馈修订展开。部署阶段从已经完成的实验中选择相似解法，直接改写为新任务的代码。
+  summary_en: Revises experiments using Kaggle cases and execution feedback, then adapts successful solutions to new tasks.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary: []
+    tags:
+    - data-science
+    - memory
+    tasks:
+    - analysis
+  figure_source: https://raw.githubusercontent.com/mlresearch/v235/main/assets/guo24b/guo24b.pdf#page=4
+- id: P102
+  type: paper
+  title: 'AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML'
+  source: https://proceedings.mlr.press/v267/trirat25a.html
+  publication:
+    venue: ICML
+    year: 2025
+  code_url: https://github.com/deepauto-ai/automl-agent
+  abstract: AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外部资料并拟定多套方案。数据和模型智能体先模拟数据处理和模型选择，再由操作智能体生成、运行和调试代码。论文分别检验代码能否执行、模型表现如何，以及附加约束如何影响两者。
+  short_title: AutoML-Agent
+  brief_zh: 将建模需求拆给数据、模型和代码智能体，在生成与执行过程中分阶段核对约束。
+  figure_note: 图 2　从需求校验、检索规划到数据处理和模型搜索，多个智能体分工形成实现方案。右侧的验证步骤会把不合要求的结果退回修订。
+  summary_en: Splits a modeling request across data, model and coding agents and checks the resulting pipeline against user constraints.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+    tags:
+    - data-science
+    - orchestration
+    - verification
+    tasks:
+    - analysis
+    - preparation
+  figure_source: https://raw.githubusercontent.com/mlresearch/v267/main/assets/trirat25a/trirat25a.pdf#page=4
+- id: P103
+  type: paper
+  title: 'DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?'
+  source: https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html
+  publication:
+    venue: ICLR
+    year: 2025
+  code_url: https://github.com/LiqiangJing/DSBench
+  abstract: DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要求结合题面、图片和电子表格找到答案，建模任务要求从竞赛文件训练模型并提交预测。作者分别按答案正确率和相对于基线及竞赛最佳成绩的表现评价两类任务，保留了跨文件推理和长上下文要求。
+  short_title: DSBench
+  brief_zh: 用 ModelOff 的表格分析题和 Kaggle 的建模竞赛分别检验智能体的分析与建模能力。
+  figure_note: 图 1　以选民人数统计为例，智能体要从题面表格查出选区编号，再用代码筛选另一份工作簿中的记录，将计数结果与答案比对。
+  summary_en: Evaluates data agents on ModelOff analysis questions and end-to-end Kaggle modeling competitions.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+    tags:
+    - data-science
+    - analytics
+    - evaluation
+    tasks:
+    - analysis
+  figure_source: https://proceedings.iclr.cc/paper_files/paper/2025/file/50e9ad960ae78b741a6b4fea533f2eaf-Paper-Conference.pdf#page=2
+- id: P104
+  type: paper
+  title: Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation
+  source: https://doi.org/10.14778/3742728.3742734
+  publication:
+    venue: PVLDB
+    year: 2025
+  code_url: https://github.com/HKUSTDial/megatran
+  abstract: MegaTran 处理用户只给出少量输入输出示例、转换规则不完整的场景。轻量模型先识别转换类型，补充任务说明，再由更大的模型生成代码。执行器用示例检查代码，出错时反馈修复建议，必要时检索相关库的文档。论文比较了不同数据转换任务的正确率和模型调用成本。
+  short_title: MegaTran
+  brief_zh: 先从少量示例推断转换规则，再生成代码并用测试结果指导修复和文档检索。
+  figure_note: 图 4　图中展开了代码生成阶段。生成的程序先接受测试，未通过时可根据错误反馈修改代码，或把相关文档补入提示后重试。
+  summary_en: Infers transformation rules from sparse examples, then tests generated code and retrieves documentation when needed.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: preparation
+      secondary:
+      - reliability
+    tags:
+    - transformation
+    - debugging
+    - efficiency
+    tasks:
+    - preparation
+  figure_source: https://www.vldb.org/pvldb/vol18/p2371-tang.pdf#page=5
+- id: P105
+  type: paper
+  title: Automatic Database Configuration Debugging using Retrieval-Augmented Language Models
+  source: https://doi.org/10.1145/3709663
+  publication:
+    venue: SIGMOD
+    year: 2025
+  code_url: https://github.com/ruc-datalab/Andromeda
+  abstract: Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和数据库手册，在线根据用户描述检索相关材料，结合目标数据库的异常运行指标，推断可能需要调整的参数及取值。作者分别考察推荐参数与参考答案的重合程度，以及应用配置后实际解决问题的比例。
+  short_title: Andromeda
+  brief_zh: 结合数据库运行指标、历史问答和手册，定位配置问题并给出参数调整建议。
+  figure_note: 图 3　下半部分将历史问答和手册编码入库。上半部分汇合文档检索和运行指标分析结果，由推理模块给出配置建议。
+  summary_en: Combines live database metrics with past troubleshooting questions and manuals to recommend configuration changes.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: management
+      secondary:
+      - understanding
+    tags:
+    - database-operations
+    - context-engineering
+    tasks:
+    - management
+  figure_source: https://arxiv.org/pdf/2412.07548#page=4
+- id: P106
+  type: paper
+  title: 'Memo-SQL: Structured Decomposition and Experience-Driven Self-Correction for Training-Free NL2SQL'
+  source: https://aclanthology.org/2026.findings-acl.253/
+  publication:
+    venue: Findings of ACL
+    year: 2026
+  abstract: Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步执行子查询并检查结果。合成完整 SQL 后，系统用问题和查询骨架检索过去的错误、正确写法及修复建议，据此修改候选，再按不同解法的一致性选择结果。整个过程无需微调模型。
+  short_title: Memo-SQL
+  brief_zh: 把历史错误 SQL 与修复方法配对保存，按新问题和查询结构检索相似错误来纠错。
+  figure_note: 图 2　左侧展示三种分解路径，中间通过执行反馈修订子查询，右侧先组合完整查询，再用历史修复案例逐条校正。
+  summary_en: Retrieves past SQL errors and fixes by matching both the question and query structure to refine new candidates.
+  content_basis: fulltext
+  checked_at: '2026-12-14'
+  browse:
+    topics:
+      primary: agentic-analytics
+      secondary:
+      - reliability
+      - query-generation
+    tags:
+    - memory
+    - debugging
+    - complex-sql
+    tasks:
+    - querying
+  figure_source: https://aclanthology.org/2026.findings-acl.253.pdf#page=3
