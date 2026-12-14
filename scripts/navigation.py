@@ -79,8 +79,9 @@ def validate_paper(record):
     pub = record.get("publication", {})
     if not isinstance(pub, dict):
         raise ValueError(f"{record['id']} 出版信息格式错误")
-    if "year" in pub and not (isinstance(pub["year"], int) and 1000 <= pub["year"] <= 9999):
-        raise ValueError(f"{record['id']} 年份应为四位整数")
+    for key in ("year", "conference_year"):
+        if key in pub and not (isinstance(pub[key], int) and 1000 <= pub[key] <= 9999):
+            raise ValueError(f"{record['id']} 年份应为四位整数")
     if "venue" in pub and not isinstance(pub["venue"], str):
         raise ValueError(f"{record['id']} 会议或期刊名应为文本")
     if "code_url" in record:
@@ -94,6 +95,8 @@ def publication_label(r):
     pub = r.get("publication", {})
     venue = pub.get("venue", "")
     year = pub.get("year") or r.get("first_public", "")
+    if venue == "PACMMOD (SIGMOD)" and year and pub.get("conference_year"):
+        return f"PACMMOD {year} · SIGMOD {pub['conference_year']}"
     return " ".join(str(v) for v in (venue, year) if v)
 
 

@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/reliability.svg" width="18" height="18" align="absmiddle" alt=""> 可信性、安全性与评测 · Trustworthiness, Security & Evaluation
 
-[返回目录](../../README.md) · 共 97 条 · 主主题 26 条 · 关联 71 条
+[返回目录](../../README.md) · 共 112 条 · 主主题 34 条 · 关联 78 条
 
 > **如何核验查询与分析结果，保障数据访问和操作安全，并评测智能体的表现？**
 >
 > 安全与治理贯穿检索、生成和执行。验证检查单次结果，诊断定位并修复错误，系统评测与可观测性关注成组测试和运行表现。
 
-[查询与结果验证 (28)](#verification) · [置信度估计与不确定性处理 (9)](#uncertainty) · [错误诊断与修复 (23)](#debugging) · [安全、隐私与数据治理 (15)](#governance) · [成本与执行效率 (18)](#efficiency) · [系统评测与可观测性 (49)](#evaluation)
+[查询与结果验证 (31)](#verification) · [置信度估计与不确定性处理 (9)](#uncertainty) · [错误诊断与修复 (28)](#debugging) · [安全、隐私与数据治理 (16)](#governance) · [成本与执行效率 (19)](#efficiency) · [系统评测与可观测性 (57)](#evaluation)
 
 <a id="verification"></a>
 
@@ -77,6 +77,54 @@ DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策�
 > **读图**　图 3　四个区域依次展示语义匹配、多路生成、工具检查和选择。检查失败的查询进入修订循环，执行结果的分组影响最终裁决。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3802035) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DeepEye-SQL) · 主主题 · [查询与结果验证](#verification) · [错误诊断与修复](#debugging) · [置信度估计与不确定性处理](#uncertainty)
+
+---
+
+<a id="item-p111"></a>
+
+**[SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification](../papers.md#p111)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p111) · Paper
+
+两条 SQL 在同一份数据上返回相同结果，换一份数据就可能出现差异。SpotIt 逐步扩大数据库规模上限，用约束求解寻找使两条查询产生不同结果的实例，再实际运行查询排除虚假反例。若未找到反例，验证结论只适用于给定边界和支持的 SQL 语义。
+
+[![SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification · 图 3](../../assets/papers/P111_fig3.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/70e692da44c19710386648694e2b899b-Paper-Conference.pdf#page=6)
+
+> **读图**　图 3　预测查询与参考查询进入有界验证器。找到候选反例后重新执行两条查询，只有结果确实不同才判为有效反例。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/70e692da44c19710386648694e2b899b-Abstract-Conference.html) · 主主题 · [查询与结果验证](#verification) · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p115"></a>
+
+**[Grounding Natural Language to SQL Translation with Data-Based Self-Explanations](../papers.md#p115)**
+
+**ICDE 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p115) · Paper
+
+一条 SQL 即使能运行，也可能答非所问。CycleSQL 依次执行候选查询，追溯产生结果的原始记录，把筛选、连接和聚合条件补入自然语言解释。推断模型据此核对原问题，选择首个通过验证的候选，若均未通过则回退至原首选。
+
+[![Grounding Natural Language to SQL Translation with Data-Based Self-Explanations · 图 3](../../assets/papers/P115_fig3.png)](https://arxiv.org/pdf/2411.02948#page=3)
+
+> **读图**　图 3　数据追踪器为结果找到来源，语义增强器补充查询操作。验证器根据解释决定接受当前 SQL 或继续检验下一条。
+
+[![](../../assets/icons/file.svg) 论文原文](https://ieeexplore.ieee.org/document/11113103) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Kaimary/CycleSQL) · 主主题 · [查询与结果验证](#verification)
+
+---
+
+<a id="item-p131"></a>
+
+**[Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning](../papers.md#p131)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p131) · Paper
+
+表格问答中，选错一行就可能让后续计算出错。Table-Critic 先由判断智能体逐步检查推理过程，批评智能体按错误类型检索模板并定位首个错误。修订智能体从该步重新推导答案，检查通过后，整理智能体从修改记录中提炼模板供后续问题使用。
+
+[![Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning · 图 1](../../assets/papers/P131_fig1.png)](https://aclanthology.org/2025.acl-long.853.pdf#page=2)
+
+> **读图**　图 1　示例中，模型起初选错了球员所在的行。检查和批评智能体定位选行错误，修订智能体重新选择第 2 行并更新答案，下方展示模板树如何增添模板和分支。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.853/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Peiying-Yu/Table-Critic) · 主主题 · [查询与结果验证](#verification) · [错误诊断与修复](#debugging)
 
 ---
 
@@ -465,6 +513,38 @@ SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据
 
 ---
 
+<a id="item-p116"></a>
+
+**[ErrorLLM: Modeling SQL Errors for Text-to-SQL Refinement](../papers.md#p116)**
+
+**KDD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p116) · Paper
+
+直接让模型重写 SQL 有时会把正确查询改错。ErrorLLM 将问题和表列关系建图，把查询解析为语法树，用合成错误训练检测器，再结合静态检查定位错误节点。系统提取相关子树、表列和示例，按优先级修复，未检出错误时保留原查询。
+
+[![ErrorLLM: Modeling SQL Errors for Text-to-SQL Refinement · 图 2](../../assets/papers/P116_fig2.png)](https://arxiv.org/pdf/2603.03742#page=4)
+
+> **读图**　图 2　左侧用合成样例训练错误标记。右侧示例将 2010 年新加坡大奖赛拆为年份和赛事名称两个条件，并补入按名次排序的子句。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818164) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/DEEP-PolyU/ErrorLLM) · 主主题 · [错误诊断与修复](#debugging)
+
+---
+
+<a id="item-p130"></a>
+
+**[SHARE: An SLM-based Hierarchical Action CorREction Assistant for Text-to-SQL](../papers.md#p130)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p130) · Paper
+
+当生成的 SQL 选错字段或遗漏筛选步骤时，仅凭最终语句很难定位哪一步出了错。SHARE 用三个小模型依次把 SQL 转为类似 pandas 的操作序列、核对表列引用，再结合问题修正操作逻辑。原生成模型根据修订后的序列重写 SQL，作者在四个跨库查询基准上评测单轮修订的效果。
+
+[![SHARE: An SLM-based Hierarchical Action CorREction Assistant for Text-to-SQL · 图 2](../../assets/papers/P130_fig2.png)](https://aclanthology.org/2025.acl-long.552.pdf#page=3)
+
+> **读图**　图 2　左侧展示如何通过回译、掩码与错误扰动构造训练样本。右侧展示三个小模型如何依次展开操作、修正表列与调整逻辑，再把修订后的操作序列反馈给 SQL 生成模型。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.552/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/quge2023/SHARE) · 主主题 · [错误诊断与修复](#debugging)
+
+---
+
 <a id="item-o36"></a>
 
 **[DiagSQL](../projects.md#o36)**
@@ -651,6 +731,38 @@ Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步�
 
 ---
 
+<a id="item-p121"></a>
+
+**[nvAgent: Automated Data Visualization from Natural Language via Collaborative Agent Workflow](../papers.md#p121)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p121) · Paper
+
+用户想按产品统计投诉量并绘制柱状图时，产品名和投诉记录可能分属两张表。nvAgent 先筛选表列、解释连接关系，再用可视化查询语言（VQL）搭出图表和查询骨架，填入字段、连接条件与分组规则。验证智能体将 VQL 转为 Python 执行，出错时把信息交回规划智能体修改 VQL，成功后输出图表。
+
+[![nvAgent: Automated Data Visualization from Natural Language via Collaborative Agent Workflow · 图 2](../../assets/papers/P121_fig2.png)](https://aclanthology.org/2025.acl-long.960.pdf#page=3)
+
+> **读图**　图 2　图中按产品统计投诉量。处理智能体根据产品编号关联产品表和投诉表，规划智能体生成柱状图查询，验证智能体执行代码并将错误反馈给规划智能体。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.960/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/geliang0114/nvAgent) · 关联 · [错误诊断与修复](#debugging)
+
+---
+
+<a id="item-p129"></a>
+
+**[ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL](../papers.md#p129)**
+
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p129) · Paper
+
+ROUTE 研究如何让小型开源模型在生成 SQL 时减少选错表列和写错子句的情况。作者从问题与 SQL 配对中构建四类训练样本，让同一个模型学习表列匹配、查询生成、纠错与续写。推理时，模型合并直接选出的表列与初稿引用的表列，生成并检查查询，对涉及三张及以上表的查询再尝试截断续写。
+
+[![ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL · 图 1](../../assets/papers/P129_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/212b143b5a5d6b88feb0fb1441b9756e-Paper-Conference.pdf#page=3)
+
+> **读图**　图 1　左侧将过滤和合成后的样例用于四项任务的联合微调。右侧展示从表列匹配到查询纠错的流程，涉及超过两张表的查询还进入续写分支。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/212b143b5a5d6b88feb0fb1441b9756e-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/D2I-ai/Route) · 关联 · [错误诊断与修复](#debugging)
+
+---
+
 <a id="item-i06"></a>
 
 **[Use Ontology as context in Fabric data agent](../reports.md#i06)**
@@ -698,6 +810,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 - [GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](#item-p35) · ACL 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p35)
 - [A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark](#item-p75) · arXiv 2026
 - [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p94)
+- [Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning](#item-p131) · ACL 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p131)
 
 [↑ 返回主题导航](#top)
 
@@ -720,6 +833,22 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 > **读图**　图 1 上半部对照已有评测的覆盖范围。下半部沿整段交互检查约束，再分别统计完全通过的任务和只满足部分要求的任务。
 
 [![](../../assets/icons/file.svg) 论文原文](https://neurips.cc/virtual/2026/poster/139633) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/haonanw98/careful-bench) · 主主题 · [安全、隐私与数据治理](#governance) · [系统评测与可观测性](#evaluation) · [成本与执行效率](#efficiency)
+
+---
+
+<a id="item-p132"></a>
+
+**[Benchmarking Text-to-SQL under Role-Based Access Control](../papers.md#p132)**
+
+**PACMMOD 2026 · SIGMOD 2027** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p132) · Paper
+
+同一个问题交给不同岗位的用户，有人可以查询，有人应被拒绝。研究者依据数据库结构生成角色和权限，经人工复核后，将每道题与各角色配对，解析参考 SQL 涉及的表、列和操作来确定授权状态。评测分别检查查询结果、权限违规和误拒，并比较向模型展示全部库结构与仅展示授权部分的差异。
+
+[![Benchmarking Text-to-SQL under Role-Based Access Control · 图 1](../../assets/papers/P132_fig1.png)](https://arxiv.org/pdf/2607.22115#page=3)
+
+> **读图**　图 1　左侧从数据库结构生成角色和策略，并依据参考 SQL 为角色与问题的组合标注授权状态。右侧收集模型的查询或拒绝响应，分开统计执行正确性与权限合规性。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3837098) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/2020dfff/RBAC-Text2SQL-Benchmark) · 主主题 · [安全、隐私与数据治理](#governance) · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -987,6 +1116,22 @@ Palimpzest 让开发者声明要从文本和图像中提取哪些字段、按什
 
 ---
 
+<a id="item-p119"></a>
+
+**[QUEST: Query Optimization in Unstructured Document Analysis](../papers.md#p119)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p119) · Paper
+
+在法律文书等文本上执行查询时，同一属性在不同文档中的抽取成本可能差异很大。QUEST 先用文档摘要筛选来源，再从样本文档中找到包含目标属性的片段，用这些示例检索其他文档中的证据。执行时，系统逐篇估计抽取成本，结合条件通过率安排过滤顺序，并把连接条件转为可提前执行的过滤操作，减少无效抽取。
+
+[![QUEST: Query Optimization in Unstructured Document Analysis · 图 1](../../assets/papers/P119_fig1.png)](https://www.vldb.org/pvldb/vol18/p4560-chai.pdf#page=4)
+
+> **读图**　图 1　上层展示文档与片段两级索引，中层从样本文档提取属性证据以检索相关片段。下层展示如何逐篇调整过滤顺序，以及将连接转化为过滤的过程。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4560-chai.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/qiyandeng/QUEST) · 关联 · [成本与执行效率](#efficiency)
+
+---
+
 <a id="item-o13"></a>
 
 **[DocETL](../projects.md#o13)**
@@ -1093,6 +1238,38 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 > **读图**　图 4　SAR-Agent 以查询结果支持诊断。专家复查争议样例，标注员修订后重新提交检查，直到得到确认。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.14778/3796195.3796206) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/uiuc-kang-lab/text_to_sql_benchmarks) · 主主题 · [系统评测与可观测性](#evaluation) · [查询与结果验证](#verification)
+
+---
+
+<a id="item-p110"></a>
+
+**[DAComp: Benchmarking Data Agents across the Full Data Intelligence Lifecycle](../papers.md#p110)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p110) · Paper
+
+DAComp 将企业数据工作拆成四类独立任务。智能体根据需求编写设计说明，按规格建立或修改相互依赖的 SQL 文件，或从业务数据出发撰写分析报告。实现与变更任务在 DuckDB 中运行并对照参考结果，设计与分析任务按分层评分细则评阅。
+
+[![DAComp: Benchmarking Data Agents across the Full Data Intelligence Lifecycle · 图 1](../../assets/papers/P110_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/aad9770292214981177c694368fae6e2-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　以识别长期停滞的销售机会为例，图中依次给出设计文档、SQL 依赖图、需求变更和分析报告四种交付物。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aad9770292214981177c694368fae6e2-Abstract-Conference.html) · 主主题 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p128"></a>
+
+**[Dr.Spider: A Diagnostic Evaluation Benchmark towards Text-to-SQL Robustness](../papers.md#p128)**
+
+**ICLR 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p128) · Paper
+
+Dr.Spider 从 Spider 开发集构造约 1.5 万对样例，覆盖数据库、自然语言问题和 SQL 三类变化。改列名或换种问法时，模型需要保持原有查询含义，而改变排序方向或返回数量时，问题和参考 SQL 同步修改，模型也应相应调整查询。研究者逐类比较改动前后的执行准确率，并统计原本答对的样例中还有多少能继续答对。
+
+[![Dr.Spider: A Diagnostic Evaluation Benchmark towards Text-to-SQL Robustness · 图 1](../../assets/papers/P128_fig1.png)](https://arxiv.org/pdf/2301.08881#page=2)
+
+> **读图**　图 1　PICARD 原先能查出最年轻的三名获胜者及排名。改列名后模型遗漏限制，改问法后选错字段，要求返回八人时则把人数误解为年龄。
+
+[![](../../assets/icons/file.svg) 论文原文](https://openreview.net/forum?id=Wc5bmZZU9cy) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/awslabs/diagnostic-robustness-text-to-sql) · 主主题 · [系统评测与可观测性](#evaluation)
 
 ---
 
@@ -1388,6 +1565,70 @@ DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要
 
 ---
 
+<a id="item-p109"></a>
+
+**[InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation](../papers.md#p109)**
+
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p109) · Paper
+
+InsightBench 按 ServiceNow 表结构合成业务数据，预先设置诸如工单处理时间逐渐变长的现象。智能体拿到一个分析目标后，自行提出问题、编写代码、绘图并解释结果。评测将逐条发现和最终摘要分别与专家笔记比较。
+
+[![InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation · 图 2](../../assets/papers/P109_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/0dfe31d6e703e138d46a7d2fced38b7c-Paper-Conference.pdf#page=4)
+
+> **读图**　图 2　从工单表出发，研究者用斜率控制处理时长的变化，再记录每一步的问题、图表、解释以及是否发现了预设趋势。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/0dfe31d6e703e138d46a7d2fced38b7c-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ServiceNow/insight-bench) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p120"></a>
+
+**[KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes](../papers.md#p120)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p120) · Paper
+
+KramaBench 从六个领域的 24 个数据源收集约 1,700 份文件，设计了 104 道需要跨文件查找、清洗、整合和分析的题目。研究者为每题独立复现解法，从参考流程中提取必要操作，再把这些操作改写成可单独作答的子题。评测分别检查最终答案、生成流程对必要操作的覆盖率，以及给定子题时的实现能力，并对比自行找文件与直接提供相关文件两种条件。
+
+[![KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes · 图 3](../../assets/papers/P120_fig3.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/e7132f7446c0d61726c523a1af7a6a74-Paper-Conference.pdf#page=5)
+
+> **读图**　图 3　完整任务的答案与参考答案比对，生成流程按必要操作的覆盖率评价。将这些操作拆成独立子题再测，可以检查系统能否实现指定步骤。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e7132f7446c0d61726c523a1af7a6a74-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/Kramabench) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p125"></a>
+
+**[CoDA-Bench: Can Code Agents Handle Data-Intensive Tasks?](../papers.md#p125)**
+
+**ICML 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p125) · Paper
+
+CoDA-Bench 根据 Kaggle 数据集在分析笔记中共同出现的频率，把主题相近的文件放进同一目录环境。研究者从可复现的计算结果反推问题，记录所需文件和参考答案，经模型试答和人工复核后保留 1,009 道题。智能体只收到分析目标，需要在 Linux 沙箱中探索目录并编程作答，评测分别核对所用文件集合和最终答案。
+
+[![CoDA-Bench: Can Code Agents Handle Data-Intensive Tasks? · 图 1](../../assets/papers/P125_fig1.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26ar/zhang26ar.pdf#page=1)
+
+> **读图**　图 1　上方对比代码任务与数据分析任务。下方示例要求先在混杂文件中找到相关表，再将 GDP 数值与国家名整合后计算答案。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/zhang26ar.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/CoDA-Bench) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
+<a id="item-p133"></a>
+
+**[Next-Generation Database Interfaces: A Survey of LLM-Based Text-to-SQL](../papers.md#p133)**
+
+**TKDE 2025** · Paper
+
+这篇综述从问题歧义、表列关系、复杂 SQL 和跨领域迁移四个难点出发，梳理大模型如何把自然语言问题转换为数据库查询。作者将上下文学习拆成任务分解、提示优化、推理增强和执行反馈四类做法，再与预训练、数据增强和多任务微调等训练方法对照。论文还区分了比较 SQL 结构、核对执行结果和衡量执行效率的指标，说明不同基准各自检验哪些能力。
+
+[![Next-Generation Database Interfaces: A Survey of LLM-Based Text-to-SQL · 图 3](../../assets/papers/P133_fig3.png)](https://arxiv.org/pdf/2406.08426#page=3)
+
+> **读图**　图 3　分类树上方按数据集特征和评价方式整理基准，下方按上下文学习与微调拆分技术路线。每个分支列出代表工作，可沿同一方法的多个分支查看它组合了哪些技术。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/TKDE.2025.3609486) · 关联 · [系统评测与可观测性](#evaluation)
+
+---
+
 <a id="item-i15"></a>
 
 **[Inside Vera, DoorDash’s Data Agent](../reports.md#i15)**
@@ -1553,6 +1794,8 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 - [SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](#item-p71) · NeurIPS 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p71)
 - [PARROT: A Benchmark for Evaluating LLMs in Cross-System SQL Translation](#item-p72) · arXiv 2025
 - [ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](#item-p82) · arXiv 2026
+- [SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification](#item-p111) · ICLR 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p111)
+- [Benchmarking Text-to-SQL under Role-Based Access Control](#item-p132) · PACMMOD 2026 · SIGMOD 2027 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p132)
 - [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI
 - [Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions](#item-i12) · Anthropic
 - [Creating AI agent solutions for warehouse data access and security](#item-i25) · Meta

@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成与结构化推理 · Query Generation & Reasoning
 
-[返回目录](../../README.md) · 共 107 条 · 主主题 52 条 · 关联 55 条
+[返回目录](../../README.md) · 共 124 条 · 主主题 58 条 · 关联 66 条
 
 > **如何把自然语言需求转化为正确、可执行的 SQL、语义查询或计算逻辑？**
 >
 > 基础生成关注如何写出 SQL，复杂查询关注如何拆分和组合计算，候选搜索关注如何在多个方案中选择。训练数据和优化方法按训练目标归类。
 
-[SQL 生成与约束解码 (58)](#text-to-sql) · [表格理解与推理 (7)](#table-reasoning) · [复杂查询分解与构造 (18)](#complex-sql) · [查询表示、改写与编译 (16)](#query-compilation) · [模型训练与数据构建 (28)](#model-training) · [查询搜索与候选选择 (16)](#candidate-search)
+[SQL 生成与约束解码 (71)](#text-to-sql) · [表格理解与推理 (10)](#table-reasoning) · [复杂查询分解与构造 (19)](#complex-sql) · [查询表示、改写与编译 (17)](#query-compilation) · [模型训练与数据构建 (33)](#model-training) · [查询搜索与候选选择 (17)](#candidate-search)
 
 <a id="text-to-sql"></a>
 
@@ -109,6 +109,22 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 > **读图**　图 4 左侧按推理任务组织方法，右侧按资源开销组织方法。对照两侧可同时考察候选搜索的收益和计算代价。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.mdpi.com/2079-9292/15/21/5003) · 主主题 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p133"></a>
+
+**[Next-Generation Database Interfaces: A Survey of LLM-Based Text-to-SQL](../papers.md#p133)**
+
+**TKDE 2025** · Paper
+
+这篇综述从问题歧义、表列关系、复杂 SQL 和跨领域迁移四个难点出发，梳理大模型如何把自然语言问题转换为数据库查询。作者将上下文学习拆成任务分解、提示优化、推理增强和执行反馈四类做法，再与预训练、数据增强和多任务微调等训练方法对照。论文还区分了比较 SQL 结构、核对执行结果和衡量执行效率的指标，说明不同基准各自检验哪些能力。
+
+[![Next-Generation Database Interfaces: A Survey of LLM-Based Text-to-SQL · 图 3](../../assets/papers/P133_fig3.png)](https://arxiv.org/pdf/2406.08426#page=3)
+
+> **读图**　图 3　分类树上方按数据集特征和评价方式整理基准，下方按上下文学习与微调拆分技术路线。每个分支列出代表工作，可沿同一方法的多个分支查看它组合了哪些技术。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/TKDE.2025.3609486) · 主主题 · [SQL 生成与约束解码](#text-to-sql) · [模型训练与数据构建](#model-training)
 
 ---
 
@@ -390,6 +406,150 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 
 ---
 
+<a id="item-p107"></a>
+
+**[SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence](../papers.md#p107)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p107) · Paper
+
+用户连续问数时，常省略上一轮的筛选条件或使用含义不明确的业务术语。SiriusBI 从对话中补齐条件，检索业务知识并按需追问，再根据领域和标注数据选择直接生成 SQL 或先构造语义表示。分析模块根据查询结果拆分任务，调用统计和预测工具生成报告。
+
+[![SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence · 图 2](../../assets/papers/P107_fig2.png)](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf#page=3)
+
+> **读图**　图 2　上方从对话补全走向意图澄清，中间的知识库为选表和查询提供业务定义。下方将 SQL 结果交给数据准备与分析工具。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TencentBigData-SiriusAI/SiriusBI) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p108"></a>
+
+**[Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models](../papers.md#p108)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p108) · Paper
+
+面对陌生数据库，TiInsight 先从列到表再到整个库逐层归纳数据含义。系统用这些摘要识别歧义并拆解问题，筛出相关表列后生成 SQL，再根据执行计划与运行反馈修正查询。TiChart 根据结果列的类型和绘图规则选择图表。
+
+[![Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models · 图 1](../../assets/papers/P108_fig1.png)](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf#page=3)
+
+> **读图**　图 1　左侧按列、表、库汇总数据上下文。右侧自下而上展示问题拆解、TiSQL 查询与 TiChart 可视化。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p111"></a>
+
+**[SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification](../papers.md#p111)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p111) · Paper
+
+两条 SQL 在同一份数据上返回相同结果，换一份数据就可能出现差异。SpotIt 逐步扩大数据库规模上限，用约束求解寻找使两条查询产生不同结果的实例，再实际运行查询排除虚假反例。若未找到反例，验证结论只适用于给定边界和支持的 SQL 语义。
+
+[![SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification · 图 3](../../assets/papers/P111_fig3.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/70e692da44c19710386648694e2b899b-Paper-Conference.pdf#page=6)
+
+> **读图**　图 3　预测查询与参考查询进入有界验证器。找到候选反例后重新执行两条查询，只有结果确实不同才判为有效反例。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/70e692da44c19710386648694e2b899b-Abstract-Conference.html) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p115"></a>
+
+**[Grounding Natural Language to SQL Translation with Data-Based Self-Explanations](../papers.md#p115)**
+
+**ICDE 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p115) · Paper
+
+一条 SQL 即使能运行，也可能答非所问。CycleSQL 依次执行候选查询，追溯产生结果的原始记录，把筛选、连接和聚合条件补入自然语言解释。推断模型据此核对原问题，选择首个通过验证的候选，若均未通过则回退至原首选。
+
+[![Grounding Natural Language to SQL Translation with Data-Based Self-Explanations · 图 3](../../assets/papers/P115_fig3.png)](https://arxiv.org/pdf/2411.02948#page=3)
+
+> **读图**　图 3　数据追踪器为结果找到来源，语义增强器补充查询操作。验证器根据解释决定接受当前 SQL 或继续检验下一条。
+
+[![](../../assets/icons/file.svg) 论文原文](https://ieeexplore.ieee.org/document/11113103) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Kaimary/CycleSQL) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p116"></a>
+
+**[ErrorLLM: Modeling SQL Errors for Text-to-SQL Refinement](../papers.md#p116)**
+
+**KDD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p116) · Paper
+
+直接让模型重写 SQL 有时会把正确查询改错。ErrorLLM 将问题和表列关系建图，把查询解析为语法树，用合成错误训练检测器，再结合静态检查定位错误节点。系统提取相关子树、表列和示例，按优先级修复，未检出错误时保留原查询。
+
+[![ErrorLLM: Modeling SQL Errors for Text-to-SQL Refinement · 图 2](../../assets/papers/P116_fig2.png)](https://arxiv.org/pdf/2603.03742#page=4)
+
+> **读图**　图 2　左侧用合成样例训练错误标记。右侧示例将 2010 年新加坡大奖赛拆为年份和赛事名称两个条件，并补入按名次排序的子句。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818164) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/DEEP-PolyU/ErrorLLM) · 关联 · [SQL 生成与约束解码](#text-to-sql) · [模型训练与数据构建](#model-training)
+
+---
+
+<a id="item-p127"></a>
+
+**[KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers](../papers.md#p127)**
+
+**ACL 2021** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p127) · Paper
+
+KaggleDBQA 从八个真实数据库收集问题，保留缩写列名和领域编码，让提问者看列说明和样本行，避免直接照抄原列名。研究者将列说明拼到列名后，重新计算问题与列的匹配关系，再用其他数据库做领域适配，用少量目标库样例微调。实验在同一测试集上分别比较这些步骤，检查模型能否选对字段并补齐隐含条件。
+
+[![KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers · 图 1](../../assets/papers/P127_fig1.png)](https://aclanthology.org/2021.acl-long.176.pdf#page=2)
+
+> **读图**　图 1　要找出威斯康星州获得联邦拨款最多的学区，先按州代码连接两张表，再用列说明将拨款总额对应到 t_fed_rev，降序排列并取第一行。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2021.acl-long.176/) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p128"></a>
+
+**[Dr.Spider: A Diagnostic Evaluation Benchmark towards Text-to-SQL Robustness](../papers.md#p128)**
+
+**ICLR 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p128) · Paper
+
+Dr.Spider 从 Spider 开发集构造约 1.5 万对样例，覆盖数据库、自然语言问题和 SQL 三类变化。改列名或换种问法时，模型需要保持原有查询含义，而改变排序方向或返回数量时，问题和参考 SQL 同步修改，模型也应相应调整查询。研究者逐类比较改动前后的执行准确率，并统计原本答对的样例中还有多少能继续答对。
+
+[![Dr.Spider: A Diagnostic Evaluation Benchmark towards Text-to-SQL Robustness · 图 1](../../assets/papers/P128_fig1.png)](https://arxiv.org/pdf/2301.08881#page=2)
+
+> **读图**　图 1　PICARD 原先能查出最年轻的三名获胜者及排名。改列名后模型遗漏限制，改问法后选错字段，要求返回八人时则把人数误解为年龄。
+
+[![](../../assets/icons/file.svg) 论文原文](https://openreview.net/forum?id=Wc5bmZZU9cy) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/awslabs/diagnostic-robustness-text-to-sql) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p130"></a>
+
+**[SHARE: An SLM-based Hierarchical Action CorREction Assistant for Text-to-SQL](../papers.md#p130)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p130) · Paper
+
+当生成的 SQL 选错字段或遗漏筛选步骤时，仅凭最终语句很难定位哪一步出了错。SHARE 用三个小模型依次把 SQL 转为类似 pandas 的操作序列、核对表列引用，再结合问题修正操作逻辑。原生成模型根据修订后的序列重写 SQL，作者在四个跨库查询基准上评测单轮修订的效果。
+
+[![SHARE: An SLM-based Hierarchical Action CorREction Assistant for Text-to-SQL · 图 2](../../assets/papers/P130_fig2.png)](https://aclanthology.org/2025.acl-long.552.pdf#page=3)
+
+> **读图**　图 2　左侧展示如何通过回译、掩码与错误扰动构造训练样本。右侧展示三个小模型如何依次展开操作、修正表列与调整逻辑，再把修订后的操作序列反馈给 SQL 生成模型。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.552/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/quge2023/SHARE) · 关联 · [SQL 生成与约束解码](#text-to-sql) · [模型训练与数据构建](#model-training)
+
+---
+
+<a id="item-p132"></a>
+
+**[Benchmarking Text-to-SQL under Role-Based Access Control](../papers.md#p132)**
+
+**PACMMOD 2026 · SIGMOD 2027** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p132) · Paper
+
+同一个问题交给不同岗位的用户，有人可以查询，有人应被拒绝。研究者依据数据库结构生成角色和权限，经人工复核后，将每道题与各角色配对，解析参考 SQL 涉及的表、列和操作来确定授权状态。评测分别检查查询结果、权限违规和误拒，并比较向模型展示全部库结构与仅展示授权部分的差异。
+
+[![Benchmarking Text-to-SQL under Role-Based Access Control · 图 1](../../assets/papers/P132_fig1.png)](https://arxiv.org/pdf/2607.22115#page=3)
+
+> **读图**　图 1　左侧从数据库结构生成角色和策略，并依据参考 SQL 为角色与问题的组合标注授权状态。右侧收集模型的查询或拒绝响应，分开统计执行正确性与权限合规性。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3837098) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/2020dfff/RBAC-Text2SQL-Benchmark) · 关联 · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
 <a id="item-i02"></a>
 
 **[Curate an effective Genie Agent](../reports.md#i02)**
@@ -630,6 +790,9 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 - [You Only Read Once (YORO): Learning to Internalize Database Knowledge for Text-to-SQL](#item-p95) · NAACL 2025
 - [CodeS: Towards Building Open-source Language Models for Text-to-SQL](#item-p96) · SIGMOD 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p96)
 - [SQL-R1: Training Natural Language to SQL Reasoning Model By Reinforcement Learning](#item-p97) · NeurIPS 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p97)
+- [OpenTab: Advancing Large Language Models as Open-domain Table Reasoners](#item-p113) · ICLR 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p113)
+- [LEAF-SQL: Level-Wise Exploration with Adaptive Fine-Graining for Text-to-SQL Skeleton Prediction](#item-p114) · ICDE 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p114)
+- [ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL](#item-p129) · ICLR 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p129)
 - [WrenAI](#item-o02)
 - [XiYan-SQL](#item-o03)
 - [SQLCoder](#item-o06)
@@ -726,6 +889,38 @@ Chain-of-Table 用一张随推理过程变化的表来保存中间结果。模�
 
 ---
 
+<a id="item-p113"></a>
+
+**[OpenTab: Advancing Large Language Models as Open-domain Table Reasoners](../papers.md#p113)**
+
+**ICLR 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p113) · Paper
+
+OpenTab 处理没有指定证据表的问答与事实核验。系统检索候选表和样本行，逐表生成从选列到聚合的多级 SQL，并按问题与 SQL 的相似度重排表。复杂查询失败或返回空结果时，系统回退到较简单的查询，再结合执行结果、表结构与样本行作答。
+
+[![OpenTab: Advancing Large Language Models as Open-domain Table Reasoners · 图 1](../../assets/papers/P113_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2024/file/055ff1d86ca33e84c744cf8cca65ec8f-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　检索器找到相关表，行筛选器挑选样本，生成器编写 SQL。阅读模块用查询结果比较球员在两项赛事中的胜场。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/055ff1d86ca33e84c744cf8cca65ec8f-Abstract-Conference.html) · 主主题 · [表格理解与推理](#table-reasoning) · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
+<a id="item-p118"></a>
+
+**[MultiHiertt: Numerical Reasoning over Multi Hierarchical Tabular and Textual Data](../papers.md#p118)**
+
+**ACL 2022** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p118) · Paper
+
+MultiHiertt 从企业年报构建问答样本，为每道题标注支撑证据与推理步骤。例如，要计算上一年获得资金最多的部门销售额增加了多少，模型须先在资金表中确定部门，再到销售表中找到两年的对应数据。基线 MT2Net 将单元格与各级行列表头写成句子，连同正文检索证据，再选择抽取原文片段或生成并执行算术程序。
+
+[![MultiHiertt: Numerical Reasoning over Multi Hierarchical Tabular and Textual Data · 图 3](../../assets/papers/P118_fig3.png)](https://aclanthology.org/2022.acl-long.454.pdf#page=6)
+
+> **读图**　图 3　左侧问题要求先按资金额确定部门，再计算销售额增量。检索模块从表格和正文筛选证据，右侧推理模块按答案类型选择片段抽取或程序计算。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2022.acl-long.454/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/psunlpgroup/MultiHiertt) · 主主题 · [表格理解与推理](#table-reasoning)
+
+---
+
 <a id="item-p44"></a>
 
 **[AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework](../papers.md#p44)**
@@ -755,6 +950,22 @@ SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布
 > **读图**　图 2　从论坛问题和原始附件出发，标注者整理输入、目标区域和参考答案，再改变数据，逐份执行并核对同一个解法。
 
 [![](../../assets/icons/file.svg) 论文原文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac840df270ac537dd74530a15c332684-Abstract-Datasets_and_Benchmarks_Track.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/RUCKBReasoning/SpreadsheetBench) · 关联 · [表格理解与推理](#table-reasoning)
+
+---
+
+<a id="item-p131"></a>
+
+**[Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning](../papers.md#p131)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p131) · Paper
+
+表格问答中，选错一行就可能让后续计算出错。Table-Critic 先由判断智能体逐步检查推理过程，批评智能体按错误类型检索模板并定位首个错误。修订智能体从该步重新推导答案，检查通过后，整理智能体从修改记录中提炼模板供后续问题使用。
+
+[![Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning · 图 1](../../assets/papers/P131_fig1.png)](https://aclanthology.org/2025.acl-long.853.pdf#page=2)
+
+> **读图**　图 1　示例中，模型起初选错了球员所在的行。检查和批评智能体定位选行错误，修订智能体重新选择第 2 行并更新答案，下方展示模板树如何增添模板和分支。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.853/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Peiying-Yu/Table-Critic) · 关联 · [表格理解与推理](#table-reasoning)
 
 [↑ 返回主题导航](#top)
 
@@ -988,6 +1199,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 - [A Semantic-Layer-Mediated Agent for Natural Language to SQL over Heterogeneous Enterprise Databases](#item-p53) · arXiv 2026
 - [CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL](#item-p88) · ICLR 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p88)
+- [LEAF-SQL: Level-Wise Exploration with Adaptive Fine-Graining for Text-to-SQL Skeleton Prediction](#item-p114) · ICDE 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p114)
 - [TERN](#item-b17)
 
 [↑ 返回主题导航](#top)
@@ -1075,6 +1287,22 @@ Palimpzest 让开发者声明要从文本和图像中提取哪些字段、按什
 > **读图**　图 1　声明式程序经过编译和计划生成后，系统抽样运行候选计划，结合用户约束选出方案并返回关系表。
 
 [![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/cidrdb/papers/2025/p12-liu.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/palimpzest) · 主主题 · [查询表示、改写与编译](#query-compilation)
+
+---
+
+<a id="item-p119"></a>
+
+**[QUEST: Query Optimization in Unstructured Document Analysis](../papers.md#p119)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p119) · Paper
+
+在法律文书等文本上执行查询时，同一属性在不同文档中的抽取成本可能差异很大。QUEST 先用文档摘要筛选来源，再从样本文档中找到包含目标属性的片段，用这些示例检索其他文档中的证据。执行时，系统逐篇估计抽取成本，结合条件通过率安排过滤顺序，并把连接条件转为可提前执行的过滤操作，减少无效抽取。
+
+[![QUEST: Query Optimization in Unstructured Document Analysis · 图 1](../../assets/papers/P119_fig1.png)](https://www.vldb.org/pvldb/vol18/p4560-chai.pdf#page=4)
+
+> **读图**　图 1　上层展示文档与片段两级索引，中层从样本文档提取属性证据以检索相关片段。下层展示如何逐篇调整过滤顺序，以及将连接转化为过滤的过程。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4560-chai.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/qiyandeng/QUEST) · 主主题 · [查询表示、改写与编译](#query-compilation)
 
 ---
 
@@ -1377,6 +1605,22 @@ CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把�
 
 ---
 
+<a id="item-p129"></a>
+
+**[ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL](../papers.md#p129)**
+
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p129) · Paper
+
+ROUTE 研究如何让小型开源模型在生成 SQL 时减少选错表列和写错子句的情况。作者从问题与 SQL 配对中构建四类训练样本，让同一个模型学习表列匹配、查询生成、纠错与续写。推理时，模型合并直接选出的表列与初稿引用的表列，生成并检查查询，对涉及三张及以上表的查询再尝试截断续写。
+
+[![ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL · 图 1](../../assets/papers/P129_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/212b143b5a5d6b88feb0fb1441b9756e-Paper-Conference.pdf#page=3)
+
+> **读图**　图 1　左侧将过滤和合成后的样例用于四项任务的联合微调。右侧展示从表列匹配到查询纠错的流程，涉及超过两张表的查询还进入续写分支。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/212b143b5a5d6b88feb0fb1441b9756e-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/D2I-ai/Route) · 主主题 · [模型训练与数据构建](#model-training) · [SQL 生成与约束解码](#text-to-sql)
+
+---
+
 <a id="item-o06"></a>
 
 **[SQLCoder](../projects.md#o06)**
@@ -1515,6 +1759,22 @@ RefGRPO 研究智能体获得工具反馈后仍可能错误判断自身答案的
 
 ---
 
+<a id="item-p123"></a>
+
+**[Scaling Generalist Data-Analytic Agents](../papers.md#p123)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p123) · Paper
+
+DataMind 从电子表格和数据库中提取字段与样本行，把前一项任务的输出用作下一项的输入，生成多步分析问题。模型为每道题生成多条调用 Python 或 SQL 的分析轨迹，依据答案一致性和执行格式筛选训练样本。训练初期侧重模仿示范，随后逐渐提高强化学习的权重，让智能体根据代码运行结果探索其他解法。
+
+[![Scaling Generalist Data-Analytic Agents · 图 2](../../assets/papers/P123_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/193cfa5ed44972ebcdac6d8516535b9c-Paper-Conference.pdf#page=3)
+
+> **读图**　图 2　上半部分把表格转为多步问题，并筛选带有执行反馈的示范轨迹。下半部分展示智能体如何与解释器交互，同时接受专家示范和奖励信号的指导。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/193cfa5ed44972ebcdac6d8516535b9c-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/zjunlp/DataMind) · 关联 · [模型训练与数据构建](#model-training)
+
+---
+
 <a id="item-o27"></a>
 
 **[SquRL](../projects.md#o27)**
@@ -1545,6 +1805,9 @@ DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型�
 - [Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](#item-p10) · PVLDB 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p10)
 - [A Survey on Employing Large Language Models for Text-to-SQL Tasks](#item-p47) · ACM Computing Surveys 2025
 - [JudgeSQL: Reasoning over SQL Candidates with Weighted Consensus Tournament](#item-p50) · EMNLP 2026
+- [ErrorLLM: Modeling SQL Errors for Text-to-SQL Refinement](#item-p116) · KDD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p116)
+- [SHARE: An SLM-based Hierarchical Action CorREction Assistant for Text-to-SQL](#item-p130) · ACL 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p130)
+- [Next-Generation Database Interfaces: A Survey of LLM-Based Text-to-SQL](#item-p133) · TKDE 2025
 - [XiYan-SQL](#item-o03)
 - [Awesome Text2SQL](#item-w16)
 - [Awesome-LLM-based-Text2SQL](#item-w17)
@@ -1618,6 +1881,22 @@ DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一
 > **读图**　图 2　先从执行结果不同的候选组中选出代表，再构造区分两者的小库。SQL 与 Python 分别运行，输出经归一化和匹配后用于评分。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-long.313/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/HKUSTDial/DPC) · 主主题 · [查询搜索与候选选择](#candidate-search)
+
+---
+
+<a id="item-p114"></a>
+
+**[LEAF-SQL: Level-Wise Exploration with Adaptive Fine-Graining for Text-to-SQL Skeleton Prediction](../papers.md#p114)**
+
+**ICDE 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p114) · Paper
+
+同一个问题可能通过分组连接或嵌套查询回答，过早确定查询结构会排除其他解法。LEAF-SQL 从顶层子句开始，逐步补充嵌套结构、占位符和连接条件。若某个分支的细化方案全部未通过评估，系统保留上一级骨架，最后根据候选 SQL 的执行结果投票。
+
+[![LEAF-SQL: Level-Wise Exploration with Adaptive Fine-Graining for Text-to-SQL Skeleton Prediction · 图 4](../../assets/papers/P114_fig4.png)](https://arxiv.org/pdf/2605.09295#page=4)
+
+> **读图**　图 4　数据库结构与问题进入分层搜索，多个骨架分别生成完整查询，最后按相同执行结果分组选出 SQL。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1109/ICDE65706.2026.00181) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Atlamtiz/LEAF-SQL) · 主主题 · [查询搜索与候选选择](#candidate-search) · [复杂查询分解与构造](#complex-sql) · [SQL 生成与约束解码](#text-to-sql)
 
 ---
 

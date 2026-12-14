@@ -288,7 +288,7 @@ DataHub Analytics Agent 将自然语言问题转成 SQL，交给数据仓库执�
 
 **[DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze)**
 
-项目
+项目 · [配套论文 · ICML 2026](papers.md#p122)
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 

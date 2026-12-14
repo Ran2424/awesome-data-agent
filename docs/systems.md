@@ -2,7 +2,7 @@
 
 # 系统与工业实践 · Systems & Industry Case Studies
 
-[首页](../README.md) · 46 个系统与案例 · 53 条资料
+[首页](../README.md) · 48 个系统与案例 · 56 条资料
 
 **案例选读**　[Uber 如何确认候选表](#sys-i24) · [WrenAI 如何将指标转成 SQL](#sys-o02) · [DoorDash 如何核验指标口径](#sys-i15)
 
@@ -32,6 +32,7 @@
 | [DataLab](#sys-p51) | 论文 | 以可编辑计算笔记本统一数据准备、查询和制图，通过企业知识与智能体间的信息共享贯通 BI 工作流。 |
 | [Datus Agent](#sys-o19) | 项目 | 从指标库匹配业务问题，缺少适用指标时说明原因。 |
 | [DB-GPT](#sys-o01) | 项目 | 将版本化的指标定义与可复用的分析流程结合，保留查询和结果表。 |
+| [DeepAnalyze](#sys-p122) | 论文 | 先训练读表、推理和编程，再让模型根据代码执行反馈规划后续分析并生成报告。 |
 | [DeepAnalyze](#sys-o22) | 项目 | 对多个 CSV 和 Excel 文件执行数据准备、建模和可视化。 |
 | [DocETL](#sys-o13) | 项目 | 用提示词和输出字段定义文档处理流程，按质量与成本比较不同方案。 |
 | [DoorDash Vera](#sys-i15) | 报告 | 由业务负责人审核测试题，检查智能体能否选对表和指标定义。 |
@@ -58,9 +59,11 @@
 | [PandasAI](#sys-o07) | 项目 | 用自然语言查询数据框，借助 DuckDB 和 Python 生成图表。 |
 | [QwenPaw-Data](#sys-p74) | 论文 | 用 DataBridge 组织数据证据、Skill-Hub 沉淀专家方法、Host 执行分析并保存产物，将反馈持续转化为可复用知识。 |
 | [Semantic Model Generator](#sys-o35) | 项目 | 从 Snowflake 表和视图生成语义模型草稿，现已由 Snowsight 原生工具接替。 |
+| [SiriusBI](#sys-p107) | 论文 | 结合对话历史和业务知识澄清用户意图，再生成 SQL 并调用分析工具。 |
 | [Snowflake Cortex Analyst](#sys-i01) | 报告 | 把审核过的问题和 SQL 存入语义模型，追踪后续查询参考了哪个示例。 |
 | [Snowflake Cortex Analyst](#sys-i09) | 报告 | 评测前移除待测试的示例，修改语义视图后复测同一批问题。 |
 | [SQLBot](#sys-o23) | 项目 | 补全多轮提问中的分析意图，匹配术语、数据表和查询示例。 |
+| [TiInsight](#sys-p108) | 论文 | 把列、表和库的摘要用于问题澄清、SQL 生成与图表选择。 |
 | [Uber QueryGPT](#sys-i24) | 报告 | 按业务意图缩小搜索范围，请用户确认候选表后生成 SQL。 |
 | [Vanna](#sys-o05) | 项目 | 根据用户组控制工具访问，支持查询结果导出和绘图。 |
 | [WrenAI](#sys-o02) | 项目 | 用 MDL 定义指标与表关系，将逻辑查询转换成目标数据库方言。 |
@@ -389,11 +392,29 @@ DB-GPT 让分析人员把指标口径和分析步骤分别保存为已发布的�
 
 [↑ 返回系统目录](#top)
 
+<a id="sys-p122"></a>
+
+## DeepAnalyze
+
+**[DeepAnalyze: Agentic Large Language Models for Autonomous Data Science](papers.md#p122)**
+
+**ICML 2026** · Paper
+
+DeepAnalyze 研究如何让模型从原始文件出发，自行安排数据探索、建模和报告撰写。作者先用合成推理轨迹分别训练结构化数据理解、推理和编程，再用多轮环境交互轨迹和强化学习训练这些能力的组合。模型生成 Python 代码后，环境把执行结果传回，模型据此选择下一步操作，直至给出答案或分析报告。
+
+[![DeepAnalyze: Agentic Large Language Models for Autonomous Data Science · 图 2](../assets/papers/P122_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26aq/zhang26aq.pdf#page=3)
+
+> **读图**　图 2　左侧展示两类合成轨迹如何分别支持单项能力微调和多能力强化训练。右侧以读取 CSV 为例，模型执行代码查看样本行，再根据字段和返回值决定后续分析。
+
+[![](../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/zhang26aq.html) · [![](../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/DeepAnalyze) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md)
+
+---
+
 <a id="sys-o22"></a>
 
-## **[DeepAnalyze](projects.md#o22)**
+**[DeepAnalyze](projects.md#o22)**
 
-项目
+项目 · [配套论文 · ICML 2026](papers.md#p122)
 
 DeepAnalyze 用 8B 模型根据研究目标和文件清单安排数据准备、建模与可视化。命令行示例中，模型分轮生成 Python 代码，程序在数据目录中执行，把输出或带出错行的异常信息作为下一轮输入。模型据此决定继续探查、修正代码或撰写报告，可将多个 CSV 和 Excel 文件纳入同一次分析。
 
@@ -773,6 +794,24 @@ Semantic Model Generator 从 Snowflake 表和视图生成供 Cortex Analyst 使�
 
 [↑ 返回系统目录](#top)
 
+<a id="sys-p107"></a>
+
+## SiriusBI
+
+**[SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence](papers.md#p107)**
+
+**PVLDB 2025** · Paper
+
+用户连续问数时，常省略上一轮的筛选条件或使用含义不明确的业务术语。SiriusBI 从对话中补齐条件，检索业务知识并按需追问，再根据领域和标注数据选择直接生成 SQL 或先构造语义表示。分析模块根据查询结果拆分任务，调用统计和预测工具生成报告。
+
+[![SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence · 图 2](../assets/papers/P107_fig2.png)](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf#page=3)
+
+> **读图**　图 2　上方从对话补全走向意图澄清，中间的知识库为选表和查询提供业务定义。下方将 SQL 结果交给数据准备与分析工具。
+
+[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf) · [![](../assets/icons/github.svg) 官方代码](https://github.com/TencentBigData-SiriusAI/SiriusBI) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
+
+[↑ 返回系统目录](#top)
+
 <a id="sys-i01"></a>
 
 ## Snowflake Cortex Analyst
@@ -810,6 +849,24 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 [![SQLBot · 核心图](../assets/projects/O23.png)](https://github.com/user-attachments/assets/8bc40db1-2602-4b68-9802-b9be36281967)
 
 [![](../assets/icons/github.svg) 项目仓库](https://github.com/dataease/SQLBot) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md)
+
+[↑ 返回系统目录](#top)
+
+<a id="sys-p108"></a>
+
+## TiInsight
+
+**[Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models](papers.md#p108)**
+
+**PVLDB 2025** · Paper
+
+面对陌生数据库，TiInsight 先从列到表再到整个库逐层归纳数据含义。系统用这些摘要识别歧义并拆解问题，筛出相关表列后生成 SQL，再根据执行计划与运行反馈修正查询。TiChart 根据结果列的类型和绘图规则选择图表。
+
+[![Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models · 图 1](../assets/papers/P108_fig1.png)](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf#page=3)
+
+> **读图**　图 1　左侧按列、表、库汇总数据上下文。右侧自下而上展示问题拆解、TiSQL 查询与 TiChart 可视化。
+
+[![](../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf) · [<img src="../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 执行与分析](topics/agentic-analytics.md) · [<img src="../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解](topics/understanding.md) · [<img src="../assets/icons/query-generation.svg" width="18" height="18" align="absmiddle" alt=""> 查询生成](topics/query-generation.md)
 
 [↑ 返回系统目录](#top)
 

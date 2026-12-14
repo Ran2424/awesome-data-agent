@@ -2,13 +2,13 @@
 
 # 数据管理 · Data Management
 
-[返回目录](../../README.md) · 共 4 条 · 主主题 2 条 · 关联 2 条
+[返回目录](../../README.md) · 共 5 条 · 主主题 3 条 · 关联 2 条
 
 > **如何管理、诊断和优化数据库运行？**
 >
 > 关注数据库运行和维护。查找生成 SQL 的语义错误归入可信性与评测。
 
-[数据库诊断、优化与运维 (4)](#database-operations)
+[数据库诊断、优化与运维 (5)](#database-operations)
 
 <a id="database-operations"></a>
 
@@ -45,6 +45,22 @@ Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和�
 > **读图**　图 3　下半部分将历史问答和手册编码入库。上半部分汇合文档检索和运行指标分析结果，由推理模块给出配置建议。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709663) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/Andromeda) · 主主题 · [数据库诊断、优化与运维](#database-operations)
+
+---
+
+<a id="item-p126"></a>
+
+**[GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization](../papers.md#p126)**
+
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p126) · Paper
+
+数据库有数百个配置参数，逐次运行工作负载寻找合适的取值组合代价高。GPTuner 用语言模型从手册和网页提取推荐值、上下界与特殊取值，再按目标负载筛选参数。优化器先在少量候选值上试运行，再沿用已经学到的性能模型，在更细的范围内搜索，以实际吞吐量或延迟选择配置。
+
+[![GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization · 图 3](../../assets/papers/P126_fig3.png)](https://www.vldb.org/pvldb/vol17/p1939-tang.pdf#page=5)
+
+> **读图**　图 3　上方将手册和网页中的参数建议整理为结构化记录，右侧按负载筛选参数并限定取值范围。左下方的优化器先粗搜再细搜，把实测表现最好的参数组合返回给用户。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p1939-tang.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/SolidLao/GPTuner) · 主主题 · [数据库诊断、优化与运维](#database-operations)
 
 ---
 

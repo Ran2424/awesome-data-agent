@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/understanding.svg" width="18" height="18" align="absmiddle" alt=""> 数据理解与知识对齐 · Data Understanding & Grounding
 
-[返回目录](../../README.md) · 共 79 条 · 主主题 34 条 · 关联 45 条
+[返回目录](../../README.md) · 共 89 条 · 主主题 37 条 · 关联 52 条
 
 > **如何找到相关数据源、表和字段，并结合业务知识确认取值与指标口径？**
 >
 > 数据发现定位来源，结构匹配确定表、字段与连接路径，取值匹配确认具体编码。指标定义属于业务语义，将定义转成可执行查询属于查询编译。
 
-[数据发现与数据源定位 (8)](#data-discovery) · [数据库结构匹配 (31)](#schema-linking) · [实体与取值匹配 (17)](#value-linking) · [上下文工程与知识检索 (34)](#context-engineering) · [业务语义与语义层 (19)](#semantic-layer) · [知识图谱与本体 (6)](#ontology)
+[数据发现与数据源定位 (11)](#data-discovery) · [数据库结构匹配 (35)](#schema-linking) · [实体与取值匹配 (17)](#value-linking) · [上下文工程与知识检索 (38)](#context-engineering) · [业务语义与语义层 (19)](#semantic-layer) · [知识图谱与本体 (8)](#ontology)
 
 <a id="data-discovery"></a>
 
@@ -42,6 +42,38 @@ LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题
 
 ---
 
+<a id="item-p113"></a>
+
+**[OpenTab: Advancing Large Language Models as Open-domain Table Reasoners](../papers.md#p113)**
+
+**ICLR 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p113) · Paper
+
+OpenTab 处理没有指定证据表的问答与事实核验。系统检索候选表和样本行，逐表生成从选列到聚合的多级 SQL，并按问题与 SQL 的相似度重排表。复杂查询失败或返回空结果时，系统回退到较简单的查询，再结合执行结果、表结构与样本行作答。
+
+[![OpenTab: Advancing Large Language Models as Open-domain Table Reasoners · 图 1](../../assets/papers/P113_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2024/file/055ff1d86ca33e84c744cf8cca65ec8f-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　检索器找到相关表，行筛选器挑选样本，生成器编写 SQL。阅读模块用查询结果比较球员在两项赛事中的胜场。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/055ff1d86ca33e84c744cf8cca65ec8f-Abstract-Conference.html) · 关联 · [数据发现与数据源定位](#data-discovery)
+
+---
+
+<a id="item-p120"></a>
+
+**[KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes](../papers.md#p120)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p120) · Paper
+
+KramaBench 从六个领域的 24 个数据源收集约 1,700 份文件，设计了 104 道需要跨文件查找、清洗、整合和分析的题目。研究者为每题独立复现解法，从参考流程中提取必要操作，再把这些操作改写成可单独作答的子题。评测分别检查最终答案、生成流程对必要操作的覆盖率，以及给定子题时的实现能力，并对比自行找文件与直接提供相关文件两种条件。
+
+[![KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes · 图 3](../../assets/papers/P120_fig3.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/e7132f7446c0d61726c523a1af7a6a74-Paper-Conference.pdf#page=5)
+
+> **读图**　图 3　完整任务的答案与参考答案比对，生成流程按必要操作的覆盖率评价。将这些操作拆成独立子题再测，可以检查系统能否实现指定步骤。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e7132f7446c0d61726c523a1af7a6a74-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/Kramabench) · 关联 · [数据发现与数据源定位](#data-discovery)
+
+---
+
 <a id="item-i16"></a>
 
 **[The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents](../reports.md#i16)**
@@ -71,6 +103,7 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 **同页相关资料**
 
 - [LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL](#item-p16) · EMNLP 2025
+- [Chorus: Foundation Models for Unified Data Discovery and Exploration](#item-p112) · PVLDB 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p112)
 - [Introducing DataHub Analytics Agent](#item-i22) · DataHub
 - [LinkAlign](#item-o15)
 - [DataHub Analytics Agent](#item-o21)
@@ -176,6 +209,22 @@ CHESS 从问题中提取关键词，在数据库中查找对应取值，并从�
 > **读图**　图 2 围绕最快圈速查询展开。前段用取值和字段说明缩小范围，后段用自然语言测试比较不同候选的含义。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2405.16755) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ShayanTalaei/CHESS) · 主主题 · [数据库结构匹配](#schema-linking) · [上下文工程与知识检索](#context-engineering) · [实体与取值匹配](#value-linking)
+
+---
+
+<a id="item-p112"></a>
+
+**[Chorus: Foundation Models for Unified Data Discovery and Exploration](../papers.md#p112)**
+
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p112) · Paper
+
+Chorus 把表格样本、元数据和任务示例交给同一模型，判断表的类别、标注列的语义类型或预测两张表可在哪些列上连接。系统核对输出是否符合本体或真实列名，发现虚构标签时用合法候选改写对话历史，再继续处理后续任务。
+
+[![Chorus: Foundation Models for Unified Data Discovery and Exploration · 图 2](../../assets/papers/P112_fig2.png)](https://www.vldb.org/pvldb/vol17/p2104-kayali.pdf#page=3)
+
+> **读图**　图 2　表格样本和任务说明共同进入模型。检查器判断输出是否合法，发现无效标签时先修正上下文，减少错误向下一项任务传播。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p2104-kayali.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mkyl/CHORUS) · 主主题 · [数据库结构匹配](#schema-linking) · [知识图谱与本体](#ontology) · [数据发现与数据源定位](#data-discovery)
 
 ---
 
@@ -425,6 +474,38 @@ CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把�
 
 ---
 
+<a id="item-p108"></a>
+
+**[Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models](../papers.md#p108)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p108) · Paper
+
+面对陌生数据库，TiInsight 先从列到表再到整个库逐层归纳数据含义。系统用这些摘要识别歧义并拆解问题，筛出相关表列后生成 SQL，再根据执行计划与运行反馈修正查询。TiChart 根据结果列的类型和绘图规则选择图表。
+
+[![Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models · 图 1](../../assets/papers/P108_fig1.png)](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf#page=3)
+
+> **读图**　图 1　左侧按列、表、库汇总数据上下文。右侧自下而上展示问题拆解、TiSQL 查询与 TiChart 可视化。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf) · 关联 · [数据库结构匹配](#schema-linking)
+
+---
+
+<a id="item-p129"></a>
+
+**[ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL](../papers.md#p129)**
+
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p129) · Paper
+
+ROUTE 研究如何让小型开源模型在生成 SQL 时减少选错表列和写错子句的情况。作者从问题与 SQL 配对中构建四类训练样本，让同一个模型学习表列匹配、查询生成、纠错与续写。推理时，模型合并直接选出的表列与初稿引用的表列，生成并检查查询，对涉及三张及以上表的查询再尝试截断续写。
+
+[![ROUTE: Robust Multitask Tuning and Collaboration for Text-to-SQL · 图 1](../../assets/papers/P129_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/212b143b5a5d6b88feb0fb1441b9756e-Paper-Conference.pdf#page=3)
+
+> **读图**　图 1　左侧将过滤和合成后的样例用于四项任务的联合微调。右侧展示从表列匹配到查询纠错的流程，涉及超过两张表的查询还进入续写分支。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/212b143b5a5d6b88feb0fb1441b9756e-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/D2I-ai/Route) · 关联 · [数据库结构匹配](#schema-linking)
+
+---
+
 <a id="item-o03"></a>
 
 **[XiYan-SQL](../projects.md#o03)**
@@ -454,6 +535,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases](#item-p21) · ACL System Demonstrations 2025
 - [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p87)
+- [KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers](#item-p127) · ACL 2021 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p127)
 - [Conversational Analytics in Looker overview](#item-i04) · Google Cloud
 - [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [Dataherald](#item-o04)
@@ -702,6 +784,22 @@ LinkedIn 将库表元数据、历史查询、内部文档和代码组织成知�
 
 ---
 
+<a id="item-p127"></a>
+
+**[KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers](../papers.md#p127)**
+
+**ACL 2021** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p127) · Paper
+
+KaggleDBQA 从八个真实数据库收集问题，保留缩写列名和领域编码，让提问者看列说明和样本行，避免直接照抄原列名。研究者将列说明拼到列名后，重新计算问题与列的匹配关系，再用其他数据库做领域适配，用少量目标库样例微调。实验在同一测试集上分别比较这些步骤，检查模型能否选对字段并补齐隐含条件。
+
+[![KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers · 图 1](../../assets/papers/P127_fig1.png)](https://aclanthology.org/2021.acl-long.176.pdf#page=2)
+
+> **读图**　图 1　要找出威斯康星州获得联邦拨款最多的学区，先按州代码连接两张表，再用列说明将拨款总额对应到 t_fed_rev，降序排列并取第一行。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2021.acl-long.176/) · 主主题 · [上下文工程与知识检索](#context-engineering) · [数据库结构匹配](#schema-linking)
+
+---
+
 <a id="item-i01"></a>
 
 **[Cortex Analyst Verified Query Repository](../reports.md#i01)**
@@ -863,6 +961,54 @@ Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和�
 > **读图**　图 3　下半部分将历史问答和手册编码入库。上半部分汇合文档检索和运行指标分析结果，由推理模块给出配置建议。
 
 [![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3709663) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/Andromeda) · 关联 · [上下文工程与知识检索](#context-engineering)
+
+---
+
+<a id="item-p107"></a>
+
+**[SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence](../papers.md#p107)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p107) · Paper
+
+用户连续问数时，常省略上一轮的筛选条件或使用含义不明确的业务术语。SiriusBI 从对话中补齐条件，检索业务知识并按需追问，再根据领域和标注数据选择直接生成 SQL 或先构造语义表示。分析模块根据查询结果拆分任务，调用统计和预测工具生成报告。
+
+[![SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence · 图 2](../../assets/papers/P107_fig2.png)](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf#page=3)
+
+> **读图**　图 2　上方从对话补全走向意图澄清，中间的知识库为选表和查询提供业务定义。下方将 SQL 结果交给数据准备与分析工具。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TencentBigData-SiriusAI/SiriusBI) · 关联 · [上下文工程与知识检索](#context-engineering)
+
+---
+
+<a id="item-p119"></a>
+
+**[QUEST: Query Optimization in Unstructured Document Analysis](../papers.md#p119)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p119) · Paper
+
+在法律文书等文本上执行查询时，同一属性在不同文档中的抽取成本可能差异很大。QUEST 先用文档摘要筛选来源，再从样本文档中找到包含目标属性的片段，用这些示例检索其他文档中的证据。执行时，系统逐篇估计抽取成本，结合条件通过率安排过滤顺序，并把连接条件转为可提前执行的过滤操作，减少无效抽取。
+
+[![QUEST: Query Optimization in Unstructured Document Analysis · 图 1](../../assets/papers/P119_fig1.png)](https://www.vldb.org/pvldb/vol18/p4560-chai.pdf#page=4)
+
+> **读图**　图 1　上层展示文档与片段两级索引，中层从样本文档提取属性证据以检索相关片段。下层展示如何逐篇调整过滤顺序，以及将连接转化为过滤的过程。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4560-chai.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/qiyandeng/QUEST) · 关联 · [上下文工程与知识检索](#context-engineering)
+
+---
+
+<a id="item-p126"></a>
+
+**[GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization](../papers.md#p126)**
+
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p126) · Paper
+
+数据库有数百个配置参数，逐次运行工作负载寻找合适的取值组合代价高。GPTuner 用语言模型从手册和网页提取推荐值、上下界与特殊取值，再按目标负载筛选参数。优化器先在少量候选值上试运行，再沿用已经学到的性能模型，在更细的范围内搜索，以实际吞吐量或延迟选择配置。
+
+[![GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization · 图 3](../../assets/papers/P126_fig3.png)](https://www.vldb.org/pvldb/vol17/p1939-tang.pdf#page=5)
+
+> **读图**　图 3　上方将手册和网页中的参数建议整理为结构化记录，右侧按负载筛选参数并限定取值范围。左下方的优化器先粗搜再细搜，把实测表现最好的参数组合返回给用户。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol17/p1939-tang.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/SolidLao/GPTuner) · 关联 · [上下文工程与知识检索](#context-engineering)
 
 ---
 
@@ -1204,6 +1350,22 @@ Lightdash 让仪表盘和分析智能体共用 dbt 或 Lightdash YAML 中定义�
 
 如何表达业务实体及其关系，并映射到底层数据？
 
+<a id="item-p117"></a>
+
+**[Agent-OM: Leveraging LLM Agents for Ontology Matching](../papers.md#p117)**
+
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p117) · Paper
+
+两套本体可能用不同名称或编码表达同一概念。Agent-OM 的检索智能体提取实体名称、词义、关系和元数据，写入关系库与向量库。匹配智能体融合多路检索排名、核验候选，再交换两套本体的角色，保留双向一致的映射。
+
+[![Agent-OM: Leveraging LLM Agents for Ontology Matching · 图 1](../../assets/papers/P117_fig1.png)](https://www.vldb.org/pvldb/vol18/p516-qiang.pdf#page=3)
+
+> **读图**　图 1　上下两个智能体共享关系库与向量库。分别以每套本体为起点执行后，合并工具取两次映射的交集。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p516-qiang.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/qzc438/ontology-llm) · 主主题 · [知识图谱与本体](#ontology)
+
+---
+
 <a id="item-i06"></a>
 
 **[Use Ontology as context in Fabric data agent](../reports.md#i06)**
@@ -1250,6 +1412,7 @@ DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计
 
 - [Text-to-SQL for Enterprise Data Analytics](#item-p22) · AAE Workshop @ KDD 2025
 - [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
+- [Chorus: Foundation Models for Unified Data Discovery and Exploration](#item-p112) · PVLDB 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p112)
 - [Add and configure data sources in Fabric data agent](#item-i05) · Microsoft
 
 [↑ 返回主题导航](#top)

@@ -2,13 +2,13 @@
 
 # <img src="../../assets/icons/agentic-analytics.svg" width="18" height="18" align="absmiddle" alt=""> 自主执行与数据分析 · Agentic Execution & Analytics
 
-[返回目录](../../README.md) · 共 105 条 · 主主题 65 条 · 关联 40 条
+[返回目录](../../README.md) · 共 117 条 · 主主题 74 条 · 关联 43 条
 
 > **智能体如何规划任务、调用工具、探索数据，并根据中间结果调整分析步骤？**
 >
 > 前四个方向解释智能体如何规划、探索、交互与复用经验，后三个方向按业务分析、多源分析与建模组织。实际执行中各环节可以反复交替。
 
-[任务规划与智能体编排 (27)](#orchestration) · [工具调用与数据探索 (33)](#exploration) · [多轮交互与需求澄清 (18)](#interaction) · [记忆、技能与持续学习 (14)](#memory) · [业务数据分析与可视化 (37)](#analytics) · [多源与混合数据分析 (16)](#multi-source) · [自动化数据科学与建模 (14)](#data-science)
+[任务规划与智能体编排 (30)](#orchestration) · [工具调用与数据探索 (37)](#exploration) · [多轮交互与需求澄清 (20)](#interaction) · [记忆、技能与持续学习 (16)](#memory) · [业务数据分析与可视化 (44)](#analytics) · [多源与混合数据分析 (19)](#multi-source) · [自动化数据科学与建模 (16)](#data-science)
 
 <a id="orchestration"></a>
 
@@ -93,6 +93,22 @@ SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分�
 > **读图**　图 1 的两条路径从相同上下文出发，在验证前重新汇合。这样可把中间是否拆分问题作为比较重点。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.38183) · 主主题 · [任务规划与智能体编排](#orchestration)
+
+---
+
+<a id="item-p120"></a>
+
+**[KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes](../papers.md#p120)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p120) · Paper
+
+KramaBench 从六个领域的 24 个数据源收集约 1,700 份文件，设计了 104 道需要跨文件查找、清洗、整合和分析的题目。研究者为每题独立复现解法，从参考流程中提取必要操作，再把这些操作改写成可单独作答的子题。评测分别检查最终答案、生成流程对必要操作的覆盖率，以及给定子题时的实现能力，并对比自行找文件与直接提供相关文件两种条件。
+
+[![KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes · 图 3](../../assets/papers/P120_fig3.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/e7132f7446c0d61726c523a1af7a6a74-Paper-Conference.pdf#page=5)
+
+> **读图**　图 3　完整任务的答案与参考答案比对，生成流程按必要操作的覆盖率评价。将这些操作拆成独立子题再测，可以检查系统能否实现指定步骤。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e7132f7446c0d61726c523a1af7a6a74-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/mitdbg/Kramabench) · 主主题 · [任务规划与智能体编排](#orchestration) · [多源与混合数据分析](#multi-source)
 
 ---
 
@@ -283,6 +299,8 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 - [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
 - [PExA: Parallel Exploration Agent for Complex Text-to-SQL](#item-p77) · ACL 2026
 - [AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](#item-p102) · ICML 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p102)
+- [nvAgent: Automated Data Visualization from Natural Language via Collaborative Agent Workflow](#item-p121) · ACL 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p121)
+- [EvoDS: Self-Evolving Autonomous Data Science Agent with Skill Learning and Context Management](#item-p124) · KDD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p124)
 - [Agentic data science with the Data Agent Kit](#item-i17) · Google Cloud
 - [DB-GPT](#item-o01)
 - [MARS-SQL](#item-o16)
@@ -388,6 +406,22 @@ Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步
 > **读图**　图 1 中，短查询的结果先回到规划器，由它决定是否补测。完整 SQL 还需经过执行和语义核对。
 
 [![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2026.acl-short.48/) · 主主题 · [工具调用与数据探索](#exploration) · [任务规划与智能体编排](#orchestration)
+
+---
+
+<a id="item-p125"></a>
+
+**[CoDA-Bench: Can Code Agents Handle Data-Intensive Tasks?](../papers.md#p125)**
+
+**ICML 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p125) · Paper
+
+CoDA-Bench 根据 Kaggle 数据集在分析笔记中共同出现的频率，把主题相近的文件放进同一目录环境。研究者从可复现的计算结果反推问题，记录所需文件和参考答案，经模型试答和人工复核后保留 1,009 道题。智能体只收到分析目标，需要在 Linux 沙箱中探索目录并编程作答，评测分别核对所用文件集合和最终答案。
+
+[![CoDA-Bench: Can Code Agents Handle Data-Intensive Tasks? · 图 1](../../assets/papers/P125_fig1.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26ar/zhang26ar.pdf#page=1)
+
+> **读图**　图 1　上方对比代码任务与数据分析任务。下方示例要求先在混杂文件中找到相关表，再将 GDP 数值与国家名整合后计算答案。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/zhang26ar.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/CoDA-Bench) · 主主题 · [工具调用与数据探索](#exploration) · [多源与混合数据分析](#multi-source)
 
 ---
 
@@ -645,6 +679,9 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 - [When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](#item-p33) · EMNLP 2026
 - [Learning to Retrieve: Dual-Level Long-Term Memory for Text-to-SQL Agents](#item-p41) · EMNLP 2026
 - [AgentSM: Semantic Memory for Agentic Text-to-SQL](#item-p42) · arXiv 2026
+- [InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation](#item-p109) · ICLR 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p109)
+- [DeepAnalyze: Agentic Large Language Models for Autonomous Data Science](#item-p122) · ICML 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p122)
+- [Scaling Generalist Data-Analytic Agents](#item-p123) · ICLR 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p123)
 - [DB-GPT](#item-o01)
 - [BIRD-INTERACT](#item-o14)
 - [Data Formulator](#item-o34)
@@ -853,6 +890,8 @@ CoSQL 用训练时未见的数据库测试多轮查询。模型根据库表结�
 **同页相关资料**
 
 - [When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](#item-p33) · EMNLP 2026
+- [SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence](#item-p107) · PVLDB 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p107)
+- [Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models](#item-p108) · PVLDB 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p108)
 - [AIP Analyst • Capabilities](#item-i07) · Palantir
 - [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [DataFoundry / DataGallery DataAgent](#item-o18)
@@ -930,6 +969,22 @@ Memo-SQL 将问题分别按实体、嵌套层次和关系操作拆解，逐步�
 
 ---
 
+<a id="item-p124"></a>
+
+**[EvoDS: Self-Evolving Autonomous Data Science Agent with Skill Learning and Context Management](../papers.md#p124)**
+
+**KDD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p124) · Paper
+
+数据科学任务反复涉及清洗、特征构造和建模，长时间运行还会积累大量日志。EvoDS 让专门的智能体在缺少工具时生成代码，执行并验证输出，先缓存有效技能，再将反复合成的同名技能加入常用工具。各智能体按任务目标汇报结果或失败原因，调度智能体通过强化学习决定何时压缩历史、如何安排下一步。
+
+[![EvoDS: Self-Evolving Autonomous Data Science Agent with Skill Learning and Context Management · 图 1](../../assets/papers/P124_fig1.png)](https://arxiv.org/pdf/2606.03841#page=4)
+
+> **读图**　图 1　左侧展示任务分派与执行循环，中间展示技能验证、缓存与两级上下文压缩。右侧展示如何用监督微调和强化学习联合训练调度与执行角色。
+
+[![](../../assets/icons/file.svg) 论文原文](https://doi.org/10.1145/3770855.3818002) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/usail-hkust/EvoDS) · 主主题 · [记忆、技能与持续学习](#memory) · [任务规划与智能体编排](#orchestration) · [自动化数据科学与建模](#data-science)
+
+---
+
 <a id="item-o29"></a>
 
 **[MERIT](../projects.md#o29)**
@@ -969,6 +1024,22 @@ MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务
 > **读图**　图 2 将工业数据结构和语法约束转换成可选步骤。执行反馈与历史经验共同影响下一步选用哪种时序操作。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2611.02132) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/chris265100/TSSDA) · 关联 · [记忆、技能与持续学习](#memory)
+
+---
+
+<a id="item-p131"></a>
+
+**[Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning](../papers.md#p131)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p131) · Paper
+
+表格问答中，选错一行就可能让后续计算出错。Table-Critic 先由判断智能体逐步检查推理过程，批评智能体按错误类型检索模板并定位首个错误。修订智能体从该步重新推导答案，检查通过后，整理智能体从修改记录中提炼模板供后续问题使用。
+
+[![Table-Critic: A Multi-Agent Framework for Collaborative Criticism and Refinement in Table Reasoning · 图 1](../../assets/papers/P131_fig1.png)](https://aclanthology.org/2025.acl-long.853.pdf#page=2)
+
+> **读图**　图 1　示例中，模型起初选错了球员所在的行。检查和批评智能体定位选行错误，修订智能体重新选择第 2 行并更新答案，下方展示模板树如何增添模板和分支。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.853/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/Peiying-Yu/Table-Critic) · 关联 · [记忆、技能与持续学习](#memory)
 
 ---
 
@@ -1060,6 +1131,86 @@ Argo-Bench 模拟纽约外卖平台，把订单、结算等业务记录写入企
 > **读图**　图 1 下半部以预测为例。智能体只能访问截至四月底的数据，评分器可用五月的实际结果衡量预测质量。
 
 [![](../../assets/icons/file.svg) 论文原文](https://arxiv.org/abs/2610.02122) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TextQLLabs/Argo-Bench) · 主主题 · [业务数据分析与可视化](#analytics) · [自动化数据科学与建模](#data-science)
+
+---
+
+<a id="item-p107"></a>
+
+**[SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence](../papers.md#p107)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p107) · Paper
+
+用户连续问数时，常省略上一轮的筛选条件或使用含义不明确的业务术语。SiriusBI 从对话中补齐条件，检索业务知识并按需追问，再根据领域和标注数据选择直接生成 SQL 或先构造语义表示。分析模块根据查询结果拆分任务，调用统计和预测工具生成报告。
+
+[![SiriusBI: A Comprehensive LLM-Powered Solution for Data Analytics in Business Intelligence · 图 2](../../assets/papers/P107_fig2.png)](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf#page=3)
+
+> **读图**　图 2　上方从对话补全走向意图澄清，中间的知识库为选表和查询提供业务定义。下方将 SQL 结果交给数据准备与分析工具。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p4860-xie.pdf) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/TencentBigData-SiriusAI/SiriusBI) · 主主题 · [业务数据分析与可视化](#analytics) · [多轮交互与需求澄清](#interaction)
+
+---
+
+<a id="item-p108"></a>
+
+**[Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models](../papers.md#p108)**
+
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p108) · Paper
+
+面对陌生数据库，TiInsight 先从列到表再到整个库逐层归纳数据含义。系统用这些摘要识别歧义并拆解问题，筛出相关表列后生成 SQL，再根据执行计划与运行反馈修正查询。TiChart 根据结果列的类型和绘图规则选择图表。
+
+[![Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models · 图 1](../../assets/papers/P108_fig1.png)](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf#page=3)
+
+> **读图**　图 1　左侧按列、表、库汇总数据上下文。右侧自下而上展示问题拆解、TiSQL 查询与 TiChart 可视化。
+
+[![](../../assets/icons/file.svg) 论文原文](https://www.vldb.org/pvldb/vol18/p5086-zhu.pdf) · 主主题 · [业务数据分析与可视化](#analytics) · [多轮交互与需求澄清](#interaction)
+
+---
+
+<a id="item-p109"></a>
+
+**[InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation](../papers.md#p109)**
+
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p109) · Paper
+
+InsightBench 按 ServiceNow 表结构合成业务数据，预先设置诸如工单处理时间逐渐变长的现象。智能体拿到一个分析目标后，自行提出问题、编写代码、绘图并解释结果。评测将逐条发现和最终摘要分别与专家笔记比较。
+
+[![InsightBench: Evaluating Business Analytics Agents Through Multi-Step Insight Generation · 图 2](../../assets/papers/P109_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2025/file/0dfe31d6e703e138d46a7d2fced38b7c-Paper-Conference.pdf#page=4)
+
+> **读图**　图 2　从工单表出发，研究者用斜率控制处理时长的变化，再记录每一步的问题、图表、解释以及是否发现了预设趋势。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2025/hash/0dfe31d6e703e138d46a7d2fced38b7c-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ServiceNow/insight-bench) · 主主题 · [业务数据分析与可视化](#analytics) · [工具调用与数据探索](#exploration)
+
+---
+
+<a id="item-p121"></a>
+
+**[nvAgent: Automated Data Visualization from Natural Language via Collaborative Agent Workflow](../papers.md#p121)**
+
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p121) · Paper
+
+用户想按产品统计投诉量并绘制柱状图时，产品名和投诉记录可能分属两张表。nvAgent 先筛选表列、解释连接关系，再用可视化查询语言（VQL）搭出图表和查询骨架，填入字段、连接条件与分组规则。验证智能体将 VQL 转为 Python 执行，出错时把信息交回规划智能体修改 VQL，成功后输出图表。
+
+[![nvAgent: Automated Data Visualization from Natural Language via Collaborative Agent Workflow · 图 2](../../assets/papers/P121_fig2.png)](https://aclanthology.org/2025.acl-long.960.pdf#page=3)
+
+> **读图**　图 2　图中按产品统计投诉量。处理智能体根据产品编号关联产品表和投诉表，规划智能体生成柱状图查询，验证智能体执行代码并将错误反馈给规划智能体。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2025.acl-long.960/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/geliang0114/nvAgent) · 主主题 · [业务数据分析与可视化](#analytics) · [任务规划与智能体编排](#orchestration)
+
+---
+
+<a id="item-p123"></a>
+
+**[Scaling Generalist Data-Analytic Agents](../papers.md#p123)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p123) · Paper
+
+DataMind 从电子表格和数据库中提取字段与样本行，把前一项任务的输出用作下一项的输入，生成多步分析问题。模型为每道题生成多条调用 Python 或 SQL 的分析轨迹，依据答案一致性和执行格式筛选训练样本。训练初期侧重模仿示范，随后逐渐提高强化学习的权重，让智能体根据代码运行结果探索其他解法。
+
+[![Scaling Generalist Data-Analytic Agents · 图 2](../../assets/papers/P123_fig2.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/193cfa5ed44972ebcdac6d8516535b9c-Paper-Conference.pdf#page=3)
+
+> **读图**　图 2　上半部分把表格转为多步问题，并筛选带有执行反馈的示范轨迹。下半部分展示智能体如何与解释器交互，同时接受专家示范和奖励信号的指导。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/193cfa5ed44972ebcdac6d8516535b9c-Abstract-Conference.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/zjunlp/DataMind) · 主主题 · [业务数据分析与可视化](#analytics) · [工具调用与数据探索](#exploration)
 
 ---
 
@@ -1227,6 +1378,22 @@ QwenPaw-Data 将企业数据分析拆分为三个协作子系统：DataBridge �
 
 ---
 
+<a id="item-p110"></a>
+
+**[DAComp: Benchmarking Data Agents across the Full Data Intelligence Lifecycle](../papers.md#p110)**
+
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p110) · Paper
+
+DAComp 将企业数据工作拆成四类独立任务。智能体根据需求编写设计说明，按规格建立或修改相互依赖的 SQL 文件，或从业务数据出发撰写分析报告。实现与变更任务在 DuckDB 中运行并对照参考结果，设计与分析任务按分层评分细则评阅。
+
+[![DAComp: Benchmarking Data Agents across the Full Data Intelligence Lifecycle · 图 1](../../assets/papers/P110_fig1.png)](https://proceedings.iclr.cc/paper_files/paper/2026/file/aad9770292214981177c694368fae6e2-Paper-Conference.pdf#page=2)
+
+> **读图**　图 1　以识别长期停滞的销售机会为例，图中依次给出设计文档、SQL 依赖图、需求变更和分析报告四种交付物。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aad9770292214981177c694368fae6e2-Abstract-Conference.html) · 关联 · [业务数据分析与可视化](#analytics)
+
+---
+
 <a id="item-i11"></a>
 
 **[Inside OpenAI’s in-house data agent](../reports.md#i11)**
@@ -1328,6 +1495,7 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 - [DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](#item-p86) · EMNLP 2026
 - [Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](#item-p91) · ICML 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p91)
 - [DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](#item-p103) · ICLR 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p103)
+- [DeepAnalyze: Agentic Large Language Models for Autonomous Data Science](#item-p122) · ICML 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p122)
 - [AIP Analyst • Capabilities](#item-i07) · Palantir
 - [Vanna（原仓库已归档）](#item-o05)
 - [DataFoundry / DataGallery DataAgent](#item-o18)
@@ -1488,6 +1656,22 @@ DataSpace 评测智能体能否从同一任务的表格、数据库、文档和�
 
 ---
 
+<a id="item-p118"></a>
+
+**[MultiHiertt: Numerical Reasoning over Multi Hierarchical Tabular and Textual Data](../papers.md#p118)**
+
+**ACL 2022** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p118) · Paper
+
+MultiHiertt 从企业年报构建问答样本，为每道题标注支撑证据与推理步骤。例如，要计算上一年获得资金最多的部门销售额增加了多少，模型须先在资金表中确定部门，再到销售表中找到两年的对应数据。基线 MT2Net 将单元格与各级行列表头写成句子，连同正文检索证据，再选择抽取原文片段或生成并执行算术程序。
+
+[![MultiHiertt: Numerical Reasoning over Multi Hierarchical Tabular and Textual Data · 图 3](../../assets/papers/P118_fig3.png)](https://aclanthology.org/2022.acl-long.454.pdf#page=6)
+
+> **读图**　图 3　左侧问题要求先按资金额确定部门，再计算销售额增量。检索模块从表格和正文筛选证据，右侧推理模块按答案类型选择片段抽取或程序计算。
+
+[![](../../assets/icons/file.svg) 论文原文](https://aclanthology.org/2022.acl-long.454/) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/psunlpgroup/MultiHiertt) · 关联 · [多源与混合数据分析](#multi-source)
+
+---
+
 <a id="item-o09"></a>
 
 **[LlamaIndex · SQL 检索与联合查询](../projects.md#o09)**
@@ -1501,6 +1685,8 @@ LlamaIndex 的表检索组件把各表的结构和说明建成索引，按问题
 **同页相关资料**
 
 - [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](#item-p58) · arXiv 2026
+- [KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes](#item-p120) · ICLR 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p120)
+- [CoDA-Bench: Can Code Agents Handle Data-Intensive Tasks?](#item-p125) · ICML 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p125)
 - [Add and configure data sources in Fabric data agent](#item-i05) · Microsoft
 - [Now everyone can put data to work](#item-i21) · OpenAI
 - [DeepAnalyze](#item-o22)
@@ -1594,6 +1780,22 @@ DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要
 
 ---
 
+<a id="item-p122"></a>
+
+**[DeepAnalyze: Agentic Large Language Models for Autonomous Data Science](../papers.md#p122)**
+
+**ICML 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p122) · Paper
+
+DeepAnalyze 研究如何让模型从原始文件出发，自行安排数据探索、建模和报告撰写。作者先用合成推理轨迹分别训练结构化数据理解、推理和编程，再用多轮环境交互轨迹和强化学习训练这些能力的组合。模型生成 Python 代码后，环境把执行结果传回，模型据此选择下一步操作，直至给出答案或分析报告。
+
+[![DeepAnalyze: Agentic Large Language Models for Autonomous Data Science · 图 2](../../assets/papers/P122_fig2.png)](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26aq/zhang26aq.pdf#page=3)
+
+> **读图**　图 2　左侧展示两类合成轨迹如何分别支持单项能力微调和多能力强化训练。右侧以读取 CSV 为例，模型执行代码查看样本行，再根据字段和返回值决定后续分析。
+
+[![](../../assets/icons/file.svg) 论文原文](https://proceedings.mlr.press/v306/zhang26aq.html) · [![](../../assets/icons/github.svg) 官方代码](https://github.com/ruc-datalab/DeepAnalyze) · 主主题 · [自动化数据科学与建模](#data-science) · [工具调用与数据探索](#exploration) · [业务数据分析与可视化](#analytics)
+
+---
+
 <a id="item-i17"></a>
 
 **[Agentic data science with the Data Agent Kit](../reports.md#i17)**
@@ -1664,6 +1866,7 @@ Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，�
 
 - [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](#item-p11) · ICML 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p11)
 - [Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows](#item-p80) · arXiv 2026
+- [EvoDS: Self-Evolving Autonomous Data Science Agent with Skill Learning and Context Management](#item-p124) · KDD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p124)
 - [InfiAgent-DABench](#item-b05)
 - [Argo-Bench](#item-b18)
 
