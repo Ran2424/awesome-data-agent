@@ -42,7 +42,7 @@ Access checks, verification and monitoring span all three activities. Results ca
 
 ### Resource Library
 
-[Papers](docs/papers.md) · [Reports & Docs](docs/reports.md) · [Open Source](docs/projects.md) · [Datasets & Benchmarks](docs/benchmarks.md) · [Learning & Search](docs/resources.md)
+[Papers](docs/papers.md) ([CCF A](docs/ccf-a.md)) · [Reports & Docs](docs/reports.md) · [Open Source](docs/projects.md) · [Datasets & Benchmarks](docs/benchmarks.md) · [Learning & Search](docs/resources.md)
 
 Each of the 207 resources appears once. Code and benchmarks sit under the papers that introduce them. Follow a technical tag to find related work across sections.
 
@@ -56,7 +56,7 @@ Each of the 207 resources appears once. Code and benchmarks sit under the papers
 <a id="tag-schema-linking"></a>
 <a id="tag-value-linking"></a>
 
-### Data Discovery & Linking · 15
+### Data Discovery & Linking
 
 Which sources and tables are relevant, and how do concepts and entities map to columns and stored values?
 
@@ -80,7 +80,7 @@ Technical tags · [Data Discovery & Source Retrieval](docs/topics/understanding.
 
 <a id="tag-context-engineering"></a>
 
-### Context Engineering & Knowledge Retrieval · 13
+### Context Engineering & Knowledge Retrieval
 
 How can an agent select and organize metadata, documentation and past queries for its current task? [Related work](docs/topics/understanding.md#context-engineering)
 
@@ -101,7 +101,7 @@ How can an agent select and organize metadata, documentation and past queries fo
 <a id="tag-semantic-layer"></a>
 <a id="tag-ontology"></a>
 
-### Business Semantic Modeling · 7
+### Business Semantic Modeling
 
 How can tools share definitions of entities, metrics and relationships to produce consistent results?
 
@@ -127,7 +127,7 @@ Technical tags · [Business Semantics & Semantic Layers](docs/topics/understandi
 <a id="tag-complex-sql"></a>
 <a id="tag-candidate-search"></a>
 
-### SQL Generation & Complex Query Reasoning · 22
+### SQL Generation & Complex Query Reasoning
 
 How can a model decompose a request, generate valid SQL and select the right query among alternatives?
 
@@ -158,7 +158,7 @@ Technical tags · [SQL Generation & Constrained Decoding](docs/topics/query-gene
 
 <a id="tag-table-reasoning"></a>
 
-### Table Understanding & Reasoning · 5
+### Table Understanding & Reasoning
 
 How can a model interpret table structure and reason across rows and columns? [Related work](docs/topics/query-generation.md#table-reasoning)
 
@@ -170,7 +170,7 @@ How can a model interpret table structure and reason across rows and columns? [R
 
 <a id="tag-query-compilation"></a>
 
-### Query Representation & Compilation · 7
+### Query Representation & Compilation
 
 How can an engine translate an intermediate representation, semantic operator or SQL dialect into an executable query? [Related work](docs/topics/query-generation.md#query-compilation)
 
@@ -184,7 +184,7 @@ How can an engine translate an intermediate representation, semantic operator or
 
 <a id="tag-model-training"></a>
 
-### Model Training & Data Construction · 12
+### Model Training & Data Construction
 
 How can examples, preferences and execution feedback be used to train query models? [Related work](docs/topics/query-generation.md#model-training)
 
@@ -211,7 +211,7 @@ How can examples, preferences and execution feedback be used to train query mode
 
 <a id="tag-orchestration"></a>
 
-### Task Planning & Agent Orchestration · 8
+### Task Planning & Agent Orchestration
 
 How does an agent break down a goal, delegate work and choose its next action? [Related work](docs/topics/agentic-analytics.md#orchestration)
 
@@ -227,7 +227,7 @@ How does an agent break down a goal, delegate work and choose its next action? [
 <a id="tag-exploration"></a>
 <a id="tag-interaction"></a>
 
-### Tool Use & Interactive Exploration · 19
+### Tool Use & Interactive Exploration
 
 When information is missing, how can agents probe the data, call tools or ask users for clarification?
 
@@ -255,7 +255,7 @@ Technical tags · [Tool Use & Data Exploration](docs/topics/agentic-analytics.md
 
 <a id="tag-memory"></a>
 
-### Memory, Skills & Continual Learning · 6
+### Memory, Skills & Continual Learning
 
 How can an agent retain and reuse successful strategies, tool calls and user corrections? [Related work](docs/topics/agentic-analytics.md#memory)
 
@@ -269,7 +269,7 @@ How can an agent retain and reuse successful strategies, tool calls and user cor
 <a id="tag-analytics"></a>
 <a id="tag-multi-source"></a>
 
-### Data Analytics & Agentic BI · 28
+### Data Analytics & Agentic BI
 
 How can agents combine databases, files and documents to calculate metrics, explain changes and produce charts or reports?
 
@@ -306,7 +306,7 @@ Technical tags · [Business Analytics & Visualization](docs/topics/agentic-analy
 
 <a id="tag-data-science"></a>
 
-### Automated Data Science · 9
+### Automated Data Science
 
 How can agents automate statistical analysis, feature engineering, model training and experiments? [Related work](docs/topics/agentic-analytics.md#data-science)
 
@@ -331,7 +331,7 @@ How can agents automate statistical analysis, feature engineering, model trainin
 <a id="tag-verification"></a>
 <a id="tag-debugging"></a>
 
-### Verification & Error Repair · 9
+### Verification & Error Repair
 
 Does the result answer the original question, and how can an agent locate an error and verify its fix?
 
@@ -349,7 +349,7 @@ Technical tags · [Query & Result Verification](docs/topics/reliability.md#verif
 
 <a id="tag-uncertainty"></a>
 
-### Uncertainty & Risk Control · 5
+### Uncertainty & Risk Control
 
 How can an agent assess uncertainty and decide whether to gather evidence, clarify or abstain? [Related work](docs/topics/reliability.md#uncertainty)
 
@@ -361,7 +361,7 @@ How can an agent assess uncertainty and decide whether to gather evidence, clari
 
 <a id="tag-governance"></a>
 
-### Security, Privacy & Data Governance · 3
+### Security, Privacy & Data Governance
 
 How can teams control access to data and tools, protect sensitive information and audit agent actions? [Related work](docs/topics/reliability.md#governance)
 
@@ -372,7 +372,7 @@ How can teams control access to data and tools, protect sensitive information an
 <a id="tag-evaluation"></a>
 <a id="tag-efficiency"></a>
 
-### System Evaluation & Runtime Optimization · 9
+### System Evaluation & Runtime Optimization
 
 How can teams design evaluations, monitor deployed systems and measure trade-offs between accuracy, latency and cost?
 

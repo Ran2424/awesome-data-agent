@@ -89,6 +89,7 @@
   publication:
     venue: ACL
     year: 2019
+    format: short
   code_url: https://github.com/benbogin/spider-schema-gnn
   abstract: 相似的问题在不同数据库中可能需要连接不同的表。作者把表和字段表示为图节点，用边记录字段归属和主外键关系，再根据问题给节点加权。解码器结合图中的关联和已选的表与字段，决定接下来引用哪些表和字段。作者在 Spider 开发集上观察到，准确率的提升主要来自多表查询。
   short_title: Schema GNN
@@ -2147,6 +2148,7 @@
   publication:
     venue: ACL
     year: 2026
+    format: short
   abstract: 为减少复杂查询逐步探查数据库的等待时间，PExA 把用户问题拆成可独立验证的测试项，并行生成和执行短 SQL。规划器根据返回内容决定是否还需补测，生成器再依据已验证的测试结果合成完整查询。系统执行最终 SQL，并将其反译成自然语言核对原问题。
   short_title: PExA
   brief_zh: 把复杂查询拆成可并行验证的小问题，再合成完整 SQL。
@@ -2357,6 +2359,7 @@
   publication:
     venue: SIGMOD
     year: 2026
+    format: tutorial
   abstract: 这篇教程按谁决定目标、安排步骤和承担监督责任，将数据智能体的自主性划分为 L0 至 L5。作者用数据库诊断、数据准备、查询和报告生成等案例，说明系统如何从提供建议发展到执行人工设计的流程，再到尝试在人类监督下自行规划。主动发现任务的 L4 和能提出并验证新方法的 L5 属于作者展望的研究方向。
   brief_zh: 以 L0–L5 自主等级梳理数据管理、准备和分析系统，解释从固定流程执行到自主编排的关键变化。
   figure_note: 图 1 沿自主等级排列不同任务中的人机分工。横向比较同一任务，可以追踪人从设计步骤到监督执行的角色变化。

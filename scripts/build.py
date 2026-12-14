@@ -10,6 +10,13 @@ RELATIONS = {"has_official_implementation": "配套实现", "introduces_benchmar
              "extended_by": "后续工作", "documented_by": "技术文档"}
 BASIS = {"abstract": "摘要", "abstract_and_intro": "摘要与引言", "fulltext": "全文",
          "official_page": "官方原文", "readme": "README", "paper_sections": "论文选读"}
+CCF_DIRECTORY = "https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml"
+# 第七版第 35、57 页，含本库使用的论文集名称。精确匹配以区分 Findings、Demo 和 Workshop。
+CCF_A_VENUES = {
+    "AAAI", "ACL", "ICLR", "ICML", "NeurIPS", "CVPR", "ICCV",
+    "ICDE", "SIGKDD", "SIGIR", "SIGMOD", "VLDB",
+}
+VENUE_ALIASES = {"KDD": "SIGKDD", "PACMMOD (SIGMOD)": "SIGMOD", "PVLDB": "VLDB"}
 
 
 def write(path, lines):
@@ -19,6 +26,40 @@ def write(path, lines):
 
 def link(r, prefix="", title=None):
     return f"[{title or r['title']}]({prefix}{r['type']}s.md#{r['id'].lower()})"
+
+
+def ccf_a_index(records, related, root):
+    years = defaultdict(list)
+    for r in records:
+        pub = r.get("publication", {})
+        venue, year = pub.get("venue"), pub.get("year")
+        if not year or pub.get("format", "full") not in ("full", "regular"):
+            continue
+        venue = VENUE_ALIASES.get(venue, venue)
+        if venue == "NeurIPS Datasets and Benchmarks" and year >= 2022:
+            venue = "NeurIPS"
+        if venue in CCF_A_VENUES:
+            years[year].append((venue, r))
+
+    ordered = sorted(years, reverse=True)
+    lines = ['<a id="top"></a>', "", "# CCF A 类论文 · CCF A Papers", "",
+             f"[首页](../README.zh-CN.md#library) · [全部论文](papers.md) · 共 {sum(map(len, years.values()))} 篇", "",
+             " · ".join(f"[{year}](#year-{year})" for year in ordered), "",
+             f"各年份均按 [CCF 第七版目录（2026 年）]({CCF_DIRECTORY}) 筛选 A 类会议长文。"
+             "同一年内按会议和标题排序。", "",
+             "本页将 PVLDB 和 PACMMOD（SIGMOD）分别归入 VLDB 和 SIGMOD，"
+             "并收录自 2022 年起进入 [NeurIPS 主论文集](https://proceedings.neurips.cc/) 的数据集与评测长文。", ""]
+    for year in ordered:
+        lines += [f'<a id="year-{year}"></a>', "", f"## {year}", ""]
+        for _, r in sorted(years[year], key=lambda item: (item[0], item[1]["title"].casefold())):
+            lines += [f'<a id="{r["id"].lower()}"></a>', ""]
+            lines += paper_card(r, extra=topic_links(r, "topics/", public=True),
+                                preview_dir=root / "assets" / "papers")
+            if related[r["id"]]:
+                lines += [" · ".join(related[r["id"]]), ""]
+            lines += ["---", ""]
+        lines += ["[↑ 返回年份导航](#top)", ""]
+    return lines
 
 
 def build(root=ROOT):
@@ -90,6 +131,7 @@ def build(root=ROOT):
                 lines += ["[↑ 返回页首](#top)", ""]
         write(docs / f"{kind}s.md", lines)
 
+    write(docs / "ccf-a.md", ccf_a_index(groups["paper"], related, root))
     write(root / "README.md", homepage(entries, zh=False))
     write(root / "README.zh-CN.md", homepage(entries, zh=True))
 

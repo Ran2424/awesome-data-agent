@@ -112,9 +112,15 @@ def homepage(entries, zh):
         else:
             lines += [f"{i:02}　**[{labels[key]}](#{key})**<br>",
                       "　　" + topic["question" if zh else "question_en"], ""]
+    library = []
+    for kind, label in LIBRARY.items():
+        entry = f"[{label[lang]}](docs/{kind}s.md)"
+        if kind == "paper":
+            entry += "（[CCF A](docs/ccf-a.md)）" if zh else " ([CCF A](docs/ccf-a.md))"
+        library.append(entry)
     lines += ["### 扩展领域" if zh else "### Related Areas", "", " · ".join(areas), "",
               '<a id="library"></a>', "", "### 资料索引" if zh else "### Resource Library", "",
-              " · ".join(f"[{label[lang]}](docs/{kind}s.md)" for kind, label in LIBRARY.items()), ""]
+              " · ".join(library), ""]
     lines += [(f"首页共 {len(entries)} 条资料，每条只列一次。配套代码和评测列在论文下方，点击技术标签可查看跨方向的相关工作。" if zh else
                f"Each of the {len(entries)} resources appears once. Code and benchmarks sit under the papers that "
                "introduce them. Follow a technical tag to find related work across sections."), ""]
@@ -139,7 +145,7 @@ def homepage(entries, zh):
                 rows = [row for tag in keys for row in groups[tag]]
                 question = info["question" if zh else "question_en"]
                 lines += [f'<a id="tag-{t}"></a>' for t in keys]
-                lines += ["", f"### {info[label]} · {len(rows)}", ""]
+                lines += ["", f"### {info[label]}", ""]
                 if len(keys) == 1:
                     link = "同标签资料" if zh else "Related work"
                     lines += [f"{question} [{link}](docs/topics/{key}.md#{keys[0]})", ""]

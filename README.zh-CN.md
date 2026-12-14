@@ -42,7 +42,7 @@
 
 ### 资料索引
 
-[论文](docs/papers.md) · [报告与文档](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测基准](docs/benchmarks.md) · [学习与检索](docs/resources.md)
+[论文](docs/papers.md)（[CCF A](docs/ccf-a.md)） · [报告与文档](docs/reports.md) · [开源项目](docs/projects.md) · [数据集与评测基准](docs/benchmarks.md) · [学习与检索](docs/resources.md)
 
 首页共 207 条资料，每条只列一次。配套代码和评测列在论文下方，点击技术标签可查看跨方向的相关工作。
 
@@ -56,7 +56,7 @@
 <a id="tag-schema-linking"></a>
 <a id="tag-value-linking"></a>
 
-### 数据定位与匹配 · 15
+### 数据定位与匹配
 
 如何从多个数据源中选出相关表，把问题中的概念和实体对应到字段与实际取值？
 
@@ -80,7 +80,7 @@
 
 <a id="tag-context-engineering"></a>
 
-### 上下文工程与知识检索 · 13
+### 上下文工程与知识检索
 
 如何筛选和组织元数据、业务文档与历史查询，给模型提供必要的上下文？ [同标签资料](docs/topics/understanding.md#context-engineering)
 
@@ -101,7 +101,7 @@
 <a id="tag-semantic-layer"></a>
 <a id="tag-ontology"></a>
 
-### 业务语义建模 · 7
+### 业务语义建模
 
 如何定义业务实体、指标和关联规则，让不同工具按同一口径计算？
 
@@ -127,7 +127,7 @@
 <a id="tag-complex-sql"></a>
 <a id="tag-candidate-search"></a>
 
-### SQL 生成与复杂查询推理 · 22
+### SQL 生成与复杂查询推理
 
 如何将问题拆成查询步骤，生成符合约束的 SQL，并从多个候选中选出正确的查询？
 
@@ -158,7 +158,7 @@
 
 <a id="tag-table-reasoning"></a>
 
-### 表格理解与推理 · 5
+### 表格理解与推理
 
 如何读懂表格结构，结合多行多列的信息计算答案？ [同标签资料](docs/topics/query-generation.md#table-reasoning)
 
@@ -170,7 +170,7 @@
 
 <a id="tag-query-compilation"></a>
 
-### 查询表示与编译 · 7
+### 查询表示与编译
 
 如何把中间表示、语义算子或一种 SQL 方言转换为目标引擎可执行的查询？ [同标签资料](docs/topics/query-generation.md#query-compilation)
 
@@ -184,7 +184,7 @@
 
 <a id="tag-model-training"></a>
 
-### 模型训练与数据构建 · 12
+### 模型训练与数据构建
 
 如何构建训练样本并利用示范、偏好或执行反馈训练查询模型？ [同标签资料](docs/topics/query-generation.md#model-training)
 
@@ -211,7 +211,7 @@
 
 <a id="tag-orchestration"></a>
 
-### 任务规划与智能体编排 · 8
+### 任务规划与智能体编排
 
 如何拆解目标、分配工作，并根据反馈决定下一步行动？ [同标签资料](docs/topics/agentic-analytics.md#orchestration)
 
@@ -227,7 +227,7 @@
 <a id="tag-exploration"></a>
 <a id="tag-interaction"></a>
 
-### 工具调用与交互探索 · 19
+### 工具调用与交互探索
 
 缺少信息时，智能体如何通过试探查询、工具调用或向用户追问来澄清需求？
 
@@ -255,7 +255,7 @@
 
 <a id="tag-memory"></a>
 
-### 记忆、技能与持续学习 · 6
+### 记忆、技能与持续学习
 
 如何保存和复用已验证的经验、工具操作与用户纠正的信息？ [同标签资料](docs/topics/agentic-analytics.md#memory)
 
@@ -269,7 +269,7 @@
 <a id="tag-analytics"></a>
 <a id="tag-multi-source"></a>
 
-### 数据分析与智能 BI · 28
+### 数据分析与智能 BI
 
 如何结合数据库、文件与业务文档计算指标、解释变化，并生成图表或报告？
 
@@ -306,7 +306,7 @@
 
 <a id="tag-data-science"></a>
 
-### 自动化数据科学 · 9
+### 自动化数据科学
 
 智能体如何完成统计分析、特征构建、模型训练和实验比较？ [同标签资料](docs/topics/agentic-analytics.md#data-science)
 
@@ -331,7 +331,7 @@
 <a id="tag-verification"></a>
 <a id="tag-debugging"></a>
 
-### 结果验证与错误修复 · 9
+### 结果验证与错误修复
 
 如何判断结果是否回答了原问题，定位错误并验证修复是否有效？
 
@@ -349,7 +349,7 @@
 
 <a id="tag-uncertainty"></a>
 
-### 不确定性与风险控制 · 5
+### 不确定性与风险控制
 
 如何识别证据不足或问题含糊的情况，决定补查、追问还是拒答？ [同标签资料](docs/topics/reliability.md#uncertainty)
 
@@ -361,7 +361,7 @@
 
 <a id="tag-governance"></a>
 
-### 安全、隐私与数据治理 · 3
+### 安全、隐私与数据治理
 
 如何限制数据和工具访问、保护敏感信息，并审计智能体的操作？ [同标签资料](docs/topics/reliability.md#governance)
 
@@ -372,7 +372,7 @@
 <a id="tag-evaluation"></a>
 <a id="tag-efficiency"></a>
 
-### 系统评测与运行优化 · 9
+### 系统评测与运行优化
 
 如何设计评测、监测运行表现，并衡量准确率、延迟和成本之间的取舍？
 
