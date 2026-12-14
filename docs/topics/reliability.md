@@ -36,7 +36,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 **[GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](../papers.md#p35)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p35) · Paper
 
 一条能运行的 SQL 也可能把筛选已有平均分误写成重新计算平均分。GBV-SQL 将问题拆解后生成查询，再把 SQL 反译成自然语言，逐项对照用户原意。验证器结合执行结果在初稿和修订稿中择一，检查器再修复格式与执行错误。作者还审查了 Spider 和 BIRD 中的问题、标准 SQL 和数据库错误对评分的影响。
 
@@ -68,7 +68,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 **[DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](../papers.md#p94)**
 
-**SIGMOD 2026** · Paper
+**SIGMOD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p94) · Paper
 
 DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
 
@@ -84,7 +84,7 @@ DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策�
 
 **[MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](../papers.md#p30)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p30) · Paper
 
 多轮查询中，一条能执行的 SQL 也可能漏掉用户在前几轮指定的条件。MTSQL-R1 先用模型自己生成并答对的轨迹做监督微调，再用过程和结果奖励训练模型。模型执行候选查询，检查返回结果，再对照历史实体与条件核验，发现冲突就修改并重新执行，最后提交本轮 SQL。
 
@@ -164,7 +164,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 **[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](../papers.md#p76)**
 
-**KDD 2026** · Paper
+**KDD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p76) · Paper
 
 表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
 
@@ -196,7 +196,7 @@ PARROT 评测模型将已有 SQL 迁移到另一数据库方言后，查询能�
 
 **[DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency](../papers.md#p89)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p89) · Paper
 
 DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一对候选。智能体裁剪表结构并生成能暴露两条查询逻辑差异的测试数据，再独立编写 Python 代码解题。系统在同一小库上比较 SQL 和 Python 的输出，据此选择候选。作者在 BIRD 和 Spider 上比较了它与投票等选择方法。
 
@@ -212,7 +212,7 @@ DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一
 
 **[ST-Raptor: LLM-Powered Semi-Structured Table Question Answering](../papers.md#p92)**
 
-**SIGMOD 2026** · Paper
+**SIGMOD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p92) · Paper
 
 面对多层表头或跨行跨列的表格，直接转成关系表可能丢失单元格的上下文。ST-Raptor 把表头与数据之间的层级关系编码成树，将问题拆成可执行的树操作，再从相关单元格生成答案。验证器检查执行过程，并尝试从答案反向重建问题，判断结果是否可靠。
 
@@ -228,7 +228,7 @@ DPC 先在原库执行候选 SQL，按结果分组，从主要分歧中选出一
 
 **[AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](../papers.md#p102)**
 
-**ICML 2025** · Paper
+**ICML 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p102) · Paper
 
 AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外部资料并拟定多套方案。数据和模型智能体先模拟数据处理和模型选择，再由操作智能体生成、运行和调试代码。论文分别检验代码能否执行、模型表现如何，以及附加约束如何影响两者。
 
@@ -278,13 +278,13 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 **同页相关资料**
 
-- [ROSE: An Intent-Centered Evaluation Metric for NL2SQL](#item-p37) · ACL 2026
+- [ROSE: An Intent-Centered Evaluation Metric for NL2SQL](#item-p37) · ACL 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p37)
 - [Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL](#item-p61) · arXiv 2026
 - [SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement](#item-p62) · arXiv 2026
 - [CAPER: Clause-Aligned Process Supervision for Text-to-SQL](#item-p65) · arXiv 2026
-- [DiagSQL: A Diagnostic Validator for Text-to-SQL with Reward Allocation and Co-occurrence Shaping](#item-p66) · NeurIPS 2026
-- [SQLens: An End-to-End Framework for Error Detection and Correction in Text-to-SQL](#item-p70) · NeurIPS 2025
-- [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](#item-p90) · PVLDB 2026
+- [DiagSQL: A Diagnostic Validator for Text-to-SQL with Reward Allocation and Co-occurrence Shaping](#item-p66) · NeurIPS 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p66)
+- [SQLens: An End-to-End Framework for Error Detection and Correction in Text-to-SQL](#item-p70) · NeurIPS 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p70)
+- [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](#item-p90) · PVLDB 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p90)
 - [Cortex Analyst evaluations](#item-i09) · Snowflake
 - [Frontier and Center: Why your data agents need a “wind tunnel”](#item-i19) · Google Cloud
 - [Data Agent MNIST](#item-o32)
@@ -302,7 +302,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 **[Reliable Text-to-SQL with Adaptive Abstention](../papers.md#p36)**
 
-**PACMMOD (SIGMOD) 2025** · Paper
+**PACMMOD (SIGMOD) 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p36) · Paper
 
 当同一个词可能指向不同表或列时，RTS 在选择表和列的过程中识别容易出错的位置。它用共形预测校准语言模型各隐藏层的分类器，汇总预测后定位有疑问的表或列。系统可以暂停作答，也可以请用户确认候选项，再将选中的表和列交给 SQL 生成模型。
 
@@ -406,7 +406,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 **同页相关资料**
 
-- [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026
+- [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p94)
 - [Frontier and Center: Why your data agents need a “wind tunnel”](#item-i19) · Google Cloud
 
 [↑ 返回主题导航](#top)
@@ -421,7 +421,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 **[DiagSQL: A Diagnostic Validator for Text-to-SQL with Reward Allocation and Co-occurrence Shaping](../papers.md#p66)**
 
-**NeurIPS 2026** · Paper
+**NeurIPS 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p66) · Paper
 
 训练 SQL 诊断模型时，给整段回答同一个奖励可能让正确判断和错误理由一起得到强化。DiagSQL 把回答拆成格式、正误标签、错误类型与理由等片段，分别给对应词元分配奖励，并根据错误共现关系调整评分。验证器输出结构化诊断，供上游模型修订 SQL。
 
@@ -437,7 +437,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 **[SQLens: An End-to-End Framework for Error Detection and Correction in Text-to-SQL](../papers.md#p70)**
 
-**NeurIPS 2025** · Paper
+**NeurIPS 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p70) · Paper
 
 SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据库元数据和模型对问题的理解中收集可疑子句，用弱监督汇总这些信号并估计查询是否正确。模型每轮优先修复一个关键问题，重新检测后再继续，最后比较原查询与修订版，选出更符合提问的版本。
 
@@ -453,7 +453,7 @@ SQLens 用于排查能执行却答非所问的 SQL。它从查询计划、数据
 
 **[SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](../papers.md#p71)**
 
-**NeurIPS 2025** · Paper
+**NeurIPS 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p71) · Paper
 
 用户报告 SQL 问题时，模型需要根据故障描述和原查询判断哪里出错，并保留用户原意。BIRD-CRITIC 在新数据库环境中重现真实问题，要求修订后的 SQL 通过该任务的全部测试。作者还构建 SIX-GYM，从正确查询反推故障，借助修复计划生成交互轨迹并微调出 BIRD-FIXER。
 
@@ -481,7 +481,7 @@ DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型�
 
 **[BIRD-CRITIC](../benchmarks.md#b22)**
 
-评测 · [提出论文 · NeurIPS 2025](../papers.md#p71)
+评测 · [提出论文 · NeurIPS 2025](../papers.md#p71) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p71)
 
 模型根据用户的问题描述、数据库结构和有缺陷的 SQL，提交修复后的 SQL。论文比较了直接作答和调用工具或执行 SQL、根据反馈调试的方式。评测脚本按题检查查询结果、数据库状态变化或用户指定的写法，优化题还会检查执行计划。成功率按通过该题全部测试的任务占比计算。公开数据不含参考解和测试用例，复评需另行申请。
 
@@ -495,7 +495,7 @@ DiagSQL 训练专用模型诊断自然语言转 SQL 时的语义错误。模型�
 
 **[QBridge: Bridging Natural Language and SQL via Gold Query Rewriting](../papers.md#p27)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p27) · Paper
 
 QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化改写。训练时，教师模型根据参考 SQL 构造并验证改写，再训练小模型从用户问题生成这种表示。推理时，系统先核查改写，再生成 SQL，并结合执行反馈和语义一致性检查修订查询。
 
@@ -511,7 +511,7 @@ QBridge 在用户问题和 SQL 之间加入一种称为 Gold Query 的结构化�
 
 **[SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes](../papers.md#p28)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p28) · Paper
 
 仅看表结构，模型很难判断问题中的名称对应哪一列、库里如何拼写。SDE-SQL 先执行辅助 SQL，分别试查目标列和单个条件，再检查多条件组合，依据返回数据生成查询。若查询能执行却返回空集，模型会拆开子查询定位问题，再试查替代条件并修订 SQL。
 
@@ -591,7 +591,7 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 **[CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL](../papers.md#p88)**
 
-**ICLR 2025** · Paper
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p88) · Paper
 
 CHASE-SQL 先从数据库检索与问题相关的取值，再分别按子问题分解、查询执行计划和按题合成的示例生成候选 SQL。修复模块根据执行反馈改写候选，训练过的选择模型逐对判断哪条更符合问题，再汇总比较结果。作者在 BIRD 开发集上对照了这种选择方式与按执行结果投票的差异。
 
@@ -607,7 +607,7 @@ CHASE-SQL 先从数据库检索与问题相关的取值，再分别按子问题�
 
 **[DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](../papers.md#p93)**
 
-**NeurIPS 2023** · Paper
+**NeurIPS 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p93) · Paper
 
 DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
 
@@ -623,7 +623,7 @@ DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单
 
 **[Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](../papers.md#p104)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p104) · Paper
 
 MegaTran 处理用户只给出少量输入输出示例、转换规则不完整的场景。轻量模型先识别转换类型，补充任务说明，再由更大的模型生成代码。执行器用示例检查代码，出错时反馈修复建议，必要时检索相关库的文档。论文比较了不同数据转换任务的正确率和模型调用成本。
 
@@ -693,11 +693,11 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 **同页相关资料**
 
-- [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](#item-p11) · ICML 2024
+- [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](#item-p11) · ICML 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p11)
 - [PV-SQL: Synergizing Database Probing and Rule-based Verification for Text-to-SQL Agents](#item-p34) · Findings of ACL 2026
-- [GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](#item-p35) · ACL 2026
+- [GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](#item-p35) · ACL 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p35)
 - [A Cost-Aware Agentic Architecture for NL-to-SQL over Nested Enterprise Schemas, with a New Benchmark](#item-p75) · arXiv 2026
-- [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026
+- [DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](#item-p94) · SIGMOD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p94)
 
 [↑ 返回主题导航](#top)
 
@@ -711,7 +711,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 **[Be CARE-ful with Text-to-SQL Benchmarks](../papers.md#p69)**
 
-**NeurIPS 2026** · Paper
+**NeurIPS 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p69) · Paper
 
 数据库智能体即使返回了正确结果，也可能忽略并发修改、超越权限、破坏业务规则或占用过多资源。CAREFUL 在可复现的数据库环境中设置这四类任务，记录用户、智能体与数据库之间的完整交互。评测器检查操作结果、数据库状态、运行时间和后续核验回答，分别报告全部要求都满足的任务比例和可获部分分数的综合得分。
 
@@ -741,7 +741,7 @@ PandasAI 让用户用自然语言查询一个或多个数据框并生成图表�
 
 **[CAREFUL](../benchmarks.md#b15)**
 
-评测 · [提出论文 · NeurIPS 2026](../papers.md#p69)
+评测 · [提出论文 · NeurIPS 2026](../papers.md#p69) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p69)
 
 智能体接收自然语言请求，可在操作预算内查阅表结构和规则、执行只读 SQL、向模拟用户追问，最后提交查询、写入数据或拒绝违规请求。评测覆盖并发更新、访问控制、数据完整性与执行效率，逐项核对操作、数据库终态、耗时和后续问答。每个请求的必检项全部合格才算任务通过，另按权重计算部分得分。并发事件按预设时点触发。
 
@@ -863,7 +863,7 @@ DataFoundry 是面向多源数据分析的工作台。智能体先查看表结�
 
 **[Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](../papers.md#p08)**
 
-**NeurIPS 2023** · Paper
+**NeurIPS 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p08) · Paper
 
 BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行高效的 SQL。题目要求模型处理带单位或格式不一致的字段值，并利用随题提供的领域知识。作者分别比较查询结果和执行耗时，用两项指标衡量模型在大型数据库上的表现。
 
@@ -879,7 +879,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 **[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](../papers.md#p10)**
 
-**PVLDB 2024** · Paper
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p10) · Paper
 
 作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
 
@@ -911,7 +911,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 **[Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS](../papers.md#p45)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p45) · Paper
 
 LOTUS 将筛选、连接、排序和聚合等数据库操作扩展为可接受自然语言条件的语义算子。每个算子以高质量参考算法定义预期行为，优化器在满足统计准确性要求的前提下选择成本更低的实现。作者展示了多种算子的加速方法；其准确性保证针对单个算子与参考算法的一致程度，而非整条查询的最终正确性。
 
@@ -1005,7 +1005,7 @@ DocETL 让用户用提示词和输出字段定义文档处理流程。例如，m
 
 **[BIRD](../benchmarks.md#b04)**
 
-评测 · [提出论文 · NeurIPS 2023](../papers.md#p08)
+评测 · [提出论文 · NeurIPS 2023](../papers.md#p08) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p08)
 
 BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行的 SQL。模型需处理格式不统一的字段值，原论文分别测试提供和不提供外部知识提示的情形。执行准确率（EX）统计预测查询与参考查询在给定数据库上结果集相同的题目比例。原版 VES 仅对结果正确的查询按相对耗时计分，官网后续测试改用 R-VES。
 
@@ -1016,9 +1016,9 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 **同页相关资料**
 
 - [Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL](#item-p64) · arXiv 2026
-- [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026
+- [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p69)
 - [PExA: Parallel Exploration Agent for Complex Text-to-SQL](#item-p77) · ACL 2026
-- [Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](#item-p104) · PVLDB 2025
+- [Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](#item-p104) · PVLDB 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p104)
 - [The Agentic Analytics Benchmark: Measuring model accuracy and efficiency in analytical agents](#item-i16) · ClickHouse
 - [New AI agent observability and governance across BigQuery and Looker](#item-i18) · Google Cloud
 - [Cube](#item-o12)
@@ -1036,7 +1036,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 **[ROSE: An Intent-Centered Evaluation Metric for NL2SQL](../papers.md#p37)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p37) · Paper
 
 预测 SQL 与参考 SQL 的执行结果可能碰巧一致，也可能因问题有多种合理解释而不同。ROSE 在结果不同时先让模型独立判断预测查询能否回答问题，再用参考查询质疑获认可的答案。结果相同时直接进入质疑环节。它给出二元评分，还能标记疑似参考查询错误和问题歧义。
 
@@ -1084,7 +1084,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 **[Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](../papers.md#p90)**
 
-**PVLDB 2026** · Paper
+**PVLDB 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p90) · Paper
 
 作者请 SQL 专家复核 BIRD Mini-Dev 和 Spider 2.0-Snow 的问题、数据库与参考查询，并在 BIRD 开发集的一个子集上修订标注。对同一批智能体重新评分后，部分系统的相对排名发生变化。论文还提出 SAR-Agent，让智能体执行核验查询、生成诊断报告，再由人工判断和修订有争议的样例。
 
@@ -1184,7 +1184,7 @@ Spider 用来检验模型能否在训练时未见过的数据库上生成复杂 
 
 **[InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](../papers.md#p11)**
 
-**ICML 2024** · Paper
+**ICML 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p11) · Paper
 
 InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给出正确结果。作者构建了带参考答案和输出格式要求的分析题，让智能体规划步骤、编写并执行 Python，再核对最终答案。论文还比较了不同模型，并用同一框架评测专门训练的数据分析智能体。
 
@@ -1200,7 +1200,7 @@ InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给
 
 **[BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions](../papers.md#p14)**
 
-**ICLR 2026** · Paper
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p14) · Paper
 
 BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并在执行失败后修正操作。环境由数据库、知识库和用户模拟器组成，涵盖查询以及会改变数据库状态的增删改任务。作者分别测试按指定协议交互和在预算内自主选择动作两种设置。
 
@@ -1264,7 +1264,7 @@ FDABench2 将共享数据和业务知识的分析问题排成任务序列，考�
 
 **[UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](../papers.md#p78)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p78) · Paper
 
 UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨来源数据，评测智能体能否重新发现这些趋势并写出分析摘要。配套的 ReActInsight 根据字段名称、类型和样例值寻找数据间的连接关系，把业务目标拆成子问题。它在沙箱中执行和修正 SQL 或 Python 代码，再依据图表和计算结果汇总发现。
 
@@ -1344,7 +1344,7 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 
 **[Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](../papers.md#p91)**
 
-**ICML 2025** · Paper
+**ICML 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p91) · Paper
 
 CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续对话，再标注每轮应完成的操作与答案。评测区分常规分析、执行操作、使用私有库及两者结合的场景，分别检查代码题和选择题。作者比较了直接作答、调用工具和利用对话反思的分析方式，考察模型如何将先前信息用于后续问题。
 
@@ -1360,7 +1360,7 @@ CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续
 
 **[SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](../papers.md#p99)**
 
-**NeurIPS Datasets and Benchmarks 2024** · Paper
+**NeurIPS Datasets and Benchmarks 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p99) · Paper
 
 SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
 
@@ -1376,7 +1376,7 @@ SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布
 
 **[DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](../papers.md#p103)**
 
-**ICLR 2025** · Paper
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p103) · Paper
 
 DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要求结合题面、图片和电子表格找到答案，建模任务要求从竞赛文件训练模型并提交预测。作者分别按答案正确率和相对于基线及竞赛最佳成绩的表现评价两类任务，保留了跨文件推理和长上下文要求。
 
@@ -1496,7 +1496,7 @@ DataSpace 评测智能体能否从同一任务的表格、数据库、文档和�
 
 **[BIRD-INTERACT](../benchmarks.md#b07)**
 
-评测 · [提出论文 · ICLR 2026](../papers.md#p14)
+评测 · [提出论文 · ICLR 2026](../papers.md#p14) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p14)
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
@@ -1544,13 +1544,13 @@ BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对
 
 **同页相关资料**
 
-- [Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](#item-p08) · NeurIPS 2023
-- [GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](#item-p35) · ACL 2026
+- [Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](#item-p08) · NeurIPS 2023 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p08)
+- [GBV-SQL: Guided Generation and SQL2Text Back-Translation Validation for Multi-Agent Text2SQL](#item-p35) · ACL 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p35)
 - [Text-to-SQL in the Era of Large Language Models: A Survey of Reasoning-Centric and Efficiency-Centric Approaches](#item-p48) · Electronics 2026
 - [Holmes-SQL: Benchmarking LLM Agents on Evidence-Aware Investigative Reasoning over Structured Databases](#item-p49) · EMNLP 2026
 - [FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL](#item-p60) · arXiv 2026
-- [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026
-- [SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](#item-p71) · NeurIPS 2025
+- [Be CARE-ful with Text-to-SQL Benchmarks](#item-p69) · NeurIPS 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p69)
+- [SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](#item-p71) · NeurIPS 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p71)
 - [PARROT: A Benchmark for Evaluating LLMs in Cross-System SQL Translation](#item-p72) · arXiv 2025
 - [ABISS: Evaluating Text-to-SQL Systems Through Agent Interaction](#item-p82) · arXiv 2026
 - [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI

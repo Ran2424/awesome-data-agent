@@ -20,7 +20,7 @@
 
 **[DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](../papers.md#p43)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p43) · Paper
 
 从长合同中一次提取多类条款容易遗漏内容。DocETL 接收用户用 YAML 描述的处理流程，智能体可按条款类型拆分抽取任务，或将长文分块、补入邻近上下文再汇总。系统为任务生成检查标准，在样本文档上比较候选方案，选出用于处理整批文档的流程。
 
@@ -36,7 +36,7 @@
 
 **[AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework](../papers.md#p44)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p44) · Paper
 
 用户问哪个国家二月获得的奖牌最多，表里却只在选手姓名旁标出国家代码，日期和奖牌数也可能格式不一。AutoPrep 先把问题写成类似 SQL 的分析草稿，逐个子句确定要派生、规范化或保留哪些列。不同智能体分工编写和执行 Python 代码，依据报错修正程序，再把处理后的表交给问答模型。
 
@@ -52,7 +52,7 @@
 
 **[SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation](../papers.md#p99)**
 
-**NeurIPS Datasets and Benchmarks 2024** · Paper
+**NeurIPS Datasets and Benchmarks 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p99) · Paper
 
 SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布局、格式等实际文件特征。作者为适合变换数据的题目构造多份测试文件，执行同一段代码并核对指定区域。评测既记录通过部分用例的得分，也统计所有用例都通过的指令比例。
 
@@ -68,7 +68,7 @@ SpreadsheetBench 从 Excel 论坛整理了 912 条操作指令，保留多表布
 
 **[Weak-to-Strong Prompts with Lightweight-to-Powerful LLMs for High-Accuracy, Low-Cost, and Explainable Data Transformation](../papers.md#p104)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p104) · Paper
 
 MegaTran 处理用户只给出少量输入输出示例、转换规则不完整的场景。轻量模型先识别转换类型，补充任务说明，再由更大的模型生成代码。执行器用示例检查代码，出错时反馈修复建议，必要时检索相关库的文档。论文比较了不同数据转换任务的正确率和模型调用成本。
 
@@ -98,7 +98,7 @@ DocETL 让用户用提示词和输出字段定义文档处理流程。例如，m
 
 **[DataLab: A Unified Platform for LLM-Powered Business Intelligence](../papers.md#p51)**
 
-**ICDE 2025** · Paper
+**ICDE 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p51) · Paper
 
 DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计算笔记本中。平台从历史脚本和数据血缘中提取业务知识，结合企业术语构建知识图谱，供各任务智能体查阅。智能体通过共享缓冲区交换中间结果，按单元格依赖选择上下文，用户可以修改生成的 SQL、Python 代码或图表后继续分析。
 

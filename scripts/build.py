@@ -28,7 +28,7 @@ def link(r, prefix="", title=None):
     return f"[{title or r['title']}]({prefix}{r['type']}s.md#{r['id'].lower()})"
 
 
-def ccf_a_index(records, related, root):
+def ccf_a_groups(records):
     years = defaultdict(list)
     for r in records:
         pub = r.get("publication", {})
@@ -40,7 +40,10 @@ def ccf_a_index(records, related, root):
             venue = "NeurIPS"
         if venue in CCF_A_VENUES:
             years[year].append((venue, r))
+    return years
 
+
+def ccf_a_index(years, related, root):
     ordered = sorted(years, reverse=True)
     lines = ['<a id="top"></a>', "", "# CCF A 类论文 · CCF A Papers", "",
              f"[首页](../README.zh-CN.md#library) · [全部论文](papers.md) · 共 {sum(map(len, years.values()))} 篇", "",
@@ -66,7 +69,9 @@ def build(root=ROOT):
     entries = load_catalog(root)
     docs = root / "docs"
     groups = {kind: [r for r in entries.values() if r["type"] == kind] for kind in TYPES}
-    navigation(entries.values(), docs)
+    ccf_years = ccf_a_groups(groups["paper"])
+    ccf_a_ids = {r["id"] for group in ccf_years.values() for _, r in group}
+    navigation(entries.values(), docs, ccf_a_ids=ccf_a_ids)
 
     related = defaultdict(list)
     papers = {}
@@ -112,7 +117,8 @@ def build(root=ROOT):
                 lines += [f'<a id="{rid.lower()}"></a>', ""]
                 topics = topic_links(r, "topics/", public=True)
                 if kind == "paper":
-                    lines += paper_card(r, extra=topics, preview_dir=root / "assets" / "papers")
+                    lines += paper_card(r, extra=topics, preview_dir=root / "assets" / "papers",
+                                        ccf_a=rid in ccf_a_ids)
                 elif kind in guides:
                     lines += resource_card(r, root / "assets", topics, papers.get(rid))
                 else:
@@ -131,7 +137,7 @@ def build(root=ROOT):
                 lines += ["[↑ 返回页首](#top)", ""]
         write(docs / f"{kind}s.md", lines)
 
-    write(docs / "ccf-a.md", ccf_a_index(groups["paper"], related, root))
+    write(docs / "ccf-a.md", ccf_a_index(ccf_years, related, root))
     write(root / "README.md", homepage(entries, zh=False))
     write(root / "README.zh-CN.md", homepage(entries, zh=True))
 

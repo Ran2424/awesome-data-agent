@@ -97,10 +97,17 @@ def publication_label(r):
     return " ".join(str(v) for v in (venue, year) if v)
 
 
-def paper_card(r, up="", extra="", preview_dir=None, title_url=None):
+def ccf_a_badge(r, up):
+    return (f' [<img src="{up}../assets/icons/ccf-a.svg" width="48" height="18" '
+            f'align="absmiddle" alt="CCF A">]({up}ccf-a.md#{r["id"].lower()})')
+
+
+def paper_card(r, up="", extra="", preview_dir=None, title_url=None, *, ccf_a=False):
     info = publication_label(r)
     if title_url and info:
         info = f"**{info}**"
+    if ccf_a:
+        info += ccf_a_badge(r, up)
     meta = (info + " · " if info else "") + "Paper"
     if r.get("abstract") and r.get("content_basis") in {"workbook", "prior_notes"}:
         meta += " · 摘要待核"
@@ -146,7 +153,7 @@ def summary_lines(record, up=""):
     return lines
 
 
-def resource_card(r, assets, extra, paper=None, up="", title_url=None):
+def resource_card(r, assets, extra, paper=None, up="", title_url=None, *, ccf_a=False):
     kind = r["type"]
     label, link = {"project": ("项目", "项目仓库"), "report": ("报告", "报告原文"),
                    "benchmark": ("评测", "评测来源"), "resource": ("学习资源", "资源入口")}[kind]
@@ -158,6 +165,8 @@ def resource_card(r, assets, extra, paper=None, up="", title_url=None):
     if paper:
         relation = "提出论文" if kind == "benchmark" else "配套论文"
         meta += f" · [{relation} · {publication_label(paper)}]({up}papers.md#{paper['id'].lower()})"
+        if ccf_a:
+            meta += ccf_a_badge(paper, up)
         if kind == "benchmark" and r.get("figure_source") and r["figure_source"] == paper.get("figure_source"):
             preview = next((assets / "papers").glob(f"{paper['id']}_fig*.png"), None)
     lines = [f"**[{r['title']}]({title_url or r['source']})**", "", meta, "", r.get("summary", "待补简介"), ""]
@@ -197,7 +206,7 @@ def topic_links(r, prefix, *, public=False):
     return " · ".join(links)
 
 
-def navigation(records, docs, local=None):
+def navigation(records, docs, local=None, *, ccf_a_ids=()):
     """Write topic and system views and return the Markdown for the home page."""
     public = local is None
     prefix = "docs/" if public else ""
@@ -229,9 +238,10 @@ def navigation(records, docs, local=None):
         if public:
             kind = r["type"]
             if kind == "paper":
-                return paper_card(r, up, role, assets / "papers", dest)
+                return paper_card(r, up, role, assets / "papers", dest, ccf_a=not system and rid in ccf_a_ids)
             paper = linked_papers.get(rid) if system or kind == "benchmark" else None
-            return resource_card(r, assets, role, paper, up, dest)
+            return resource_card(r, assets, role, paper, up, dest,
+                                 ccf_a=not system and paper is not None and paper["id"] in ccf_a_ids)
         local_ref = local[rid].replace("](", f"]({up}")
         if r["type"] == "paper":
             ref = rid + " · " + local_ref
@@ -296,6 +306,8 @@ def navigation(records, docs, local=None):
                         for r in refs[tag]:
                             label = publication_label(r) if r["type"] == "paper" else r.get("organization")
                             suffix = f" · {label}" if label else ""
+                            if r["id"] in ccf_a_ids:
+                                suffix += ccf_a_badge(r, "../")
                             page.append(f"- [{r['title']}](#item-{r['id'].lower()}){suffix}")
                         page.append("")
                     page += ["[↑ 返回主题导航](#top)", ""]

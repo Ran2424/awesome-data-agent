@@ -103,7 +103,7 @@ MCP Toolbox 把数据库连接和工具定义集中在服务端，多个智能�
 
 **[RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers](../papers.md#p05)**
 
-**ACL 2020** · Paper
+**ACL 2020** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p05) · Paper
 
 RAT-SQL 将自然语言问题转换为 SQL，重点解决模型面对未见过的数据库时如何选对表和字段。它把问题中的词与表名、字段名及字段取值相匹配，再通过关系感知自注意力将这些线索与表的主外键关系共同编码。树形解码器利用编码结果选择表和字段，按 SQL 语法生成查询。
 
@@ -221,7 +221,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 **[RESDSQL: Decoupling Schema Linking and Skeleton Parsing for Text-to-SQL](../papers.md#p07)**
 
-**AAAI 2023** · Paper
+**AAAI 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p07) · Paper
 
 多表查询需要同时选对表和字段，还要确定如何组合 SQL 操作。RESDSQL 先根据问题给表和字段打分，筛选并排序后交给 T5。解码器先生成含关键字和占位符的查询骨架，再据此生成完整 SQL，最后从候选中选出第一条可执行的查询。
 
@@ -237,7 +237,7 @@ Spider-Ent 从 Spider 构建更大的候选表集合，引入分层命名、缩�
 
 **[Structure-Guided Large Language Models for Text-to-SQL Generation](../papers.md#p26)**
 
-**ICML 2025** · Paper
+**ICML 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p26) · Paper
 
 SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系表示为图，再对齐问题中的概念与库表。系统按 SQL 语法把复杂查询拆成子任务，将相关结构和子任务写入提示，指导语言模型生成完整查询。
 
@@ -253,7 +253,7 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 
 **[MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](../papers.md#p31)**
 
-**ICML 2026** · Paper
+**ICML 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p31) · Paper
 
 面对涉及多表连接和子查询的问题，MARS-SQL 用三个智能体分担表列筛选、SQL 生成和候选验证。生成智能体通过多轮强化学习，学会执行中间查询并依据返回值或错误调整下一步。验证智能体读入问题和完整交互轨迹，按判为正确的平均概率排序，返回得分最高的轨迹中的 SQL。
 
@@ -269,7 +269,7 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 
 **[Reliable Text-to-SQL with Adaptive Abstention](../papers.md#p36)**
 
-**PACMMOD (SIGMOD) 2025** · Paper
+**PACMMOD (SIGMOD) 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p36) · Paper
 
 当同一个词可能指向不同表或列时，RTS 在选择表和列的过程中识别容易出错的位置。它用共形预测校准语言模型各隐藏层的分类器，汇总预测后定位有疑问的表或列。系统可以暂停作答，也可以请用户确认候选项，再将选中的表和列交给 SQL 生成模型。
 
@@ -285,7 +285,7 @@ SGU-SQL 分别将用户问题的句法与语义依赖、数据库的表列关系
 
 **[OpenSQL: Data-Efficient Text-to-SQL for Open-Source LLMs via Synthesized Intermediate Supervision](../papers.md#p39)**
 
-**PVLDB 2026** · Paper
+**PVLDB 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p39) · Paper
 
 只有问题和标准 SQL 的训练样本，难以教会模型如何筛选字段和比较候选查询。OpenSQL 从这些样本合成表列选择、不同 SQL 写法和候选比较的训练数据。推理时，模型先筛表再细查字段，按公用表表达式、子查询和普通查询等写法生成候选，逐对检查子句和语义，选出最终 SQL。
 
@@ -381,7 +381,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 **[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](../papers.md#p76)**
 
-**KDD 2026** · Paper
+**KDD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p76) · Paper
 
 表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
 
@@ -397,7 +397,7 @@ AgentSM 针对同一数据库上的查询智能体反复查表、试查和验证
 
 **[DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](../papers.md#p93)**
 
-**NeurIPS 2023** · Paper
+**NeurIPS 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p93) · Paper
 
 DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单、复杂但不嵌套、复杂且嵌套三类。不同类别使用不同示例和生成步骤，嵌套问题先求解子问题，最后由模型检查并修正 SQL。作者在 Spider 和 BIRD 上评测执行结果，并逐一移除模块考察各步骤的影响。
 
@@ -413,7 +413,7 @@ DIN-SQL 先识别问题涉及的表、字段和取值，再将查询分为简单
 
 **[CodeS: Towards Building Open-source Language Models for Text-to-SQL](../papers.md#p96)**
 
-**SIGMOD 2024** · Paper
+**SIGMOD 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p96) · Paper
 
 CodeS 在代码模型上继续训练 SQL、自然语言和代码语料，再把与问题相关的表、字段和数据库取值组织成提示。进入新领域时，既可以从业务问题生成 SQL，也可以用查询模板反推问题。论文分别评估监督微调和少样本提示两种用法，并测试模型对数据库结构与问法变化的适应性。
 
@@ -453,7 +453,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [ADEPT-SQL: A High-performance Text-to-SQL Application for Real-World Enterprise-Level Databases](#item-p21) · ACL System Demonstrations 2025
-- [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026
+- [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p87)
 - [Conversational Analytics in Looker overview](#item-i04) · Google Cloud
 - [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [Dataherald](#item-o04)
@@ -471,7 +471,7 @@ APEX-SQL 在匹配表列和生成 SQL 时都让智能体查询数据库，检验
 
 **[Comparison and Analysis of Value Linking in Text-to-SQL Systems [Experiments & Analysis]](../papers.md#p19)**
 
-**PACMMOD (SIGMOD) 2026** · Paper
+**PACMMOD (SIGMOD) 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p19) · Paper
 
 值链接解决的问题是把用户说的值对应到数据库中实际存储的值。作者按引用识别、值检索和过滤等步骤比较现有方法，并构建 VLD-Bench，用 18 类词法或语义差异检验模型在表达变化后能否找到正确取值并生成 SQL。
 
@@ -503,7 +503,7 @@ FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、�
 
 **[DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](../papers.md#p87)**
 
-**SIGMOD 2026** · Paper
+**SIGMOD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p87) · Paper
 
 用户说的业务术语可能与数据库中的字段名或编码不同。DIVER 把问题拆成子句，逐轮调用工具查询表结构和实际取值，把推测与查到的事实分开记录。它将核实后的字段、取值和计算规则整理成长短两种提示，供下游模型生成 SQL。作者在 BIRD 等数据集上比较了不同提示和模型的执行准确率。
 
@@ -519,7 +519,7 @@ FLINT 面向复杂金融数据库中业务概念以不透明整数键存储、�
 
 **[VLD-Bench](../benchmarks.md#b11)**
 
-评测 · [提出论文 · PACMMOD (SIGMOD) 2026](../papers.md#p19)
+评测 · [提出论文 · PACMMOD (SIGMOD) 2026](../papers.md#p19) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p19)
 
 VLD-Bench 在 BIRD 和 Spider 的问句中引入拼写错误、改述等 18 类取值差异，共生成 2,020 题。系统可检索数据库索引，返回候选值。评测统计候选值的精确率，每题找齐参考 SQL 所需的全部值才算完全召回。端到端测试按生成 SQL 与参考 SQL 执行结果一致的比例计分，适合比较同一系统在改写前后的表现。
 
@@ -531,7 +531,7 @@ VLD-Bench 在 BIRD 和 Spider 的问句中引入拼写错误、改述等 18 类�
 
 **[Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](../papers.md#p08)**
 
-**NeurIPS 2023** · Paper
+**NeurIPS 2023** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p08) · Paper
 
 BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行高效的 SQL。题目要求模型处理带单位或格式不一致的字段值，并利用随题提供的领域知识。作者分别比较查询结果和执行耗时，用两项指标衡量模型在大型数据库上的表现。
 
@@ -547,7 +547,7 @@ BIRD 用真实数据库中的问题检验模型能否生成结果正确、执行
 
 **[SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes](../papers.md#p28)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p28) · Paper
 
 仅看表结构，模型很难判断问题中的名称对应哪一列、库里如何拼写。SDE-SQL 先执行辅助 SQL，分别试查目标列和单个条件，再检查多条件组合，依据返回数据生成查询。若查询能执行却返回空集，模型会拆开子查询定位问题，再试查替代条件并修订 SQL。
 
@@ -579,7 +579,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 **[DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework](../papers.md#p94)**
 
-**SIGMOD 2026** · Paper
+**SIGMOD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p94) · Paper
 
 DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策略生成多条 SQL。系统逐项检查语法、逻辑和结果质量，将错误反馈给生成器修订。最后按执行结果分组，低置信度时再比较候选之间的分歧。作者在 BIRD 和 Spider 上分析了各模块的作用及仍未解决的错误。
 
@@ -595,7 +595,7 @@ DeepEye-SQL 先根据问题筛选表、连接路径和取值，再用不同策�
 
 **[BIRD](../benchmarks.md#b04)**
 
-评测 · [提出论文 · NeurIPS 2023](../papers.md#p08)
+评测 · [提出论文 · NeurIPS 2023](../papers.md#p08) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p08)
 
 BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行的 SQL。模型需处理格式不统一的字段值，原论文分别测试提供和不提供外部知识提示的情形。执行准确率（EX）统计预测查询与参考查询在给定数据库上结果集相同的题目比例。原版 VES 仅对结果正确的查询按相对耗时计分，官网后续测试改用 R-VES。
 
@@ -605,10 +605,10 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 **同页相关资料**
 
-- [RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers](#item-p05) · ACL 2020
+- [RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers](#item-p05) · ACL 2020 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p05)
 - [CHESS: Contextual Harnessing for Efficient SQL Synthesis](#item-p55) · arXiv 2024
-- [APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](#item-p76) · KDD 2026
-- [CodeS: Towards Building Open-source Language Models for Text-to-SQL](#item-p96) · SIGMOD 2024
+- [APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](#item-p76) · KDD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p76)
+- [CodeS: Towards Building Open-source Language Models for Text-to-SQL](#item-p96) · SIGMOD 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p96)
 - [Curate an effective Genie Agent](#item-i02) · Databricks
 - [Conversational Analytics in Looker overview](#item-i04) · Google Cloud
 - [XiYan-SQL](#item-o03)
@@ -626,7 +626,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 **[Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](../papers.md#p10)**
 
-**PVLDB 2024** · Paper
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p10) · Paper
 
 作者在相同数据集上比较了表结构怎样写进提示、怎样挑选示例，以及示例长度与执行准确率的关系。基于这些实验，DAIL-SQL 用建表语句描述目标数据库，结合问题相似度和预测 SQL 的结构挑选示例。示例只保留问题和 SQL，以减少提示长度。
 
@@ -642,7 +642,7 @@ BIRD 要求模型根据单轮自然语言问题和数据库结构生成可执行
 
 **[DCG-SQL: Enhancing In-Context Learning for Text-to-SQL with Deep Contextual Schema Link Graph](../papers.md#p17)**
 
-**ACL 2025** · Paper
+**ACL 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p17) · Paper
 
 DCG-SQL 用当前问题和数据库的表列关系来挑选提示示例。模型先筛选相关表列，再把问题词与表列之间的联系表示为图。图编码器从样例库检索结构相近的示例，语言模型结合示例、用户问题和目标库结构生成 SQL。
 
@@ -806,7 +806,7 @@ EntSQL 覆盖五个企业业务领域。模型根据中文或英文问题、数�
 
 **[Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](../papers.md#p13)**
 
-**ICLR 2025** · Paper
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p13) · Paper
 
 Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型需要查阅库表元数据、SQL 方言文档和项目代码，执行一条或多条查询，并根据运行结果修改代码。作者用 632 个任务评测了这一过程。
 
@@ -854,7 +854,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 **[Automatic Database Configuration Debugging using Retrieval-Augmented Language Models](../papers.md#p105)**
 
-**SIGMOD 2025** · Paper
+**SIGMOD 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p105) · Paper
 
 Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和数据库手册，在线根据用户描述检索相关材料，结合目标数据库的异常运行指标，推断可能需要调整的参数及取值。作者分别考察推荐参数与参考答案的重合程度，以及应用配置后实际解决问题的比例。
 
@@ -976,11 +976,11 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 **同页相关资料**
 
-- [Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](#item-p08) · NeurIPS 2023
+- [Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](#item-p08) · NeurIPS 2023 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p08)
 - [From Benchmarks to Production: A Text-to-SQL System for Complex Financial Data](#item-p20) · EMNLP Industry 2026
 - [Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge](#item-p24) · Findings of EMNLP 2026
 - [CHESS: Contextual Harnessing for Efficient SQL Synthesis](#item-p55) · arXiv 2024
-- [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026
+- [DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](#item-p87) · SIGMOD 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p87)
 - [QueryGPT – Natural Language to SQL Using Generative AI](#item-i24) · Uber
 - [WrenAI](#item-o02)
 - [Datus Agent](#item-o19)
@@ -1236,7 +1236,7 @@ Palantir AIP Analyst 可按名称、别名或描述查找本体中的对象类�
 
 **[DataLab: A Unified Platform for LLM-Powered Business Intelligence](../papers.md#p51)**
 
-**ICDE 2025** · Paper
+**ICDE 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p51) · Paper
 
 DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计算笔记本中。平台从历史脚本和数据血缘中提取业务知识，结合企业术语构建知识图谱，供各任务智能体查阅。智能体通过共享缓冲区交换中间结果，按单元格依赖选择上下文，用户可以修改生成的 SQL、Python 代码或图表后继续分析。
 

@@ -20,7 +20,7 @@
 
 **[MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](../papers.md#p31)**
 
-**ICML 2026** · Paper
+**ICML 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p31) · Paper
 
 面对涉及多表连接和子查询的问题，MARS-SQL 用三个智能体分担表列筛选、SQL 生成和候选验证。生成智能体通过多轮强化学习，学会执行中间查询并依据返回值或错误调整下一步。验证智能体读入问题和完整交互轨迹，按判为正确的平均概率排序，返回得分最高的轨迹中的 SQL。
 
@@ -36,7 +36,7 @@
 
 **[Beyond Static Pipelines: Learning Dynamic Workflows for Text-to-SQL](../papers.md#p32)**
 
-**ICML 2026** · Paper
+**ICML 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p32) · Paper
 
 SquRL 针对固定 Text-to-SQL 工作流难以同时适应简单、复杂及分布外问题的限制，训练模型在推理时从候选方法组件中动态构建工作流。作者设计规则奖励，并在每轮训练中随机屏蔽部分候选组件，鼓励模型探索不同组合，同时利用伪奖励提高训练效率。实验比较动态构建与固定工作流在常规、复杂和分布外问题上的表现。
 
@@ -128,7 +128,7 @@ SquRL 训练小型语言模型按问题和数据库模式编排 Text-to-SQL 工�
 
 **[Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](../papers.md#p13)**
 
-**ICLR 2025** · Paper
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p13) · Paper
 
 Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型需要查阅库表元数据、SQL 方言文档和项目代码，执行一条或多条查询，并根据运行结果修改代码。作者用 632 个任务评测了这一过程。
 
@@ -144,7 +144,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 **[DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](../papers.md#p43)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p43) · Paper
 
 从长合同中一次提取多类条款容易遗漏内容。DocETL 接收用户用 YAML 描述的处理流程，智能体可按条款类型拆分抽取任务，或将长文分块、补入邻近上下文再汇总。系统为任务生成检查标准，在样本文档上比较候选方案，选出用于处理整批文档的流程。
 
@@ -160,7 +160,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 **[AutoPrep: Natural Language Question-Aware Data Preparation with a Multi-Agent Framework](../papers.md#p44)**
 
-**PVLDB 2025** · Paper
+**PVLDB 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p44) · Paper
 
 用户问哪个国家二月获得的奖牌最多，表里却只在选手姓名旁标出国家代码，日期和奖牌数也可能格式不一。AutoPrep 先把问题写成类似 SQL 的分析草稿，逐个子句确定要派生、规范化或保留哪些列。不同智能体分工编写和执行 Python 代码，依据报错修正程序，再把处理后的表交给问答模型。
 
@@ -176,7 +176,7 @@ Spider 2.0 让模型在真实项目环境中完成企业数据库任务。模型
 
 **[D-Bot: Database Diagnosis System using Large Language Models](../papers.md#p57)**
 
-**PVLDB 2024** · Paper
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p57) · Paper
 
 D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志查找根因。系统先从诊断文档整理知识并登记工具，再按告警为不同领域的智能体检索相关知识与工具。各智能体用树搜索比较诊断路径，遇到多重原因时交叉复核，汇总证据、根因和处理建议形成报告。
 
@@ -268,7 +268,7 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 **[Spider 2.0](../benchmarks.md#b06)**
 
-评测 · [提出论文 · ICLR 2025](../papers.md#p13)
+评测 · [提出论文 · ICLR 2025](../papers.md#p13) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p13)
 
 Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文档的工作环境。智能体需要找到相关字段、辨认 SQL 方言，并通过一次或多次查询交付结果。不同赛道使用的数据库和工具环境不同。
 
@@ -278,11 +278,11 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 
 - [Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents](#item-p15) · EMNLP 2026
 - [AgentSM: Semantic Memory for Agentic Text-to-SQL](#item-p42) · arXiv 2026
-- [DataLab: A Unified Platform for LLM-Powered Business Intelligence](#item-p51) · ICDE 2025
+- [DataLab: A Unified Platform for LLM-Powered Business Intelligence](#item-p51) · ICDE 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p51)
 - [Beyond Text-to-SQL: An Agentic LLM System for Governed Enterprise Analytics APIs](#item-p52) · arXiv 2026
 - [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
 - [PExA: Parallel Exploration Agent for Complex Text-to-SQL](#item-p77) · ACL 2026
-- [AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](#item-p102) · ICML 2025
+- [AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](#item-p102) · ICML 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p102)
 - [Agentic data science with the Data Agent Kit](#item-i17) · Google Cloud
 - [DB-GPT](#item-o01)
 - [MARS-SQL](#item-o16)
@@ -299,7 +299,7 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 
 **[SDE-SQL: Enhancing Text-to-SQL Generation in Large Language Models via Self-Driven Exploration with SQL Probes](../papers.md#p28)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p28) · Paper
 
 仅看表结构，模型很难判断问题中的名称对应哪一列、库里如何拼写。SDE-SQL 先执行辅助 SQL，分别试查目标列和单个条件，再检查多条件组合，依据返回数据生成查询。若查询能执行却返回空集，模型会拆开子查询定位问题，再试查替代条件并修订 SQL。
 
@@ -315,7 +315,7 @@ Spider 2.0 把企业查数问题放进包含真实数据库、项目代码和文
 
 **[SQL-Trail: Multi-Turn Reinforcement Learning with Interleaved Feedback for Text-to-SQL](../papers.md#p29)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p29) · Paper
 
 当问题中的名称与库内取值不同，或连接多个表时遇到同名列，SQL-TRAIL 会先执行试探性查询，再根据返回值或报错修改 SQL。作者用教师模型的多轮示范训练小模型调用数据库，再用强化学习同时奖励最终执行结果正确和在题目难度允许的轮次内完成查询。
 
@@ -363,7 +363,7 @@ Holmes-SQL 用虚构案件测试智能体能否根据已有线索决定下一步
 
 **[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](../papers.md#p76)**
 
-**KDD 2026** · Paper
+**KDD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p76) · Paper
 
 表名和字段说明难以确定实际存储格式时，APEX-SQL 先把问题写成逻辑计划，筛出候选字段并并行试查，核实列的作用和跨表连接关系。生成查询时，系统按计划涉及的操作检索检查事项，例如排序前检查空值。智能体根据试查结果调整计划、生成候选并确认 SQL。
 
@@ -477,7 +477,7 @@ PV-SQL 处理两类常见错误，一类是误解数据库中的取值，另一�
 
 **[ReAcTable: Enhancing ReAct for Table Question Answering](../papers.md#p46)**
 
-**PVLDB 2024** · Paper
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p46) · Paper
 
 表格中的一列可能同时包含姓名和国家缩写，回答按国家统计的问题需要先拆出信息。ReAcTable 让模型每轮选择执行 SQL、运行 Python 或直接回答。执行器把变换后的中间表交回模型，供下一轮继续筛选和聚合，系统还可对多次尝试的答案进行投票。
 
@@ -525,7 +525,7 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 **[SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications](../papers.md#p71)**
 
-**NeurIPS 2025** · Paper
+**NeurIPS 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p71) · Paper
 
 用户报告 SQL 问题时，模型需要根据故障描述和原查询判断哪里出错，并保留用户原意。BIRD-CRITIC 在新数据库环境中重现真实问题，要求修订后的 SQL 通过该任务的全部测试。作者还构建 SIX-GYM，从正确查询反推故障，借助修复计划生成交互轨迹并微调出 BIRD-FIXER。
 
@@ -557,7 +557,7 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 **[DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning](../papers.md#p87)**
 
-**SIGMOD 2026** · Paper
+**SIGMOD 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p87) · Paper
 
 用户说的业务术语可能与数据库中的字段名或编码不同。DIVER 把问题拆成子句，逐轮调用工具查询表结构和实际取值，把推测与查到的事实分开记录。它将核实后的字段、取值和计算规则整理成长短两种提示，供下游模型生成 SQL。作者在 BIRD 等数据集上比较了不同提示和模型的执行准确率。
 
@@ -573,7 +573,7 @@ BIRD-RL 研究如何在数据库状态会随操作改变的环境中训练智能
 
 **[Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding](../papers.md#p98)**
 
-**ICLR 2024** · Paper
+**ICLR 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p98) · Paper
 
 Chain-of-Table 用一张随推理过程变化的表来保存中间结果。模型先根据问题、当前表格和操作历史选择函数，再生成参数并执行筛选、分组或排序。下一轮直接读取处理后的表，直到能回答问题或核实陈述。论文在 WikiTQ 和 TabFact 上分别评测这两项能力。
 
@@ -641,7 +641,7 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 **同页相关资料**
 
-- [MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](#item-p31) · ICML 2026
+- [MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](#item-p31) · ICML 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p31)
 - [When the Bottleneck Shifts: Diagnosing and Closing Information Gaps in Interactive Text-to-SQL](#item-p33) · EMNLP 2026
 - [Learning to Retrieve: Dual-Level Long-Term Memory for Text-to-SQL Agents](#item-p41) · EMNLP 2026
 - [AgentSM: Semantic Memory for Agentic Text-to-SQL](#item-p42) · arXiv 2026
@@ -680,7 +680,7 @@ MARS-SQL 用多轮数据库交互训练自然语言转 SQL 模型。模型可先
 
 **[BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions](../papers.md#p14)**
 
-**ICLR 2026** · Paper
+**ICLR 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p14) · Paper
 
 BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并在执行失败后修正操作。环境由数据库、知识库和用户模拟器组成，涵盖查询以及会改变数据库状态的增删改任务。作者分别测试按指定协议交互和在预算内自主选择动作两种设置。
 
@@ -696,7 +696,7 @@ BIRD-INTERACT 评测系统能否通过对话澄清含糊的数据库请求，并
 
 **[MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](../papers.md#p30)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p30) · Paper
 
 多轮查询中，一条能执行的 SQL 也可能漏掉用户在前几轮指定的条件。MTSQL-R1 先用模型自己生成并答对的轨迹做监督微调，再用过程和结果奖励训练模型。模型执行候选查询，检查返回结果，再对照历史实体与条件核验，发现冲突就修改并重新执行，最后提交本轮 SQL。
 
@@ -728,7 +728,7 @@ ABISS 面向有歧义或无法回答的自然语言数据库请求，提出八�
 
 **[Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](../papers.md#p91)**
 
-**ICML 2025** · Paper
+**ICML 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p91) · Paper
 
 CoTA 用多智能体模拟业务人员和分析人员围绕表格展开的连续对话，再标注每轮应完成的操作与答案。评测区分常规分析、执行操作、使用私有库及两者结合的场景，分别检查代码题和选择题。作者比较了直接作答、调用工具和利用对话反思的分析方式，考察模型如何将先前信息用于后续问题。
 
@@ -758,7 +758,7 @@ BIRD-INTERACT 提供交互式 Text-to-SQL 评测环境。对话模式按固定�
 
 **[BIRD-INTERACT](../benchmarks.md#b07)**
 
-评测 · [提出论文 · ICLR 2026](../papers.md#p14)
+评测 · [提出论文 · ICLR 2026](../papers.md#p14) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p14)
 
 BIRD-INTERACT 为智能体提供数据库文档、知识库和模拟用户。对话模式按规定阶段澄清需求和处理追问，智能体模式允许自主选择提问、查看文档或执行 SQL。评测通过测试用例检查查询结果和数据库操作。
 
@@ -784,7 +784,7 @@ ABISS 用基于 BIRD 和 Spider 构造的自然语言问题，测试文本转 SQ
 
 **[Reliable Text-to-SQL with Adaptive Abstention](../papers.md#p36)**
 
-**PACMMOD (SIGMOD) 2025** · Paper
+**PACMMOD (SIGMOD) 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p36) · Paper
 
 当同一个词可能指向不同表或列时，RTS 在选择表和列的过程中识别容易出错的位置。它用共形预测校准语言模型各隐藏层的分类器，汇总预测后定位有疑问的表或列。系统可以暂停作答，也可以请用户确认候选项，再将选中的表和列交给 SQL 生成模型。
 
@@ -984,9 +984,9 @@ MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务
 
 **同页相关资料**
 
-- [MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](#item-p30) · ACL 2026
+- [MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training](#item-p30) · ACL 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p30)
 - [QwenPaw-Data: Bridging Facts, Methodology, and Execution for Autonomous Enterprise Data Analytics (Technical Report)](#item-p74) · arXiv 2026
-- [DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning](#item-p101) · ICML 2024
+- [DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning](#item-p101) · ICML 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p101)
 - [AIP Analyst • Capabilities](#item-i07) · Palantir
 - [Inside OpenAI’s in-house data agent](#item-i11) · OpenAI
 - [DataHub Analytics Agent](#item-o21)
@@ -1003,7 +1003,7 @@ MERIT 为多轮自然语言转 SQL 智能体训练两套记忆选择器。任务
 
 **[InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](../papers.md#p11)**
 
-**ICML 2024** · Paper
+**ICML 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p11) · Paper
 
 InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给出正确结果。作者构建了带参考答案和输出格式要求的分析题，让智能体规划步骤、编写并执行 Python，再核对最终答案。论文还比较了不同模型，并用同一框架评测专门训练的数据分析智能体。
 
@@ -1019,7 +1019,7 @@ InfiAgent-DABench 评测智能体能否根据用户问题分析 CSV 文件并给
 
 **[DataLab: A Unified Platform for LLM-Powered Business Intelligence](../papers.md#p51)**
 
-**ICDE 2025** · Paper
+**ICDE 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p51) · Paper
 
 DataLab 把数据准备、查询、分析和制图放在同一本可编辑的计算笔记本中。平台从历史脚本和数据血缘中提取业务知识，结合企业术语构建知识图谱，供各任务智能体查阅。智能体通过共享缓冲区交换中间结果，按单元格依赖选择上下文，用户可以修改生成的 SQL、Python 代码或图表后继续分析。
 
@@ -1163,7 +1163,7 @@ Data Formulator 把分析问题、派生表和可编辑图表串成可分支的 
 
 **[InfiAgent-DABench](../benchmarks.md#b05)**
 
-评测 · [提出论文 · ICML 2024](../papers.md#p11)
+评测 · [提出论文 · ICML 2024](../papers.md#p11) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p11)
 
 智能体根据 CSV 文件、问题和计算约束，在 Python 沙箱中运行代码，可根据报错修改代码，最后提交统计量或模型预测准确率等答案。论文中的评测流程用 GPT-3.5 统一答案格式，再用正则表达式提取各项结果，与标准答案逐项精确匹配。全部子题答对才算整题正确，准确率按整题计算。该基准只评有确定答案的问题，不评图表质量。
 
@@ -1323,11 +1323,11 @@ SQLBot 将对话中的追问补全为本轮分析意图，用提取的业务词�
 
 **同页相关资料**
 
-- [UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](#item-p78) · ACL 2026
+- [UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](#item-p78) · ACL 2026 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p78)
 - [DA-Code: Agent Data Science Code Generation Benchmark for Large Language Models](#item-p85) · EMNLP 2024
 - [DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?](#item-p86) · EMNLP 2026
-- [Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](#item-p91) · ICML 2025
-- [DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](#item-p103) · ICLR 2025
+- [Are Large Language Models Ready for Multi-Turn Tabular Data Analysis?](#item-p91) · ICML 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p91)
+- [DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](#item-p103) · ICLR 2025 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p103)
 - [AIP Analyst • Capabilities](#item-i07) · Palantir
 - [Vanna（原仓库已归档）](#item-o05)
 - [DataFoundry / DataGallery DataAgent](#item-o18)
@@ -1366,7 +1366,7 @@ DAB 面向真实企业中数据分散、重复或不一致，以及关键信息�
 
 **[UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](../papers.md#p78)**
 
-**ACL 2026** · Paper
+**ACL 2026** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p78) · Paper
 
 UniDataBench 从行业报告提取分析结论，合成保留相应趋势的跨来源数据，评测智能体能否重新发现这些趋势并写出分析摘要。配套的 ReActInsight 根据字段名称、类型和样例值寻找数据间的连接关系，把业务目标拆成子问题。它在沙箱中执行和修正 SQL 或 Python 代码，再依据图表和计算结果汇总发现。
 
@@ -1478,7 +1478,7 @@ DataSpace 评测智能体能否从同一任务的表格、数据库、文档和�
 
 **[UniDataBench](../benchmarks.md#b21)**
 
-评测 · [提出论文 · ACL 2026](../papers.md#p78)
+评测 · [提出论文 · ACL 2026](../papers.md#p78) [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p78)
 
 智能体用代码读取基于行业报告合成的 CSV、SQLite、NoSQL 或文本资料，围绕业务问题提取分析结论。各方法提交相同数量的结论。评测器为每条参考结论选出 G-Eval 相似度最高的生成结论，取这些分数的均值，另将生成结论的摘要与参考摘要对照，评估连贯性和正确性。基准考查能否找回预设规律，不衡量开放式探索能力。
 
@@ -1550,7 +1550,7 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 
 **[DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning](../papers.md#p101)**
 
-**ICML 2024** · Paper
+**ICML 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p101) · Paper
 
 面对一个新的建模任务，DS-Agent 在开发阶段从 Kaggle 经验中检索相近案例，制定实验计划、运行代码并根据验证结果修改方案。部署时，它检索开发阶段积累的成功解法，按新任务改写代码。作者分别评估反复试验后的模型表现和一次生成就能完成任务的比例。
 
@@ -1566,7 +1566,7 @@ DSAgentBench 让智能体在 Ubuntu 桌面上操作编辑器、笔记本、浏�
 
 **[AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML](../papers.md#p102)**
 
-**ICML 2025** · Paper
+**ICML 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p102) · Paper
 
 AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外部资料并拟定多套方案。数据和模型智能体先模拟数据处理和模型选择，再由操作智能体生成、运行和调试代码。论文分别检验代码能否执行、模型表现如何，以及附加约束如何影响两者。
 
@@ -1582,7 +1582,7 @@ AutoML-Agent 从自然语言需求中提取数据、任务和约束，检索外�
 
 **[DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?](../papers.md#p103)**
 
-**ICLR 2025** · Paper
+**ICLR 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p103) · Paper
 
 DSBench 收录 466 道数据分析题和 74 项数据建模任务。分析题要求结合题面、图片和电子表格找到答案，建模任务要求从竞赛文件训练模型并提交预测。作者分别按答案正确率和相对于基线及竞赛最佳成绩的表现评价两类任务，保留了跨文件推理和长上下文要求。
 
@@ -1662,7 +1662,7 @@ Data Agent Kit 为编程智能体提供 Google 数据云技能和 MCP 工具，�
 
 **同页相关资料**
 
-- [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](#item-p11) · ICML 2024
+- [InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks](#item-p11) · ICML 2024 [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p11)
 - [Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows](#item-p80) · arXiv 2026
 - [InfiAgent-DABench](#item-b05)
 - [Argo-Bench](#item-b18)

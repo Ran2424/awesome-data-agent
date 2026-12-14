@@ -20,7 +20,7 @@
 
 **[D-Bot: Database Diagnosis System using Large Language Models](../papers.md#p57)**
 
-**PVLDB 2024** · Paper
+**PVLDB 2024** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p57) · Paper
 
 D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志查找根因。系统先从诊断文档整理知识并登记工具，再按告警为不同领域的智能体检索相关知识与工具。各智能体用树搜索比较诊断路径，遇到多重原因时交叉复核，汇总证据、根因和处理建议形成报告。
 
@@ -36,7 +36,7 @@ D-Bot 接收数据库告警，结合异常时段的运行指标和查询日志�
 
 **[Automatic Database Configuration Debugging using Retrieval-Augmented Language Models](../papers.md#p105)**
 
-**SIGMOD 2025** · Paper
+**SIGMOD 2025** [<img src="../../assets/icons/ccf-a.svg" width="48" height="18" align="absmiddle" alt="CCF A">](../ccf-a.md#p105) · Paper
 
 Andromeda 面向数据库配置故障诊断。系统离线索引历史问题和数据库手册，在线根据用户描述检索相关材料，结合目标数据库的异常运行指标，推断可能需要调整的参数及取值。作者分别考察推荐参数与参考答案的重合程度，以及应用配置后实际解决问题的比例。
 
